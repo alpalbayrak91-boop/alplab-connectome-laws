@@ -1,0 +1,157 @@
+{
+  "all_inh_subclasses": {
+    "PTC": {
+      "n_pairs": 23679,
+      "sd_ax_us": 55.83,
+      "sd_de_us": 47.97,
+      "sd_tot_us": 79.74,
+      "med_L_dend_um": 30.08
+    },
+    "DTC": {
+      "n_pairs": 18809,
+      "sd_ax_us": 117.86,
+      "sd_de_us": 93.71,
+      "sd_tot_us": 166.42,
+      "med_L_dend_um": 85.25
+    },
+    "STC": {
+      "n_pairs": 133,
+      "sd_ax_us": 71.74,
+      "sd_de_us": 53.52,
+      "sd_tot_us": 77.21,
+      "med_L_dend_um": 143.91
+    },
+    "ITC": {
+      "n_pairs": 174,
+      "sd_ax_us": 42.52,
+      "sd_de_us": 103.38,
+      "sd_tot_us": 116.82,
+      "med_L_dend_um": 92.31
+    },
+    "EXC_ALL": {
+      "n_pairs": 10155,
+      "sd_ax_us": 93.51,
+      "sd_de_us": 64.12,
+      "sd_tot_us": 123.42,
+      "med_L_dend_um": 86.29
+    }
+  },
+  "by_postsynaptic_subclass": {
+    "L2/3_IT": {
+      "PTC": {
+        "n": 12027,
+        "sd_ax_us": 61.3,
+        "sd_tot_us": 90.1
+      },
+      "DTC": {
+        "n": 10231,
+        "sd_ax_us": 117.6,
+        "sd_tot_us": 166.2
+      },
+      "EXC_ALL": {
+        "n": 3815,
+        "sd_ax_us": 97.0,
+        "sd_tot_us": 119.0
+      },
+      "p_ptc_vs_dtc_ax": 0.0
+    },
+    "L4_Exc": {
+      "PTC": {
+        "n": 5455,
+        "sd_ax_us": 41.8,
+        "sd_tot_us": 60.7
+      },
+      "DTC": {
+        "n": 5897,
+        "sd_ax_us": 112.2,
+        "sd_tot_us": 165.8
+      },
+      "EXC_ALL": {
+        "n": 1957,
+        "sd_ax_us": 60.3,
+        "sd_tot_us": 92.8
+      },
+      "p_ptc_vs_dtc_ax": 0.0
+    },
+    "L5_IT": {
+      "PTC": {
+        "n": 1660,
+        "sd_ax_us": 47.1,
+        "sd_tot_us": 64.8
+      },
+      "DTC": {
+        "n": 822,
+        "sd_ax_us": 118.0,
+        "sd_tot_us": 153.5
+      },
+      "EXC_ALL": {
+        "n": 1031,
+        "sd_ax_us": 106.5,
+        "sd_tot_us": 127.3
+      },
+      "p_ptc_vs_dtc_ax": 0.0
+    },
+    "L5_ET": {
+      "PTC": {
+        "n": 2676,
+        "sd_ax_us": 72.7,
+        "sd_tot_us": 105.7
+      },
+      "DTC": {
+        "n": 1296,
+        "sd_ax_us": 165.9,
+        "sd_tot_us": 194.9
+      },
+      "EXC_ALL": {
+        "n": 2288,
+        "sd_ax_us": 122.0,
+        "sd_tot_us": 144.7
+      },
+      "p_ptc_vs_dtc_ax": 0.0
+    },
+    "L5_NP": {
+      "PTC": {
+        "n": 19,
+        "sd_ax_us": 62.7,
+        "sd_tot_us": 39.9
+      },
+      "DTC": {
+        "n": 32,
+        "sd_ax_us": 73.8,
+        "sd_tot_us": 178.4
+      },
+      "EXC_ALL": {
+        "n": 26,
+        "sd_ax_us": 56.6,
+        "sd_tot_us": 80.1
+      },
+      "p_ptc_vs_dtc_ax": 0.2197
+    },
+    "L6_Exc": {
+      "PTC": {
+        "n": 1842,
+        "sd_ax_us": 53.2,
+        "sd_tot_us": 80.7
+      },
+      "DTC": {
+        "n": 531,
+        "sd_ax_us": 110.3,
+        "sd_tot_us": 133.3
+      },
+      "EXC_ALL": {
+        "n": 1038,
+        "sd_ax_us": 85.3,
+        "sd_tot_us": 148.2
+      },
+      "p_ptc_vs_dtc_ax": 2.727e-25
+    }
+  },
+  "intralaminar_and_translaminar": {
+    "L2/3->L2/3": {},
+    "L4->L4": {},
+    "L5->L5": {},
+    "L6->L6": {},
+    "L4->L2/3": {},
+    "L2/3->L5": {}
+  }
+}

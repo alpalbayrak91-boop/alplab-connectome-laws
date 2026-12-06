@@ -6,13 +6,20 @@ import unittest
 from alplab_connectome_laws import (
     FALSIFIED_HYPOTHESES_LEDGER,
     PAPER2_MICRONS_AND_NEUROPIXELS_REGISTRY,
+    PAPER3_ALLOMETRIC_PATCHSEQ_REGISTRY,
+    PAPER4_NECK_BOTTLENECK_REGISTRY,
     THREE_PHYLUM_PAPER1_REGISTRY,
+    audit_bottleneck_source_corollary_pruning,
+    audit_two_group_simpson_paradox,
     benjamini_hochberg_fdr,
     calcium_lowpass_power_transfer,
     command_circuit_commutator_frobenius,
+    compute_spectral_participation_and_effective_rank,
     compute_stark_abeles_ccg,
     compute_vinck_ppc,
-    interpolate_fwhm_ms,
+    exact_rlc_q_factor,
+    exact_rlc_resonance_freq_hz,
+    linearized_hcn_impedance_mohm,
     multi_bouton_centroid_variance_us2,
     opponent_channel_net_drive,
     ris_autocrine_steady_state_flp11_um,
@@ -25,17 +32,24 @@ from alplab_connectome_laws.cli import main as cli_main, run_all_invariant_check
 
 
 class TestAlpLabConnectomeLawsSuite(unittest.TestCase):
-    def test_01_falsification_guard_blocks_all_8_deadends(self) -> None:
-        self.assertEqual(len(FALSIFIED_HYPOTHESES_LEDGER), 8)
+    def test_01_falsification_guard_blocks_all_10_deadends(self) -> None:
+        self.assertEqual(len(FALSIFIED_HYPOTHESES_LEDGER), 10)
         bad_draft = (
-            "We show a 5.55x selective wired tyramine brake on pC1 and "
-            "visual gratings suppress beta PPC in V1 via linear resolvent."
+            "We show a 5.55x selective wired tyramine brake on pC1, "
+            "visual gratings suppress beta PPC in V1 via linear resolvent, "
+            "1-hop DN->AN selective GABA corollary cancellation, and "
+            "uniform inhibitory glutamate Glu=-1 validates closed-loop neck return."
         )
         hits = scan_text_for_resurrected_claims(bad_draft)
         codes = {h["code"] for h in hits}
         self.assertIn("FALS-06-FLYWIRE-PC1-TYRAMINE", codes)
         self.assertIn("FALS-08-NEUROPIXELS-NP2-LINEAR-BETA-GAMMA", codes)
-        clean_draft = "Bilateral ER5->EL sleep write-protection and VIP->SST 25.21x cortical gating."
+        self.assertIn("FALS-09-NECK-1HOP-BRAIN-ENTRY-CANCEL", codes)
+        self.assertIn("FALS-10-NECK-GLU-MINUS1-CLOSED-LOOP-TRACE", codes)
+        clean_draft = (
+            "Bilateral ER5->EL sleep write-protection, VIP->SST 25.21x cortical gating, "
+            "allometric HCN1 ~3.9 Hz resonance locking, and VNC 2-hop pure-GABA gating."
+        )
         self.assertEqual(scan_text_for_resurrected_claims(clean_draft), [])
 
     def test_02_celegans_autocrine_and_lie_torque(self) -> None:
@@ -44,7 +58,6 @@ class TestAlpLabConnectomeLawsSuite(unittest.TestCase):
         self.assertAlmostEqual(u_open, 1.5, places=3)
         self.assertAlmostEqual(u_auto, 0.5, places=3)
         w_cmd = [[0.0, 2.0, 1.0], [2.0, 0.0, 0.5], [1.0, 0.5, 0.0]]
-        # Symmetric pan-command clamp (DMSR-7) commutes (norm == 0); asymmetric (DMSR-1) generates torque > 0
         self.assertAlmostEqual(command_circuit_commutator_frobenius(w_cmd, [0.4, 0.4, 0.4]), 0.0, places=9)
         self.assertGreater(command_circuit_commutator_frobenius(w_cmd, [0.15, 0.95, 0.40]), 1.5)
         ce = THREE_PHYLUM_PAPER1_REGISTRY["celegans_live_optogenetics"]
@@ -81,21 +94,18 @@ class TestAlpLabConnectomeLawsSuite(unittest.TestCase):
         v_pv = multi_bouton_centroid_variance_us2(67.8, 150.0, 6)
         v_dtc = multi_bouton_centroid_variance_us2(166.4, 150.0, 6)
         self.assertGreater(v_dtc / v_pv, 3.7)
-        # PV->E depresses at 40 Hz while SST->E facilitates at 20-40 Hz (Campagnola et al. 2022)
         g_pv_40 = tsodyks_markram_steady_state_gain(40.0, 0.52, 0.18, 0.015)
         g_sst_25 = tsodyks_markram_steady_state_gain(25.0, 0.10, 0.06, 0.450)
         self.assertLess(g_pv_40, 0.60)
         self.assertGreater(g_sst_25, 1.80)
 
     def test_06_neuropixels_ppc_fdr_and_stark_abeles_ccg(self) -> None:
-        # Unbiased PPC: uniform circle ~ -1/(N-1) -> near 0; locked phase = 1.0
         unif = [2.0 * math.pi * k / 80.0 for k in range(80)]
         self.assertLess(abs(compute_vinck_ppc(unif)), 0.02)
         self.assertAlmostEqual(compute_vinck_ppc([0.5] * 40), 1.0, places=9)
         q = benjamini_hochberg_fdr([0.001, 0.04, 0.80])
         self.assertAlmostEqual(q[0], 0.003, places=6)
         self.assertLess(q[1], 0.065)
-        # Synthetic monosynaptic excitatory lag at +1.50 ms detected by Stark & Abeles interval jitter
         pre = [0.020 * k for k in range(1, 250)]
         post = [t + 0.0015 for t in pre[::2]] + [0.013 * k for k in range(1, 300)]
         rep = compute_stark_abeles_ccg(pre, post, n_perm=120, is_inhibitory=False, seed=42)
@@ -111,7 +121,68 @@ class TestAlpLabConnectomeLawsSuite(unittest.TestCase):
         self.assertTrue(rep["all_invariants_passed"])
         self.assertEqual(cli_main(["--verify-all"]), 0)
         self.assertEqual(cli_main(["--scan-text", "5.55x selective wired tyramine brake on pC1"]), 1)
+        self.assertEqual(cli_main(["--scan-text", "1-hop DN->AN selective GABA corollary cancellation"]), 1)
         self.assertEqual(cli_main(["--scan-text", "ER5->EL bilateral sleep write-protection"]), 0)
+
+    def test_08_paper3_allometric_inductive_resonance_and_simpson(self) -> None:
+        # 1. Proportional inductive scaling locks f_res (~3.85 Hz) and Q when L5 ET area scales s = 3.34x (R_in 122 -> 36.5 MOhm)
+        f_m = exact_rlc_resonance_freq_hz(180.0, 5.2, 3.0, 40.0)
+        q_m = exact_rlc_q_factor(180.0, 5.2, 3.0, 40.0)
+        z0_m = linearized_hcn_impedance_mohm(0.0, 180.0, 5.2, 3.0, 40.0)
+        f_h = exact_rlc_resonance_freq_hz(601.2, 17.368, 10.02, 40.0)
+        q_h = exact_rlc_q_factor(601.2, 17.368, 10.02, 40.0)
+        z0_h = linearized_hcn_impedance_mohm(0.0, 601.2, 17.368, 10.02, 40.0)
+        self.assertTrue(3.6 <= f_m <= 4.1)
+        self.assertGreater(q_m, 1.10)
+        self.assertAlmostEqual(f_m, f_h, places=10)
+        self.assertAlmostEqual(q_m, q_h, places=10)
+        self.assertAlmostEqual(z0_m / z0_h, 3.34, places=10)
+        # 2. Zero HCN1 (g_h = 0) and uncompensated 3.34x area scaling collapse interior resonance to 0 Hz
+        self.assertEqual(exact_rlc_resonance_freq_hz(601.2, 17.368, 0.0, 40.0), 0.0)
+        self.assertEqual(exact_rlc_resonance_freq_hz(601.2, 17.368, 3.0, 40.0), 0.0)
+        self.assertEqual(exact_rlc_q_factor(601.2, 17.368, 0.0, 40.0), 1.0)
+        z_low = linearized_hcn_impedance_mohm(1.0, 601.2, 17.368, 0.0, 40.0)
+        z_high = linearized_hcn_impedance_mohm(10.0, 601.2, 17.368, 0.0, 40.0)
+        self.assertGreater(z_low, z_high)
+        # 3. Simpson reversal on L2/3 upstroke/downstroke ratio + empirical registries
+        simp = audit_two_group_simpson_paradox(
+            [(240.0, 4.200), (341.0, 4.544)],
+            [(450.0, 3.052), (834.0, 4.000)],
+        )
+        self.assertGreater(simp.slope_group_a, 0.0)
+        self.assertGreater(simp.slope_group_b, 0.0)
+        self.assertGreater(simp.mean_x_diff_b_minus_a, 350.0)
+        self.assertLess(simp.mean_y_diff_b_minus_a, -0.80)
+        self.assertTrue(simp.is_simpson_reversal)
+        et = PAPER3_ALLOMETRIC_PATCHSEQ_REGISTRY["allen2026_three_species_excitatory"]
+        self.assertGreater(et["l5_et_rin_mouse_mohm"] / et["l5_et_rin_human_mohm"], 3.30)
+        self.assertLess(abs(et["l5_et_fres_human_hz"] - et["l5_et_fres_mouse_hz"]), 0.10)
+        mrna = PAPER3_ALLOMETRIC_PATCHSEQ_REGISTRY["single_cell_mrna_regime_switch"]
+        self.assertLess(mrna["kcnc1_ap_width_all_34c_rho"], -0.55)
+        self.assertGreater(mrna["kcnc1_ap_width_human_l5_pyr_rho"], 0.0)
+        self.assertGreater(mrna["scn8a_upstroke_human_l5_pyr_rho"], 0.40)
+
+    def test_09_paper4_neck_spectral_asymmetry_and_gaba_gate(self) -> None:
+        # Uniform 4-mode spectrum gives PR = 4.0 and R_eff = 4.0; rank-1 gives PR = 1.0, R_eff = 1.0
+        s_unif = compute_spectral_participation_and_effective_rank([2.0, 2.0, 2.0, 2.0])
+        s_r1 = compute_spectral_participation_and_effective_rank([5.0])
+        self.assertAlmostEqual(s_unif["participation_ratio"], 4.0, places=9)
+        self.assertAlmostEqual(s_unif["effective_rank"], 4.0, places=9)
+        self.assertAlmostEqual(s_r1["participation_ratio"], 1.0, places=9)
+        prun = audit_bottleneck_source_corollary_pruning(65.0, 50.0, 31.0, 100.0)
+        self.assertLess(prun.pre_bottleneck_flux, prun.post_bottleneck_flux)
+        self.assertLess(prun.pre_bottleneck_energy, prun.post_bottleneck_energy)
+        self.assertTrue(prun.post_saturates_channel)
+        self.assertFalse(prun.pre_saturates_channel)
+        self.assertTrue(prun.decoded_sensory_residual_identical)
+        mc = PAPER4_NECK_BOTTLENECK_REGISTRY["malecns_v09_syn5"]
+        bc = PAPER4_NECK_BOTTLENECK_REGISTRY["banc_v888_female_syn5"]
+        self.assertGreater(mc["neck_loop_eff_rank"] / mc["motor_eff_rank"], 4.4)
+        self.assertGreater(bc["neck_loop_eff_rank"] / bc["motor_eff_rank"], 3.1)
+        self.assertGreater(mc["disynaptic_delta_gaba_only"], 0.18)
+        self.assertGreater(bc["disynaptic_delta_gaba_only"], 0.16)
+        # FALS-10: Glu=0 strict GABA-only closed-loop trace is non-significant in MaleCNS
+        self.assertGreater(mc["fals10_glu0_gaba_only_trace_p"], 0.25)
 
 
 if __name__ == "__main__":

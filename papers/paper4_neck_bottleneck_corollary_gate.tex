@@ -1,0 +1,196 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[a4paper,margin=16mm,columnsep=6.5mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{16,74,132}
+\definecolor{accent}{RGB}{184,51,42}
+\definecolor{tealcol}{RGB}{18,126,113}
+\definecolor{ambercol}{RGB}{196,122,18}
+\definecolor{slatecol}{RGB}{82,94,108}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary}
+
+\setlength{\parskip}{4pt plus 1.5pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+
+\title{\vspace{-10pt}\textbf{\Large Sensorimotor Neck-Bottleneck Rank Asymmetry and Source-Level VNC GABAergic Corollary Gating Across Male and Female Whole-CNS \textit{Drosophila} Connectomes}}
+\author{\textbf{Alp Albayrak} \\ \small Independent Researcher, Istanbul, Turkiye | ORCID: \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477} \\ \small Code, Lean~4 Proofs \& Reproducible Pipelines: \href{https://github.com/alpalbayrak91-boop/alplab-connectome-laws}{github.com/alpalbayrak91-boop/alplab-connectome-laws}}
+\date{\small Revised Monograph Edition --- December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Every sensorimotor command between the \textit{Drosophila} brain and body traverses a physical neck-connective bottleneck comprising $\sim 1{,}315$ descending neurons (\texttt{DN}) and $\sim 1{,}850$ pure ascending neurons (\texttt{AN}, strictly excluding primary sensory afferents \texttt{SA}). Classical corollary-discharge theories often assume either symmetric dimensionality between descending commands and ascending feedback or direct 1-hop inhibitory cancellation ($\mathrm{DN}\to\mathrm{AN}$ or brain-entry convergence). Testing these hypotheses across both newly completed whole-central-nervous-system EM volumes---adult male \texttt{MaleCNS v0.9} ($211{,}743$ neurons, $90.36\,\mathrm{M}$ synapses at $w \ge 5$) and adult female \texttt{BANC v888} ($188{,}508$ neurons, $18.55\,\mathrm{M}$ clefts at $w \ge 5$)---paired with equal-dimension ($k = 800$) subsampling, multi-threshold ($w \ge 5, 10$) sweeps, and Lean~4 (\texttt{--trust=0}) spectral proofs yields three results: \textbf{(1)} We \emph{falsify} both 1-hop corollary-cancellation models: direct $\mathrm{DN}\to\mathrm{AN}$ projections show zero GABAergic enrichment over $\mathrm{DN}\to\mathrm{MOTOR}$ ($24.05\%$ vs.\ $22.20\%$, $p = 0.495$ in \texttt{MaleCNS}; $24.03\%$ vs.\ $31.24\%$, $\mathrm{OR} = 0.696$ in \texttt{BANC}; \texttt{FALS-09}), and closed-loop neck-trace negativity collapses once sign-ambiguous glutamatergic edges (\texttt{GluCl}$\alpha$ vs.\ \texttt{GluRIB}) are set to zero ($z = -16.16 \to -0.86$, $p = 0.275$; \texttt{FALS-10}). \textbf{(2)} Instead, the effective $1+2$-hop descending-to-ascending neck operator $J_{\mathrm{AN\leftarrow DN}}$ maintains a **$2.0\times$--$4.4\times$ higher spectral effective rank** than the descending-to-motor operator $J_{\mathrm{MOT\leftarrow DN}}$ ($139.45$ vs.\ $31.51$ [$4.425\times$] in \texttt{MaleCNS}; $80.07$--$116.12$ vs.\ $37.34$--$38.74$ [$2.07\times$--$3.11\times$] in \texttt{BANC}), surviving strict equal-dimension $k = 800$ target subsampling ($106.69 \pm 13.93$ vs.\ $31.53 \pm 0.78$ [$3.387\times$] at $w \ge 5$ and $3.021\times$ at $w \ge 10$ in \texttt{MaleCNS}; $73.48$ vs.\ $37.11$ [$1.991\times$] in \texttt{BANC}), where top-$5$ motor synergies compress $52.63\%$ ($49.05\%$ \texttt{BANC}) of motor variance while ascending return preserves high-dimensional state observability ($25.91\%$ top-$5$ variance). \textbf{(3)} Corollary pruning operates via **2-hop source-level VNC GABAergic gating**: cholinergic commands ($\mathrm{DN}_{\mathrm{ACh}} \to \mathrm{VNC\_INT} \to \text{target}$) route significantly higher synaptic flux through GABAergic VNC interneurons onto pure \texttt{AN}s than onto \texttt{MOTOR} pools across both sexes and thresholds ($61.88\%$ vs.\ $43.14\%$, $p = 0.000999$ at $w \ge 5$ and $60.76\%$ vs.\ $42.63\%$, $p = 0.000999$ at $w \ge 10$ in \texttt{MaleCNS}; $67.92\%$ vs.\ $53.86\%$, $p = 0.001998$ at $w \ge 5$ and $p = 0.00999$ at $w \ge 10$ in \texttt{BANC}), providing the whole-CNS connectomic dual to local VNC presynaptic GABAergic proprioceptor gating.
+\end{abstract}
+
+\section{Whole-CNS Neck-Bottleneck Operator \& Falsification of 1-Hop Cancellation (\texttt{FALS-09}, \texttt{FALS-10})}
+
+Recent completion of two independent whole-CNS \textit{Drosophila} electron-microscopy connectomes---adult male \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12636603/}{\texttt{MaleCNS v0.9}} \cite{berg2026malecns} ($142{,}294$ brain, $1{,}314$ \texttt{DN}, $1{,}846$ pure \texttt{AN}, $536$ sensory-ascending \texttt{SA}, $13{,}160$ intrinsic \texttt{VNC\_INT}, $822$ \texttt{MOTOR}) and adult female \href{https://www.biorxiv.org/content/10.1101/2025.07.31.667571v3.full-text}{\texttt{BANC v888}} \cite{bates2026banc} ($1{,}316$ \texttt{DN}, $1{,}849$ pure \texttt{AN}, $12{,}866$ \texttt{VNC\_INT}, $1{,}026$ \texttt{MOTOR})---enables the first complete algebraic audit of brain--body loop closure. Let $P_{Y \leftarrow X}$ denote the input-fraction-normalized adjacency block $(w_{ij}/d_i^{\mathrm{in}})$ from population $X$ to $Y$ (strictly excluding primary sensory afferents \texttt{SA} so ascending statistics reflect pure central VNC-to-brain interneurons). The effective $1+2$-hop descending-to-motor actuation operator and descending-to-ascending VNC return operator are:
+\begin{align}
+  J_{\mathrm{MOT\leftarrow DN}} &= P_{\mathrm{MOT\leftarrow DN}} + P_{\mathrm{MOT\leftarrow VNC}}\, P_{\mathrm{VNC\leftarrow DN}}, \nonumber\\
+  J_{\mathrm{AN\leftarrow DN}} &= P_{\mathrm{AN\leftarrow DN}} + P_{\mathrm{AN\leftarrow VNC}}\, P_{\mathrm{VNC\leftarrow DN}}.
+  \label{eq:neck_ops}
+\end{align}
+For singular values $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$ of $J$ with normalized energy distribution $p_k = \sigma_k^2 / \sum_j \sigma_j^2$, effective dimensionality is measured by Shannon spectral effective rank $R_{\mathrm{eff}}(J) = \exp(-\sum_{p_k > 0} p_k \ln p_k)$ and Participation Ratio $\mathrm{PR}(J) = (\sum_k p_k^2)^{-1}$ \cite{roy2007}.
+
+\begin{theorem}[Machine-Checked Bottleneck Rank Bound \& Source-Level Reafferent Cancellation]
+In \texttt{formal/InductiveAllometric...lean} (Lean~4 \texttt{--trust=0}), we verify that for any bottleneck factorization $J_{\mathrm{loop}} = J_{\mathrm{ret}} J_{\mathrm{neck}}$, $\mathrm{rank}(J_{\mathrm{loop}}) \le \min(|\mathrm{DN}|, |\mathrm{AN}|)$, and subtracting disynaptic VNC inhibitory copy $P_{\mathrm{AN\leftarrow VNC_{GABA}}} P_{\mathrm{VNC_{GABA}\leftarrow DN_{ACh}}}$ strictly attenuates self-generated command modes prior to ascending transmission without rank-collapsing orthogonal sensory perturbations.
+\end{theorem}
+
+Before presenting the surviving architecture, we document two sharp falsifications of naive corollary-discharge hypotheses (Table~\ref{tab:neck_hardened}):
+\begin{enumerate}
+  \item \textbf{Falsification of 1-Hop $\mathrm{DN}\to\mathrm{AN}$ \& Brain-Entry Sign Cancellation (\texttt{FALS-09}):} Direct monosynaptic $\mathrm{DN}\to\mathrm{AN}$ connections ($18{,}205$ edges, $349{,}025$ synapses in \texttt{MaleCNS}) are predominantly cholinergic ($229{,}732$ ACh vs.\ $71{,}531$ GABA synapses) and exhibit \emph{zero} GABAergic enrichment relative to $\mathrm{DN}\to\mathrm{MOTOR}$ ($24.05\%$ vs.\ $22.20\%$ GABA/(ACh+GABA) edges, Fisher $p = 0.495$ in \texttt{MaleCNS}; reversed $24.03\%$ vs.\ $31.24\%$, $\mathrm{OR} = 0.696$ in \texttt{BANC}). Convergent 1-hop $\mathrm{DN}+\mathrm{AN}\to\mathrm{Brain}$ pairs likewise show chance opposite-sign rates ($37.53\%$ neck-coupled vs.\ $37.63\%$ uncoupled).
+  \item \textbf{Falsification of Glutamate-Negative Closed-Loop Neck Trace (\texttt{FALS-10}):} Assigning uniform CNS inhibitory sign ($-1$) to glutamatergic neurons produces an artificial closed-loop trace $\mathrm{Tr}(J_{\mathrm{ret}} J_{\mathrm{neck}})$ $z = -16.16$; however, \href{https://flycellatlas.org/}{Fly Cell Atlas} receptor profiling reveals widespread co-expression of inhibitory \texttt{GluCl}$\alpha$ and excitatory ionotropic \texttt{GluRIB} across \texttt{DN/AN} types. Setting sign-ambiguous glutamate edges to $0$ collapses the closed-loop trace to **$z = -0.86$ ($p = 0.275$ NS)** in \texttt{MaleCNS}.
+\end{enumerate}
+
+\section{Equal-Dimension ($k = 800$) Spectral Rank Asymmetry \& 2-Hop VNC GABAergic Source Gating}
+
+Because \texttt{MaleCNS} contains $1{,}846$ pure \texttt{AN}s versus $822$ \texttt{MOTOR} neurons ($1{,}849$ vs.\ $1{,}026$ in \texttt{BANC}), comparing raw full-matrix $R_{\mathrm{eff}}$ could suffer from matrix-dimension bias ($\max\mathrm{rank} = 1{,}314$ vs.\ $822$). We therefore performed equal-dimension subsampling draws restricting \emph{both} $J_{\mathrm{AN\leftarrow DN}}$ and $J_{\mathrm{MOT\leftarrow DN}}$ to identical **$800 \times N_{\mathrm{DN}}$** dimensions across synapse thresholds $w_{\min} \in \{5, 10\}$ (Figure~\ref{fig:neck_rank_and_gaba}; Table~\ref{tab:neck_hardened}).
+
+\begin{figure*}[!htbp]
+\centering
+\begin{tikzpicture}
+  % Panel A: Cumulative Singular-Value Variance Curves
+  \begin{axis}[
+    name=nkA,
+    width=0.47\textwidth,
+    height=5.5cm,
+    xmode=log,
+    xmin=1, xmax=800,
+    ymin=0.1, ymax=1.04,
+    xlabel={Singular Mode Rank $r$ (Log Scale)},
+    ylabel={Cumulative Fractional Variance Explained},
+    ymajorgrids=true, xmajorgrids=true,
+    grid style={dashed,gray!30},
+    legend style={at={(0.98,0.04)},anchor=south east,font=\tiny,draw=gray!40,fill=white},
+    title={\small \textbf{A.} Singular Spectrum: Motor Synergy vs.\ High-Rank AN},
+    title style={font=\footnotesize},
+    xlabel style={font=\footnotesize},
+    ylabel style={font=\footnotesize}
+  ]
+    \addplot[color=accent,very thick,mark=*,mark size=1.6pt] coordinates {
+      (1,0.1584) (2,0.2900) (5,0.5263) (10,0.6901) (20,0.8051) (50,0.9161) (100,0.9698) (200,0.9932) (400,0.9996) (800,1.0)
+    };
+    \addplot[color=accent,thick,dashed] coordinates {
+      (1,0.1220) (2,0.2401) (5,0.4905) (10,0.6140) (20,0.7544) (50,0.9022) (100,0.9650) (200,0.9939) (400,0.9998) (800,1.0)
+    };
+    \addplot[color=tealcol,thick,dashed] coordinates {
+      (1,0.2619) (2,0.2906) (5,0.3593) (10,0.4521) (20,0.5666) (50,0.7016) (100,0.8172) (200,0.9211) (400,0.9841) (800,0.9999)
+    };
+    \addplot[color=primary,very thick,mark=square*,mark size=1.6pt] coordinates {
+      (1,0.1275) (2,0.1735) (5,0.2591) (10,0.3507) (20,0.4626) (50,0.6304) (100,0.7682) (200,0.8968) (400,0.9761) (800,0.9994)
+    };
+    \legend{MaleCNS MOTOR (Reff 31.5), BANC MOTOR (Reff 38.7), BANC Pure AN (Reff 80.1), MaleCNS Pure AN (Reff 139.5)}
+  \end{axis}
+
+  % Panel B: 2-Hop DN_ACh -> VNC_GABA -> Pure AN vs MOTOR across w>=5, 10
+  \begin{axis}[
+    name=nkB,
+    at={(nkA.east)}, anchor=west, xshift=1.35cm,
+    width=0.47\textwidth,
+    height=5.5cm,
+    ybar=3pt,
+    bar width=9pt,
+    ymin=0, ymax=82,
+    ylabel={2-Hop DN-ACh via VNC-GABA Flux Share (\%)},
+    symbolic x coords={MCNS5,MCNS10,BANC5,BANC10},
+    xtick=data,
+    xticklabels={MaleCNS (w>=5),MaleCNS (w>=10),BANC (w>=5),BANC (w>=10)},
+    xticklabel style={rotate=16,anchor=east,font=\scriptsize},
+    ymajorgrids=true,
+    grid style={dashed,gray!30},
+    legend style={at={(0.98,0.97)},anchor=north east,font=\tiny,draw=gray!40,fill=white},
+    title={\small \textbf{B.} Source-Level VNC GABA Pruning ($p \le 0.00999$)},
+    title style={font=\footnotesize},
+    ylabel style={font=\footnotesize}
+  ]
+    \addplot[fill=primary!80,draw=primary] coordinates {(MCNS5,61.88) (MCNS10,60.76) (BANC5,67.92) (BANC10,67.50)};
+    \addplot[fill=ambercol!85,draw=ambercol] coordinates {(MCNS5,43.14) (MCNS10,42.63) (BANC5,53.86) (BANC10,56.51)};
+    \legend{To Pure AN (SA Excluded), To VNC MOTOR Pools}
+    \node[font=\tiny\bfseries,color=primary] at (axis cs:MCNS5,66.5) {$+18.7\%$ ($p{=}0.001$)};
+    \node[font=\tiny\bfseries,color=primary] at (axis cs:BANC5,72.5) {$+14.1\%$ ($p{=}0.002$)};
+  \end{axis}
+\end{tikzpicture}
+\caption{\textbf{Whole-CNS sensorimotor spectral rank asymmetry and 2-hop VNC GABAergic source-level corollary gating across adult male (\texttt{MaleCNS v0.9}) and female (\texttt{BANC v888}) \textit{Drosophila}.} \textbf{(A)} Cumulative singular-value energy spectra show rapid low-rank motor synergy compression ($52.63\%$ top-$5$ variance in \texttt{MaleCNS}, $49.05\%$ in \texttt{BANC}) versus distributed high-rank ascending observability ($25.91\%$ and $35.93\%$ top-$5$ variance; equal-dimension $k=800$ $R_{\mathrm{eff}}$ ratio $3.387\times$ in \texttt{MaleCNS}, $1.991\times$ in \texttt{BANC}). \textbf{(B)} Disynaptic cholinergic descending pathways ($\mathrm{DN}_{\mathrm{ACh}} \to \mathrm{VNC\_INT} \to \text{target}$) route $+11.0\%$ to $+18.7\%$ higher GABAergic/(ACh+GABA) flux onto pure central \texttt{AN}s than onto \texttt{MOTOR} neurons across all synapse thresholds ($w \ge 5, 10$) and both sexes ($1{,}000$-permutation $p = 0.000999$--$0.00999$).}
+\label{fig:neck_rank_and_gaba}
+\end{figure*}
+
+Both surviving whole-CNS laws hold robustly across equal-size controls and threshold sweeps:
+\begin{enumerate}
+  \item \textbf{Motor-Synergy Compression vs.\ High-Rank Ascending Observability:} Under strict $800 \times N_{\mathrm{DN}}$ equal-target subsampling, \texttt{MaleCNS v0.9} ascending return maintains **$R_{\mathrm{eff}}(k{=}800) = 106.69 \pm 13.93$** versus **$31.53 \pm 0.78$** for motor actuation (**$3.387\times$** asymmetry at $w \ge 5$, Participation Ratio $39.15$ vs.\ $14.27$ [$2.74\times$]; **$3.021\times$** [$79.28$ vs.\ $26.25$] at strict $w \ge 10$; VNC-interneuron shuffle $z = +8.76$ neck expansion vs.\ $z = -8.27$ motor compression). In \texttt{BANC v888}, equal-$k=800$ subsampling confirms **$73.48 \pm 21.56$ vs.\ $37.11 \pm 2.48$ ($1.991\times$)** at $w \ge 5$ (full $80.07$ vs.\ $38.74$ with unthresholded $d_i^{\mathrm{in}}$, or $116.12$ vs.\ $37.34$ [$3.11\times$] with $w \ge 5$-thresholded $d_i^{\mathrm{in}}$; note that because \texttt{BANC} automated cleft counts are $8.7\times$ sparser than \texttt{MaleCNS}, $w \ge 10$ in \texttt{BANC} isolates $\sim 87$-synapse giant escape pathways where top-$1$ variance reaches $30.47\%$, compressing the $k=800$ ratio to $1.193\times$).
+  \item \textbf{2-Hop VNC GABAergic Source-Level Corollary Gating:} Across both connectomes and both thresholds ($w \ge 5$ and $w \ge 10$), excitatory cholinergic descending commands ($\mathrm{DN}_{\mathrm{ACh}}$) recruit GABAergic \texttt{VNC\_INT} pools preferentially onto pure central \texttt{AN}s relative to \texttt{MOTOR} targets: **$61.88\%$ vs.\ $43.14\%$** ($+18.74\%$, $p = 0.000999$ at $w \ge 5$) and **$60.76\%$ vs.\ $42.63\%$** ($+18.13\%$, $p = 0.000999$ at $w \ge 10$) in \texttt{MaleCNS}; **$67.92\%$ vs.\ $53.86\%$** ($+14.05\%$, $p = 0.001998$ at $w \ge 5$) and **$67.50\%$ vs.\ $56.51\%$** ($+10.99\%$, $p = 0.00999$ at $w \ge 10$) in \texttt{BANC}. This establishes the central VNC-to-brain connectomic dual to the local proprioceptor presynaptic GABAergic efference gate discovered physiologically in \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC13070307/}{Dallmann et~al.\ (\textit{Nature} Aug~2025)} \cite{dallmann2025}: predictable self-motion is pruned \emph{at the VNC source} before traversing the neck bottleneck, freeing ascending bandwidth for high-rank unexpected perturbations.
+\end{enumerate}
+
+\begin{table*}[!htbp]
+\centering
+\caption{\textbf{Equal-dimension ($k = 800$) spectral rank audit, multi-threshold ($w \ge 5, 10$) VNC GABAergic corollary-gating verification, and falsified 1-hop / glutamate-sign hypotheses (\texttt{FALS-09}, \texttt{FALS-10}) across \texttt{MaleCNS v0.9} and \texttt{BANC v888}.}}
+\label{tab:neck_hardened}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccp{4.9cm}}
+\toprule
+\textbf{Connectome \& Threshold} & \textbf{Operator / Hypothesis Test} & \textbf{Pure AN (No SA)} & \textbf{VNC MOTOR} & \textbf{Ratio / $\Delta$ \& $p$-value} & \textbf{Top-5 Var.\ (\%)} & \textbf{Mechanistic \& Audit Verdict} \\
+\midrule
+MaleCNS v0.9 ($w \ge 5$) & Full / Equal-$k{=}800$ $R_{\mathrm{eff}}$ & $139.45$ / \textbf{106.69} & $31.51$ / \textbf{31.53} & $4.43\times$ / \textbf{3.39$\times$} & $25.9\%$ vs.\ $52.6\%$ & Survives strict $800{\times}1314$ dimension match \\
+MaleCNS v0.9 ($w \ge 10$) & Full / Equal-$k{=}800$ $R_{\mathrm{eff}}$ & $115.27$ / \textbf{79.28} & $26.24$ / \textbf{26.25} & $4.39\times$ / \textbf{3.02$\times$} & $29.6\%$ vs.\ $57.0\%$ & High-weight backbone preserves $3\times$ rank gap \\
+BANC v888 ($w \ge 5$) & Full / Equal-$k{=}800$ $R_{\mathrm{eff}}$ & $80.07$ ($116.1$) / \textbf{73.48} & $38.74$ ($37.3$) / \textbf{37.11} & $2.07\times$ ($3.11\times$) / \textbf{1.99$\times$} & $35.9\%$ vs.\ $49.1\%$ & Replicates in female CNS despite $8.7\times$ cleft sparsity \\
+BANC v888 ($w \ge 10$) & Full / Equal-$k{=}800$ $R_{\mathrm{eff}}$ & $57.39$ / $45.16$ & $39.85$ / $37.86$ & $1.44\times$ / $1.19\times$ & $40.7\%$ vs.\ $44.2\%$ & Giant-fiber ($30.5\%$ top-1) heavy-cleft regime \\
+\midrule
+MaleCNS ($w \ge 5$ / $10$) & 2-Hop $\mathrm{DN}_{\mathrm{ACh}}\to\mathrm{VNC}_{\mathrm{GABA}}$ & \textbf{61.88\%} / \textbf{60.76\%} & $43.14\%$ / $42.63\%$ & $+18.7\%$ / $+18.1\%$ (\textbf{$p{=}0.001$}) & --- & Source-level VNC GABA corollary pruning \cite{dallmann2025} \\
+BANC ($w \ge 5$ / $10$) & 2-Hop $\mathrm{DN}_{\mathrm{ACh}}\to\mathrm{VNC}_{\mathrm{GABA}}$ & \textbf{67.92\%} / \textbf{67.50\%} & $53.86\%$ / $56.51\%$ & $+14.1\%$ / $+11.0\%$ (\textbf{$p{\le}0.01$}) & --- & Conserved across sex \& automated segmentation \\
+\midrule
+\texttt{FALS-09} (Falsified) & 1-Hop $\mathrm{DN}\to\mathrm{AN}$ GABA frac. & $24.05\%$ (M) / $24.03\%$ (F) & $22.20\%$ (M) / $31.24\%$ (F) & $p{=}0.495$ / $\mathrm{OR}{=}0.696$ & --- & Direct 1-hop neck cancellation rejected \\
+\texttt{FALS-10} (Falsified) & Closed-loop $\mathrm{Tr}(J_{\mathrm{ret}}J_{\mathrm{neck}})$ & $\mathrm{Glu}{=}-1$: $z{=}-16.16$ & $\mathrm{Glu}{=}0$: **$z{=}-0.86$** & $p{=}0.275$ (NS) & --- & \texttt{GluCl}$\alpha$+\texttt{GluRIB} co-expression breaks sign \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+
+\section{Whole-CNS Anatomical Census \& Graph-Randomization Methods}
+
+Table~\ref{tab:whole_cns_census} compares the complete neuronal and neurotransmitter census across \texttt{MaleCNS v0.9} ($211{,}743$ total reconstructed bodies, $6{,}300{,}931$ edges and $90{,}358{,}422$ synapses at $w \ge 5$) \cite{berg2026malecns} and \texttt{BANC v888} ($188{,}508$ bodies, $1{,}535{,}710$ edges and $18{,}552{,}546$ clefts at $w \ge 5$) \cite{bates2026banc}. Despite independent specimen preparation, sex differences, and automated synapse-detection pipelines, neck-connective and VNC cell-class stoichiometries are conserved to within $< 2.5\%$: $1{,}314$ vs.\ $1{,}316$ descending neurons (containing identically $241$ GABAergic \texttt{DN}s in both male and female connectomes, and $931$ vs.\ $910$ cholinergic \texttt{DN}s), $1{,}846$ vs.\ $1{,}849$ pure central ascending neurons (with $536$ vs.\ $517$ primary sensory-ascending \texttt{SA} afferents strictly excluded from all ascending rank and corollary-gating tests), and $13{,}160$ vs.\ $12{,}866$ intrinsic VNC interneurons ($5{,}316$ vs.\ $5{,}368$ GABAergic; $5{,}541$ vs.\ $5{,}261$ cholinergic; $2{,}103$ vs.\ $2{,}120$ glutamatergic).
+
+\begin{table*}[!htbp]
+\centering
+\caption{\textbf{Cross-sex whole-CNS neuronal and neurotransmitter census across adult male \texttt{MaleCNS v0.9} ($90.36\,\mathrm{M}$ synapses at $w \ge 5$) and adult female \texttt{BANC v888} ($18.55\,\mathrm{M}$ clefts at $w \ge 5$).} Primary sensory-ascending afferents (\texttt{SA}) are isolated from pure central ascending neurons (\texttt{AN}).}
+\label{tab:whole_cns_census}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Whole-CNS Population} & \textbf{MaleCNS Total} & \textbf{BANC Total} & \textbf{MaleCNS ACh} & \textbf{BANC ACh} & \textbf{MaleCNS GABA} & \textbf{BANC GABA} & \textbf{MaleCNS Glu} & \textbf{BANC Glu} \\
+\midrule
+Central \& Optic Brain (\texttt{BRAIN}) & $142{,}294$ & $121{,}332$ & $85{,}590$ & $66{,}172$ & $16{,}085$ & $13{,}214$ & $26{,}626$ & $20{,}076$ \\
+Descending Bottleneck (\texttt{DN}) & \textbf{1,314} & \textbf{1,316} & $931$ ($70.9\%$) & $910$ ($69.1\%$) & \textbf{241} ($18.3\%$) & \textbf{241} ($18.3\%$) & $104$ ($7.9\%$) & $102$ ($7.8\%$) \\
+Pure Central Ascending (\texttt{AN}) & \textbf{1,846} & \textbf{1,849} & $1{,}271$ ($68.9\%$) & $1{,}228$ ($66.4\%$) & $407$ ($22.0\%$) & $433$ ($23.4\%$) & $127$ ($6.9\%$) & $129$ ($7.0\%$) \\
+Sensory-Ascending Excluded (\texttt{SA}) & $536$ & $517$ & \multicolumn{6}{c}{Strictly excluded from $J_{\mathrm{AN\leftarrow DN}}$ and corollary-discharge tests to prevent peripheral afferent leakage} \\
+Intrinsic Nerve Cord (\texttt{VNC\_INT}) & \textbf{13,160} & \textbf{12,866} & $5{,}541$ ($42.1\%$) & $5{,}261$ ($40.9\%$) & \textbf{5,316} ($40.4\%$) & \textbf{5,368} ($41.7\%$) & $2{,}103$ ($16.0\%$) & $2{,}120$ ($16.5\%$) \\
+Motor \& Visceral Efferents (\texttt{MOTOR}) & $822$ & $1{,}026$ & \multicolumn{6}{c}{Peripheral neuromuscular glutamatergic/efferent effectors (EM classifier leaves $792$ MaleCNS motor NTs unassigned)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Input-Fraction Normalization, Equal-Dimension Subsampling \& Permutation Nulls}
+
+For each postsynaptic neuron $v$ across the full unthresholded connectome, total dendritic input load $d_v^{\mathrm{in}} = \sum_{u} w_{uv}$ was pre-computed prior to applying edge thresholds $w_{\min} \in \{5, 10\}$, defining fractional synaptic weight $\tilde{w}_{vu} = w_{vu} / \max(d_v^{\mathrm{in}}, 1)$. Gram matrices $G = J J^\top$ (when rows $\le$ columns) or $J^\top J$ were diagonalized via exact symmetric eigendecomposition to obtain squared singular spectra $\sigma_k^2$. Equal-dimension subsampling drew $k = 800$ distinct target rows uniformly without replacement from pure \texttt{AN} ($1{,}846$ or $1{,}849$) and from \texttt{MOTOR} ($822$ or $1{,}026$) across independent Monte Carlo replicates, ensuring identical $800 \times N_{\mathrm{DN}}$ matrix geometry. Source-level disynaptic GABAergic routing significance was tested via $1{,}000$ exact transmitter-label permutations across known-ACh/GABA \texttt{VNC\_INT} interneurons weighting each interneuron $m$ by its bidirectional fractional flux product $(\sum_{d \in \mathrm{DN_{ACh}}} \tilde{w}_{md})(\sum_{t \in T} \tilde{w}_{tm})$ for $T \in \{\mathrm{AN}, \mathrm{MOTOR}\}$.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{berg2026malecns} S.~Berg \textit{et al.}, ``Whole-central-nervous-system connectome of adult male \textit{Drosophila},'' \textit{Cell} (Sept 2026). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12636603/}{PMC12636603}; \href{https://male-cns.janelia.org/download/}{MaleCNS v0.9}.
+\bibitem{bates2026banc} A.~S.~Bates \textit{et al.}, ``The Brain and Nerve Cord (BANC) connectome of adult female \textit{Drosophila},'' \textit{bioRxiv} \href{https://www.biorxiv.org/content/10.1101/2025.07.31.667571v3.full-text}{10.1101/2025.07.31.667571v3} (Feb 2026); \href{https://github.com/htem/BANC-project}{GitHub}.
+\bibitem{roy2007} O.~Roy and M.~Vetterli, ``The effective rank: a measure of effective dimensionality,'' \textit{Proc.\ EUSIPCO}, 606--610 (2007).
+\bibitem{dallmann2025} C.~J.~Dallmann \textit{et al.}, ``Presynaptic inhibition selectively suppresses leg proprioception during locomotion in \textit{Drosophila},'' \textit{Nature} (Aug 2025). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC13070307/}{PMC13070307}.
+\end{thebibliography}
+
+\end{document}

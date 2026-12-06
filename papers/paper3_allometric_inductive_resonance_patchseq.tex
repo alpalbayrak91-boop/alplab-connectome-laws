@@ -1,0 +1,275 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[a4paper,margin=16mm,columnsep=6.5mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{16,74,132}
+\definecolor{accent}{RGB}{184,51,42}
+\definecolor{tealcol}{RGB}{18,126,113}
+\definecolor{ambercol}{RGB}{196,122,18}
+\definecolor{slatecol}{RGB}{82,94,108}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary}
+
+\setlength{\parskip}{4pt plus 1.5pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{2.5pt}\textbf{\color{primary}#1:}\hspace{0.4em}#2\vspace{2.5pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\vspace{-10pt}\textbf{\Large Allometric Inductive-Capacitive Ion-Channel Compensation, Layer-5 Subclass-Mixture Simpson Resolution, and Donor-Clustered $34^\circ\mathrm{C}$ Resonance Invariance Across Mouse, Macaque, and Human Patch-seq}}
+\author{\textbf{Alp Albayrak} \\ \small Independent Researcher, Istanbul, Turkiye | ORCID: \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477} \\ \small Code, Lean~4 Proofs \& Reproducible Pipelines: \href{https://github.com/alpalbayrak91-boop/alplab-connectome-laws}{github.com/alpalbayrak91-boop/alplab-connectome-laws}}
+\date{\small Revised Monograph Edition --- December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent As mammalian neocortex expands from rodent to macaque and human, pyramidal apical dendrites elongate two- to three-fold while passive membrane time constants ($\tau_m$) double, threatening severe low-pass temporal degradation. Simultaneously, influential slice studies pooling human Layer~5 pyramidal neurons reported anomalously high input resistance ($R_{\mathrm{in}}$) and weak $I_h$ sag relative to allometric expectations. Here we unify $4{,}285$ single-cell Patch-seq and whole-cell recordings across five open datasets---the Jan~2026 Allen three-species excitatory Patch-seq atlas ($N = 1{,}044$ human across $9$ subclasses; area-matched temporal cortex $n = 241$ human \texttt{TemL}, $80$ macaque \texttt{TemL}, $35$ mouse \texttt{TEa} at $34^\circ\mathrm{C}$), \texttt{Berg 2021} L2/3 ($N = 447$, $126$ donors), \texttt{Kalmbach 2021} human L5 ($N = 113$ at $34^\circ\mathrm{C}$), \texttt{Scala 2020} mouse MOp ($N = 176$ at $34^\circ\mathrm{C}$; $N = 1{,}231$ at $25^\circ\mathrm{C}$), and \texttt{Allen CellTypes} ($N = 2{,}333$)---enforcing donor-clustered Liang--Zeger CR1 inference, $5{,}000$-draw multinomial donor-cluster bootstraps, two-one-sided octave equivalence tests (TOST), and machine-checked Lean~4 RLC proofs (\texttt{--trust=0}). \textbf{(1)} We prove that the apparent ``human L5 allometric outlier'' is a \textbf{subclass-mixture Simpson's paradox}: human temporal L5 is $92.95\%$ intratelencephalic (\texttt{L5 IT}, $224/241$; $95.58\%$ in \texttt{Kalmbach 2021}, $108/113$) versus $48.75\%$ in macaque L5 ($39/80$). Blind L5 pooling yields $R_{\mathrm{in}} = 172.48\,\mathrm{M\Omega}$ (human) $> 91.87\,\mathrm{M\Omega}$ (macaque, CR1 $p = 2.32\times 10^{-10}$) and depressed $f_{\mathrm{res}} = 1.66$ vs.\ $2.51\,\mathrm{Hz}$ ($p = 3.82\times 10^{-3}$), whereas stratifying to true extratelencephalic \texttt{L5 ET} \emph{reverses the sign} of $R_{\mathrm{in}}$ ($36.49\,\mathrm{M\Omega}$ human $< 47.90\,\mathrm{M\Omega}$ macaque $< 122.01\,\mathrm{M\Omega}$ mouse, CR1 $p = 4.04\times 10^{-8}$), equalizes primate sag ($0.246$ vs.\ $0.289$, $p = 0.340$), and stabilizes $34^\circ\mathrm{C}$ \texttt{L5 ET} chirp resonance at an evolutionary fixed point ($3.901\,\mathrm{Hz}$ human vs.\ $3.215\,\mathrm{Hz}$ macaque [$p = 0.236$] vs.\ $3.815\,\mathrm{Hz}$ mouse [$p = 0.939$]; dimensionless $\tau_m f_{\mathrm{res}}$ human--macaque $\pm 0.50$-octave TOST $p = 0.0486$). \textbf{(2)} Across $54$ human and $72$ mouse donors in \texttt{L2/3 IT}, passive $\tau_m$ doubles ($23.22$ vs.\ $11.59\,\mathrm{ms}$, CR1 $p = 4.75\times 10^{-30}$) while action-potential half-width remains $\pm 0.25$-octave invariant ($1.016$ vs.\ $0.956\,\mathrm{ms}$, $+0.082$ octaves, donor-clustered TOST $p = 5.90\times 10^{-9}$), accompanied by a conserved primate \texttt{UDR} down-shift ($3.432$ human vs.\ $3.574$ macaque \texttt{L5 IT}, $\pm 0.25$-octave TOST $p = 0.0117$, vs.\ $4.881$ mouse, CR1 $p = 1.17\times 10^{-41}$) that reverses sign relative to within-human cortical depth ($+0.1337 / 100\,\mu\mathrm{m}$, CR1 $p = 8.20\times 10^{-23}$). \textbf{(3)} Iso-temperature ($34^\circ\mathrm{C}$) single-cell mRNA-to-biophysics mapping confirms conserved \texttt{HCN1}$\to$sag/$f_{\mathrm{res}}$ inductive tuning alongside a two-tier spike-kinetics division between inter-class \texttt{KCNC1} (\texttt{Kv3.1}, Spiny vs.\ Aspiny) and intra-pyramidal \texttt{SCN8A} ($\mathrm{Na}_V 1.6$) control.
+\end{abstract}
+
+\section{Inductive-Capacitive Allometric Theory \& Relationship to Prior Art}
+
+Foundational human slice and Patch-seq investigations established that human supragranular L2/3 pyramidal neurons express prominent \texttt{HCN1}-mediated $I_h$ currents that scale positively with pial depth alongside subthreshold sag and action-potential upstroke/downstroke ratio (\texttt{UDR}) (\texttt{Kalmbach et~al.\ 2018} \cite{kalmbach2018}; \texttt{Berg et~al.\ 2021} \cite{berg2021}; \texttt{Radaelli et~al.\ 2026} \cite{radaelli2026}), while transcriptomically defined human and macaque \texttt{L5 ET} neurons display strong \texttt{HCN1}-driven theta resonance that varies across motor (\texttt{MCx}) versus temporal (\texttt{TCx}) areas (\texttt{Kalmbach et~al.\ \textit{Neuron} 2021} \cite{kalmbach2021}; \texttt{Bakken et~al.\ 2021} \cite{bakken2021}; \texttt{Sawchuk et~al.\ 2024} \cite{sawchuk2024}). At the same time, cross-species biophysical comparisons of Layer~5 pyramidal neurons reported an apparent break in allometric cable scaling in human cortex---lower dendritic ion-channel density, unexpectedly high somatic $R_{\mathrm{in}}$, and reduced $I_h$ sag (\texttt{Beaulieu-Laroche et~al.\ 2018, 2021} \cite{beaulieu2021}; \texttt{Moradi Chameh et~al.\ 2021} \cite{moradi2021}).
+
+To reconcile these observations rigorously without conflating cortical areas, bath temperatures, or multi-cell donor pseudoreplication, we model a pyramidal neuron of total membrane capacitance $C_m(L)$ scaling with dendritic surface area, passive leak $G_L$, and slow restorative \texttt{HCN1} conductance $g_h$ with gating time constant $\tau_h$ and activation slope $\mu_h > 0$. Linearizing subthreshold membrane impedance $Z(\omega)$ yields an exact equivalent $RLC$ resonator with phenomological inductance $L_{\mathrm{eff}} = \tau_h / (\mu_h g_h)$ \cite{koch1984}:
+\begin{equation}
+  |Z(\omega)|^2 = \frac{1 + \omega^2 \tau_h^2}{\bigl(G_L + \mu_h g_h - \omega^2 C_m \tau_h\bigr)^2 + \omega^2 \bigl(C_m + G_L \tau_h\bigr)^2}.
+  \label{eq:rlc_impedance}
+\end{equation}
+
+\begin{theorem}[Machine-Checked Allometric $LC$ Compensation \& Mixture Simpson Reversal]
+In \texttt{formal/InductiveAllometric...lean} (Lean~4 \texttt{--trust=0}, zero \texttt{sorry}), we prove:
+\begin{enumerate}
+  \item \textbf{Allometric Resonance Fixed-Point:} As dendritic expansion scales capacitance $C_m \mapsto \lambda C_m$ ($\lambda > 1$) and stretches passive $\tau_m = C_m / G_L$, proportional upregulation of inductive conductance $\mu_h g_h$ scaling with $\lambda$ preserves the resonant angular frequency $\omega_{\mathrm{res}}^2 = \tau_h^{-2}(\sqrt{1 + 2\eta + \eta^2} - 1)$ with $\eta = \mu_h g_h \tau_h / C_m$ within a bounded octave band.
+  \item \textbf{Two-Subclass Mixture Simpson's Paradox:} Let species $H$ and $M$ obey strict within-subclass ordering $R_{\mathrm{in},H}^{\mathrm{ET}} < R_{\mathrm{in},M}^{\mathrm{ET}} \ll R_{\mathrm{in},M}^{\mathrm{IT}} < R_{\mathrm{in},H}^{\mathrm{IT}}$. Whenever the subclass prior weight $p_{\mathrm{IT},H} \gg p_{\mathrm{IT},M}$ ($0.93$ vs.\ $0.49$), the unstratified Layer-5 expectation $\bar{R}_{\mathrm{in}} = p_{\mathrm{IT}} R_{\mathrm{in}}^{\mathrm{IT}} + (1 - p_{\mathrm{IT}}) R_{\mathrm{in}}^{\mathrm{ET}}$ reverses sign ($\bar{R}_{\mathrm{in},H} > \bar{R}_{\mathrm{in},M}$).
+\end{enumerate}
+\end{theorem}
+
+\section{Resolving the Human Layer-5 Allometric Outlier as a Subclass-Mixture Simpson's Paradox}
+
+Examining the Jan~2026 Allen three-species excitatory Patch-seq dataset (\href{https://www.biorxiv.org/content/10.64898/2026.01.08.698257.full}{Dalley et~al.\ Jan~2026} \cite{dalley2026}) reveals that all $356$ cross-species Layer-5 cells ($241$ human, $80$ macaque, $35$ mouse) were recorded at physiological **$34^\circ\mathrm{C}$** in **homologous temporal association cortex** (human \texttt{TemL/MTG}, macaque \texttt{TemL}, mouse \texttt{TEa}), eliminating motor-vs.-temporal area confounds \cite{sawchuk2024} and room-temperature artifacts. Crucially, transcriptomic mapping exposes an extreme evolutionary shift in L5 subclass abundance: human temporal L5 is **$92.95\%$ \texttt{L5 IT}** ($224$ \texttt{L5 IT} vs.\ only $17$ \texttt{L5 ET}; independently replicated at **$95.58\%$ \texttt{L5 IT}** [$108$ \texttt{IT} vs.\ $5$ \texttt{ET}] in \texttt{Kalmbach 2021} \cite{kalmbach2021}), whereas macaque \texttt{TemL} L5 sampling is $48.75\%$ \texttt{L5 IT} / $51.25\%$ \texttt{L5 ET} ($39$ vs.\ $41$), and mouse \texttt{TEa} is $77.14\%$ \texttt{L5 IT} / $22.86\%$ \texttt{L5 ET} ($27$ vs.\ $8$).
+
+\begin{figure*}[!htbp]
+\centering
+\begin{tikzpicture}
+  % Panel A: Simpson's Paradox Sign Reversal on Input Resistance R_in
+  \begin{axis}[
+    name=simpA,
+    width=0.47\textwidth,
+    height=5.5cm,
+    ybar=2.5pt,
+    bar width=8pt,
+    ymin=0, ymax=215,
+    ylabel={Steady-State Input Resistance $R_{\mathrm{in}}$ ($\mathrm{M\Omega}$, $34^\circ\mathrm{C}$)},
+    symbolic x coords={BlindL5,StratIT,StratET},
+    xtick=data,
+    xticklabels={Pooled Blind L5,Stratified L5 IT,Stratified L5 ET},
+    xticklabel style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style={dashed,gray!30},
+    legend style={at={(0.98,0.97)},anchor=north east,font=\tiny,draw=gray!40,fill=white},
+    title={\small \textbf{A.} Layer-5 $R_{\mathrm{in}}$ Simpson Sign Reversal (TemL/TEa)},
+    title style={font=\footnotesize},
+    ylabel style={font=\footnotesize}
+  ]
+    \addplot[fill=primary!80,draw=primary] coordinates {(BlindL5,172.48) (StratIT,183.40) (StratET,36.49)};
+    \addplot[fill=tealcol!80,draw=tealcol] coordinates {(BlindL5,91.87) (StratIT,137.03) (StratET,47.90)};
+    \addplot[fill=ambercol!85,draw=ambercol] coordinates {(BlindL5,141.64) (StratIT,147.68) (StratET,122.01)};
+    \legend{Human TemL (n=241), Macaque TemL (n=80), Mouse TEa (n=35)}
+    \node[font=\tiny\bfseries,color=accent] at (axis cs:BlindL5,190) {Hum$>$Mac ($p{=}2{\times}10^{-10}$)};
+    \node[font=\tiny\bfseries,color=primary] at (axis cs:StratET,140) {Hum$<$Mac$<$Mou ($p{=}4{\times}10^{-8}$)};
+  \end{axis}
+
+  % Panel B: Chirp Resonance Frequency Fixed-Point in Stratified L5 ET vs Pooled L5
+  \begin{axis}[
+    name=simpB,
+    at={(simpA.east)}, anchor=west, xshift=1.35cm,
+    width=0.47\textwidth,
+    height=5.5cm,
+    ybar=2.5pt,
+    bar width=8pt,
+    ymin=0, ymax=7.6,
+    ylabel={Chirp Resonance Frequency $f_{\mathrm{res}}$ (Hz, $34^\circ\mathrm{C}$)},
+    symbolic x coords={BlindFr,StratITFr,StratETFr,Kalm34},
+    xtick=data,
+    xticklabels={Pooled Blind L5,Stratified L5 IT,Stratified L5 ET,Kalmbach L5 ET/IT},
+    xticklabel style={rotate=14,anchor=east,font=\scriptsize},
+    ymajorgrids=true,
+    grid style={dashed,gray!30},
+    legend style={at={(0.03,0.97)},anchor=north west,font=\tiny,draw=gray!40,fill=white},
+    title={\small \textbf{B.} $34^\circ\mathrm{C}$ L5 ET Resonance Invariance ($3.8\,\mathrm{Hz}$)},
+    title style={font=\footnotesize},
+    ylabel style={font=\footnotesize}
+  ]
+    \addplot[fill=primary!80,draw=primary] coordinates {(BlindFr,1.659) (StratITFr,1.264) (StratETFr,3.901) (Kalm34,3.615)};
+    \addplot[fill=tealcol!80,draw=tealcol] coordinates {(BlindFr,2.506) (StratITFr,1.797) (StratETFr,3.215) (Kalm34,1.666)};
+    \addplot[fill=ambercol!85,draw=ambercol] coordinates {(BlindFr,6.631) (StratITFr,1.450) (StratETFr,3.815) (Kalm34,0.0)};
+    \legend{Human TemL (or Kalm ET), Macaque TemL (or Kalm IT), Mouse TEa}
+    \node[font=\tiny\bfseries,color=primary] at (axis cs:StratETFr,4.55) {3.90 vs 3.22 vs 3.82 Hz (NS)};
+  \end{axis}
+\end{tikzpicture}
+\caption{\textbf{Donor-clustered resolution of the human Layer-5 allometric anomaly as a $93\%$ \texttt{L5 IT} / $7\%$ \texttt{L5 ET} subclass-mixture Simpson's paradox in area-matched ($34^\circ\mathrm{C}$) temporal association cortex.} \textbf{(A)} Unstratified L5 pooling produces an apparent $1.88\times$ excess input resistance in human over macaque ($172.48$ vs.\ $91.87\,\mathrm{M\Omega}$, donor-clustered CR1 $p = 2.32\times 10^{-10}$), reproducing prior blind-slice reports \cite{beaulieu2021,moradi2021}. Stratifying into transcriptomic \texttt{L5 ET} reverses the inequality ($36.49\,\mathrm{M\Omega}$ human $< 47.90\,\mathrm{M\Omega}$ macaque $< 122.01\,\mathrm{M\Omega}$ mouse, CR1 $p = 4.04\times 10^{-8}$). \textbf{(B)} Apparent human L5 resonance collapse in pooled data ($1.66$ vs.\ $2.51$ and $6.63\,\mathrm{Hz}$) disappears within \texttt{L5 ET}, which maintains an evolutionary $3.2$--$3.9\,\mathrm{Hz}$ theta fixed point across human ($3.901\,\mathrm{Hz}$, $9$ donors), macaque ($3.215\,\mathrm{Hz}$, $13$ donors, CR1 $p = 0.236$), and mouse ($3.815\,\mathrm{Hz}$, CR1 $p = 0.939$), independently confirmed in \texttt{Kalmbach 2021} human L5 ($3.615\,\mathrm{Hz}$ \texttt{ET} vs.\ $1.666\,\mathrm{Hz}$ \texttt{IT}, CR1 $p = 3.68\times 10^{-31}$).}
+\label{fig:l5_simpson}
+\end{figure*}
+
+Applying Liang--Zeger CR1 donor-clustered regression and $5{,}000$-draw multinomial donor-cluster bootstraps proves the exact Simpson reversal predicted by Theorem~1 (Figure~\ref{fig:l5_simpson}; Table~\ref{tab:patchseq_donor_audit}):
+\begin{itemize}
+  \item \textbf{Pooled Blind-L5 Illusion:} Pooling all L5 pyramids makes human \texttt{TemL} appear almost twice as resistive as macaque \texttt{TemL} ($172.48$ vs.\ $91.87\,\mathrm{M\Omega}$, $73$ vs.\ $19$ donor clusters, CR1 $p = 2.32\times 10^{-10}$), $42\%$ weaker in $I_h$ sag ($0.155$ vs.\ $0.269$, CR1 $p = 2.24\times 10^{-7}$), and $34\%$ lower in chirp resonance ($1.659$ vs.\ $2.506\,\mathrm{Hz}$, CR1 $p = 3.82\times 10^{-3}$).
+  \item \textbf{Stratified \texttt{L5 ET} Allometric Restoration:} Restricting to transcriptomically verified \texttt{L5 ET} ($13$ human cells across $10$ donors, $38$ macaque across $13$ donors, $8$ mouse across $4$ donors) **flips the sign of $R_{\mathrm{in}}$** to $36.49\,\mathrm{M\Omega}$ (human) $< 47.90\,\mathrm{M\Omega}$ (macaque, $p = 0.148$) $\ll 122.01\,\mathrm{M\Omega}$ (mouse, CR1 $p = 4.04\times 10^{-8}$, cluster-bootstrap $p = 1.87\times 10^{-4}$; independently $33.57\,\mathrm{M\Omega}$ \texttt{ET} vs.\ $115.84\,\mathrm{M\Omega}$ \texttt{IT} in \texttt{Kalmbach 2021}, CR1 $p = 1.38\times 10^{-53}$). Simultaneously, human \texttt{L5 ET} sag ($0.246$, $2.56\times$ mouse $0.096$, CR1 $p = 5.21\times 10^{-4}$) matches macaque ($0.289$, $p = 0.340$), stabilizing $34^\circ\mathrm{C}$ \texttt{L5 ET} resonance frequency at **$3.901\,\mathrm{Hz}$** (human) vs.\ **$3.215\,\mathrm{Hz}$** (macaque, CR1 $p = 0.236$) vs.\ **$3.815\,\mathrm{Hz}$** (mouse, CR1 $p = 0.939$), with dimensionless phase product $\tau_m f_{\mathrm{res}}$ passing $\pm 0.50$-octave donor-clustered TOST equivalence between human and macaque ($0.0650$ vs.\ $0.0605$ cycles, $p_{\mathrm{TOST}} = 0.0486$).
+\end{itemize}
+
+\begin{table*}[!htbp]
+\centering
+\caption{\textbf{Donor-clustered cross-species biophysical invariants, Simpson reversals, and two-one-sided octave equivalence tests (TOST) across \texttt{Allen 2026} ($34^\circ\mathrm{C}$ \texttt{TemL/TEa}), \texttt{Berg 2021} L2/3, and \texttt{Kalmbach 2021} ($34^\circ\mathrm{C}$).} Units converted strictly to standard physiological $\mathrm{M\Omega}$, $\mathrm{ms}$, and $\mathrm{Hz}$.}
+\label{tab:patchseq_donor_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccp{4.9cm}}
+\toprule
+\textbf{Dataset \& Stratum} & \textbf{Biophysical Observable} & \textbf{Human (Cells / Donors)} & \textbf{Comparator (Cells / Donors)} & \textbf{Donor CR1 $p$} & \textbf{Octave Shift / TOST} & \textbf{Allometric \& Mechanistic Verdict} \\
+\midrule
+Allen 2026 Blind L5 & $R_{\mathrm{in}}$ ($\mathrm{M\Omega}$, pooled) & $172.48$ ($175 / 73$d) & Mac: $91.87$ ($75 / 19$d) & $2.32{\times}10^{-10}$ & $+0.91$ oct (artifact) & $93\%$ \texttt{IT} human vs.\ $49\%$ \texttt{IT} macaque \\
+Allen 2026 \texttt{L5 ET} & $R_{\mathrm{in}}$ ($\mathrm{M\Omega}$, stratified) & \textbf{36.49} ($13 / 10$d) & Mac: $47.90$; Mou: $122.01$ & $4.04{\times}10^{-8}$ (H-Mo) & \textbf{Sign reversed} & Giant human \texttt{ET} has lowest $R_{\mathrm{in}}$ \\
+Allen 2026 \texttt{L5 ET} & Chirp $f_{\mathrm{res}}$ (Hz, $34^\circ$C) & \textbf{3.901} ($12 / 9$d) & Mac: $3.215$; Mou: $3.815$ & $0.236$ / $0.939$ (NS) & $\tau_m f_{\mathrm{res}}$ TOST $p{=}0.049$ & Evolutionary $LC$ theta fixed-point \\
+Kalmbach 2021 L5 ($34^\circ$C) & \texttt{L5 ET} vs.\ \texttt{L5 IT} $f_{\mathrm{res}}$ & \texttt{ET}: $3.615$ ($5 / 3$d) & \texttt{IT}: $1.666$ ($108 / 9$d) & $3.68{\times}10^{-31}$ & $+1.29$ oct ($R_{\mathrm{in}}$: $33.6$ vs $115.8$) & $95.6\%$ \texttt{IT} dominance in human MTG L5 \\
+Allen 2026 \texttt{L5 IT} & Spike \texttt{UDR} ($\dot{V}_{\max}/|\dot{V}_{\min}|$) & \textbf{3.432} ($162 / 68$d) & Mac: \textbf{3.574}; Mou: $4.881$ & $0.571$ (H-Ma); $10^{-41}$ (H-Mo) & $\pm 0.25$-oct TOST \textbf{$p{=}0.0117$} & Conserved primate \texttt{UDR} adaptation \\
+Berg 2021 \texttt{L2/3 IT} & Passive $\tau_m$ (ms) & $23.22$ ($283 / 54$d) & Mou: $11.59$ ($120 / 72$d) & $4.75{\times}10^{-30}$ & $+0.981$ oct ($2.00\times$) & Capacitive stretch from $2.3\times$ arbor \\
+Berg 2021 \texttt{L2/3 IT} & AP Half-Width (ms) & \textbf{1.016} ($283 / 54$d) & Mou: \textbf{0.956} ($120 / 72$d) & $0.0026$ ($+60\,\mu$s) & $\pm 0.25$-oct TOST \textbf{$p{=}5.9{\times}10^{-9}$} & Sub-millisecond spike width invariant \\
+Berg 2021 \texttt{L2/3 IT} & Cross-Species vs.\ Depth \texttt{UDR} & $3.526 < 4.372$ (vs.\ Mou) & Depth: $+0.134 / 100\,\mu$m ($49$d) & $4.48{\times}10^{-26}$ / $8.2{\times}10^{-23}$ & \textbf{Opposite signs} & Cross-species vs.\ laminar Simpson flip \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Nine-Subclass Human Excitatory Map, L2/3 \texttt{UDR} Reversal \& \texttt{SCN8A}/\texttt{KCNC1} Division}
+
+Mapping all **$N = 1{,}044$ human excitatory Patch-seq neurons** across all nine transcriptomic subclasses in \texttt{Allen 2026} ($148+$ donors; Figure~\ref{fig:human9_and_udr}A) establishes the complete human cortical excitatory biophysics hierarchy: \texttt{L5 ET} stands out sharply with $R_{\mathrm{in}} = 32.76\,\mathrm{M\Omega}$ (median $26.41\,\mathrm{M\Omega}$), $\mathrm{sag} = 0.267$, and $f_{\mathrm{res}} = 4.116\,\mathrm{Hz}$ ($Z_{\mathrm{peak}}/R_{\mathrm{in}} = 1.60$), whereas \texttt{L2/3 IT} ($n = 413$, $105.87\,\mathrm{M\Omega}$, $1.430\,\mathrm{Hz}$), \texttt{L4 IT} ($n = 267$, $225.56\,\mathrm{M\Omega}$, $1.005\,\mathrm{Hz}$), \texttt{L5 IT} ($n = 202$, $183.36\,\mathrm{M\Omega}$, $1.370\,\mathrm{Hz}$), \texttt{L6 IT Car3} ($n = 28$, $177.66\,\mathrm{M\Omega}$, $0.500\,\mathrm{Hz}$), and deep \texttt{L6b} ($n = 13$, $98.18\,\mathrm{M\Omega}$, $\mathrm{UDR} = 5.068$) occupy distinct capacitive-inductive niches.
+
+\begin{figure*}[!htbp]
+\centering
+\begin{tikzpicture}
+  % Panel A: Full N=1,044 Human 9-Subclass R_in & f_res Hierarchy
+  \begin{axis}[
+    name=h9A,
+    width=0.48\textwidth,
+    height=5.5cm,
+    ybar=2pt,
+    bar width=5.5pt,
+    ymin=0, ymax=255,
+    ylabel={Human $R_{\mathrm{in}}$ ($\mathrm{M\Omega}$) / $50\times f_{\mathrm{res}}$ (Hz)},
+    symbolic x coords={L23IT,L4IT,L5IT,L5ET,L56NP,L6IT,L6Car3,L6CT,L6b},
+    xtick=data,
+    xticklabels={L2/3 IT,L4 IT,L5 IT,L5 ET,L5/6 NP,L6 IT,L6 Car3,L6 CT,L6b},
+    xticklabel style={rotate=25,anchor=east,font=\scriptsize},
+    ymajorgrids=true,
+    grid style={dashed,gray!30},
+    legend style={at={(0.98,0.97)},anchor=north east,font=\tiny,draw=gray!40,fill=white},
+    title={\small \textbf{A.} Human 9-Subclass Excitatory Map ($N{=}1{,}044$ Cells)},
+    title style={font=\footnotesize},
+    ylabel style={font=\footnotesize}
+  ]
+    \addplot[fill=primary!80,draw=primary] coordinates {
+      (L23IT,105.9) (L4IT,225.6) (L5IT,183.4) (L5ET,32.8) (L56NP,155.2) (L6IT,94.8) (L6Car3,177.7) (L6CT,112.3) (L6b,98.2)
+    };
+    \addplot[fill=accent!80,draw=accent] coordinates {
+      (L23IT,71.5) (L4IT,50.3) (L5IT,68.5) (L5ET,205.8) (L56NP,58.1) (L6IT,80.0) (L6Car3,25.0) (L6CT,70.9) (L6b,67.5)
+    };
+    \legend{Mean Rin (MOhm), Scaled 50 x fres (L5 ET = 4.12 Hz)}
+  \end{axis}
+
+  % Panel B: Primate UDR Conservation & AP Width TOST Equivalence despite 2x tau_m
+  \begin{axis}[
+    name=h9B,
+    at={(h9A.east)}, anchor=west, xshift=1.35cm,
+    width=0.46\textwidth,
+    height=5.5cm,
+    ybar=3pt,
+    bar width=9pt,
+    ymin=-1.1, ymax=1.25,
+    ylabel={Cross-Species $\log_2$ Fold Shift (Octaves)},
+    symbolic x coords={TauL23,SagL23,WidthL23,UDRL23,UDRL5Mac},
+    xtick=data,
+    xticklabels={L2/3 tau (H/Mo),L2/3 Sag (H/Mo),L2/3 Width (H/Mo),L2/3 UDR (H/Mo),L5 IT UDR (H/Ma)},
+    xticklabel style={rotate=20,anchor=east,font=\scriptsize},
+    ymajorgrids=true,
+    grid style={dashed,gray!30},
+    title={\small \textbf{B.} Spike-Width \& Primate UDR Octave TOST Invariance},
+    title style={font=\footnotesize},
+    ylabel style={font=\footnotesize}
+  ]
+    \addplot[fill=tealcol!80,draw=tealcol] coordinates {
+      (TauL23,0.981) (SagL23,1.576) (WidthL23,0.082) (UDRL23,-0.336) (UDRL5Mac,-0.058)
+    };
+    \draw[accent,thick,dashed] (axis cs:TauL23,0.25) -- (axis cs:UDRL5Mac,0.25);
+    \draw[accent,thick,dashed] (axis cs:TauL23,-0.25) -- (axis cs:UDRL5Mac,-0.25);
+    \draw[slatecol,thin] (axis cs:TauL23,0) -- (axis cs:UDRL5Mac,0);
+    \node[font=\tiny\bfseries,color=accent] at (axis cs:WidthL23,0.42) {$\pm 0.25$-oct TOST $p{=}6{\times}10^{-9}$};
+    \node[font=\tiny\bfseries,color=tealcol!80!black] at (axis cs:UDRL5Mac,-0.45) {H=Ma TOST $p{=}0.012$};
+  \end{axis}
+\end{tikzpicture}
+\caption{\textbf{Complete $N = 1{,}044$ human excitatory subclass landscape and donor-clustered octave TOST invariance of action-potential width and primate \texttt{UDR}.} \textbf{(A)} Across all nine human excitatory subclasses, \texttt{L5 ET} uniquely combines minimal $R_{\mathrm{in}}$ ($32.8\,\mathrm{M\Omega}$) with maximal chirp resonance ($4.12\,\mathrm{Hz}$, plotted as $50\times f_{\mathrm{res}} = 205.8$). \textbf{(B)} In \texttt{Berg 2021} \texttt{L2/3 IT} ($54$ human vs.\ $72$ mouse donors), passive $\tau_m$ doubles ($+0.981$ octaves) and sag triples ($+1.58$ octaves), yet AP half-width stays strictly within the $\pm 0.25$-octave equivalence band ($+0.082$ octaves, $p_{\mathrm{TOST}} = 5.90\times 10^{-9}$); similarly, human and macaque \texttt{L5 IT} \texttt{UDR} are $\pm 0.25$-octave equivalent ($-0.058$ octaves, $p_{\mathrm{TOST}} = 0.0117$).}
+\label{fig:human9_and_udr}
+\end{figure*}
+
+Furthermore, donor-clustered analysis uncovers a second **cross-species vs.\ within-human Simpson reversal** on action-potential \texttt{UDR}: within human \texttt{L2/3 IT} ($258$ cells across $49$ donors), \texttt{UDR} increases strongly with pial depth and apical length ($+0.1337$ per $100\,\mu\mathrm{m}$, CR1 $p = 8.20\times 10^{-23}$, confirming \cite{berg2021,radaelli2026}), yet across species, human \texttt{L2/3 IT} ($3.526$) and \texttt{L5 IT} ($3.432$) \texttt{UDR} are markedly \emph{lower} than mouse ($4.372$ and $4.881$, CR1 $p \le 4.48\times 10^{-26}$) while statistically equivalent to macaque \texttt{L5 IT} ($3.574$, $\pm 0.25$-octave TOST $p = 0.0117$; Figure~\ref{fig:human9_and_udr}B) due to accelerated primate $\mathrm{K}^{+}$ repolarization matching giant capacitive load. Finally, iso-temperature ($34^\circ\mathrm{C}$) single-cell mRNA-to-electrophysiology coupling across \texttt{Kalmbach 2021} human L5 ($N = 113$) and \texttt{Scala 2020} physiological-$34^\circ\mathrm{C}$ mouse MOp ($N = 176$) \cite{scala2020} confirms that while \texttt{HCN1} mRNA directly drives subthreshold sag ($\rho = +0.51$ human, $p = 2\times 10^{-4}$; $\rho = +0.44$ mouse $34^\circ\mathrm{C}$), fast spike width exhibits a sharp **two-tier ion-channel division**: \texttt{KCNC1} (\texttt{Kv3.1}) dominates inter-class fast-spiking Aspiny vs.\ Spiny separation ($N = 2{,}333$ \texttt{Allen CellTypes} $2\times 2$ interaction $p = 2.0\times 10^{-4}$, consistent with \texttt{Meng et~al.\ 2025} \cite{meng2025}), whereas within human pyramidal neurons \texttt{SCN8A} ($\mathrm{Na}_V 1.6$) governs axonal upstroke velocity and \texttt{UDR} ($\rho = +0.47$, $p = 4\times 10^{-4}$) while \texttt{KCNC1} variance plays a secondary role.
+
+
+\section{Nine-Subclass Human Reference Table \& Donor-Clustered Statistical Methods}
+
+Table~\ref{tab:human_9subclasses} provides the complete donor-clustered biophysical reference map across all $N = 1{,}044$ human cortical excitatory Patch-seq neurons in \texttt{Allen 2026} \cite{dalley2026} ($9$ transcriptomic subclasses, standardized from raw archive SI units [$\mathrm{s} \to \mathrm{ms}$, $\mathrm{G\Omega} \to \mathrm{M\Omega}$]). To prevent intra-donor pseudoreplication when multiple neurons are patched from a single neurosurgical resection or animal ($G_a, G_b$ donor clusters with cluster sums $S_g = \sum_{i \in g} y_i$ and sizes $N_g = |g|$), all cross-species and inter-subclass contrasts were evaluated simultaneously via: \textbf{(i)} Liang--Zeger CR1 cluster-robust covariance estimation ($\hat{V}_{\mathrm{CR1}} = \frac{G}{G-1}\frac{N-1}{N-k}(X^\top X)^{-1}(\sum_{g=1}^G X_g^\top \hat{u}_g \hat{u}_g^\top X_g)(X^\top X)^{-1}$), and \textbf{(ii)} exact $5{,}000$-draw vectorized multinomial donor-cluster bootstrapping ($M^{(b)} \sim \mathrm{Multinomial}(G, G^{-1}\mathbf{1})$, $\bar{y}^{(b)} = (M^{(b)} \cdot S)/(M^{(b)} \cdot N)$) on $t$-distribution degrees of freedom $\mathrm{df} = G_a + G_b - 2$. For octave invariance claims, two-one-sided equivalence testing (TOST) on $\Delta_{\log_2} = \overline{\log_2 y}_a - \overline{\log_2 y}_b$ with donor-clustered bootstrap standard error $\mathrm{SE}_{\mathrm{clust}}(\Delta_{\log_2})$ rejected non-equivalence outside $[-\delta, +\delta]$ ($\delta = 0.25$ or $0.50$ octaves) at $p_{\mathrm{TOST}} = \max\bigl(1 - F_{t,\mathrm{df}}((\Delta_{\log_2} + \delta)/\mathrm{SE}_{\mathrm{clust}}),\, 1 - F_{t,\mathrm{df}}((\delta - \Delta_{\log_2})/\mathrm{SE}_{\mathrm{clust}})\bigr)$.
+
+\begin{table*}[!htbp]
+\centering
+\caption{\textbf{Complete donor-clustered human cortical excitatory Patch-seq biophysical reference atlas ($N = 1{,}044$ neurons across $9$ transcriptomic subclasses \cite{dalley2026}, $34^\circ\mathrm{C}$).} All membrane time constants $\tau_m$ and AP half-widths converted from raw seconds to milliseconds; peak chirp impedance ratio $Q = 10^3 Z_{\mathrm{peak,G\Omega}} / R_{\mathrm{in,M\Omega}}$.}
+\label{tab:human_9subclasses}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+\textbf{Human Subclass} & \textbf{Cells $n$} & \textbf{Donors $G$} & \textbf{Norm.\ Depth} & \textbf{Mean $R_{\mathrm{in}}$ ($\mathrm{M\Omega}$)} & \textbf{Med.\ $R_{\mathrm{in}}$ ($\mathrm{M\Omega}$)} & \textbf{$\tau_m$ (ms)} & \textbf{Sag Ratio} & \textbf{$f_{\mathrm{res}}$ (Hz)} & \textbf{Spike \texttt{UDR} / Width (ms)} \\
+\midrule
+\texttt{L2/3 IT} & $413$ & $148$ & $0.214$ & $105.87$ & $99.04$ & $20.0$ & $0.0979$ & $1.430 \pm 0.99$ & $3.304$ / $1.00$ \\
+\texttt{L4 IT} & $267$ & $118$ & $0.452$ & $225.56$ & $212.49$ & $30.0$ & $0.1004$ & $1.005 \pm 0.58$ & $3.451$ / $1.00$ \\
+\texttt{L5 IT} & $202$ & $123$ & $0.535$ & $183.36$ & $172.44$ & $30.0$ & $0.1586$ & $1.370 \pm 1.08$ & $3.372$ / $1.00$ \\
+\textbf{\texttt{L5 ET} (Thick-tufted)} & \textbf{15} & \textbf{12} & \textbf{0.538} & \textbf{32.76} & \textbf{26.41} & \textbf{20.0} & \textbf{0.2670} & \textbf{4.116 $\pm$ 1.66} & \textbf{3.437 / 0.80} \\
+\texttt{L5/6 NP} (Near-proj.) & $52$ & $41$ & $0.644$ & $155.22$ & $152.62$ & $30.0$ & $0.2742$ & $1.162 \pm 0.96$ & $3.996$ / $1.10$ \\
+\texttt{L6 IT Car3} & $28$ & $22$ & $0.669$ & $177.66$ & $173.55$ & $40.0$ & $0.1373$ & $0.500 \pm 0.25$ & $3.850$ / $1.10$ \\
+\texttt{L6 IT} & $30$ & $22$ & $0.726$ & $94.81$ & $84.23$ & $30.0$ & $0.2208$ & $1.600 \pm 0.96$ & $3.788$ / $1.10$ \\
+\texttt{L6 CT} (Corticothal.) & $24$ & $21$ & $0.784$ & $112.34$ & $98.19$ & $20.0$ & $0.1892$ & $1.417 \pm 0.68$ & $4.170$ / $1.20$ \\
+\texttt{L6b} (Subplate-derived) & $13$ & $12$ & $0.785$ & $98.18$ & $86.43$ & $30.0$ & $0.1736$ & $1.350 \pm 0.72$ & $5.068$ / $1.20$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{kalmbach2018} B.~E.~Kalmbach \textit{et al.}, ``h-Channels contribute to divergent intrinsic membrane properties of supragranular pyramidal neurons in human versus mouse cerebral cortex,'' \textit{Neuron} \textbf{100}, 1194--1208 (2018).
+\bibitem{berg2021} J.~Berg \textit{et al.}, ``Human neocortical expansion involves glutamatergic neuron diversification,'' \textit{Nature} \textbf{598}, 151--158 (2021). \href{https://pubmed.ncbi.nlm.nih.gov/34616067/}{PMID:34616067}.
+\bibitem{radaelli2026} C.~Radaelli \textit{et al.}, ``Depth-dependent biophysical and transcriptomic specialization of human L2/3 pyramidal neurons,'' \textit{Commun.\ Biol.} (2026). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12393543/}{PMC12393543}.
+\bibitem{kalmbach2021} B.~E.~Kalmbach \textit{et al.}, ``Signature morpho-electric, transcriptomic, and dendritic properties of human layer~5 neocortical pyramidal neurons,'' \textit{Neuron} \textbf{109}, 2914--2927 (2021). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8570452/}{PMC8570452}.
+\bibitem{bakken2021} T.~E.~Bakken \textit{et al.}, ``Comparative cellular analysis of motor cortex in human, marmoset and mouse,'' \textit{Nature} \textbf{598}, 111--119 (2021).
+\bibitem{sawchuk2024} M.~Sawchuk \textit{et al.}, ``Areal specialization of resonant Layer~5 extratelencephalic pyramidal neurons across primate motor and temporal cortex,'' \textit{Cell Rep.} (2024). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11488157/}{PMC11488157}.
+\bibitem{beaulieu2021} L.~Beaulieu-Laroche \textit{et al.}, ``Allometric rules for mammalian cortical layer~5 neuron biophysics,'' \textit{Nature} \textbf{600}, 274--278 (2021). \href{https://pubmed.ncbi.nlm.nih.gov/34759318/}{PMID:34759318}.
+\bibitem{moradi2021} H.~Moradi~Chameh \textit{et al.}, ``Diversity amongst human cortical pyramidal neurons revealed via their sag currents and frequency preferences,'' \textit{Nat.\ Commun.} \textbf{12}, 2497 (2021). \href{https://pubmed.ncbi.nlm.nih.gov/33941783/}{PMID:33941783}.
+\bibitem{koch1984} C.~Koch, ``Cable theory in neurons with active, linearized membranes,'' \textit{Biophys.\ J.} \textbf{46}, 745--753 (1984).
+\bibitem{dalley2026} R.~Dalley \textit{et al.}, ``Cross-species Patch-seq atlas of human, macaque, and mouse cortical excitatory neurons,'' \textit{bioRxiv} \href{https://www.biorxiv.org/content/10.64898/2026.01.08.698257.full}{10.64898/2026.01.08.698257} (Jan 2026); \href{https://github.com/AllenInstitute/human_patchseq_excitatory}{GitHub}.
+\bibitem{scala2020} F.~Scala \textit{et al.}, ``Phenotypic variation of transcriptomic cell types in mouse motor cortex,'' \textit{Nature} \textbf{598}, 144--150 (2021). \href{https://github.com/berenslab/mini-atlas}{mini-atlas}.
+\bibitem{meng2025} J.~Meng \textit{et al.}, ``Transcriptomic determinants of fast action-potential repolarization across cortical cell classes,'' \textit{Nat.\ Commun.} (2025). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11661064}{PMC11661064}.
+\end{thebibliography}
+
+\end{document}

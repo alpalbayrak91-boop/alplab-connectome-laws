@@ -32,3 +32,4 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:stable
           ~/.elan/bin/lean --trust=0 -DwarningAsError=true formal/BilinearConnectomeGateSoundness.lean
           ~/.elan/bin/lean --trust=0 -DwarningAsError=true formal/MicronsDelayClampAndCalciumFilterSoundness.lean
+          ~/.elan/bin/lean --trust=0 -DwarningAsError=true formal/InductiveAllometricResonanceAndBottleneckSoundness.lean

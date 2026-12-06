@@ -1,4 +1,4 @@
-"""AlpLab Connectome Laws: Reproducible 3-Phylum Bilinear GPCR & Sub-Millisecond Conduction Delay Suite."""
+"""AlpLab Connectome Laws: Reproducible Multi-Phylum GPCR, Cortical Delay, Allometric Patch-seq & Neck Bottleneck Suite."""
 from .falsifications_ledger import (
     FALSIFIED_HYPOTHESES_LEDGER,
     FalsifiedHypothesisRecord,
@@ -24,8 +24,22 @@ from .paper2_cortical_delay import (
     multi_bouton_centroid_variance_us2,
     tsodyks_markram_steady_state_gain,
 )
+from .paper3_allometric_patchseq import (
+    PAPER3_ALLOMETRIC_PATCHSEQ_REGISTRY,
+    SimpsonTwoGroupReport,
+    audit_two_group_simpson_paradox,
+    exact_rlc_q_factor,
+    exact_rlc_resonance_freq_hz,
+    linearized_hcn_impedance_mohm,
+)
+from .paper4_neck_bottleneck import (
+    BottleneckPruningAudit,
+    PAPER4_NECK_BOTTLENECK_REGISTRY,
+    audit_bottleneck_source_corollary_pruning,
+    compute_spectral_participation_and_effective_rank,
+)
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __all__ = [
     "__version__",
     "FALSIFIED_HYPOTHESES_LEDGER",
@@ -47,4 +61,14 @@ __all__ = [
     "interpolate_fwhm_ms",
     "multi_bouton_centroid_variance_us2",
     "tsodyks_markram_steady_state_gain",
+    "PAPER3_ALLOMETRIC_PATCHSEQ_REGISTRY",
+    "SimpsonTwoGroupReport",
+    "audit_two_group_simpson_paradox",
+    "exact_rlc_q_factor",
+    "exact_rlc_resonance_freq_hz",
+    "linearized_hcn_impedance_mohm",
+    "BottleneckPruningAudit",
+    "PAPER4_NECK_BOTTLENECK_REGISTRY",
+    "audit_bottleneck_source_corollary_pruning",
+    "compute_spectral_participation_and_effective_rank",
 ]

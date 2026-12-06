@@ -94,6 +94,24 @@ FALSIFIED_HYPOTHESES_LEDGER: Tuple[FalsifiedHypothesisRecord, ...] = (
         forbidden_claim_phrases=("visual gratings suppress beta ppc in v1", "stationary linear resolvent predicts awake v1 grating beta suppression"),
         primary_source_url="https://portal.brain-map.org/explore/circuits/visual-coding-neuropixels",
     ),
+    FalsifiedHypothesisRecord(
+        code="FALS-09-NECK-1HOP-BRAIN-ENTRY-CANCEL",
+        short_name="Direct 1-Hop DN->AN GABA Specialization and Brain-Entry Opposite-Sign Forward-Model Cancellation",
+        dataset_and_scale="MaleCNS v0.9 (N = 211,743; 1,314 DN, 1,846 AN) & BANC v888 Female (N = 188,508; 1,316 DN, 1,849 AN), syn >= 5, 1,000 side-stratified perms",
+        empirical_refutation="1-hop DN->AN vs DN->MOTOR pure-GABA fraction fails side-stratified permutation in MaleCNS (24.05% vs 22.20%, p = 0.4945) and reverses in BANC (21.52% vs 28.26%, OR = 0.6964); Brain-entry 1-hop DN+AN->Brain opposite-sign fraction is 37.53% coupled vs 37.63% uncoupled, and unsigned 2-hop DN->B_exc->AN enrichment (5.80x) exceeds DN->B_inh->AN (3.56x).",
+        biophysical_root_cause="Ascending corollary gating occurs disynaptically inside VNC premotor interneurons (DN_ACh -> VNC_GABA -> AN: 61.88% vs 43.14% MaleCNS, 70.45% vs 53.82% BANC) to prune self-motion load before the 1.8k-axon neck bottleneck; Brain-entry convergence is unsigned topographic co-innervation.",
+        forbidden_claim_phrases=("1-hop dn->an selective gaba corollary cancellation", "brain-entry opposite-sign forward-model cancellation"),
+        primary_source_url="https://male-cns.janelia.org/download/",
+    ),
+    FalsifiedHypothesisRecord(
+        code="FALS-10-NECK-GLU-MINUS1-CLOSED-LOOP-TRACE",
+        short_name="Unconditional Closed-Loop Neck Negative Return Trace Under Uniform Inhibitory Glutamate (Glu = -1)",
+        dataset_and_scale="MaleCNS v0.9 & BANC v888 DN-VNC-AN closed-loop operator trace(J_ret @ J_neck) + FlyWire/MaleCNS single-cell receptor expression audit",
+        empirical_refutation="Although assigning Glu = -1 yields trace z = -16.16 (MaleCNS) and z = -17.33 (BANC), strict Glu = 0 (GABA-only) control attenuates MaleCNS trace 20.0x to -0.00709 (z = -0.857, p = 0.2747).",
+        biophysical_root_cause="Drosophila DN and AN cell types co-express Cl- inhibitory GluClalpha alongside excitatory ionotropic GluRIB/GluRIA (flip_contested / mixed postsynaptic sign), invalidating uniform Glu = -1 matrix trace claims without synapse-resolved receptor mapping.",
+        forbidden_claim_phrases=("unconditional closed-loop negative trace z = -16.16 proves global neck damping", "uniform inhibitory glutamate glu=-1 validates closed-loop neck return"),
+        primary_source_url="https://pmc.ncbi.nlm.nih.gov/articles/PMC12636603/",
+    ),
 )
 
 

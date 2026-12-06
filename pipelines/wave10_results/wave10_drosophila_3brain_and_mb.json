@@ -1,0 +1,196 @@
+{
+  "MaleCNS_v0.9_Male": {
+    "brain": "MaleCNS_v0.9_Male",
+    "cell_counts": {
+      "ER5": 21,
+      "EL": 18,
+      "EPG": 46,
+      "ExR1": 4,
+      "ExR3": 2,
+      "ER3a_bc": 10,
+      "PFL2": 12,
+      "DNa03": 2,
+      "LAL_top6": 22,
+      "DPM": 2,
+      "APL": 2,
+      "DAN": 332,
+      "KC": 4064,
+      "MBON": 97
+    },
+    "ER5_to_EL": {
+      "tot_syn5": 10073,
+      "per_pre": 479.7,
+      "by_side": {
+        "L(n=11)": 5476,
+        "R(n=10)": 4597
+      }
+    },
+    "ER5_to_EPG": {
+      "tot_syn5": 2012,
+      "per_pre": 95.8,
+      "by_side": {
+        "L(n=11)": 1036,
+        "R(n=10)": 976
+      }
+    },
+    "ER5_EL_vs_EPG_per_target_ratio": 12.79,
+    "ER3abc_to_EL": {
+      "tot_syn5": 1889,
+      "by_side": {
+        "L(n=5)": 999,
+        "R(n=5)": 890
+      }
+    },
+    "ER3abc_to_EPG": {
+      "tot_syn5": 442
+    },
+    "ExR3_to_EL": {
+      "tot_syn5": 1409,
+      "by_side": {
+        "L(n=1)": 705,
+        "R(n=1)": 704
+      }
+    },
+    "ExR3_to_EPG": {
+      "tot_syn5": 613
+    },
+    "ER5_to_ExR1": {
+      "tot_syn5": 10044,
+      "per_ExR1": 2511.0,
+      "by_side": {
+        "L(n=11)": 5311,
+        "R(n=10)": 4733
+      }
+    },
+    "ExR1_to_EL": {
+      "tot_syn5": 4754
+    },
+    "PFL2_to_LAL_top6": {
+      "tot_syn5": 4303,
+      "by_side": {
+        "L(n=6)": 2067,
+        "R(n=6)": 2236
+      }
+    },
+    "PFL2_to_DNa03": {
+      "tot_syn5": 1571,
+      "by_side": {
+        "L(n=6)": 768,
+        "R(n=6)": 803
+      }
+    },
+    "MB_sleep_topology": {
+      "DPM_to_KC": 30416,
+      "DPM_to_DAN": 3773,
+      "DPM_to_MBON": 6425,
+      "DPM_to_APL": 3495,
+      "APL_to_KC": 193369,
+      "APL_to_DAN": 984,
+      "APL_to_MBON": 4345,
+      "APL_to_DPM": 1582,
+      "DAN_to_KC": 36086,
+      "DAN_to_MBON": 36389,
+      "DAN_to_DPM": 3374,
+      "DAN_to_APL": 7303,
+      "dFB_to_DAN": 866,
+      "MBON_to_DAN": 7704
+    }
+  },
+  "BANC_v888_Female2": {
+    "brain": "BANC_v888_Female2",
+    "cell_counts": {
+      "ER5": 21,
+      "EL": 18,
+      "EPG": 45,
+      "ExR1": 4,
+      "ExR3": 2,
+      "ER3a_bc": 19,
+      "PFL2": 12,
+      "DNa03": 2,
+      "LAL_top6": 15,
+      "DPM": 2,
+      "APL": 1,
+      "DAN": 294,
+      "KC": 4552,
+      "MBON": 104
+    },
+    "ER5_to_EL": {
+      "tot_syn5": 385,
+      "per_pre": 18.3,
+      "by_side": {
+        "left(n=10)": 185,
+        "right(n=11)": 200
+      }
+    },
+    "ER5_to_EPG": {
+      "tot_syn5": 11,
+      "per_pre": 0.5,
+      "by_side": {
+        "left(n=10)": 0,
+        "right(n=11)": 11
+      }
+    },
+    "ER5_EL_vs_EPG_per_target_ratio": 87.5,
+    "ER3abc_to_EL": {
+      "tot_syn5": 26,
+      "by_side": {
+        "left(n=12)": 16,
+        "right(n=7)": 10
+      }
+    },
+    "ER3abc_to_EPG": {
+      "tot_syn5": 0
+    },
+    "ExR3_to_EL": {
+      "tot_syn5": 5,
+      "by_side": {
+        "left(n=1)": 5,
+        "right(n=1)": 0
+      }
+    },
+    "ExR3_to_EPG": {
+      "tot_syn5": 0
+    },
+    "ER5_to_ExR1": {
+      "tot_syn5": 926,
+      "per_ExR1": 231.5,
+      "by_side": {
+        "left(n=10)": 502,
+        "right(n=11)": 424
+      }
+    },
+    "ExR1_to_EL": {
+      "tot_syn5": 117
+    },
+    "PFL2_to_LAL_top6": {
+      "tot_syn5": 1175,
+      "by_side": {
+        "left(n=6)": 570,
+        "right(n=6)": 605
+      }
+    },
+    "PFL2_to_DNa03": {
+      "tot_syn5": 942,
+      "by_side": {
+        "left(n=6)": 450,
+        "right(n=6)": 492
+      }
+    },
+    "MB_sleep_topology": {
+      "DPM_to_KC": 0,
+      "DPM_to_DAN": 0,
+      "DPM_to_MBON": 8,
+      "DPM_to_APL": 11,
+      "APL_to_KC": 9960,
+      "APL_to_DAN": 23,
+      "APL_to_MBON": 195,
+      "APL_to_DPM": 11,
+      "DAN_to_KC": 45,
+      "DAN_to_MBON": 476,
+      "DAN_to_DPM": 0,
+      "DAN_to_APL": 61,
+      "dFB_to_DAN": 10,
+      "MBON_to_DAN": 842
+    }
+  }
+}

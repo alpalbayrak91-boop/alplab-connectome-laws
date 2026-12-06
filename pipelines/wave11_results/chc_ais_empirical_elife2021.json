@@ -1,0 +1,19 @@
+{
+  "total_ais_synapses": 1767,
+  "total_chc_synapses": 1095,
+  "total_non_chc_synapses": 672,
+  "chc_d_ais_p05_p50_p95_um": [
+    21.47,
+    39.07,
+    65.45
+  ],
+  "chc_k_ge_2_cartridges_n": 273,
+  "chc_med_span_um": 16.15,
+  "chc_med_sd_ax_us": 30.14,
+  "chc_med_sd_ais_desc_us": 41.35,
+  "chc_med_sd_ais_asc_us": 18.47,
+  "chc_med_sd_soma_desc_us": 44.2,
+  "chc_med_sd_soma_asc_countercurrent_us": 16.07,
+  "non_chc_k_ge_2_n": 34,
+  "non_chc_med_sd_ax_us": 13.42
+}
