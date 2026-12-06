@@ -1,0 +1,147 @@
+{
+  "celegans_controls": {
+    "n_excluded_monoamine_neurons": 23,
+    "pure_gap_all_neurons": {
+      "n_pairs": 163,
+      "wt_mean_abs": 0.1151,
+      "unc31_mean_abs": 0.1453,
+      "pct_change": 26.18,
+      "z_1000perm": 2.27,
+      "p_one_sided": 0.01
+    },
+    "pure_gap_strictly_non_monoaminergic": {
+      "n_pairs": 150,
+      "wt_mean_abs": 0.1192,
+      "unc31_mean_abs": 0.1483,
+      "pct_change": 24.4,
+      "z_1000perm": 2.0,
+      "p_one_sided": 0.019
+    },
+    "rial_to_rivr_non_monoaminergic": {
+      "rial_is_monoamine": false,
+      "rivr_is_monoamine": false,
+      "chem_synapses": 13.0,
+      "wt_dff": 0.4066,
+      "unc31_dff": -0.0441
+    },
+    "wired_non_monoaminergic_wt_sig_pairs": {
+      "n_pairs": 36,
+      "wt_mean_abs": 0.1681,
+      "unc31_mean_abs": 0.1101,
+      "silenced_gt50pct_frac": 0.4722,
+      "z_drop_1000perm": -2.61
+    },
+    "unc1_stomatin_innexin_rectification": {
+      "n_pure_gap_pairs": 83,
+      "auroc_25_innexins_only": 0.5309,
+      "auroc_with_unc1_stomatin_interaction": 0.549,
+      "p_1000perm": 0.2158
+    },
+    "rossi2025_ris_autocrine_dmsr1": [
+      {
+        "g_auto": 0.0,
+        "u_flp_uM": 1.49972,
+        "DMSR1_occ": 0.999998,
+        "DMSR7_occ": 0.519,
+        "self_limiting_bout": false
+      },
+      {
+        "g_auto": 0.5,
+        "u_flp_uM": 1.00012,
+        "DMSR1_occ": 0.999997,
+        "DMSR7_occ": 0.4184,
+        "self_limiting_bout": true
+      },
+      {
+        "g_auto": 1.0,
+        "u_flp_uM": 0.7498,
+        "DMSR1_occ": 0.999996,
+        "DMSR7_occ": 0.3504,
+        "self_limiting_bout": true
+      },
+      {
+        "g_auto": 2.0,
+        "u_flp_uM": 0.50002,
+        "DMSR1_occ": 0.999994,
+        "DMSR7_occ": 0.2646,
+        "self_limiting_bout": true
+      },
+      {
+        "g_auto": 4.0,
+        "u_flp_uM": 0.3,
+        "DMSR1_occ": 0.99999,
+        "DMSR7_occ": 0.1775,
+        "self_limiting_bout": true
+      }
+    ]
+  },
+  "flywire_controls": {
+    "hemisphere_replication": {
+      "both_hemispheres": {
+        "n_target": 45,
+        "fold_enrichment": 2.2909,
+        "null_mean": 1.1389,
+        "z_1000perm": 1.11,
+        "p_1000perm": 0.11489
+      },
+      "left_hemisphere": {
+        "n_target": 22,
+        "fold_enrichment": 0.4103,
+        "null_mean": 0.8446,
+        "z_1000perm": -0.25,
+        "p_1000perm": 0.36064
+      },
+      "right_hemisphere": {
+        "n_target": 23,
+        "fold_enrichment": 4.0632,
+        "null_mean": 1.3506,
+        "z_1000perm": 2.87,
+        "p_1000perm": 0.02198
+      }
+    },
+    "volume_diffusion_tyramine_pC1_aIPg": {
+      "sigma_0_wired": {
+        "n_target": 45,
+        "fold_enrichment": 2.2909,
+        "null_mean": 1.1389,
+        "z_1000perm": 1.11,
+        "p_1000perm": 0.11489
+      },
+      "sigma_3um": {
+        "n_target": 45,
+        "fold_enrichment": 0.7542,
+        "null_mean": 0.5129,
+        "z_1000perm": 1.18,
+        "p_1000perm": 0.11289
+      },
+      "sigma_5um": {
+        "n_target": 45,
+        "fold_enrichment": 0.6355,
+        "null_mean": 0.6067,
+        "z_1000perm": 0.13,
+        "p_1000perm": 0.37163
+      },
+      "sigma_8um": {
+        "n_target": 45,
+        "fold_enrichment": 0.9684,
+        "null_mean": 0.8654,
+        "z_1000perm": 0.56,
+        "p_1000perm": 0.25774
+      },
+      "sigma_12um": {
+        "n_target": 45,
+        "fold_enrichment": 1.2769,
+        "null_mean": 1.1059,
+        "z_1000perm": 1.46,
+        "p_1000perm": 0.08092
+      },
+      "sigma_20um": {
+        "n_target": 45,
+        "fold_enrichment": 1.4887,
+        "null_mean": 1.3313,
+        "z_1000perm": 2.89,
+        "p_1000perm": 0.004
+      }
+    }
+  }
+}

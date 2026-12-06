@@ -1,0 +1,79 @@
+{
+  "N": 301,
+  "n_inh": 191,
+  "elapsed_s": 815.93,
+  "results": [
+    {
+      "f_hz": 18.0,
+      "use_stp": false,
+      "R_true": -0.14413,
+      "R_tau0": -0.09067,
+      "null_mean": -0.16028,
+      "z_1000perm": 6.25,
+      "p_1000perm": 0.001
+    },
+    {
+      "f_hz": 18.0,
+      "use_stp": true,
+      "R_true": -0.01288,
+      "R_tau0": -0.01253,
+      "null_mean": -0.01442,
+      "z_1000perm": 3.81,
+      "p_1000perm": 0.001
+    },
+    {
+      "f_hz": 20.0,
+      "use_stp": false,
+      "R_true": -0.15386,
+      "R_tau0": -0.11026,
+      "null_mean": -0.16545,
+      "z_1000perm": 7.41,
+      "p_1000perm": 0.001
+    },
+    {
+      "f_hz": 20.0,
+      "use_stp": true,
+      "R_true": -0.00924,
+      "R_tau0": -0.01054,
+      "null_mean": -0.01034,
+      "z_1000perm": 3.68,
+      "p_1000perm": 0.001
+    },
+    {
+      "f_hz": 40.0,
+      "use_stp": false,
+      "R_true": -0.01939,
+      "R_tau0": -0.04357,
+      "null_mean": -0.00633,
+      "z_1000perm": -4.97,
+      "p_1000perm": 0.001
+    },
+    {
+      "f_hz": 40.0,
+      "use_stp": true,
+      "R_true": 0.00127,
+      "R_tau0": 9e-05,
+      "null_mean": 0.00157,
+      "z_1000perm": -3.19,
+      "p_1000perm": 0.004
+    },
+    {
+      "f_hz": 52.0,
+      "use_stp": false,
+      "R_true": 0.00759,
+      "R_tau0": -0.01322,
+      "null_mean": 0.01502,
+      "z_1000perm": -5.67,
+      "p_1000perm": 0.001
+    },
+    {
+      "f_hz": 52.0,
+      "use_stp": true,
+      "R_true": 0.00066,
+      "R_tau0": 0.00043,
+      "null_mean": 0.00083,
+      "z_1000perm": -4.32,
+      "p_1000perm": 0.001
+    }
+  ]
+}

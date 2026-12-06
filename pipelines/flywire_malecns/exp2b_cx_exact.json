@@ -1,0 +1,65 @@
+{
+  "Female_P_fast_OA_walking": {
+    "peak_Hz": 103.61,
+    "mean_Hz": 15.09,
+    "PVA": 0.9565,
+    "err_deg": 0.0,
+    "turn_DNa02_LR_45deg": -0.004551
+  },
+  "Male_P_fast_zeroshot_same_OA": {
+    "peak_Hz": 99.11,
+    "mean_Hz": 14.44,
+    "PVA": 0.9565,
+    "err_deg": 0.0,
+    "turn_DNa02_LR_45deg": -0.003491
+  },
+  "Male_P_fast_1param_OA_1.28": {
+    "peak_Hz": 124.66,
+    "mean_Hz": 19.44,
+    "PVA": 0.9544,
+    "err_deg": 0.0,
+    "turn_DNa02_LR_45deg": -0.003641
+  },
+  "Male_RawW_unscaled_same_OA": {
+    "peak_Hz": 0.0,
+    "mean_Hz": 0.0,
+    "PVA": 0.0,
+    "err_deg": 180.0,
+    "turn_DNa02_LR_45deg": -0.0
+  },
+  "Male_RawW_PCA0581_same_OA": {
+    "peak_Hz": 0.0,
+    "mean_Hz": 0.0,
+    "PVA": 0.0,
+    "err_deg": 180.0,
+    "turn_DNa02_LR_45deg": -0.0
+  },
+  "Male_RawW_PCA0581_even_OA_2.0": {
+    "peak_Hz": 56.96,
+    "mean_Hz": 3.87,
+    "PVA": 0.9944,
+    "err_deg": 1.77,
+    "turn_DNa02_LR_45deg": -0.001665
+  },
+  "Female_Additive_Drive_0.50_UniformFlood": {
+    "peak_Hz": 106.35,
+    "mean_Hz": 106.35,
+    "PVA": 0.0,
+    "err_deg": 180.0,
+    "turn_DNa02_LR_45deg": -0.000366
+  },
+  "Female_PFL2_3x_Only_Goal0deg": {
+    "peak_Hz": 103.61,
+    "mean_Hz": 15.09,
+    "PVA": 0.9565,
+    "err_deg": 0.0,
+    "turn_DNa02_LR_45deg": -0.004596
+  },
+  "Female_FC2_Goal180deg_EscapeFlip": {
+    "peak_Hz": 103.61,
+    "mean_Hz": 15.09,
+    "PVA": 0.9565,
+    "err_deg": 0.0,
+    "turn_DNa02_LR_45deg": -0.001403
+  }
+}

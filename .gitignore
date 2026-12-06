@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+archive_wave1_to_9_modules/
+pipelines/flywire_malecns/mcns_fw_edge_comp_mappings.json
