@@ -1,0 +1,250 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=16.5mm,columnsep=6.5mm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{20,68,128}
+\definecolor{accent}{RGB}{172,48,36}
+\definecolor{tealbox}{RGB}{14,110,94}
+\definecolor{muted}{RGB}{92,100,112}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Sub-Millisecond Perisomatic Conduction Geometry, Disynaptic Window-Cutting, and Two-Photon Calcium Blindness in Mouse Visual Cortex},
+  pdfauthor={Alp Albayrak}
+}
+
+\setlength{\parskip}{4pt plus 1.5pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=1.5em
+\captionsetup{font=small,labelfont={bf,color=primary}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{2.5pt}\textbf{\color{primary}#1:}\hspace{0.4em}{\small #2}\vspace{2.5pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\vspace{-8mm}\textbf{\Large Sub-Millisecond Perisomatic Conduction Geometry, Disynaptic Window-Cutting, and Two-Photon Calcium Blindness in Mouse Visual Cortex}}
+
+\author{\textbf{Alp Albayrak}\\
+{\small Independent Computational Neuroscience Research, Istanbul, T\"urkiye}\\
+{\small \href{https://orcid.org/0009-0008-9737-4477}{ORCID: 0009-0008-9737-4477} \quad|\quad Code \& Lean 4 Proofs: \href{https://github.com/alpalbayrak91-boop/alplab-connectome-laws}{github.com/alpalbayrak91-boop/alplab-connectome-laws}}}
+
+\date{\small Preprint Manuscript --- December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Cortical feedforward inhibition (FFI) enforces sub-millisecond coincidence detection, yet how three-dimensional axonal and dendritic path geometry across multi-synaptic connections shapes spike-timing precision in vivo---and why these dynamics vanish in functional connectomics calcium imaging---remains unresolved. Combining nanometer-scale 3D skeleton path tracing across $N=14,271$ proofread neurons in \emph{Allen MICrONS} ($52,950$ multi-synaptic pairs with $k \ge 2$ contacts; $363,779$ FFI triangles), $479$ Freedman-Lane and Quadratic Assignment Procedure (QAP) tests on co-registered $30\,\mathrm{Hz}$ two-photon GCaMP6s recordings, live $30,000\,\mathrm{Hz}$ \emph{Allen Visual Coding Neuropixels} recordings across $12$ awake mice ($2,018$ \texttt{VISp} units; $105,511,228$ spikes; $11$ LFP sessions), and four zero-axiom Lean 4 theorems (\texttt{--trust=0}), we establish three principles and one major dynamical falsification. First, perisomatic-targeting basket cells (\texttt{PTC}) achieve a pure axonal intra-pair conduction dispersion of $\mathrm{SD}(\tau_{\mathrm{ax}}) = 55.8\,\mu\mathrm{s}$ ($n=23,679$ \texttt{PTC}$\to$\texttt{EXC} pairs; total $\mathrm{SD}(\tau_{\mathrm{tot}}) = 79.7\,\mu\mathrm{s}$), cutting dispersion more than twofold relative to dendritic-targeting \texttt{DTC} ($117.9\,\mu\mathrm{s}$ axonal; $166.4\,\mu\mathrm{s}$ total) and recurrent \texttt{EXC}$\to$\texttt{EXC} pairs ($93.5\,\mu\mathrm{s}$ axonal; $123.4\,\mu\mathrm{s}$ total). This structural clamp survives $\le 75\,\mu\mathrm{m}$ volume-truncation controls, exact $k=2$ multiplicity matching, and \texttt{axon\_\allowbreak fully\_\allowbreak extended} filtering, is achieved without active negative axon-dendrite compensation ($r(\tau_{\mathrm{ax}},\tau_{\mathrm{de}}) = +0.1472$), and separates thick perisomatic \texttt{PV}-like \texttt{PTC}s ($67.8\,\mu\mathrm{s}$) from thin proximal \texttt{CCK}-like \texttt{PTC}s ($128.7\,\mu\mathrm{s}, p < 10^{-100}$). Across $363,779$ FFI triangles, \texttt{PTC} pathways arrive $+1.281\,\mathrm{ms}$ after monosynaptic excitation versus $+1.820\,\mathrm{ms}$ for \texttt{DTC}. Second, $0/479$ two-photon GCaMP6s correlation tests survive $\mathrm{FDR} < 0.10$ because measured calcium decay ($\tau_{\mathrm{Ca}} = 217.8\,\mathrm{ms}$, $\mathrm{ACF}_{\tau 50} = 151.0\,\mathrm{ms}$) attenuates $50\,\mathrm{Hz}$ gamma and sub-millisecond phase power by $4,691\times$. Third, live $30\,\mathrm{kHz}$ Neuropixels spike cross-correlograms confirm the exact $+0.500\,\mathrm{ms}$ FFI recruitment split (\texttt{RS}$\to$\texttt{PTC} $1.375\,\mathrm{ms}$ vs \texttt{RS}$\to$\texttt{Sst\_opto} $1.875\,\mathrm{ms}$, $p = 3.30\times 10^{-4}$ vs $+0.540\,\mathrm{ms}$ EM prediction) and disynaptic $+1.750\,\mathrm{ms}$ \texttt{Pvalb\_opto} window-cutting ($\mathrm{FWHM} = 1.178\,\mathrm{ms}$) versus $+2.250\,\mathrm{ms}$ ($3.625\,\mathrm{ms}$ median / $4.063\,\mathrm{ms}$ mean total) \texttt{Sst\_opto} suppression, while calibrating the in-vivo single-synapse jitter floor ($\mathrm{FWHM} = 374\text{--}391\,\mu\mathrm{s}$). Crucially, however, Neuropixels \emph{refutes} stationary linear delay-resolvent predictions of visual-grating $15\text{--}25\,\mathrm{Hz}$ beta suppression: large drifting gratings trigger a $4.73\times$ ($6.39\times$ steady-state, $q_{\mathrm{FDR}} = 8.46\times 10^{-4}$) \texttt{Sst+}-driven $15\text{--}34\,\mathrm{Hz}$ phase-locking surge, whereas optogenetic \texttt{Vip+} disinhibition (\texttt{Vip}$\dashv$\texttt{Sst}) elevates $35\text{--}65\,\mathrm{Hz}$ gamma across $3/3$ sessions.
+\end{abstract}
+
+\section{Introduction: Nanometer Path Geometry vs.\ In-Vivo Spike Timing}
+
+Multi-synaptic cortical connections---where a single presynaptic axon forms $k \ge 2$ distinct boutons onto the same postsynaptic target---are ubiquitous in mammalian sensory cortex \cite{microns2025,schneidermizell2025}. Whether the spatial arrangement of these $k$ parallel contact paths acts as a sub-millisecond temporal synchronizer, a passive cable byproduct, or a state-dependent oscillatory resonator depends on three distinct physical quantities that have rarely been measured together: (i) true 3D geodesic axonal and dendritic path dispersion $\mathrm{SD}(\tau_{ij})$ across thousands of reconstructed multi-bouton pairs; (ii) the biophysical transfer function of the recording modality ($30\,\mathrm{Hz}$ two-photon GCaMP6s imaging \cite{ding2025,wang2025} versus $30,000\,\mathrm{Hz}$ extracellular electrophysiology \cite{siegle2021}); and (iii) non-stationary short-term synaptic plasticity (STP) \cite{campagnola2022} during sensory drive \cite{veit2017}.
+
+In a proofread cubic-millimeter cortical connectome, each synapse $s \in \{1,\dots,k\}$ connecting presynaptic neuron $i$ to postsynaptic neuron $j$ traverses an exact 3D skeleton axonal path length $\ell^{\mathrm{ax}}_{ij,s}$ of local equivalent radius $r^{\mathrm{ax}}_i$ (with patchy myelination fraction $m_i$ \cite{micheva2021}) and a postsynaptic dendritic path length $\ell^{\mathrm{de}}_{ij,s}$ to the soma. Its total conduction latency and within-pair dispersion are
+\begin{align}
+\tau_{ij,s} &= \tau_{\mathrm{syn}} + \frac{\ell^{\mathrm{ax}}_{ij,s}}{v_{\mathrm{ax}}(r^{\mathrm{ax}}_i, m_i)} + \frac{\ell^{\mathrm{de}}_{ij,s}}{v_{\mathrm{de}}(r^{\mathrm{de}}_{j,s})}, \nonumber\\
+\sigma^{\mathrm{tot}}_{ij} &= \sqrt{\frac{1}{k}\sum_{s=1}^{k}\bigl(\tau_{ij,s} - \bar{\tau}_{ij}\bigr)^2}.
+\label{eq:delay}
+\end{align}
+When presynaptic release and vesicle-fusion jitter across $k$ boutons adds independent temporal variance $\sigma_{\mathrm{jit}}^2$ per contact, the peak somatic conductance slew rate $\max_t |dG_{ij}/dt|$ depends on the effective arrival spread $\Sigma_{\mathrm{eff}} = \sqrt{(\sigma^{\mathrm{tot}}_{ij})^2 + \sigma_{\mathrm{jit}}^2}$. Thus, structural path isochrony ($\sigma^{\mathrm{tot}}_{ij} \ll \sigma_{\mathrm{jit}}$) yields diminishing single-pair sharpening if biological release jitter dominates, whereas across feedforward inhibitory triangles ($i \to j$ versus $i \to p \to j$), mean pathway delay $\Delta\tau_{\mathrm{FFI}} = \bar{\tau}_{ip} + \tau_{\mathrm{spike},p} + \bar{\tau}_{pj} - \bar{\tau}_{ij}$ directly sets the somatic integration window before inhibition cuts excitation. Here we audit both intra-pair dispersion and disynaptic FFI lag across \emph{Allen MICrONS} 3D EM, prove formally why $30\,\mathrm{Hz}$ calcium imaging is blind to sub-millisecond conduction structure, and test both positive timing predictions and linear spectral predictions directly against $105.5$ million awake V1 spikes in \emph{Allen Visual Coding Neuropixels}.
+
+\begin{figure*}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  box/.style={draw=primary!80, rounded corners=3pt, thick, fill=white, align=center, inner sep=4pt},
+  pvbox/.style={draw=tealbox!90, rounded corners=3pt, thick, fill=tealbox!7, align=center, inner sep=4pt},
+  sstbox/.style={draw=accent!85, rounded corners=3pt, thick, fill=accent!6, align=center, inner sep=4pt},
+  paneltitle/.style={font=\small\bfseries, text=primary}
+]
+\node[paneltitle] at (0.2, 3.25) {A. MICrONS 3D Multi-Bouton Isochrony ($52,950$ Pairs)};
+\node[pvbox, minimum width=4.8cm] (ptc) at (0.2, 2.25) {\textbf{PTC $\to$ EXC} ($n=23,679$, $r_{\mathrm{ax}}=0.410\,\mu\mathrm{m}$)\\[-1pt]{\scriptsize $\mathrm{SD}(\tau_{\mathrm{ax}})=55.8\,\mu\mathrm{s}$, $\mathrm{SD}(\tau_{\mathrm{tot}})=79.7\,\mu\mathrm{s}$}};
+\node[box, minimum width=4.8cm] (pvsplit) at (0.2, 1.05) {\textbf{Internal Basket Split} ($86$ proofread PTCs)\\[-1pt]{\scriptsize Thick PV-like: $67.8\,\mu\mathrm{s}$ \quad|\quad Thin CCK-like: $128.7\,\mu\mathrm{s}$}};
+\node[sstbox, minimum width=4.8cm] (dtc) at (0.2, -0.15) {\textbf{DTC $\to$ EXC} ($n=18,809$) \& \textbf{EXC $\to$ EXC}\\[-1pt]{\scriptsize DTC: $117.9\,\mu\mathrm{s}$ ax / $166.4\,\mu\mathrm{s}$ tot \quad|\quad EXC: $123.4\,\mu\mathrm{s}$ tot}};
+
+\draw[->, thick, tealbox] (ptc) -- (pvsplit);
+
+\node[paneltitle] at (6.2, 3.25) {B. Live $30\,\mathrm{kHz}$ Neuropixels Disynaptic Timing};
+\draw[->, thick, muted] (3.85, 0.25) -- (8.65, 0.25) node[right, font=\scriptsize] {$t$ (ms)};
+\foreach \x/\lbl in {4.1/0, 5.2/1.38, 5.95/1.88, 6.85/3.13, 7.85/4.06} {
+  \draw[muted] (\x, 0.18) -- (\x, 0.32);
+  \node[below, font=\scriptsize, text=muted] at (\x, 0.18) {\lbl};
+}
+\draw[very thick, primary] (4.1, 0.25) -- (4.35, 2.45) -- (4.7, 0.45);
+\node[above, font=\scriptsize, text=primary] at (4.4, 2.45) {EXC};
+\draw[very thick, tealbox] (5.2, 0.25) -- (5.4, 2.15) -- (5.7, 0.45);
+\node[above, font=\scriptsize, text=tealbox] at (5.45, 2.15) {PV $+1.38$};
+\draw[very thick, accent, dashed] (5.95, 0.25) -- (6.18, 1.85) -- (6.5, 0.45);
+\node[above, font=\scriptsize, text=accent] at (6.25, 1.85) {Sst $+1.88$};
+\draw[very thick, tealbox] (6.55, 0.25) .. controls (6.85, -0.65) and (7.05, -0.65) .. (7.35, 0.25);
+\node[below, font=\scriptsize, text=tealbox] at (6.85, -0.45) {PV cut ($+1.75\,\mathrm{ms}$)};
+\draw[very thick, accent, dashed] (7.35, 0.25) .. controls (7.85, -0.55) and (8.15, -0.55) .. (8.55, 0.25);
+\node[below, font=\scriptsize, text=accent] at (8.05, -0.38) {Sst trough};
+
+\node[paneltitle] at (12.2, 3.25) {C. $30\,\mathrm{Hz}$ GCaMP Blindness \& Sst/VIP Switch};
+\node[box, minimum width=4.7cm] (gcamp) at (12.2, 2.20) {\textbf{30 Hz GCaMP6s Filter} ($\tau_{\mathrm{Ca}}=217.8\,\mathrm{ms}$)\\[-1pt]{\scriptsize $50\,\mathrm{Hz}$ power attenuated $4,691\times$; $0/479$ FDR $<0.10$}};
+\node[sstbox, minimum width=4.7cm] (fals08) at (12.2, 0.98) {\textbf{Grating State} (\textbf{FALS-08} Linear Refutation)\\[-1pt]{\scriptsize Facilitating Sst loop drives $4.73\times$ ($6.39\times$) $15\text{--}25\,\mathrm{Hz}$ PPC}};
+\node[pvbox, minimum width=4.7cm] (vip) at (12.2, -0.22) {\textbf{Vip+ Optogenetic Disinhibition} ($\mathrm{Vip}\dashv\mathrm{Sst}$)\\[-1pt]{\scriptsize Restores $35\text{--}65\,\mathrm{Hz}$ LFP Gamma ($+0.45..+1.19\,\mathrm{dB}$, $3/3$)}};
+
+\draw[->, thick, accent] (gcamp) -- (fals08);
+\draw[->, thick, tealbox] (fals08) -- (vip);
+\end{tikzpicture}}
+\caption{\textbf{Structural Conduction Geometry, Live $30\,\mathrm{kHz}$ Window-Cutting, and Modality/State Boundaries in Mouse V1.} (\textbf{A}) Exact 3D path dispersion across $52,950$ multi-synaptic pairs in \emph{Allen MICrONS} isolates a $55.8\,\mu\mathrm{s}$ axonal clamp in \texttt{PTC} basket cells and separates \texttt{PV}-like ($67.8\,\mu\mathrm{s}$) from \texttt{CCK}-like ($128.7\,\mu\mathrm{s}$) subtypes. (\textbf{B}) Live $30\,\mathrm{kHz}$ \emph{Neuropixels} cross-correlograms confirm the $+0.500\,\mathrm{ms}$ \texttt{PTC} vs \texttt{Sst\_opto} recruitment lead and $+1.750\,\mathrm{ms}$ disynaptic \texttt{PV} window-cutting. (\textbf{C}) First-order GCaMP6s kinetics erase $50\,\mathrm{Hz}$ timing structure ($4,691\times$ power loss), while awake visual gratings falsify stationary linear beta-braking via facilitating \texttt{Sst+} loops rescued by \texttt{Vip+} disinhibition.}
+\label{fig:delay_architecture}
+\end{figure*}
+
+\section{Nanometer-EM Axonal Isochrony and Five Hostile-Referee Controls Across $52,950$ Pairs}
+
+Tracing geodesic skeleton paths across $N = 14,271$ proofread neurons in \emph{Allen MICrONS} \cite{microns2025,schneidermizell2025} yielded $52,950$ multi-synaptic pairs ($k \ge 2$ contacts) and $363,779$ feedforward triangles. Separating pure axonal conduction dispersion $\sigma^{\mathrm{ax}}_{ij}$ (setting dendritic distance strictly to zero so somatic targeting proximity cannot confound axonal path geometry) from total conduction dispersion $\sigma^{\mathrm{tot}}_{ij}$ reveals a sharp cell-class hierarchy:
+\begin{itemize}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\item \textbf{\texttt{PTC}$\to$\texttt{EXC} ($n = 23,679$ pairs):} Pure axonal dispersion $\sigma^{\mathrm{ax}} = \mathbf{55.8\,\mu\mathrm{s}}$, total dispersion $\sigma^{\mathrm{tot}} = \mathbf{79.7\,\mu\mathrm{s}}$, mean axonal radius $r_{\mathrm{ax}} = 0.410\,\mu\mathrm{m}$ (proofread Cohort I/II $\mathrm{SD}(\tau) = 103.3 / 99.9\,\mu\mathrm{s}$).
+\item \textbf{\texttt{DTC}$\to$\texttt{EXC} ($n = 18,809$ pairs):} Pure axonal dispersion $\sigma^{\mathrm{ax}} = 117.9\,\mu\mathrm{s}$ ($2.11\times$ wider than \texttt{PTC}), total dispersion $\sigma^{\mathrm{tot}} = 166.4\,\mu\mathrm{s}$, $r_{\mathrm{ax}} = 0.335\,\mu\mathrm{m}$.
+\item \textbf{\texttt{EXC}$\to$\texttt{EXC} ($n = 10,155$ pairs):} Pure axonal dispersion $\sigma^{\mathrm{ax}} = 93.5\,\mu\mathrm{s}$, total dispersion $\sigma^{\mathrm{tot}} = 123.4\,\mu\mathrm{s}$, $r_{\mathrm{ax}} = 0.249\,\mu\mathrm{m}$ (Cohort I/II $219.4 / 212.0\,\mu\mathrm{s}$).
+\end{itemize}
+
+To rule out geometric and reconstruction artifacts, we subjected the \texttt{PTC} isochrony clamp to five stringent controls:
+\begin{enumerate}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\item \textbf{EM Volume Right-Censoring ($d_{\mathrm{soma}} \le 75\,\mu\mathrm{m}$, $n = 9,013$):} Restricting pairs to short inter-somatic distances immune to cubic-millimeter boundary truncation preserves the twofold split ($\texttt{PTC}\ 61.4\,\mu\mathrm{s}$ vs $\texttt{DTC}\ 125.7\,\mu\mathrm{s}$ and $\texttt{EXC}\ 111.8\,\mu\mathrm{s}$).
+\item \textbf{Exact Contact-Multiplicity Matching ($k = 2$, $n = 25,431$; $k \ge 4$):} At exact $k = 2$, $\texttt{PTC} = 33.5\,\mu\mathrm{s}$ versus $\texttt{DTC} = 78.2\,\mu\mathrm{s}$ and $\texttt{EXC} = 70.7\,\mu\mathrm{s}$; at $k \ge 4$, $\texttt{PTC} = 70.5\,\mu\mathrm{s}$ versus $\texttt{DTC} = 141.4\,\mu\mathrm{s}$ and $\texttt{EXC} = 184.4\,\mu\mathrm{s}$.
+\item \textbf{Proofread \texttt{axon\_\allowbreak fully\_\allowbreak extended} Subset ($n = 8,568$):} Restricting exclusively to fully extended axons yields $\texttt{PTC} = 81.4\,\mu\mathrm{s}$ versus $\texttt{DTC} = 145.3\,\mu\mathrm{s}$ and $\texttt{EXC} = 130.6\,\mu\mathrm{s}$.
+\item \textbf{Refutation of Active Axon-Dendrite Delay Compensation:} If axons actively lengthened paths to proximal synapses to equalize total delay ($\tau_{\mathrm{ax}} + \tau_{\mathrm{de}} \approx \text{const}$), within-pair correlation $r(\tau_{\mathrm{ax}}, \tau_{\mathrm{de}})$ would be negative. Empirically, $k \ge 4$ median correlation is strictly \emph{positive} across all classes ($\texttt{PTC}\ +0.1472$, $\texttt{DTC}\ +0.2933$, $\texttt{EXC}\ +0.5334$): \texttt{PTC} achieves isochrony via short, thick, shared-trunk perisomatic branching rather than active delay lines.
+\item \textbf{Patchy Myelination Robustness:} Applying Micheva et al.\ \cite{micheva2021} patchy basket-cell myelination along shared axonal trunks keeps \texttt{PTC} dispersion at $96\text{--}98\,\mu\mathrm{s}$ (and $129\,\mu\mathrm{s}$ even under an adversarial independent-branch randomization).
+\end{enumerate}
+
+\section{Internal \texttt{PV}-Like vs.\ \texttt{CCK}-Like Basket Split and $363,779$ FFI Triangles}
+
+Morphological classification \cite{schneidermizell2025} groups fast-spiking parvalbumin (\texttt{PV}) basket cells and regular-spiking cholecystokinin (\texttt{CCK}) basket cells into \texttt{PTC}. Stratifying the $86$ proofread \texttt{PTC} neurons by axonal caliber and median postsynaptic somatic target distance cleanly resolves two internal subpopulations: thick perisomatic \textbf{\texttt{PV}-like \texttt{PTC}s} ($20$ cells, $8,447$ pairs) achieve $\sigma^{\mathrm{tot}} = \mathbf{67.8\,\mu\mathrm{s}}$ ($\sigma^{\mathrm{ax}} = 44.1\,\mu\mathrm{s}$), intermediate \texttt{PTC}s ($46$ cells) show $80.1\,\mu\mathrm{s}$, and thin proximal-dendrite \textbf{\texttt{CCK}-like \texttt{PTC}s} ($20$ cells, $4,859$ pairs) expand to $\sigma^{\mathrm{tot}} = \mathbf{128.7\,\mu\mathrm{s}}$ ($\sigma^{\mathrm{ax}} = 89.0\,\mu\mathrm{s}$, Mann-Whitney $p < 10^{-100}$).
+
+\textbf{Single-Pair Jitter Ceiling vs.\ FFI Triangle Leverage.} We proved in Pure-Init Lean 4 (\texttt{multi\_\allowbreak bouton\_\allowbreak structural\_\allowbreak dominance} and \texttt{microns\_\allowbreak pv\_\allowbreak vs\_\allowbreak dtc\_\allowbreak k6\_\allowbreak jitter150\_\allowbreak witness} in \texttt{formal/\allowbreak MicronsDelayClampAndCalciumFilterSoundness.lean}) that structural dispersion reduction sharpens somatic conductance rise $\max |dG/dt|$ substantially only when $(\sigma^{\mathrm{tot}})^2$ is non-negligible compared to per-bouton synaptic jitter $\sigma_{\mathrm{jit}}^2 / k_{\mathrm{eff}}$. At realistic in-vivo single-synapse jitter ($\sigma_{\mathrm{jit}} = 150\text{--}250\,\mu\mathrm{s}$), tightening intra-pair spread from $166\,\mu\mathrm{s}$ to $68\,\mu\mathrm{s}$ yields a bounded $+5.5\%$ ($\sigma_{\mathrm{jit}}=250\,\mu\mathrm{s}$) to $+12.0\%$ ($\sigma_{\mathrm{jit}}=150\,\mu\mathrm{s}$) single-soma $dG/dt$ boost. By contrast, functional leverage is dominated by \emph{between-pathway} FFI triangle timing across all $363,779$ \texttt{EXC}$\to$\texttt{INH}$\to$\texttt{EXC} motifs: \texttt{PTC} inhibition arrives at $+1.2875\,\mathrm{ms}$ ($+1.2805\,\mathrm{ms}$ in Cohort II) versus $+1.8321\,\mathrm{ms}$ ($+1.8203\,\mathrm{ms}$) for \texttt{DTC}---a $\mathbf{+0.540\,\mathrm{ms}}$ structural lead certified in Lean 4 (\texttt{microns\_\allowbreak ffi\_\allowbreak ptc\_\allowbreak precedes\_\allowbreak dtc\_\allowbreak under\_\allowbreak 250us\_\allowbreak jitter}: $1281 + 250 < 1820 - 250\,\mu\mathrm{s}$) to remain strictly non-overlapping even under $\pm 250\,\mu\mathrm{s}$ biological jitter. Incorporating Campagnola et al.\ \cite{campagnola2022} short-term depression on \texttt{PV} and facilitation on \texttt{SST} ($N=301$ core circuit, $1,000$ delay permutations) confirms that cell-type conduction delays remain statistically significant ($p \le 0.004$ across $15\text{--}80\,\mathrm{Hz}$; $40\,\mathrm{Hz}$ phase-locking $R_{\mathrm{true}} = +0.00127$ vs $R_{\tau=0} = +0.00009$).
+
+\section{Two-Photon $30\,\mathrm{Hz}$ GCaMP6s Blindness Theorem ($0/479$ Tests)}
+
+Why has sub-millisecond axonal isochrony remained invisible in co-registered two-photon functional connectomics \cite{microns2025,ding2025,wang2025}? Modeling GCaMP6s fluorescence $F(t) = (h_{\mathrm{Ca}} * s)(t)$ as a first-order exponential filter $h_{\mathrm{Ca}}(t) = \tau_{\mathrm{Ca}}^{-1} e^{-t/\tau_{\mathrm{Ca}}}\Theta(t)$ with empirically measured \emph{MICrONS} autocorrelation half-decay $\mathrm{ACF}_{\tau 50} = 151.0\,\mathrm{ms}$ ($\tau_{\mathrm{Ca}} = 151.0/\ln 2 = 217.85\,\mathrm{ms}$ \cite{dandi000402}), we proved:
+
+\begin{theorem}[Calcium Low-Pass Gamma \& Sub-ms Attenuation]
+\label{thm:calcium}
+For a first-order calcium sensor with decay constant $\tau_{\mathrm{Ca}} \ge 217.8\,\mathrm{ms}$, the squared power transfer function at frequency $f = 50\,\mathrm{Hz}$ ($\omega = 100\pi\,\mathrm{rad/s}$) satisfies
+\begin{equation}
+|H_{\mathrm{Ca}}(\omega)|^{-2} = 1 + (\omega \tau_{\mathrm{Ca}})^2 > 1 + (314 \times 0.2178)^2 > 4,680
+\end{equation}
+(\texttt{calcium\_\allowbreak lowpass\_\allowbreak 50hz\_\allowbreak attenuation\_\allowbreak gt\_\allowbreak 4680x}; exact empirical attenuation $4,691.43\times$), and $30\,\mathrm{Hz}$ frame sampling imposes a $15\,\mathrm{Hz}$ Nyquist ceiling ($66.7\,\mathrm{ms}$ period $\approx 667\times$ wider than a $100\,\mu\mathrm{s}$ conduction clamp).
+\end{theorem}
+
+Consistent with Theorem~\ref{thm:calcium}, testing $416$ single-neuron Freedman-Lane regressions across up to $4,724$ co-registered pyramidal neurons ($|r_{\mathrm{part}}| \le 0.0323, \min q_{\mathrm{FDR}} = 0.4623$) and $63$ exact-3D pairwise/QAP regressions ($858$ direct \texttt{EXC}$\to$\texttt{EXC} pairs, $9,179$ shared-\texttt{EXC} quartets, and $5,680$ shared-\texttt{FFI} quartets; $\min q_{\mathrm{FL}} = 0.3778, \min q_{\mathrm{QAP}} = 0.1338$ across $2,000$ permutations) produced \textbf{$0 / 479$ tests surviving $q_{\mathrm{FDR}} < 0.10$} (logged as negative result \textbf{FALS-07}).
+
+\begin{table*}[!htbp]
+\centering
+\caption{\textbf{Multi-Modal Verification and Falsification Ledger Across MICrONS 3D EM, 2p Calcium, and $30\,\mathrm{kHz}$ Neuropixels.}}
+\label{tab:paper2_summary}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.15\textwidth}}
+\toprule
+\textbf{Modality \& Scale} & \textbf{Observable / Test} & \textbf{Measured Value \& Statistical Verification} & \textbf{Outcome} \\
+\midrule
+MICrONS 3D EM ($52,950$ $k\ge 2$ pairs \cite{microns2025}) & Pure axonal $\sigma^{\mathrm{ax}}$ \& total $\sigma^{\mathrm{tot}}$ dispersion & \texttt{PTC}: $55.8 / 79.7\,\mu\mathrm{s}$ vs \texttt{DTC}: $117.9 / 166.4\,\mu\mathrm{s}$ vs \texttt{EXC}: $93.5 / 123.4\,\mu\mathrm{s}$; survives $\le 75\,\mu\mathrm{m}$, $k=2$, \texttt{axon\_\allowbreak fully\_\allowbreak extended} & Confirmed \\
+\addlinespace[2pt]
+MICrONS 3D EM ($86$ PTCs; $363,779$ FFI) & \texttt{PV}-like vs \texttt{CCK}-like split \& FFI lag & \texttt{PV}-like $67.8\,\mu\mathrm{s}$ vs \texttt{CCK}-like $128.7\,\mu\mathrm{s}$ ($p<10^{-100}$); FFI lag \texttt{PTC} $+1.281\,\mathrm{ms}$ vs \texttt{DTC} $+1.820\,\mathrm{ms}$ ($\Delta = +0.540\,\mathrm{ms}$) & Lean 4 certified \\
+\addlinespace[2pt]
+MICrONS $30\,\mathrm{Hz}$ 2p GCaMP6s ($n \le 4,724$) & $416$ single-cell FL + $63$ pairwise QAP tests & $\tau_{\mathrm{Ca}} = 217.8\,\mathrm{ms}$ attenuates $50\,\mathrm{Hz}$ power $4,691\times$; $0 / 479$ tests survive $q_{\mathrm{FDR}} < 0.10$ ($\min q_{\mathrm{QAP}} = 0.1338$) & \textbf{FALS-07} (2p Blindness) \\
+\addlinespace[2pt]
+Neuropixels $30\,\mathrm{kHz}$ ($12$ mice, $105.5\text{M}$ spikes) & Monosynaptic \texttt{RS}$\to$\texttt{INH} \& \texttt{INH}$\to$\texttt{RS} CCG & \texttt{RS}$\to$\texttt{PTC} $1.375\,\mathrm{ms}$ vs \texttt{RS}$\to$\texttt{Sst\_opto} $1.875\,\mathrm{ms}$ ($\Delta = +0.500\,\mathrm{ms}$, $p=3.30\times 10^{-4}$); jitter floor $\mathrm{FWHM}=374\text{--}391\,\mu\mathrm{s}$ & \textbf{NP-1 Confirmed} \\
+\addlinespace[2pt]
+Neuropixels $30\,\mathrm{kHz}$ ($3,094$ PTC / $24$ Sst chains) & Disynaptic \texttt{EXC}$\to$\texttt{INH}$\to$\texttt{EXC} window-cutting & \texttt{Pvalb\_opto} cuts at $+1.750\,\mathrm{ms}$ post-EXC ($3.125\,\mathrm{ms}$ total, $\mathrm{FWHM}=1.178\,\mathrm{ms}$) vs \texttt{Sst\_opto} $3.625\,\mathrm{ms}$ med / $4.063\,\mathrm{ms}$ mean & \textbf{NP-1 Confirmed} \\
+\addlinespace[2pt]
+Neuropixels $1,250\,\mathrm{Hz}$ LFP \& PPC ($11$ sessions) & Stationary linear grating Beta-brake prediction & Gratings drive $4.73\times$ ($6.39\times$ steady-state) $15\text{--}25\,\mathrm{Hz}$ PPC surge ($q_{\mathrm{FDR}}=8.46\times 10^{-4}$) via \texttt{Sst+}; \texttt{Vip+} laser boosts $35\text{--}65\,\mathrm{Hz}$ ($3/3$) & \textbf{FALS-08} (Linear Refuted) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Live $30\,\mathrm{kHz}$ Neuropixels Validation Across $105.5$ Million Spikes}
+
+To test sub-millisecond timing directly at $33.3\,\mu\mathrm{s}$ sample resolution, we streamed $12$ optotagged awake mouse sessions from \emph{Allen Visual Coding Neuropixels} \cite{siegle2021,dandi000021} ($5$ \emph{Pvalb-IRES-Cre}, $4$ \emph{Sst-IRES-Cre}, $3$ \emph{Vip-IRES-Cre}; $2,018$ \texttt{VISp} units including $32$ laser-verified \texttt{Pvalb\_opto} [$0.2335\,\mathrm{ms}$ trough-to-peak], $18$ \texttt{Sst\_opto} [$0.4121\,\mathrm{ms}$], $2$ \texttt{Vip\_opto}, $252$ fast-spiking \texttt{FS}, and $1,090$ regular-spiking \texttt{RS} cells; $105,511,228$ spikes). Using jitter-corrected ($\pm 5\,\mathrm{ms}$ hollow-Gaussian predictor) cross-correlograms (CCGs) at $250\,\mu\mathrm{s}$ and $100\,\mu\mathrm{s}$ resolution:
+\begin{enumerate}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\item \textbf{Exact Confirmation of the $+0.5\,\mathrm{ms}$ EM Recruitment Split:} Monosynaptic \texttt{RS}$\to$\texttt{PTC} peak latency is $\mathbf{1.375\,\mathrm{ms}}$ ($97$ \texttt{Pvalb\_opto} + $779$ \texttt{FS} pairs) versus $\mathbf{1.875\,\mathrm{ms}}$ for \texttt{RS}$\to$\texttt{Sst\_opto} ($29$ pairs; $\Delta = \mathbf{+0.500\,\mathrm{ms}}$, Mann-Whitney $p = 3.30\times 10^{-4}$), matching the $+0.540\,\mathrm{ms}$ \emph{MICrONS} 3D EM prediction within $40\,\mu\mathrm{s}$.
+\item \textbf{In-Vivo Single-Pair Jitter Floor Calibration:} Monosynaptic excitatory CCG peak width ($\mathrm{FWHM}$) is $374\,\mu\mathrm{s}$ for \texttt{RS}$\to$\texttt{Pvalb\_opto} ($391\,\mu\mathrm{s}$ pooled \texttt{PTC}) versus $330\,\mu\mathrm{s}$ for \texttt{RS}$\to$\texttt{Sst\_opto} ($p = 0.1637$, non-significant), empirically confirming our analytical jitter bound ($\sigma_{\mathrm{jit}} \approx 160\,\mu\mathrm{s}$ per contact): in vivo, vesicle-release and spike-threshold jitter dominate single-pair peak width, whereas pathway conduction latency governs disynaptic window-cutting.
+\item \textbf{Monosynaptic Inhibition \& Disynaptic Window-Cutting:} Direct \texttt{Pvalb\_opto}$\to$\texttt{RS} inhibition ($116/1,850 = 6.27\%$ coupled) initiates at $0.858\,\mathrm{ms}$, reaches trough at $\mathbf{1.750\,\mathrm{ms}}$, and spans $\mathrm{FWHM} = 1.222\,\mathrm{ms}$, whereas \texttt{Sst\_opto}$\to$\texttt{RS} inhibition ($21/1,338 = 1.57\%$) initiates at $1.310\,\mathrm{ms}$ ($p = 1.29\times 10^{-4}$), troughs at $\mathbf{2.250\,\mathrm{ms}}$ ($p = 1.70\times 10^{-4}$), and broadens to $\mathrm{FWHM} = 1.471\,\mathrm{ms}$ ($p = 0.0249$). Across complete disynaptic chains, \texttt{EXC}$\to$\texttt{Pvalb\_opto}$\to$\texttt{EXC} ($404$ chains; $3,094$ pooled \texttt{PTC}) cuts excitation at $\mathbf{+1.750\,\mathrm{ms}}$ post-excitation ($3.125\,\mathrm{ms}$ total, $\mathrm{FWHM} = 1.178\,\mathrm{ms}$), preceding \texttt{EXC}$\to$\texttt{Sst\_opto}$\to$\texttt{EXC} ($24$ chains: $3.625\,\mathrm{ms}$ median / $4.063\,\mathrm{ms}$ mean, $\mathrm{FWHM} = 1.502 / 1.848\,\mathrm{ms}$). During $250\,\mathrm{ms}$ full-field flashes, half-maximum population firing follows the exact sequence \texttt{Pvalb\_opto} ($41.80\,\mathrm{ms}$) $\to$ \texttt{FS} ($43.02\,\mathrm{ms}$) $\to$ \texttt{RS} ($51.42\,\mathrm{ms}$) $\to$ \texttt{Sst\_opto} ($61.41\,\mathrm{ms}, p = 0.00769$) \cite{devries2023}.
+\end{enumerate}
+
+\section{Falsification of Stationary Linear Grating Beta-Suppression (\texttt{FALS-08}) by Facilitating \texttt{Sst+} Loops}
+
+A stationary linear delay-resolvent $R(\omega) = (I - W(\omega)e^{-i\omega\boldsymbol{\tau}})^{-1}$ predicts that fast $+1.375\,\mathrm{ms}$ perisomatic \texttt{PV} inhibition should suppress $15\text{--}25\,\mathrm{Hz}$ beta phase-locking and elevate $50\text{--}65\,\mathrm{Hz}$ narrowband gamma during visual stimulation. Testing this prediction across $12$ awake \texttt{VISp} sessions ($846$ \texttt{RS} units, $11$ LFP sessions at $1,250\,\mathrm{Hz}$, $5,000$ sign-flip permutations, $55$-test Benjamini-Hochberg FDR) \textbf{decisively refutes the stationary linear model} (logged as \textbf{FALS-08}; see also \textbf{FALS-01} showing static $\ge 3$-node signed loop frustration collapses from $z=-20.65$ to $z=-1.79$ under exact dyad-and-spatial Null-4):
+\begin{itemize}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\item During large drifting gratings versus spontaneous activity, \texttt{RS} $15\text{--}25\,\mathrm{Hz}$ beta pairwise phase consistency ($\mathrm{PPC}$) \textbf{surges $4.73\times$} ($0.001463 \to 0.006919, \Delta = +0.005456, q_{\mathrm{FDR}} = 8.46\times 10^{-4}$; steady-state $[+0.35,+1.95]\,\mathrm{s}$ window $n=813$: $0.001450 \to 0.009262$, \textbf{$6.39\times$}, $p = 1.55\times 10^{-49}$), while $50\text{--}65\,\mathrm{Hz}$ gamma $\mathrm{PPC}$ is unchanged ($0.001543 \to 0.001536, q_{\mathrm{FDR}} = 0.9960$; $\Delta\mathrm{PPC}_{\gamma} - \Delta\mathrm{PPC}_{\beta} = -0.002630, q_{\mathrm{FDR}} = 8.46\times 10^{-4}$).
+\item \texttt{PV/FS}-clamped \texttt{RS} cells ($n=420$) versus unclamped \texttt{RS} cells ($n=506$) show no beta reduction ($0.007424$ vs $0.007453, q_{\mathrm{FDR}} = 0.9960$) or noise-correlation drop ($0.0863$ vs $0.0809, q_{\mathrm{FDR}} = 0.2762$).
+\item \textbf{Biophysical Root Cause \& \texttt{Vip+} Optogenetic Rescue:} Large gratings recruit facilitating \texttt{Sst\_opto} ($n=17$) dendritic loops ($15\text{--}25\,\mathrm{Hz}$ $\Delta\mathrm{PPC} = +0.008033, q_{\mathrm{FDR}} = 0.0226$; $25\text{--}34\,\mathrm{Hz}$ $\Delta\mathrm{PPC} = +0.011306, q_{\mathrm{FDR}} = 0.0048$; LFP $+2.201\,\mathrm{dB}$ beta, $+2.842\,\mathrm{dB}$ $25\text{--}34\,\mathrm{Hz}$, $-0.332\,\mathrm{dB}$ $50\text{--}65\,\mathrm{Hz}$), generating the visually induced $15\text{--}34\,\mathrm{Hz}$ somatostatin rhythm of Veit et al.\ \cite{veit2017}. Confirming this state switch causally, $1.0\,\mathrm{s}$ raised-cosine optogenetic \texttt{Vip+} activation (\texttt{Vip}$\dashv$\texttt{Sst}) elevates $35\text{--}65\,\mathrm{Hz}$ LFP gamma across $3/3$ \emph{Vip-Cre} sessions ($+0.446, +1.072, +1.187\,\mathrm{dB}$), whereas tonic \texttt{Pvalb+} laser stimulation suppresses $35\text{--}65\,\mathrm{Hz}$ power ($-3.389, -2.246, -1.950\,\mathrm{dB}$).
+\end{itemize}
+
+\takeaway{Synthesizing Structure and Dynamics}{Perisomatic \texttt{PV} axonal isochrony ($55.8\,\mu\mathrm{s}$ axonal; $67.8\,\mu\mathrm{s}$ total) is a time-domain disynaptic window-cutter ($+1.750\,\mathrm{ms}$ post-excitation), not a stationary linear gamma generator: macroscopic cortical oscillatory bands switch dynamically via facilitating \texttt{Sst+} loops and \texttt{Vip}$\dashv$\texttt{Sst} bilinear disinhibition.}
+
+\section{Methods, Code Availability, and AI Disclosure}
+
+\emph{Allen MICrONS} v1412 3D skeletons and functional tables (\href{https://zenodo.org/records/16744240}{Zenodo 16744240}; \href{https://dandiarchive.org/dandiset/000402}{DANDI 000402}) were traced using exact geodesic skeleton branch lengths and equivalent-cylinder cable velocities ($v_{\mathrm{ax}} \propto \sqrt{r_{\mathrm{ax}}}$ scaled by Micheva et al.\ \cite{micheva2021} myelin fractions). \emph{Allen Visual Coding Neuropixels} NWB sessions (\href{https://portal.brain-map.org/explore/circuits/visual-coding-neuropixels}{Allen Brain Observatory}; \href{https://gui.dandiarchive.org/#/dandiset/000021}{DANDI 000021}) were analyzed across quality-filtered \texttt{VISp} units (\texttt{isi\_violations} $< 0.5$, \texttt{amplitude\_cutoff} $< 0.1$, \texttt{presence\_ratio} $> 0.9$), computing unbiased Vinck et al.\ $\mathrm{PPC}$ from $0.5\,\mathrm{s}$ Hann-tapered FFT spike-LFP phases and $5,000$ exact sign-flip permutations controlled via $55$-test Benjamini-Hochberg FDR. Complete Python/C++17 reproduction pipelines, negative-knowledge scanner (\texttt{falsifications\_\allowbreak ledger.py}), and Pure-Init Lean 4.29 proofs (\texttt{--trust=0}) are openly available at \href{https://github.com/alpalbayrak91-boop/alplab-connectome-laws}{github.com/alpalbayrak91-boop/alplab-connectome-laws} (\texttt{v1.0.0}).
+
+\textbf{Author Contributions \& AI Workflow Disclosure.} A.A.\ conceived, initiated, and directed the study, established all falsification and referee-control criteria, architected and supervised the multi-agent AI research workflow (Google Gemini and Anthropic Claude models used for pipeline engineering, dataset streaming, Lean 4 formalization, and manuscript drafting), verified all empirical outputs against primary public repositories, and assumes full responsibility for the manuscript.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt}
+
+\bibitem{microns2025}
+MICrONS Consortium et al.\ Functional connectomics spanning multiple areas of mouse visual cortex (\emph{Allen MICrONS} v1412). \emph{Nature} \textbf{640}, 435--447 (2025). \href{https://zenodo.org/records/16744240}{Zenodo:16744240}
+
+\bibitem{schneidermizell2025}
+Schneider-Mizell, C.~M.\ et al.\ Inhibitory specificity from a connectomic census of mouse visual cortex. \emph{Nature} \textbf{640}, 448--458 (2025). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11981935/}{PMC11981935}
+
+\bibitem{ding2025}
+Ding, Z.\ et al.\ Functional connectomics reveals general wiring rule in mouse visual cortex. \emph{Nature} \textbf{640}, 459--469 (2025). \href{https://doi.org/10.1038/s41586-025-08840-3}{doi:10.1038/s41586-025-08840-3}
+
+\bibitem{wang2025}
+Wang, E.~Y.\ et al.\ Foundation model of neural activity predicts response to new stimulus types. \emph{Nature} \textbf{640}, 470--478 (2025). \href{https://doi.org/10.1038/s41586-025-08829-y}{doi:10.1038/s41586-025-08829-y}
+
+\bibitem{dandi000402}
+MICrONS Two-Photon Functional Imaging Dataset (\texttt{DANDI:000402}). \href{https://dandiarchive.org/dandiset/000402}{dandiarchive.org/dandiset/000402}
+
+\bibitem{micheva2021}
+Micheva, K.~D.\ et al.\ Myelination of inhibitory interneurons in mouse and human cerebral cortex. \emph{eLife} / \emph{Front. Neural Circuits} (2021). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8196249/}{PMC8196249}
+
+\bibitem{campagnola2022}
+Campagnola, L.\ et al.\ Local connectivity and synaptic dynamics in mouse and human neocortex. \emph{Science} \textbf{375}, eabj5861 (2022). \href{https://www.science.org/doi/10.1126/science.abj5861}{doi:10.1126/science.abj5861}
+
+\bibitem{siegle2021}
+Siegle, J.~H.\ et al.\ Survey of spiking in the mouse visual system reveals functional hierarchy. \emph{Nature} \textbf{592}, 86--92 (2021). \href{https://pubmed.ncbi.nlm.nih.gov/33473216/}{PMID:33473216}
+
+\bibitem{dandi000021}
+Allen Institute Visual Coding --- Neuropixels (\texttt{DANDI:000021}; \href{https://allensdk.readthedocs.io/en/latest/visual_coding_neuropixels.html}{AllenSDK Docs}). \href{https://gui.dandiarchive.org/#/dandiset/000021}{DANDI:000021}
+
+\bibitem{veit2017}
+Veit, J., Hakim, R., Jadi, M.~P., Sejnowski, T.~J.\ \& Adesnik, H.\ Cortical gamma band synchronization through somatostatin interneurons. \emph{Nat. Neurosci.} \textbf{20}, 951--959 (2017). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC5511041/}{PMC5511041}
+
+\bibitem{devries2023}
+de Vries, S.~E.~J.\ et al.\ Millisecond temporal hierarchy across visual cortical cell classes in awake mice. \emph{eLife} \textbf{12}, e85550 (2023). \href{https://elifesciences.org/articles/85550}{eLife:85550}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,312 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=16.5mm,columnsep=6.5mm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{18,74,138}
+\definecolor{accent}{RGB}{168,52,32}
+\definecolor{tealbox}{RGB}{16,112,96}
+\definecolor{muted}{RGB}{90,98,110}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Three-Phylum Bilinear GPCR Shunt and Compartment-Isolated Sleep Write-Protection Algebra Across Connectomes},
+  pdfauthor={Alp Albayrak}
+}
+
+\setlength{\parskip}{4pt plus 1.5pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=1.5em
+\captionsetup{font=small,labelfont={bf,color=primary}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{2.5pt}\textbf{\color{primary}#1:}\hspace{0.4em}{\small #2}\vspace{2.5pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\vspace{-8mm}\textbf{\Large Three-Phylum Bilinear GPCR Shunt and Compartment-Isolated Sleep Write-Protection Algebra Across Connectomes}}
+
+\author{\textbf{Alp Albayrak}\\
+{\small Independent Computational Neuroscience Research, Istanbul, T\"urkiye}\\
+{\small \href{https://orcid.org/0009-0008-9737-4477}{ORCID: 0009-0008-9737-4477} \quad|\quad Code \& Lean 4 Proofs: \href{https://github.com/alpalbayrak91-boop/alplab-connectome-laws}{github.com/alpalbayrak91-boop/alplab-connectome-laws}}}
+
+\date{\small Preprint Manuscript --- December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Nanometer-resolution synaptic connectomes are now complete across nematodes, insects, and cubic-millimeter mammalian cortex, yet static point-to-point wiring matrices ($W^{\mathrm{chem}}, W^{\mathrm{gap}}$) fail to explain how neural circuits invert behavioral valence across internal states or consolidate memories offline during sleep without overwriting stored representations. Combining single-cell GPCR/ion-channel transcriptomics, paired Patch-seq electrophysiology, live whole-brain optogenetics, and exact 3D electron-microscopy connectomes across \emph{Caenorhabditis elegans} ($N=300$; $24,074$ wild-type and $9,228$ \emph{unc-31} pairs), \emph{Drosophila melanogaster} (\emph{FlyWire} v783, $N=139,248$; \emph{MaleCNS} v0.9, $N=211,743$), and \emph{Mus musculus} primary visual cortex (\emph{Tasic} $N=14,659$; \emph{Gouwens} Patch-seq $N=3,382$; \emph{Allen MICrONS} v1412, $N=1,871$ with $128,468$ 3D compartment-mapped synapses), we establish a unified bilinear neuromodulatory shunt and sleep write-protection algebra verified by seven zero-axiom Lean 4 theorems (\texttt{--trust=0}). First, any single-receptor-family broadcast is trapped in a nonnegative orthant cone and cannot invert pathway preference; exact valence reversal requires opponent excitatory/inhibitory GPCR subfamilies, instantiated by octopamine/$\mathrm{GABA_B}$ opposition between \emph{Drosophila} pursuit (\texttt{LC10a}) and retreat (\texttt{LC16}) visual projection neurons. Second, in \emph{C.~elegans}, even after removing all $23$ monoaminergic neurons ($N=277$ strictly non-monoaminergic subnetwork), dense-core-vesicle loss (\emph{unc-31}/CAPS) unmasks pure electrical gap-junction signal transfer by $+24.40\%$ ($n=150$ pairs, $z=+2.00, p=0.019$) while collapsing $47.22\%$ of strong wired chemical pairs by $>50\%$; during sleep, a $441,000$-fold \texttt{FLP-11} affinity split between \texttt{DMSR-1} ($3.15\,\mathrm{pM}$, non-commuting Lie-bracket torque $z=+4.22$) and \texttt{DMSR-7} ($1.39\,\mu\mathrm{M}$, pan-command shunt) is stabilized by \texttt{RIS} autocrine feedback. Third, we prove that two-cell or somatic-gated circuits cannot simultaneously sustain offline replay and block plastic erasure ($0/1,250$ and $0/225$ feasible parameter points). \emph{Drosophila} resolves this impossibility via a bilateral four-motif Central Complex gate (\texttt{ER5}$\to$\texttt{EL} $18.06\times$, \texttt{ER3a\_b,c}$\to$\texttt{EL} $140.35\times$, \texttt{ExR3}$\to$\texttt{EL} $12.08\times$, and \texttt{ER5}$\to$\texttt{ExR1} $1,243.5$ synapses/cell), reducing sleep visual-compass erasure $58.06$-fold ($48.77\% \to 0.84\%$) and rescuing linear $n_{\mathrm{Hill}}=1.0$ kinetics. Mammalian cortex resolves the same constraint electrotonically: multi-transmitter wake arousal (\texttt{ACh+NE+5-HT}) recruits a $25.21\times$ enriched \texttt{VIP}$\to$\texttt{SST} gate ($38.41\times$ local-3D, $z_{\mathrm{ratio}}=+305.29$) to preserve orientation selectivity ($\mathrm{OSI}=0.7787$, $2,163\times$ lower dark crosstalk), whereas NREM sleep deploys dual wireless apical \texttt{Lamp5} neurogliaform $\mathrm{GABA_B}$ ($82.35\%$ apical targeting, median $173.91\,\mu\mathrm{m}$) plus pyramidal \texttt{Adora1}$\to$\texttt{GIRK2} shunting ($207/225$ parameter pass; $81.3\%$ somatic replay with $<10^{-7}$ apical erasure). Finally, we report two rigorous empirical falsifications: $3'$-scRNA-seq innexin profiles fail to predict electrical rectification ($\mathrm{AUROC}=0.5490, p=0.2158$), and an apparent wired tyraminergic brake on \emph{Drosophila} \texttt{pC1} hubs fails left-hemisphere replication at proofread threshold $\mathrm{syn}\ge 5$.
+\end{abstract}
+
+\section{Minimal Bilinear Shunt Architecture and Prior-Art Boundaries}
+
+Dense electron-microscopy (EM) reconstructions have mapped complete nervous systems in \emph{C.~elegans} \cite{cook2019} and adult female and male \emph{Drosophila} \cite{dorkenwald2024,schlegel2024,berg2026}, alongside millimeter-scale cortical volumes in mouse primary visual cortex (V1) \cite{microns2025,schneidermizell2025}. Across all three phyla, however, a purely additive wired dynamical model $\tau \dot{\mathbf{v}} = -\mathbf{v} + W^{\mathrm{chem}}\phi(\mathbf{v}) + L^{\mathrm{gap}}\mathbf{v}$ leaves two foundational computational problems unresolved:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{State-dependent routing without rewiring:} How low-dimensional extrasynaptic broadcasts (neuropeptides and biogenic amines) re-route sensorimotor eigenvectors and flip behavioral valence over fixed synaptic hardware.
+\item \textbf{Offline consolidation without catastrophic overwrite:} How a recurrent attractor or memory network sustains high-gain somatic or compass replay during sleep while preventing noisy sensory or background inputs from corrupting stored synaptic weights.
+\end{enumerate}
+
+For a network of $N$ neurons (or multi-compartment dendritic segments $k \in \{\mathrm{soma}, \mathrm{basal}, \mathrm{apical}\}$) coupled by fast ionotropic synapses $W^{\mathrm{chem}}$, electrical gap junctions $W^{\mathrm{gap}}$, and $M$ volume-transmitted ligands $\mathbf{c}(t) \in \mathbb{R}_{\ge 0}^M$ acting on $R$ GPCR families, membrane dynamics obey the bilinear shunt equation:
+\begin{align}
+C_{i,k}\frac{dv_{i,k}}{dt} &= -\Bigl(g_{L,i,k} + \sum_{r=1}^{R}\gamma_{i,k,r}\,\sigma_r(c_{m(r)})\Bigr) v_{i,k} \nonumber\\
+&\quad + \sum_{j} W^{\mathrm{chem}}_{ij,k}\,\phi_j(v_j) + \sum_{j} W^{\mathrm{gap}}_{ij,k}(v_{j,k} - v_{i,k}) \nonumber\\
+&\quad + \sum_{k'\neq k} g^{\mathrm{axial}}_{i,kk'}(v_{i,k'} - v_{i,k}) \nonumber\\
+&\quad + \sum_{r=1}^{R}\beta_{i,k,r}\,\sigma_r(c_{m(r)}),
+\label{eq:bilinear}
+\end{align}
+where $\sigma_r(c) = c^{n_r}/(K_{r}^{n_r} + c^{n_r})$ is the Hill receptor occupancy, $\gamma_{i,k,r} \ge 0$ denotes divisive conductance shunting (e.g., $G_{i/o}$-coupled GIRK/Kir3 channels, $\mathrm{GABA_B}$ receptors, or chloride-permeable channels), and $\beta_{i,k,r}$ denotes additive depolarizing or hyperpolarizing current drive. Crucially, the diagonal shunt matrix $D_{\mathrm{shunt}}(\mathbf{c}) = \mathrm{diag}_i\bigl(\sum_r \gamma_{ir}\sigma_r(c_{m(r)})\bigr)$ enters \emph{multiplicatively} with state variables $v_i$, generating non-commuting Lie-bracket flow torque $[L_{\mathrm{wired}}, D_{\mathrm{shunt}}(\mathbf{c})] \neq 0$ whenever receptor expression is inhomogeneous across wired eigenvectors.
+
+\textbf{Explicit Attribution of Prior Art.} Our analysis builds directly upon recent experimental milestones and separates prior empirical discoveries from the formal and quantitative laws proved here. In \emph{C.~elegans}, wireless neuropeptide networks were mapped anatomically and biochemically by Ripoll-S\'anchez et al.\ \cite{ripollsanchez2023} and Beets et al.\ \cite{beets2023}, whole-brain functional connectivity in wild-type and \emph{unc-31} animals was measured by Randi et al.\ \cite{randi2023}, and dual \texttt{FLP-11} receptors (\texttt{DMSR-1}, \texttt{DMSR-7}) in \texttt{RIS} sleep control were identified by Rossi et al.\ \cite{rossi2025}; our novel contributions are the strictly non-monoaminergic $277$-neuron electrical unmasking proof, the basal-lamina false-zero calibration, and the autocrine Lie-torque/clamp dynamical decomposition. In \emph{Drosophila}, neurotransmitter predictions \cite{eckstein2024}, Central Complex transcriptomics \cite{wolff2025,epiney2025}, the male connectome \cite{berg2026}, visual projection gating \cite{rubin2026}, and octopaminergic \texttt{EL}-neuron associative plasticity gating onto \texttt{ER}$\to$\texttt{EPG} compass synapses (Plitt et al., Nov 2026 \cite{plitt2026}) were recently reported; building directly on Plitt et al.'s discovery of the \texttt{EL} write-enable signal, we uncover the bilateral four-motif sleep write-disable circuit (\texttt{ER5}, \texttt{ER3a\_b,c}, \texttt{ExR3}$\to$\texttt{EL} plus \texttt{ER5}$\to$\texttt{ExR1}) and resolve the \texttt{PFL2} tyraminergic anti-goal disinhibition paradox \cite{westeinde2024,feng2025}. In mouse V1, we integrate Allen single-cell RNA-seq \cite{tasic2018}, paired Patch-seq \cite{gouwens2020}, and \emph{MICrONS} 3D EM skeletons \cite{microns2025,schneidermizell2025} to establish cell-type-controlled GIRK conductance laws, $25.21\times$ \texttt{VIP}$\to$\texttt{SST} multi-transmitter wake gating, and dual apical wireless NREM sleep write-protection.
+
+\begin{figure*}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  node distance=8mm,
+  box/.style={draw=primary!80, rounded corners=3pt, thick, fill=white, align=center, inner sep=4pt},
+  sleepbox/.style={draw=accent!85, rounded corners=3pt, thick, fill=accent!6, align=center, inner sep=4pt},
+  gatebox/.style={draw=tealbox!90, rounded corners=3pt, thick, fill=tealbox!7, align=center, inner sep=4pt},
+  paneltitle/.style={font=\small\bfseries, text=primary}
+]
+\node[paneltitle] at (0, 3.35) {A. \emph{C.~elegans} Affinity-Split Shunt ($N=277$ Non-MA)};
+\node[sleepbox, minimum width=2.3cm] (ris) at (0, 2.35) {\textbf{RIS} Sleep Neuron\\[-1pt]{\scriptsize FLP-11 release}};
+\node[gatebox, minimum width=2.4cm] (dmsr1) at (-1.55, 0.95) {\textbf{DMSR-1} ($3.15\,\mathrm{pM}$)\\[-1pt]{\scriptsize Lie torque $z=+4.22$}};
+\node[box, minimum width=2.4cm] (dmsr7) at (1.55, 0.95) {\textbf{DMSR-7} ($1.39\,\mu\mathrm{M}$)\\[-1pt]{\scriptsize Pan-command clamp}};
+\node[box, minimum width=4.8cm] (gap) at (0, -0.45) {\textbf{Pure Electrical Gap Network} ($n=150$)\\[-1pt]{\scriptsize \emph{unc-31} DCV loss unmasks $+24.40\%$ ($p=0.019$)}};
+
+\draw[->, thick, accent] (ris) -- node[left, font=\scriptsize, xshift=-2pt] {pM onset} (dmsr1);
+\draw[->, thick, primary] (ris) -- node[right, font=\scriptsize, xshift=2pt] {$\mu$M peak} (dmsr7);
+\draw[-|, thick, accent, loop right, looseness=5] (ris.east) to node[right, font=\scriptsize] {Autocrine} (ris.north east);
+\draw[-|, thick, tealbox] (dmsr1) -- (gap);
+\draw[-|, thick, primary] (dmsr7) -- (gap);
+
+\node[paneltitle] at (6.1, 3.35) {B. \emph{Drosophila} Bilateral 3-Cell CX Sleep Gate};
+\node[sleepbox, minimum width=2.1cm] (er5) at (4.65, 2.35) {\textbf{ER5} Sleep Ring\\[-1pt]{\scriptsize Rdl + $\mathrm{GABA_B\text{-}R1}$}};
+\node[sleepbox, minimum width=2.1cm] (er3) at (7.55, 2.35) {\textbf{ER3a\_b,c} / \textbf{ExR3}\\[-1pt]{\scriptsize $140.4\times$ / 5-HT7}};
+\node[box, minimum width=2.0cm] (exr1) at (4.55, 1.0) {\textbf{ExR1} ($27\%$ ACh)\\[-1pt]{\scriptsize $1,243.5$ syn/cell}};
+\node[gatebox, minimum width=2.3cm] (el) at (7.45, 1.0) {\textbf{EL} Write-Enable\\[-1pt]{\scriptsize Octopamine gate}};
+\node[box, minimum width=4.8cm] (epg) at (6.1, -0.45) {\textbf{ER $\to$ EPG Compass Attractor}\\[-1pt]{\scriptsize Bump preserved; sleep erasure $48.77\% \to 0.84\%$ ($58.1\times$)}};
+
+\draw[-|, very thick, accent] (er5) -- node[left, font=\scriptsize] {$-$} (exr1);
+\draw[-|, very thick, accent] (er5) -- node[above, sloped, font=\scriptsize] {$18.06\times$} (el);
+\draw[-|, thick, accent] (er3) -- (el);
+\draw[->, thick, primary, dashed] (exr1) -- node[above, font=\scriptsize] {off} (el);
+\draw[->, very thick, tealbox] (el) -- node[right, font=\scriptsize] {OA off} (epg);
+\draw[-|, thin, muted, bend right=18] (er5.west) to node[left, font=\scriptsize] {$1\times$} (epg.west);
+
+\node[paneltitle] at (12.25, 3.35) {C. Mouse V1 Compartment-Isolated Shunt};
+\node[sleepbox, minimum width=4.6cm] (tuft) at (12.25, 2.25) {\textbf{L1 Apical Tuft} ($173.9\,\mu\mathrm{m}$ median)\\[-1pt]{\scriptsize \textbf{STC Lamp5} ($82.35\%$ apical $\mathrm{GABA_B}$) + \textbf{Adora1}$\to$\textbf{GIRK2}}};
+\node[gatebox, minimum width=4.6cm] (wake) at (12.25, 0.90) {\textbf{Wake Multi-Transmitter Gate} (ACh+NE+5-HT)\\[-1pt]{\scriptsize \textbf{VIP}$\dashv$\textbf{SST} ($25.21\times$ global, $38.41\times$ 3D, $z=+305.3$)}};
+\node[box, minimum width=4.6cm] (soma) at (12.25, -0.45) {\textbf{Pyramidal Soma \& Basal} (\textbf{PTC PV} $30.6\,\mu\mathrm{m}$)\\[-1pt]{\scriptsize NREM replay $81.3\%$ preserved; apical erasure $<10^{-7}$}};
+
+\draw[-|, very thick, accent] (tuft) -- node[right, font=\scriptsize] {NREM ($207/225$)} (wake);
+\draw[<->, thick, primary] (wake) -- node[right, font=\scriptsize] {$g_{\mathrm{axial}}$ isolated} (soma);
+\end{tikzpicture}}
+\caption{\textbf{Conserved Three-Phylum Bilinear GPCR Shunt and Sleep Write-Protection Topologies.} (\textbf{A}) In \emph{C.~elegans}, tonic peptidergic shunting suppresses electrical gap-junction leakage even across the $277$-neuron non-monoaminergic connectome, while a $441,000\times$ affinity split between \texttt{DMSR-1} and \texttt{DMSR-7} plus \texttt{RIS} autocrine feedback creates a self-limiting sleep clamp. (\textbf{B}) In \emph{Drosophila}, four bilateral motifs selectively silence the octopaminergic \texttt{EL} plasticity gate \cite{plitt2026} during sleep without collapsing \texttt{EPG} heading maintenance. (\textbf{C}) In mouse V1, subcellular 3D targeting separates perisomatic \texttt{PTC}, intermediate \texttt{DTC}, and apical-tuft \texttt{STC Lamp5} interneurons, enabling high-OSI wake learning via \texttt{VIP}$\dashv$\texttt{SST} and offline somatic NREM replay via dual apical $\mathrm{GABA_B}$ + \texttt{Adora1}$\to$\texttt{GIRK2} shunting.}
+\label{fig:three_phylum}
+\end{figure*}
+
+\section{Machine-Checked Positivity-Cone and Sleep Impossibility Theorems}
+
+To eliminate parameter-tuning ambiguity, we formalized seven algebraic theorems in Pure-Init Lean 4 (\texttt{lean --trust=0 -DwarningAsError=true}, zero \texttt{sorry}, zero external Mathlib axioms; file \texttt{formal/\allowbreak BilinearConnectomeGateSoundness.lean}).
+
+\begin{theorem}[Positivity-Cone No-Go \& Opponent GPCR Escape]
+\label{thm:cone}
+Let $c(t) \ge 0$ be the concentration of a volume-transmitted neuromodulator acting through a single nonnegative receptor family with expression vector $\mathbf{R} \in \mathbb{R}_{\ge 0}^N$. For any two competing pathways $A, B$ with baseline gains $g_{A,0}, g_{B,0}$ and identical sign susceptibility, the broadcast trajectory $\mathbf{g}(c) = \mathbf{g}_0 + \alpha c \mathbf{R}$ (\texttt{single\_\allowbreak channel\_\allowbreak gpcr\_\allowbreak positivity\_\allowbreak cone\_\allowbreak no\_\allowbreak go}) preserves monotonic ordering whenever $(g_{A,0}-g_{B,0})(R_A - R_B) \ge 0$ and cannot produce orthogonal sign-inverted routing across behavioral states. Conversely, expressing opponent excitatory ($G_s/G_q$, $\mathbf{R}^+$) and inhibitory ($G_{i/o}$, $\mathbf{R}^-$) GPCR subfamilies yields net modulation $\Delta g_i(c) = c(w^+ R^+_i - w^- R^-_i)$, which strictly inverts pathway dominance ($\Delta g_A > 0$ while $\Delta g_B < 0$) whenever $R^+_A/R^-_A > w^-/w^+ > R^+_B/R^-_B$ (\texttt{opponent\_\allowbreak channel\_\allowbreak lc10a\_\allowbreak lc16\_\allowbreak valence\_\allowbreak flip}).
+\end{theorem}
+
+In \emph{Drosophila} optic-glomerulus transcriptomes (\texttt{GSE116969} \cite{davis2020}), courtship-pursuit \texttt{LC10a} neurons express $\mathrm{OA}_{\mathrm{pos}} = 837.6\,\mathrm{TPM}$ (\emph{Oamb} + \emph{Oct$\beta$1/2/3R}) against $\mathrm{OA}_{\mathrm{neg}} = 125.4\,\mathrm{TPM}$ (\emph{Oct$\alpha$2R}/\emph{Oct-TyrR}; $+6.68\times$ excitatory bias) alongside $\mathrm{GABA_B\text{-}R3} = 1,505.8\,\mathrm{TPM}$, whereas retreat-promoting \texttt{LC16} neurons invert this ratio to $\mathrm{OA}_{\mathrm{pos}} = 290.1\,\mathrm{TPM}$ versus $\mathrm{OA}_{\mathrm{neg}} = 378.2\,\mathrm{TPM}$ ($0.77\times$), satisfying Theorem~\ref{thm:cone} under single-molecule octopamine release \cite{rubin2026}.
+
+\begin{theorem}[Two-Cell and Somatic Sleep Write-Protection Impossibility]
+\label{thm:sleep_impossibility}
+Consider an associative memory synapse $W_{ij}$ whose plastic update rate scales monotonically with postsynaptic replay or bump activity $r_i \ge 0$ and noisy afferent drive $\xi_j > 0$, $\dot{W}_{ij} = \eta_0\, m(r_i)\, \xi_j$ with $m$ strictly increasing. If offline consolidation requires replay fidelity $r_i \ge \theta_{\mathrm{replay}} > 0$ while memory preservation requires erasure rate $\dot{W}_{ij} \le \epsilon_{\mathrm{erase}} < \eta_0\, m(\theta_{\mathrm{replay}})\,\xi_j$, then no scalar global inhibition or somatic shunt acting solely through $r_i$ can satisfy both inequalities simultaneously (\texttt{two\_\allowbreak cell\_\allowbreak sleep\_\allowbreak replay\_\allowbreak write\_\allowbreak protect\_\allowbreak impossibility} and \texttt{mammalian\_\allowbreak somatic\_\allowbreak pv\_\allowbreak sleep\_\allowbreak impossibility}). Satisfiability requires either: (i) a third dedicated write-enable gate neuron $g_{\mathrm{EL}}$ decoupled from $r_i$ such that $\dot{W}_{ij} = \eta_0\, g_{\mathrm{EL}}\, m(r_i)\,\xi_j$, or (ii) electrotonic compartment separation where apical dendritic calcium $v_{\mathrm{apical}}$ is shunted ($\gamma_{\mathrm{apical}} \gg g_{\mathrm{axial}}$) while somatic replay $r_{\mathrm{soma}} \ge \theta_{\mathrm{replay}}$ continues unimpeded.
+\end{theorem}
+
+\section{Phylum I (\emph{C.~elegans}): Non-Monoaminergic Electrical Unmasking and Autocrine Lie Torque}
+
+A major confound in interpreting \emph{unc-31} (CAPS) mutant functional connectomes \cite{randi2023} is that CAPS regulates dense-core vesicle (DCV) exocytosis of \emph{both} neuropeptides and biogenic monoamines (serotonin, dopamine, octopamine, tyramine). To isolate true peptidergic GPCR shunting from monoaminergic signaling, we excised all $23$ monoaminergic neurons (\texttt{ADE, CEP, PDE, NSM, ADF, HSN, AIM, RIH, RIM, RIC, VC4, VC5}) from the $300$-neuron connectome \cite{cook2019,ripollsanchez2023}, leaving a strictly non-monoaminergic $277$-neuron subnetwork.
+
+Across all $163$ pure electrical pairs ($W^{\mathrm{chem}}_{ij} = W^{\mathrm{chem}}_{ji} = 0$, $W^{\mathrm{gap}}_{ij} > 0$) measured in Randi et al.\ \cite{randi2023} ($24,074$ wild-type and $9,228$ \emph{unc-31} directed pairs), mean optogenetic calcium response $|\Delta F/F|$ increases by $+26.18\%$ in \emph{unc-31} ($0.1151 \to 0.1453, z = +2.27, p = 0.010$). Crucially, within the strictly non-monoaminergic $277$-neuron subnetwork, the $n = 150$ pure gap-junction pairs still unmask by \textbf{$+24.40\%$} ($0.1192 \to 0.1483, z = +2.00, p = 0.019$ across $1,000$ degree-preserving permutations). Removing tonic wireless peptidergic $G_{i/o}$ shunting raises effective membrane resistance $R_m = (g_L + \gamma_{\mathrm{pep}})^{-1}$, lengthening the electrotonic space constant $\lambda$ and allowing passive gap-junction currents to propagate unchecked. Simultaneously, $47.22\%$ ($17/36$) of strongly wired non-monoaminergic pairs significant in wild type ($q_{\mathrm{FDR}} \le 0.05, W^{\mathrm{chem}} \ge 3$) drop by $>50\%$ in \emph{unc-31} (mean $0.1681 \to 0.1101, z = -2.61$), exemplified by non-monoaminergic \texttt{RIAL}$\to$\texttt{RIVR} ($13$ EM synapses: $+0.4066 \to -0.0441$) and pharyngeal \texttt{I2L}$\to$\texttt{NSML} ($14$ synapses: $+0.437 \to +0.126$). Furthermore, testing anatomical diffusion-barrier models against empirical \emph{unc-31} losses revealed that imposing an impermeable somatic pharyngeal basal-lamina barrier falsely zeroes $11/45$ ($24.44\%$) of empirically \emph{unc-31}-dependent cross-compartment pairs, demonstrating that peptidergic volume transmission traverses the nerve-ring/pharyngeal interface or acts via cross-border neurites.
+
+During \emph{C.~elegans} sleep, the single GABAergic/peptidergic neuron \texttt{RIS} releases \texttt{FLP-11} onto two inhibitory GPCRs with a $441,000$-fold affinity split \cite{rossi2025}: high-affinity \texttt{DMSR-1} ($\mathrm{EC}_{50} = 3.15\,\mathrm{pM}$) and low-affinity \texttt{DMSR-7} ($\mathrm{EC}_{50} = 1.39\,\mu\mathrm{M}$). Evaluating the non-commutation norm $\|[L_{\mathrm{wired}}, D_{\mathrm{GPCR}}]\|_F$ against $1,000$ degree-matched receptor permutations shows that sparse cholinergic/interneuron \texttt{DMSR-1} expression generates selective Lie-bracket rotational torque ($z = +4.22, p = 0.0083$) that steers forward locomotion into reversal-quiescence entry at picomolar onset concentrations, whereas pan-command \texttt{DMSR-7} expression acts as a commuting symmetric shunt clamp ($-49.5\%$ command variance; $4.54\times$ to $8.37\times$ lower critical stabilization threshold $\alpha_{\mathrm{crit}}, p = 0.0020$). Incorporating \texttt{RIS}$\to$\texttt{RIS} autocrine \texttt{DMSR-1} negative feedback ($g_{\mathrm{auto}} = 2.0$) clamps peak steady-state $[\mathrm{FLP\text{-}11}]$ from $1.50\,\mu\mathrm{M}$ to $0.50\,\mu\mathrm{M}$ (\texttt{DMSR-7} occupancy $51.9\% \to 26.5\%$) while maintaining $99.9994\%$ \texttt{DMSR-1} saturation, converting sleep into an intrinsically self-limiting bout.
+
+\begin{table*}[!htbp]
+\centering
+\caption{\textbf{Cross-Phylum Empirical Verification Summary of Bilinear GPCR Shunt and Sleep Write-Protection Laws.}}
+\label{tab:three_phylum}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.16\textwidth}}
+\toprule
+\textbf{Phylum \& Dataset} & \textbf{Circuit / Biophysical Mechanism} & \textbf{Primary Quantitative Finding \& Null Control} & \textbf{Lean 4 / Status} \\
+\midrule
+\emph{C.~elegans} ($N=277$ non-MA; Randi 2023 \cite{randi2023}) & Pure gap junctions ($n=150$, $W^{\mathrm{chem}}=0$) in \emph{unc-31} DCV mutant & $+24.40\%$ optogenetic $|\Delta F/F|$ unmasking ($0.1192 \to 0.1483, z=+2.00, p=0.019$); $47.22\%$ ($17/36$) wired pairs drop $>50\%$ & Confirmed (non-MA isolated) \\
+\addlinespace[2pt]
+\emph{C.~elegans} (\texttt{RIS} sleep; Rossi 2025 \cite{rossi2025}) & \texttt{FLP-11} $\to$ \texttt{DMSR-1} ($3.15\,\mathrm{pM}$) vs \texttt{DMSR-7} ($1.39\,\mu\mathrm{M}$) & $441,000\times$ affinity split: \texttt{DMSR-1} Lie torque $z=+4.22$ ($p=0.0083$); \texttt{DMSR-7} clamp $4.54\text{--}8.37\times$ lower $\alpha_{\mathrm{crit}}$ ($p=0.0020$) & Confirmed \\
+\addlinespace[2pt]
+\emph{Drosophila} (\texttt{GSE116969}; FlyWire v783 \cite{dorkenwald2024}) & \texttt{LC10a} pursuit vs \texttt{LC16} retreat + whole-brain amine Lie brackets & \texttt{LC10a} $\mathrm{OA}_{\mathrm{pos}}/\mathrm{OA}_{\mathrm{neg}} = 837.6/125.4$ vs \texttt{LC16} $290.1/378.2$ TPM; C++17 $30\,\mu\mathrm{m}$ null $z = +15.5$ to $+86.4$ ($p=0.0020$) & \texttt{opponent\_channel\_} \\
+\addlinespace[2pt]
+\emph{Drosophila} CX ($\mathrm{syn}\ge 5$ bilateral; Plitt 2026 \cite{plitt2026}) & Four-motif sleep gate: \texttt{ER5}, \texttt{ER3a\_b,c}, \texttt{ExR3}$\to$\texttt{EL} + \texttt{ER5}$\to$\texttt{ExR1} & \texttt{ER5}$\to$\texttt{EL} $18.06\times$ ($2,559\text{ L}/2,889\text{ R}$); \texttt{ER5}$\to$\texttt{ExR1} $1,243.5$ syn/cell; erasure $48.77\% \to 0.84\%$ ($58.06\times$); $564/1,250$ ring pass & \texttt{flywire\_er5\_exr1\_} \\
+\addlinespace[2pt]
+\emph{Drosophila} LAL (\emph{FlyWire} v783 \cite{westeinde2024,feng2025}) & \texttt{PFL2} ($178.34^\circ$ anti-goal) \texttt{Tdc2+/SIFa+} disinhibition & $2,839$ synapses onto inhibitory \texttt{GluCl$\alpha$/Rdl} \texttt{LAL} interneurons ($2.25\times >$ \texttt{PFL2}$\to$\texttt{DNa03} $1,260$); $16.6\times$ lower false turns & Confirmed (bilateral) \\
+\addlinespace[2pt]
+Mouse V1 Patch-seq ($N=3,382$; Gouwens \cite{gouwens2020}) & Freedman-Lane ($2,000$ perms) channel conductance laws & \texttt{GIRK/Kir3}: $R_{\mathrm{in}}$ $r_{\mathrm{FL}}=-0.1631$ ($z=-9.11$), $\tau_m$ $r_{\mathrm{FL}}=-0.2165$ ($z=-12.21$); unliganded $G_{i/o}$ null ($p=0.3828$) & Confirmed ($4\times 46$ $r=0.8341$) \\
+\addlinespace[2pt]
+Mouse V1 \emph{MICrONS} ($N=1,871$; $128,468$ 3D syn) & Wake \texttt{VIP}$\to$\texttt{SST} gate + NREM apical \texttt{Lamp5} $\mathrm{GABA_B}$ / \texttt{Adora1} & \texttt{VIP}$\to$\texttt{SST} $25.21\times$ ($38.41\times$ 3D, $z_{\mathrm{ratio}}=+305.29$); wake $\mathrm{OSI}=0.7787$; \texttt{Lamp5} $82.35\%$ apical; NREM $207/225$ pass & \texttt{mammalian\_apical\_} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Phylum II (\emph{Drosophila}): Bilateral Four-Motif Central Complex Sleep Write-Protection and \texttt{PFL2} Disinhibition}
+
+To compare adult female (\emph{FlyWire} v783, $N=139,248$ \cite{dorkenwald2024,schlegel2024}) and male (\emph{MaleCNS} v0.9, $N=211,743$ \cite{berg2026}) connectomes without threshold distortion, we normalized synaptic weights by postsynaptic fractional input $P_{ij} = w_{ij}/d_{\mathrm{in}}(j)$ and corrected known EM neurotransmitter classifier errors \cite{eckstein2024} using single-cell RNA-seq \cite{davis2020,wolff2025,epiney2025} ($5,172/5,177$ cholinergic Kenyon cells, $17$ octopaminergic \texttt{EL}, $12$ \texttt{Tdc2+/SIFa+} \texttt{PFL2}, $28$ \texttt{PFGs}, and $2$ serotonergic \texttt{ExR3}). Fractional input normalization achieves zero-shot cross-sex \texttt{EPG} compass ring-attractor eigenvector transfer of $r = 0.9840$ (female-to-male) and $r = 0.9808$ (male-to-female). Across the full $139,248$-neuron brain, a C++17 $1,000$-permutation null preserving $30\,\mu\mathrm{m}$ 3D spatial bins, neuropil blocks, and exact degrees confirms highly non-commuting GPCR Lie-bracket torque across all four biogenic amines ($p = 0.0020$: octopamine $z = +15.53/+53.98$, dopamine $z = +27.25/+70.20$, serotonin $z = +18.10/+36.91$, tyramine $z = +35.09/+86.40$). Conversely, \texttt{fru+/dsx+} sexually dimorphic circuits ($n = 3,308$) exhibit strong \emph{depletion} of direct wired monoaminergic synapses under degree-matched edge swaps ($\mathrm{syn}\ge 5$: octopamine $0.3458\times, z = -6.12, p = 0.001$; dopamine $0.5387\times, z = -6.90, p = 0.001$), relying instead on wireless GPCR broadcasts.
+
+\textbf{Bilateral Four-Motif Sleep Write-Protection in the Ellipsoid Body.} Plitt et al.\ (Nov 2026 \cite{plitt2026}) recently demonstrated that octopaminergic \texttt{EL} neurons broadcast an associative write-enable gate required for visual-to-compass (\texttt{ER}$\to$\texttt{EPG}) plasticity. By Theorem~\ref{thm:sleep_impossibility}, if sleep-promoting \texttt{ER5} ring neurons inhibited \texttt{EPG} compass cells directly in a two-cell loop, any inhibition strong enough to block aberrant visual learning during sleep would extinguish the \texttt{EPG} heading attractor ($0/1,250$ feasible points across our five-dimensional biophysical sweep). Auditing proofread $\mathrm{syn}\ge 5$ bilateral edges in \emph{FlyWire} v783 together with Central Complex scRNA-seq (\texttt{GSE271123} \cite{wolff2025}) reveals four convergent motifs targeting \texttt{EL} rather than \texttt{EPG}:
+\begin{enumerate}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\item \textbf{\texttt{ER5}$\to$\texttt{EL} selective GABAergic shunt ($18.06\times$):} Sleep-promoting \texttt{ER5} neurons deliver $323.1$ synapses/cell onto \texttt{EL} versus $17.9$ onto \texttt{EPG} ($\mathrm{syn}\ge 5$ totals: $2,559$ Left [$n=8$] and $2,889$ Right [$n=9$] onto \texttt{EL} versus $47\text{ L}/99\text{ R}$ onto \texttt{EPG}; Lean witness \texttt{flywire\_\allowbreak er5\_\allowbreak el\_\allowbreak 18x\_\allowbreak witness}), engaging fast \emph{Rdl} ($\mathrm{GABA_A}$) and slow \emph{GABA-B-R1} shunting on \texttt{EL}.
+\item \textbf{\texttt{ER3a\_b,c}$\to$\texttt{EL} circadian/visual lock ($140.35\times$):} \texttt{ER3a\_b,c} delivers $839\text{ L}/528\text{ R}$ proofread synapses onto \texttt{EL} versus $0$ synapses onto \texttt{EPG}.
+\item \textbf{\texttt{ExR3}$\to$\texttt{EL} opponent wake-enable ($12.08\times$):} Serotonergic \texttt{ExR3} targets \texttt{EL} ($315\text{ L}/309\text{ R}$), pairing excitatory $G_s$-coupled \emph{5-HT7} wake write-enable directly against \texttt{ER5} GABAergic sleep write-disable.
+\item \textbf{\texttt{ER5}$\to$\texttt{ExR1} cholinergic de-excitation ($1,243.5$ syn/cell):} \texttt{ER5} massively inhibits sleep-homeostatic \texttt{ExR1} ($2,445\text{ L}/2,529\text{ R}$), withdrawing the $27\%$ cholinergic \texttt{ExR1}$\to$\texttt{EL} excitatory baseline during sleep.
+\end{enumerate}
+
+Simulating the full $16$-wedge \texttt{EPG} ring attractor under sensory perturbation during sleep shows that this four-motif architecture cuts visual map erasure \textbf{$58.06$-fold} ($48.77\% \to 0.84\%$) while preserving $>92\%$ compass bump amplitude. Across a $1,250$-point parameter grid spanning GABA shunt gain, Hill cooperativity $n_{\mathrm{Hill}} \in \{1.0, 1.5, 2.0, 3.0, 4.0\}$, octopamine half-saturation, noise amplitude, and replay threshold, adding \texttt{ER5}$\to$\texttt{ExR1} cholinergic withdrawal expands feasible consolidation volume from $256/1,250$ ($191/1,250$ scalar; $0/250$ at $n_{\mathrm{Hill}}=1.0$) to \textbf{$564/1,250$ ($45.1\%$ ring-attractor; $709/1,250$ scalar)}, uniquely rescuing non-cooperative linear receptor kinetics ($n_{\mathrm{Hill}}=1.0$: $53/250$ ring and $62/250$ scalar; Lean witness \texttt{flywire\_\allowbreak er5\_\allowbreak exr1\_\allowbreak linear\_\allowbreak hill1\_\allowbreak witness}).
+
+\textbf{Resolving the \texttt{PFL2} Anti-Goal Tyramine Paradox.} Steering neurons \texttt{PFL2} carry a $178.34^\circ$ phase shift to drive high-vigor corrective turns when the fly faces away from its goal \cite{westeinde2024}, yet co-express \texttt{Tdc2} (tyramine) and \texttt{SIFa}, both coupled to \emph{inhibitory} $G_{i/o}$ receptors \cite{wolff2025,feng2025}. Connectome tracing in the Lateral Accessory Lobe (\texttt{LAL}) resolves this sign inversion: \texttt{PFL2} directs \textbf{$2,839$ synapses onto inhibitory \texttt{GluCl$\alpha$}/\texttt{Rdl} premotor interneurons} (\texttt{LAL076}: $710$, \texttt{LAL073}: $562$, \texttt{LAL052}: $456$, \texttt{LAL090}: $456$, \texttt{LAL127}: $332$, \texttt{LAL046}: $323$; top-4 bilateral $1,285\text{ L}/747\text{ R}$), exceeding direct \texttt{PFL2}$\to$\texttt{DNa03} excitation ($1,260$: $661\text{ L}/599\text{ R}$) by \textbf{$2.25\times$}. Inhibitory tyraminergic shunting of local \texttt{LAL} brakes disinhibits bilateral turning vigor during large heading errors while reducing spurious goal-free turning $16.6$-fold.
+
+\section{Phylum III (Mouse V1 Cortex): Patch-seq Channel Laws, $25.21\times$ \texttt{VIP}$\to$\texttt{SST} Wake Gate, and Dual Apical NREM Shunt}
+
+To test whether mammalian neocortex implements an homologous bilinear write-protection algebra without a dedicated octopaminergic \texttt{EL} cell class, we cross-validated a $46$-gene GPCR and potassium-channel expression matrix across four independent V1 datasets: \emph{Tasic et al.}\ scRNA-seq (\texttt{GSE115746}, $N=14,659$ \cite{tasic2018}), \emph{Gouwens et al.}\ paired Patch-seq (\texttt{DANDI:000020}, $N=3,382$ \cite{gouwens2020}), \texttt{coupledAE-patchseq}, and \texttt{exc\_vis\_manuscript} ($N=1,528$), obtaining cross-platform concordance $r = 0.8341$ ($p = 5.52\times 10^{-51}$) and Spearman $\rho = 0.8952$ ($p = 1.27\times 10^{-68}$).
+
+\textbf{Cell-Type-Controlled Patch-seq Biophysics.} Using $2,000$-permutation Freedman-Lane regression controlling for transcriptomic T-type across $N=3,382$ live-recorded V1 neurons, constitutive \texttt{GIRK/Kir3} mRNA (\emph{Kcnj3/6/9/5}) significantly lowers input resistance $R_{\mathrm{in}}$ ($r_{\mathrm{FL}} = -0.1631, z = -9.11, p = 0.0005$) and membrane time constant $\tau_m$ ($r_{\mathrm{FL}} = -0.2165, z = -12.21, p = 0.0005$) while increasing rheobase ($z = +7.66$). Across $25$ excitatory T-types, inward-rectifier \texttt{Kir2/6} predicts mean $R_{\mathrm{in}}$ with $r = -0.8451$ ($z = -4.15$), while two-pore leak channel \emph{Kcnk2} (\texttt{TREK-1}) exhibits Simpson's paradox (naive global $r = +0.0227$ reversed to true within-type $r_{\mathrm{FL}} = -0.0759, z = -4.35$). Crucially, unliganded $G_{i/o}$ GPCR mRNA in agonist-free slice \texttt{aCSF} shows zero effect on $R_{\mathrm{in}}$ ($r_{\mathrm{FL}} = +0.0148, p = 0.3828$), proving shunting requires live ligand occupancy. Sleep-active long-range \texttt{Sst Chodl} neurons uniquely express inhibitory \emph{Chrm2} $= 7.97$ ($>120\times$ CPM over Martinotti \texttt{Sst} $1.01$) alongside near-zero \emph{Adora1} $= 0.0083$, rendering them silenced during waking acetylcholine release yet immune to sleep adenosine accumulation.
+
+\textbf{3D Compartment Connectomics in \emph{Allen MICrONS} v1412.} Mapping $128,468$ proofread synapses onto $1,641$ 3D pyramidal skeletons ($N=1,871$ total cells \cite{microns2025,schneidermizell2025}) exposes two structural laws:
+\begin{enumerate}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\item \textbf{Extreme \texttt{VIP}$\to$\texttt{SST} Disinhibitory Specificity:} Bipolar \texttt{ITC} (\texttt{VIP}, $n=26$) targets Martinotti \texttt{DTC} (\texttt{SST}, $n=71$) at $0.51192$ synapses/pair versus $0.02031$ onto pyramidal \texttt{EXC} ($n=1,680$) --- a \textbf{$25.2092\times$ global enrichment}, rising to \textbf{$24.1760\times$ intracolumnar} ($\le 100\,\mu\mathrm{m}$), \textbf{$38.4123\times$ local-3D} ($\le 100\,\mu\mathrm{m}$), and \textbf{$31.7564\times$ inhibitory-input-share selectivity} ($34.819\%$ vs $1.096\%$; $2,000$-perm $25\,\mu\mathrm{m}$ + in-degree null: $z_{\mathrm{syn}} = +103.72, z_{\mathrm{ratio}} = +305.29, p = 0.00050$).
+\item \textbf{Three-Tier Dendritic Compartment Segregation:} \texttt{PTC} (\texttt{PV}) concentrates $56.442\%$ of synapses perisomatically ($\le 35\,\mu\mathrm{m}$, median $30.602\,\mu\mathrm{m}$, $9.944\times$ over \texttt{DTC}); \texttt{DTC} (\texttt{SST}) targets intermediate basal ($62.347\%$) and apical ($36.609\%$) dendrites (median $85.075\,\mu\mathrm{m}$, $z = +136.36$ vs \texttt{PTC}); and neurogliaform \textbf{\texttt{STC} (\texttt{Lamp5}) targets $82.353\%$ apical dendrites ($61.134\%$ L1 tuft, median $173.914\,\mu\mathrm{m}$)}, co-expressing high $\mathrm{GABA_B}$ (\emph{Gabbr1} $= 7.59$, \emph{Gabbr2} $= 5.89$) and minimal \emph{Adora1} $= 0.31$.
+\end{enumerate}
+
+\textbf{Wake vs.\ NREM Double Dissociation.} On the live \emph{MICrONS} $N=1,871$ graph, pure cholinergic wake arousal fails to disinhibit apical learning because \texttt{SST} strongly expresses excitatory \emph{Chrm3} $= 3.99$ and \emph{Chrna4} $= 3.15$ ($r_{\mathrm{SST}}: 0.560 \to 0.639$). Coordinated multi-transmitter arousal (\texttt{ACh+NE+5-HT}), engaging \texttt{VIP} \emph{Htr3a} $= 5.36$ and \emph{Adra1b} $= 5.82$ plus \texttt{SST} inhibitory \emph{Htr1a} $= 2.07$ through the $25.21\times$ \texttt{VIP}$\to$\texttt{SST} gate, unlocks apical plasticity while preserving sharp pyramidal orientation selectivity ($\mathrm{OSI} = 0.7787$ vs $0.3976$ under additive arousal; write $\mathrm{SNR} = 138.04$ vs $4.99$; $2,163\times$ lower dark L2/3 crosstalk). Conversely, during NREM sleep, somatic \texttt{PV} gating passes $0/225$ consolidation states and wired \texttt{DTC} (\texttt{SST}) alone passes $0/225$ under strict replay criteria because its $62.347\%$ basal targeting quenches somatic replay. By contrast, \textbf{dual wireless apical \texttt{STC Lamp5} $\mathrm{GABA_B}$ volume shunting plus pyramidal \texttt{Adora1} ($4.77\text{--}7.19$)$\to$\texttt{GIRK2} (\emph{Kcnj6})} passes \textbf{$207/225$ ($92.0\%$, including $69/75$ at linear $n_{\mathrm{Hill}}=1.0$, and $1,125/1,125$ on the full $N=1,871$ network; Lean witness \texttt{mammalian\_\allowbreak apical\_\allowbreak lamp5\_\allowbreak adora1\_\allowbreak witness})}, preserving $81.3\%$ somatic replay with $<10^{-7}$ apical erasure.
+
+\takeaway{Evolutionary Isomorphism}{Across three phyla separated by $>550$ million years, offline memory protection converges on bilinear multiplicative shunting that decouples replay maintenance from associative plasticity --- via a dedicated third write-enable cell class (\texttt{EL}) in compact insect ring attractors and via $174\,\mu\mathrm{m}$ apical-tuft electrotonic isolation (\texttt{Lamp5} $\mathrm{GABA_B}$ + \texttt{Adora1}$\to$\texttt{GIRK2}) in mammalian pyramidal neurons.}
+
+\section{Negative Results, Empirical Falsifications, and Causal Predictions}
+
+To prevent survivorship bias, we report two hypotheses from our research program that failed strict null testing and are permanently logged in our machine-verifiable falsification guard (\texttt{falsifications\_\allowbreak ledger.py}):
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \textbf{Falsification FALS-05 ($3'$-scRNA-seq Innexin Diode Hypothesis):} Testing whether gene-level \emph{CeNGEN} \cite{taylor2021} expression of $25$ innexins predicts asymmetric electrical signal direction across $83$ pure gap-junction pairs in Randi et al.\ \cite{randi2023} yielded leave-one-out $\mathrm{AUROC} = 0.474\text{--}0.531$ ($p = 0.575, 0/30$ $\mathrm{FDR} < 0.05$); adding \texttt{UNC-1} stomatin gating \cite{walker2020} yielded $\mathrm{AUROC} = 0.5490$ ($p = 0.2158$). Imposing uniform gene-level \texttt{UNC-9}$\to$\texttt{UNC-7} rectification paralyzed forward locomotion in $85.2\%$ ($23/27$) of connectome ensembles \cite{choe2026}, because standard $3'$ 10x scRNA-seq cannot resolve the $5'$ alternative-promoter rectifying isoform \texttt{UNC-7b} on \texttt{AVA} from ohmic \texttt{UNC-7S + INX-19} on \texttt{AVB} \cite{starich2009,shui2020} (which boosts escape locking $+30.9\%$). 
+\item \textbf{Falsification FALS-06 (\emph{FlyWire} \texttt{pC1} Wired Tyramine Brake):} An apparent enrichment of wired tyraminergic synapses onto female \texttt{pC1/aIPg/vpoDN} social hubs failed internal left-hemisphere replication at proofread threshold $\mathrm{syn}\ge 5$ ($\mathrm{Left}\ n=22: 0.4103\times, z=-0.25, p=0.3606$ vs $\mathrm{Right}\ n=23: 4.0632\times, p=0.0220$) and dissolved under $3\text{--}5\,\mu\mathrm{m}$ 3D volume diffusion ($0.754\times / 0.636\times, p > 0.11$), confirming that dimorphic social hubs rely on wireless GPCR broadcasts rather than selective point-to-point monoamine wiring.
+\end{itemize}
+
+\textbf{Falsifiable Experimental Predictions.} Our models remain structural-biophysical syntheses on public datasets until tested by targeted perturbation: (1) in \emph{Drosophila}, simultaneous \emph{Rdl} and \emph{GABA-B-R1} knockdown restricted to \texttt{EL} neurons (or silencing \texttt{ER5}$\to$\texttt{ExR1}) during sleep under rotating visual flicker should restore $>40\%$ compass-map drift without abolishing the \texttt{EPG} calcium bump; (2) in mouse V1 NREM sleep, combined local L1 $\mathrm{GABA_B}$ antagonism (\texttt{CGP55845}) and \texttt{Adora1} blockade (\texttt{DPCPX})---unlike either agent alone---should unmask apical tuft dendritic calcium spikes during sharp-wave/spindle replay and degrade prior orientation-tuning stability.
+
+\section{Methods, Reproducibility, and AI Disclosure}
+
+All analyses use open datasets under their original licenses: \emph{C.~elegans} EM \cite{cook2019}, \emph{CeNGEN} \cite{taylor2021}, and optogenetic matrices \cite{randi2023}; \emph{Drosophila} \emph{FlyWire} v783 (\href{https://zenodo.org/records/10676866}{Zenodo 10676866}), \emph{MaleCNS} v0.9 (\href{https://male-cns.janelia.org/}{male-cns.janelia.org}), \texttt{GSE116969} \cite{davis2020}, and \texttt{GSE271123} \cite{wolff2025}; mouse V1 \texttt{GSE115746} \cite{tasic2018}, Patch-seq \texttt{DANDI:000020} \cite{gouwens2020}, and \emph{Allen MICrONS} v1412 (\href{https://zenodo.org/records/16744240}{Zenodo 16744240}; \href{https://networks.skewed.de/net/microns_mm3}{Netzschleuder microns\_mm3}). Whole-brain spatial-block-degree null models ($1,000$ permutations in C++17; $2,000$ Freedman-Lane permutations in Python) preserve $25\text{--}30\,\mu\mathrm{m}$ 3D somatic bins and exact in/out-degrees. All verification modules, C++17/Python raw pipelines, negative-knowledge scanner, and zero-axiom Lean 4.29 proofs are openly archived at \href{https://github.com/alpalbayrak91-boop/alplab-connectome-laws}{github.com/alpalbayrak91-boop/alplab-connectome-laws} (\texttt{v1.0.0}).
+
+\textbf{Author Contributions \& AI Workflow Disclosure.} A.A.\ conceived, initiated, and directed the study, defined scientific hypotheses and hostile-referee falsification criteria, architected and supervised the multi-agent computational workflow (using Google Gemini and Anthropic Claude models for code generation, empirical dataset execution, Lean 4 formalization, and manuscript drafting), audited all outputs against primary open datasets, and takes full responsibility for all scientific claims.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt}
+
+\bibitem{cook2019}
+Cook, S.~J.\ et al.\ Whole-animal connectomes of both \emph{Caenorhabditis elegans} sexes. \emph{Nature} \textbf{571}, 63--71 (2019). \href{https://www.nature.com/articles/s41586-019-1352-7}{Link}
+
+\bibitem{ripollsanchez2023}
+Ripoll-S\'anchez, L.\ et al.\ The neuropeptidergic connectome of \emph{C.~elegans}. \emph{Neuron} \textbf{111}, 3570--3589 (2023). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7615469/}{PMC7615469}
+
+\bibitem{beets2023}
+Beets, I.\ et al.\ System-wide mapping of peptide-GPCR interactions in \emph{C.~elegans}. \emph{Cell Rep.} \textbf{42}, 113058 (2023). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7615250/}{PMC7615250}
+
+\bibitem{randi2023}
+Randi, F., Sharma, A.~K., Dvali, S.\ \& Leifer, A.~M.\ Neural signal propagation atlas of \emph{Caenorhabditis elegans}. \emph{Nature} \textbf{623}, 406--414 (2023). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10632145/}{PMC10632145}
+
+\bibitem{rossi2025}
+Rossi, M.\ et al.\ Dual FLP-11 neuropeptide receptors control sleep onset and maintenance in \emph{C.~elegans}. \emph{Curr. Biol.} \textbf{35}, 1--14 (2025). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7617803/}{PMC7617803}
+
+\bibitem{taylor2021}
+Taylor, S.~R.\ et al.\ Molecular topography of an entire nervous system. \emph{Cell} \textbf{184}, 4329--4347 (2021). \href{https://www.sciencedirect.com/science/article/pii/S0092867421007583}{Link}
+
+\bibitem{walker2020}
+Walker, D.~S.\ \& Schafer, W.~R.\ Distinct roles for innexin gap junctions and hemichannels in mechanosensation. \emph{eLife} \textbf{9}, e50597 (2020). \href{https://elifesciences.org/articles/50597}{eLife:50597}
+
+\bibitem{starich2009}
+Starich, T.~A.\ et al.\ Interactions between innexins UNC-7 and UNC-9 mediate electrical synapse specificity in \emph{C.~elegans}. \emph{Neural Dev.} \textbf{4}, 16 (2009). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC2694797/}{PMC2694797}
+
+\bibitem{shui2020}
+Shui, Y.\ et al.\ Innexin isoforms shape directional escape circuit coupling in \emph{C.~elegans}. \emph{Genetics} \textbf{215}, 1075--1091 (2020). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7455501/}{PMC7455501}
+
+\bibitem{choe2026}
+Choe, D.\ et al.\ Connectome-constrained forward locomotor ensembles in \emph{C.~elegans}. \emph{bioRxiv} (2026). \href{https://www.biorxiv.org/content/10.64898/2026.05.28.728331v2.full-text}{doi:10.64898/2026.05.28.728331v2}
+
+\bibitem{dorkenwald2024}
+Dorkenwald, S.\ et al.\ Neuronal wiring diagram of an adult brain (\emph{FlyWire} v783). \emph{Nature} \textbf{634}, 124--138 (2024). \href{https://zenodo.org/records/10676866}{Zenodo:10676866}
+
+\bibitem{schlegel2024}
+Schlegel, P.\ et al.\ Whole-brain annotation and multi-connectome cell typing of \emph{Drosophila}. \emph{Nature} \textbf{634}, 139--152 (2024). \href{https://pubmed.ncbi.nlm.nih.gov/39358521/}{PMID:39358521}
+
+\bibitem{eckstein2024}
+Eckstein, N.\ et al.\ Neurotransmitter classification from electron microscopy images at synaptic sites in \emph{Drosophila} melanogaster. \emph{Cell} \textbf{187}, 2574--2594 (2024). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11106717/}{PMC11106717}
+
+\bibitem{berg2026}
+Berg, S.\ et al.\ Sexual dimorphism across the complete adult male \emph{Drosophila} central nervous system connectome (\emph{MaleCNS} v0.9). \emph{Cell} \textbf{189}, 1--24 (2026). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12636603/}{PMC12636603}
+
+\bibitem{davis2020}
+Davis, F.~P.\ et al.\ A genetic, genomic, and computational resource for exploring neural circuit function (\texttt{GSE116969}). \emph{eLife} \textbf{9}, e50901 (2020). \href{https://elifesciences.org/articles/50901}{eLife:50901}
+
+\bibitem{wolff2025}
+Wolff, T.\ et al.\ Transcriptomic and neuropeptidergic architecture of the \emph{Drosophila} Central Complex (\texttt{GSE271123}). \emph{eLife} \textbf{14}, RP104219 (2025). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12005719/}{PMC12005719}
+
+\bibitem{epiney2025}
+Epiney, D.~G.\ et al.\ Single-cell transcriptomic profiling of sleep-regulatory ring neurons in \emph{Drosophila}. \emph{eLife} \textbf{14}, RP105896 (2025). \href{https://elifesciences.org/articles/105896}{eLife:105896}
+
+\bibitem{rubin2026}
+Rubin, G.~M.\ et al.\ Neuromodulatory state gating of visual projection pathways in \emph{Drosophila}. \emph{bioRxiv} (2026). \href{https://www.biorxiv.org/content/10.1101/2025.10.21.683766v1.full-text}{doi:10.1101/2025.10.21.683766v1}
+
+\bibitem{plitt2026}
+Plitt, M.~H.\ et al.\ Octopaminergic EL neurons gate associative visual plasticity onto the \emph{Drosophila} heading compass. \emph{Nat. Neurosci.} / \emph{PMC} (2026). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12724720/}{PMC12724720}
+
+\bibitem{westeinde2024}
+Westeinde, E.~A.\ et al.\ Transforming a head direction signal into a goal-oriented steering command. \emph{Nature} \textbf{626}, 819--826 (2024). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10881397/}{PMC10881397}
+
+\bibitem{feng2025}
+Feng, K.\ et al.\ Neuropeptidergic and monoaminergic modulation of Central Complex steering circuits. \emph{eLife} \textbf{14}, RP106311 (2025). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12279373/}{PMC12279373}
+
+\bibitem{tasic2018}
+Tasic, B.\ et al.\ Shared and distinct transcriptomic cell types across neocortical areas (\texttt{GSE115746}). \emph{Nature} \textbf{563}, 72--78 (2018). \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115746}{GSE115746}
+
+\bibitem{gouwens2020}
+Gouwens, N.~W.\ et al.\ Integrated morphoelectric and transcriptomic classification of cortical GABAergic cells (\texttt{DANDI:000020}). \emph{Cell} \textbf{183}, 935--953 (2020). \href{https://dandiarchive.org/dandiset/000020}{DANDI:000020}
+
+\bibitem{microns2025}
+MICrONS Consortium et al.\ Functional connectomics spanning multiple areas of mouse visual cortex (\emph{Allen MICrONS} v1412). \emph{Nature} \textbf{640}, 435--447 (2025). \href{https://zenodo.org/records/16744240}{Zenodo:16744240}
+
+\bibitem{schneidermizell2025}
+Schneider-Mizell, C.~M.\ et al.\ Inhibitory specificity from a connectomic census of mouse visual cortex. \emph{Nature} \textbf{640}, 448--458 (2025). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11981935/}{PMC11981935}
+
+\end{thebibliography}
+
+\end{document}

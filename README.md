@@ -15,9 +15,14 @@ Reproducible verification engine, raw open-data C++17/Python pipelines, negative
 3. **Transparent Negative-Knowledge Ledger (`falsifications_ledger.py`)**
    - Machine-verifiable registry and CLI scanner (`alplab-connectome-laws --scan-file <draft>`) blocking resurrection of all 8 empirically falsified hypotheses from Waves 1-9.
 
+## Preprint Manuscripts (`papers/`)
+
+- **Paper #1 (`7` pages, two-column LaTeX/PDF):** [`papers/paper1_bilinear_gpcr_sleep_write_protection.pdf`](papers/paper1_bilinear_gpcr_sleep_write_protection.pdf) ([LaTeX source](papers/paper1_bilinear_gpcr_sleep_write_protection.tex)) — *Three-Phylum Bilinear GPCR Shunt and Compartment-Isolated Sleep Write-Protection Algebra Across Connectomes*.
+- **Paper #2 (`5` pages, two-column LaTeX/PDF):** [`papers/paper2_cortical_conduction_delay_and_calcium_blindness.pdf`](papers/paper2_cortical_conduction_delay_and_calcium_blindness.pdf) ([LaTeX source](papers/paper2_cortical_conduction_delay_and_calcium_blindness.tex)) — *Sub-Millisecond Perisomatic Conduction Geometry, Disynaptic Window-Cutting, and Two-Photon Calcium Blindness in Mouse Visual Cortex*.
+
 ## Status, data and use of AI systems
 
-- **Status:** research code accompanying two manuscripts in preparation. The results summarised above have **not been peer-reviewed**; numbers are reproducible with the commands below, but their interpretation is the authors' and may change.
+- **Status:** research code and self-contained preprint manuscripts (`papers/paper1_bilinear_gpcr_sleep_write_protection.{tex,pdf}` and `papers/paper2_cortical_conduction_delay_and_calcium_blindness.{tex,pdf}`). The results summarised above have **not been peer-reviewed**; numbers are reproducible with the commands below, but their interpretation is the authors' and may change.
 - **Data:** all analyses use public datasets (FlyWire, MaleCNS, Allen MICrONS, Allen Visual Coding Neuropixels, Allen/GEO transcriptomics, DANDI). They are downloaded by the scripts in `pipelines/` and remain under their original licences; please cite the original data papers. Only small derived tables are stored here.
 - **Archive:** `archive_wave1_to_9_modules/` keeps code from earlier exploratory rounds, including hypotheses that were later **falsified** (listed in `falsifications_ledger.py`). It is kept for transparency and is not part of the two studies.
 - **Use of AI systems:** the author initiated and directed this project, set its goals and priorities, built and supervised the workflow of AI systems used here (Claude models of Anthropic and Gemini models of Google), decided which results to release, and is responsible for the content. Within that workflow the AI systems contributed substantially to the analyses, to writing and running the code, and to drafting the text.
