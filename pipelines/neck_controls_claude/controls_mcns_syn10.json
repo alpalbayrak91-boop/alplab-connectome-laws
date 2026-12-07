@@ -1,0 +1,165 @@
+{
+ "dataset": "mcns",
+ "glu_as_inhibitory": false,
+ "threshold": 10,
+ "n": {
+  "DN": 1314,
+  "AN": 1846,
+  "MN": 720,
+  "SA": 536,
+  "INT": 13160,
+  "VSENS": 6374
+ },
+ "n_int_gaba": 5316,
+ "n_int_ach": 5541,
+ "n_edges_kept": 475189,
+ "baseline_one_hop_INT_gaba_share": {
+  "AN": {
+   "pooled": 0.5674,
+   "median": 0.6122
+  },
+  "MN": {
+   "pooled": 0.3908,
+   "median": 0.3846
+  }
+ },
+ "two_hop": {
+  "DN_ACh": {
+   "AN": {
+    "pooled": 0.5962,
+    "median": 0.7902,
+    "n": 1508,
+    "excess_mean": 0.0744,
+    "excess_median": 0.0011,
+    "excess_wilcoxon_p_vs0": 7.985209886306316e-39
+   },
+   "MN": {
+    "pooled": 0.4001,
+    "median": 0.3563,
+    "n": 662,
+    "excess_mean": -0.0046,
+    "excess_median": -0.0134,
+    "excess_wilcoxon_p_vs0": 0.007782062533471935
+   },
+   "type_level_share": {
+    "AN": 0.6622,
+    "MN": 0.4372,
+    "nAN": 514,
+    "nMN": 141,
+    "p_AN_gt_MN": 3.4850920421913747e-16
+   },
+   "type_level_excess": {
+    "AN": 0.0774,
+    "MN": 0.0073,
+    "p_AN_gt_MN": 6.189567262250327e-07
+   }
+  },
+  "DN_all": {
+   "AN": {
+    "pooled": 0.5802,
+    "median": 0.7016,
+    "n": 1541,
+    "excess_mean": 0.0381,
+    "excess_median": 0.0,
+    "excess_wilcoxon_p_vs0": 4.795400027270422e-18
+   },
+   "MN": {
+    "pooled": 0.365,
+    "median": 0.3329,
+    "n": 665,
+    "excess_mean": -0.0333,
+    "excess_median": -0.0436,
+    "excess_wilcoxon_p_vs0": 4.63628291065831e-16
+   },
+   "type_level_share": {
+    "AN": 0.6209,
+    "MN": 0.3969,
+    "nAN": 516,
+    "nMN": 142,
+    "p_AN_gt_MN": 2.0349346330287984e-15
+   },
+   "type_level_excess": {
+    "AN": 0.0372,
+    "MN": -0.0365,
+    "p_AN_gt_MN": 7.572276715227157e-10
+   }
+  },
+  "VNC_sensory": {
+   "AN": {
+    "pooled": 0.6114,
+    "median": 0.6922,
+    "n": 1392,
+    "excess_mean": 0.0201,
+    "excess_median": 0.0,
+    "excess_wilcoxon_p_vs0": 0.03887758884833161
+   },
+   "MN": {
+    "pooled": 0.454,
+    "median": 0.4324,
+    "n": 642,
+    "excess_mean": 0.043,
+    "excess_median": 0.0364,
+    "excess_wilcoxon_p_vs0": 2.8848507617181536e-06
+   },
+   "type_level_share": {
+    "AN": 0.5984,
+    "MN": 0.4467,
+    "nAN": 475,
+    "nMN": 141,
+    "p_AN_gt_MN": 9.67908014415321e-08
+   },
+   "type_level_excess": {
+    "AN": 0.0117,
+    "MN": 0.0232,
+    "p_AN_gt_MN": 0.8511052510690444
+   }
+  },
+  "SA": {
+   "AN": {
+    "pooled": 0.6972,
+    "median": 0.9535,
+    "n": 976,
+    "excess_mean": 0.0932,
+    "excess_median": 0.1023,
+    "excess_wilcoxon_p_vs0": 5.730606573690342e-20
+   },
+   "MN": {
+    "pooled": 0.4185,
+    "median": 0.2347,
+    "n": 469,
+    "excess_mean": -0.0267,
+    "excess_median": -0.1317,
+    "excess_wilcoxon_p_vs0": 0.05855064799559169
+   },
+   "type_level_share": {
+    "AN": 0.6742,
+    "MN": 0.3811,
+    "nAN": 368,
+    "nMN": 132,
+    "p_AN_gt_MN": 1.6140866921088467e-14
+   },
+   "type_level_excess": {
+    "AN": 0.0803,
+    "MN": -0.0385,
+    "p_AN_gt_MN": 3.124983202489931e-05
+   }
+  }
+ },
+ "effective_rank_equal_k": {
+  "AN": {
+   "k_targets": 700,
+   "eff_rank_obs_mean": 80.95,
+   "eff_rank_obs_sd": 16.11,
+   "eff_rank_colshuffle_null_mean": 160.7,
+   "obs_over_null": 0.504
+  },
+  "MN": {
+   "k_targets": 683,
+   "eff_rank_obs_mean": 25.98,
+   "eff_rank_obs_sd": 0.0,
+   "eff_rank_colshuffle_null_mean": 176.78,
+   "obs_over_null": 0.147
+  }
+ },
+ "elapsed_s": 3942.6
+}

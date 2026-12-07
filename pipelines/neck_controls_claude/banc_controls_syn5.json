@@ -1,0 +1,114 @@
+{
+ "threshold": 5,
+ "n": {
+  "DN": 1316,
+  "AN": 1849,
+  "MN": 805,
+  "SA": 517,
+  "INT": 12866,
+  "VSENS": 7845
+ },
+ "n_int_gaba": 5368,
+ "n_int_ach": 5261,
+ "two_hop_gaba_share_by_source": {
+  "DN_ACh": {
+   "AN": {
+    "pooled_gaba_share": 0.6793,
+    "median_per_neuron": 0.8488,
+    "n_targets": 1411
+   },
+   "MN": {
+    "pooled_gaba_share": 0.5309,
+    "median_per_neuron": 0.4813,
+    "n_targets": 686
+   },
+   "type_level": {
+    "AN_mean_of_types": 0.6906,
+    "MN_mean_of_types": 0.506,
+    "n_types_AN": 458,
+    "n_types_MN": 160,
+    "mannwhitney_p": 2.0935371504941115e-15
+   }
+  },
+  "DN_all": {
+   "AN": {
+    "pooled_gaba_share": 0.6657,
+    "median_per_neuron": 0.7707,
+    "n_targets": 1451
+   },
+   "MN": {
+    "pooled_gaba_share": 0.5429,
+    "median_per_neuron": 0.4577,
+    "n_targets": 689
+   },
+   "type_level": {
+    "AN_mean_of_types": 0.6403,
+    "MN_mean_of_types": 0.4813,
+    "n_types_AN": 469,
+    "n_types_MN": 161,
+    "mannwhitney_p": 2.992952570545252e-11
+   }
+  },
+  "VNC_sensory": {
+   "AN": {
+    "pooled_gaba_share": 0.7244,
+    "median_per_neuron": 0.7964,
+    "n_targets": 1366
+   },
+   "MN": {
+    "pooled_gaba_share": 0.6475,
+    "median_per_neuron": 0.6181,
+    "n_targets": 672
+   },
+   "type_level": {
+    "AN_mean_of_types": 0.6168,
+    "MN_mean_of_types": 0.5812,
+    "n_types_AN": 455,
+    "n_types_MN": 162,
+    "mannwhitney_p": 0.00203647676609685
+   }
+  },
+  "SA": {
+   "AN": {
+    "pooled_gaba_share": 0.8489,
+    "median_per_neuron": 1.0,
+    "n_targets": 820
+   },
+   "MN": {
+    "pooled_gaba_share": 0.537,
+    "median_per_neuron": 0.6671,
+    "n_targets": 348
+   },
+   "type_level": {
+    "AN_mean_of_types": 0.774,
+    "MN_mean_of_types": 0.5991,
+    "n_types_AN": 311,
+    "n_types_MN": 108,
+    "mannwhitney_p": 5.895916063190683e-09
+   }
+  }
+ },
+ "one_hop_INT_gaba_share_of_targets": {
+  "AN": {
+   "pooled": 0.6475,
+   "median": 0.6926
+  },
+  "MN": {
+   "pooled": 0.5208,
+   "median": 0.5042
+  }
+ },
+ "dn_excess_over_target_baseline": {
+  "AN": {
+   "median": 0.0,
+   "mean": 0.0573,
+   "n": 1411
+  },
+  "MN": {
+   "median": 0.0,
+   "mean": -0.0193,
+   "n": 686
+  }
+ },
+ "elapsed_s": 23.7
+}

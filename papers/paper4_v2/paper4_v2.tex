@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{placeins}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\parskip}{4pt}
+
+\title{\textbf{Descending cholinergic pathways reach ascending neurons through disproportionately GABAergic interneurons: a controlled analysis of two whole-CNS \emph{Drosophila} connectomes}}
+\author{Alp Albayrak\\[2pt]
+\small Independent researcher, Istanbul, T\"urkiye\\
+\small ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{7 December 2026 (version 2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The neck connective of \emph{Drosophila} carries about 1{,}300 descending neurons (DNs) from the brain to the ventral nerve cord (VNC) and about 1{,}850 ascending neurons (ANs) back to the brain. Using the male (MaleCNS v0.9) and the female (BANC v888) whole-CNS connectomes, we ask what fraction of the two-synapse input that cholinergic DNs deliver to ANs, and to VNC motor neurons (MNs), is relayed by GABAergic rather than cholinergic VNC interneurons. In both connectomes this GABAergic share is higher for ANs than for MNs, also when cell types rather than neurons are compared. Most of the difference, however, is a property of the targets: ANs receive more GABAergic interneuron input than MNs regardless of its origin, and the same AN--MN gap appears for pathways starting at sensory neurons. After subtracting each target's own baseline, a smaller excess remains that is specific to cholinergic DN pathways onto ANs and is absent for MNs and for pathways from local VNC sensory neurons. This excess is robust in the male connectome. In the female connectome it is present at the standard synapse threshold but weaker, and it is not significant at a stricter threshold. Separately, the DN$\to$MN connectivity operator is far lower-dimensional, relative to a column-shuffled null, than the DN$\to$AN operator. This version replaces the first version of the preprint, which attributed the whole AN--MN difference to descending ``corollary gating'' and did not include these controls.
+\end{abstract}
+
+\section{Introduction}
+
+In insects the neck connective is both a physical and an informational bottleneck: every command from the brain to the body passes through a few thousand descending neurons, and every report from the body to the brain through a few thousand ascending neurons~\cite{sturner2025}. Descending commands therefore have two kinds of targets in the VNC. Some pathways lead to motor neurons and produce movement~\cite{cheong2025manc}. Others lead to ascending neurons, which carry processed sensory and motor-state information back to the brain~\cite{sturner2025,cheong2024ahn}. If ascending signals are to be useful to the brain, the nervous system must keep the brain's own commands from being reported back as if they were external events. This is the classical problem addressed by corollary discharge and efference copy.
+
+Two recent results make it possible to look for circuit signatures of this problem across the whole CNS. First, two adult connectomes now span both the brain and the VNC: a male CNS (MaleCNS v0.9~\cite{berg2026}) and a female brain-and-nerve-cord dataset (BANC~\cite{bates2026}), each with cell-class annotations and synapse-level neurotransmitter predictions. Second, specific circuits have shown that descending neurons can act on sensory feedback through inhibitory VNC interneurons. Dallmann et al.~\cite{dallmann2025} found that GABAergic 9A interneurons presynaptically inhibit movement-encoding leg proprioceptors during walking and grooming, and that these interneurons receive most of their input from descending neurons. Cheong et al.~\cite{cheong2024ahn} described ascending histaminergic neurons that are driven by descending flight commands and broadcast a predictive motor signal. St\"urner et al.~\cite{sturner2025} reported that strong direct DN--AN connections are rare in the VNC, so any systematic influence of DNs on ANs is likely to be indirect.
+
+These observations suggest a population-level question. Do descending commands reach ascending neurons preferentially through inhibitory interneurons? A naive test compares, for each target class, the fraction of two-hop DN$\to$interneuron$\to$target input that is relayed by GABAergic interneurons. The first version of this preprint reported exactly such a comparison and found a large difference between ANs and MNs. A difference of this kind can arise for two different reasons, however. It can arise because DN pathways onto ANs are specifically routed through inhibitory relays. It can also arise because ANs simply receive more inhibitory input than MNs from every source. Only the first would support a corollary-gating interpretation. Here we separate the two with three controls: the target's own baseline, other source classes, and tests at the level of cell types. We also compare the dimensionality of the DN$\to$AN and DN$\to$MN operators with a null model.
+
+\section{Data}
+
+\paragraph{Connectomes.} MaleCNS v0.9~\cite{berg2026} (annotation table, consensus neurotransmitter predictions and the full body-to-body weight table, 151.9 million rows). BANC v888~\cite{bates2026} (neuron metadata with \texttt{super\_class}, \texttt{region}, \texttt{neurotransmitter\_predicted} and \texttt{cell\_type}, and the edge list with synapse counts, 11.8 million rows). Raw tables were downloaded from the public releases and are not redistributed.
+
+\paragraph{Classes.}\sloppy Table~\ref{tab:counts} lists the classes and their sizes. In MaleCNS we use the superclasses \texttt{descending\_neuron} (DN), \texttt{ascending\_neuron} (AN), \texttt{vnc\_motor} (MN), \texttt{sensory\_ascending} (SA), \texttt{vnc\_sensory} and \texttt{vnc\_intrinsic} (INT). In BANC we use \texttt{descending}, \texttt{ascending}, \texttt{motor}, \texttt{sensory\_ascending}, \texttt{sensory} with region \texttt{ventral\_nerve\_cord}, and \texttt{ventral\_nerve\_cord\_intrinsic}. VNC efferent and visceral neurons are excluded from the MN class. Sensory ascending neurons are primary sensory neurons whose axons continue through the neck to the brain. VNC sensory neurons are primary sensory neurons whose axons stay in the VNC.
+
+\fussy\paragraph{Neurotransmitters.} We use the dataset-provided predictions (consensus prediction in MaleCNS; \texttt{neurotransmitter\_predicted} in BANC), which follow the approach of Eckstein et al.~\cite{eckstein2024}. Interneurons are labelled GABAergic or cholinergic accordingly. Glutamatergic interneurons are excluded from the main analysis because glutamate can be excitatory or inhibitory in flies (through GluCl$\alpha$); a sensitivity analysis counts them as inhibitory.
+
+\begin{table}[H]
+\centering\small
+\input{tab_counts.tex}
+\caption{Classes and sizes. ``Edges kept'' counts connections with at least 5 synapses whose presynaptic neuron is a DN, SA, VNC sensory neuron or INT and whose postsynaptic neuron is an INT, AN or MN.}
+\label{tab:counts}
+\end{table}
+
+\section{Methods}
+
+\paragraph{Input-fraction weights.} For every neuron $j$ let $s_j$ be its total number of input synapses from all neurons, before any threshold. For a connection $i\to j$ with $w_{ij}\ge\theta$ synapses ($\theta=5$ unless stated) we set $A_{ij}=w_{ij}/s_j$, the fraction of $j$'s input contributed by $i$. Self-connections are removed.
+
+\paragraph{Two-hop GABAergic share.} For a source class $S$ and a target neuron $t$, the two-hop input relayed by GABAergic and by cholinergic interneurons is
+\[
+G_S(t)=\sum_{s\in S}\sum_{i\in\mathrm{INT}_{\mathrm{GABA}}}A_{si}A_{it},\qquad
+C_S(t)=\sum_{s\in S}\sum_{i\in\mathrm{INT}_{\mathrm{ACh}}}A_{si}A_{it},
+\]
+and its GABAergic share is $g_S(t)=G_S(t)/(G_S(t)+C_S(t))$. We report the pooled share $\sum_t G_S(t)/\sum_t(G_S(t)+C_S(t))$ over a target class, and per-neuron and per-cell-type values.
+
+\paragraph{Target baseline and excess.} The baseline of a target $t$ is the GABAergic share of its direct interneuron input, $b(t)=\sum_{i\in\mathrm{INT}_{\mathrm{GABA}}}A_{it}\big/\sum_{i\in\mathrm{INT}_{\mathrm{GABA}}\cup\mathrm{INT}_{\mathrm{ACh}}}A_{it}$. The excess $e_S(t)=g_S(t)-b(t)$ measures whether the interneurons that relay pathways from $S$ to $t$ are more GABAergic than the interneurons that contact $t$ in general. A positive excess for one source class and not for others indicates routing specific to that source. It does not merely reflect how inhibited the target is.
+
+\paragraph{Source classes.} Cholinergic DNs (the main question), all DNs, VNC sensory neurons, and sensory ascending neurons.
+
+\paragraph{Statistics.} Neurons of the same cell type are not independent samples. We therefore average $g_S$ and $e_S$ within each annotated cell type and compare ANs and MNs with a one-sided Mann--Whitney test over cell types (MaleCNS: 497--550 AN types and 139--143 MN types; BANC: 311--469 AN types and 108--162 MN types, depending on the source class). Per-neuron excesses are also tested against zero with a Wilcoxon signed-rank test. We report $p$-values without multiplicity correction; the conclusions below rest on effects that are significant in both datasets at $p<10^{-4}$ or are clearly absent in both.
+
+\paragraph{Effective rank and null model.} For a target class $T$ we form the DN$\to T$ operator $J=A_{\mathrm{DN},T}+A_{\mathrm{DN},\mathrm{INT}}A_{\mathrm{INT},T}$ (direct plus two-hop input fractions). Its effective rank is $\exp(-\sum_k p_k\ln p_k)$ with $p_k=\sigma_k^2/\sum_l\sigma_l^2$~\cite{roy2007}. Effective rank grows with the number of columns and depends on sparsity. We therefore (i) sample 700 targets at random, ten times, to equalize dimension between ANs and MNs, and (ii) compare each sample with a null in which every target column is independently permuted across DN rows. This null keeps each target's input weights and sparsity and removes structure shared across targets. The ratio of observed to null effective rank measures how much shared, low-dimensional structure the operator has.
+
+\section{Results}
+
+\subsection{The naive comparison: ANs receive a more GABAergic two-hop input from cholinergic DNs than MNs}
+
+Table~\ref{tab:main} and Figure~\ref{fig:shares} give the results. In MaleCNS, the pooled GABAergic share of cholinergic-DN two-hop input is 0.611 for ANs and 0.402 for MNs; in BANC it is 0.679 and 0.531. The difference holds at the level of cell types in both datasets ($p\approx10^{-19}$ and $10^{-15}$). Our independent implementation reproduces the BANC values of the first version (0.679 and 0.531 here; 0.679 and 0.539 there), up to differences in class definitions. This is the observation that version~1 interpreted as descending corollary gating.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_shares.pdf}
+\caption{GABAergic share of interneuron-relayed input to ascending (AN) and motor (MN) neurons. ``Direct INT input'' is the baseline $b$: the share of all direct input from GABAergic interneurons (among GABAergic plus cholinergic interneurons). The other groups show the two-hop share $g_S$ for pathways starting at the indicated source class. Pooled over all targets of each class; synapse threshold 5.}
+\label{fig:shares}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_main.tex}}
+\caption{Two-hop GABAergic share (pooled), mean per-neuron excess over the target's own baseline, and one-sided Mann--Whitney tests comparing AN and MN cell types (on the share and on the excess). Synapse threshold 5; glutamatergic interneurons excluded.}
+\label{tab:main}
+\end{table}
+
+\subsection{Most of the difference is a property of the targets}
+
+The same AN--MN gap is present before any descending pathway is considered. Of the direct input that ANs receive from GABAergic or cholinergic interneurons, 56\% (MaleCNS) and 65\% (BANC) comes from GABAergic interneurons. For MNs the figures are 39\% and 52\% (Figure~\ref{fig:shares}, first group). Pathways starting at VNC sensory neurons and at sensory ascending neurons also reach ANs through a more GABAergic set of interneurons than they reach MNs (Table~\ref{tab:main}). A large AN--MN difference in the two-hop share is therefore expected even if DN pathways were routed exactly like the average input of each target. On its own, the naive comparison says that ANs are more inhibited than MNs. It does not say how descending commands are routed.
+
+\subsection{A smaller excess specific to cholinergic descending pathways onto ANs}
+
+Subtracting each target's baseline isolates routing (Figure~\ref{fig:excess}). For cholinergic DN pathways onto ANs the mean excess is $+0.081$ in MaleCNS and $+0.057$ in BANC. Both are positive per neuron (Wilcoxon $p<10^{-20}$) and larger than for MNs at the level of cell types ($p\approx10^{-7}$ and $10^{-5}$). For MNs the excess is close to zero or negative ($-0.004$ and $-0.019$). In BANC this excess is threshold-sensitive (Section~4.5). Thus the interneurons that relay cholinergic descending commands to ascending neurons are more GABAergic than the interneurons that contact those ascending neurons in general. No comparable bias appears on the motor side.
+
+The source controls show which part of this is specific to descending input. For pathways from local VNC sensory neurons the AN excess is essentially zero in both datasets ($-0.001$ and $+0.013$). It is not larger than the MN excess (cell-type $p=0.9$ and $1.0$). For sensory ascending neurons, whose axons also leave through the neck, the AN excess is positive in both datasets ($+0.086$ and $+0.132$). It is larger than the MN excess only in MaleCNS; in BANC MNs show a similar excess. Including non-cholinergic DNs weakens the effect ($+0.044$ and $+0.018$), consistent with the hypothesis being about excitatory descending drive.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_excess.pdf}
+\caption{Excess of the two-hop GABAergic share over the target's own baseline, averaged within cell types, for ANs (blue) and MNs (orange). Boxes show quartiles, whiskers 1.5 IQR, outliers omitted. Positive values mean that pathways from the given source reach the target through more GABAergic interneurons than the target's direct interneuron input as a whole.}
+\label{fig:excess}
+\end{figure}
+
+\FloatBarrier
+\subsection{The descending-to-motor operator is strongly compressed}
+
+With 700 targets, the DN$\to$MN operator has effective rank 29.4 in MaleCNS and 42.3 in BANC. This is 15\% and 24\% of its column-shuffled null. The DN$\to$AN operator has effective rank 84.7 and 63.5, which is 49\% and 47\% of its null (Figure~\ref{fig:effrank}). The AN value varies much more between random subsets of targets (standard deviation 23.6 and 15.9, versus 0.3 and 2.5 for MNs). A few ANs with large, distinctive input dominate some subsets. The robust statement is about MNs. Descending input to motor neurons is concentrated in a small number of shared patterns, as expected if DNs drive motor neurons through shared premotor networks~\cite{cheong2025manc}. Input to ascending neurons is less compressed. We do not interpret the AN value as evidence that ascending neurons ``preserve'' high-dimensional state information. Effective rank of a connectivity matrix says nothing about the signals it carries.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{fig3_effrank.pdf}
+\caption{Effective rank of the DN$\to$AN and DN$\to$MN operators (coloured bars, mean $\pm$ s.d.\ over ten random sets of 700 targets) and of their column-shuffled nulls (grey bars).}
+\label{fig:effrank}
+\end{figure}
+
+\subsection{Robustness}
+
+Table~\ref{tab:robust} repeats the cholinergic-DN analysis with a stricter synapse threshold (10) and with glutamatergic interneurons counted as inhibitory. The target-level AN--MN difference in the two-hop share is stable in all variants. The descending-specific excess is stable in MaleCNS ($+0.074$ at threshold 10, cell-type $p\approx10^{-6}$). In BANC it shrinks from $+0.057$ to $+0.032$ at threshold 10 and is no longer significantly larger than the MN excess ($p=0.15$). BANC records fewer synapses per connection than MaleCNS (35.7 versus 311.8 million synapses in total, and 19.8 versus 98.0 million in connections of at least 5 synapses, in the tables used here), so a threshold of 10 removes a much larger part of its network; even so, the female evidence for the excess is weaker. Counting glutamatergic interneurons as inhibitory raises all shares but leaves the excess positive and significant in both datasets ($+0.065$ and $+0.046$; cell-type $p\approx10^{-5}$ and $2\times10^{-4}$). The effective-rank ratios change little.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_robust.tex}}
+\caption{Robustness of the cholinergic-DN results. ``Excess $p$'': cell-type Mann--Whitney test that the AN excess exceeds the MN excess. Last column: observed/null effective rank for the DN$\to$AN and DN$\to$MN operators.}
+\label{tab:robust}
+\end{table}
+
+\FloatBarrier
+\section{Discussion}
+
+Across two independently reconstructed connectomes of different sex, two statements hold robustly. ANs receive a more GABAergic interneuron input than MNs, and the descending-to-motor operator is strongly compressed. A third statement holds robustly in the male connectome and more weakly in the female one. Cholinergic descending pathways onto ANs are routed through interneurons that are more GABAergic still, by about 6--8 percentage points at the standard threshold. No such bias exists toward MNs or for local sensory pathways.
+
+The third statement is the one relevant to corollary discharge, and it is much weaker than the version~1 claim. It is compatible with circuits like the one described by Dallmann et al.~\cite{dallmann2025}, in which descending neurons recruit GABAergic interneurons that suppress self-generated sensory signals. The connectome shows that such routing is, on average, slightly over-represented on the paths from descending neurons to ascending neurons. It does not show that the inhibition cancels self-generated signals, nor that it is time-locked to commands. That sensory ascending neurons show a similar excess in one dataset suggests that the bias may concern inputs arriving through the neck more generally rather than descending commands alone.
+
+\paragraph{Limitations.} (1) Neurotransmitter identities are predictions, and the effect of GABA (or glutamate) depends on receptors, which the connectome does not show. (2) The analysis is restricted to two-hop paths through VNC intrinsic neurons. (3) Input fractions ignore synapse location; presynaptic inhibition of axons, the mechanism in~\cite{dallmann2025}, is not distinguished from dendritic inhibition. (4) Class annotations differ slightly between datasets (for example in how motor and efferent neurons are separated), which limits direct numerical comparison between MaleCNS and BANC. (5) Cell-type averages treat types as independent, although related types are not.
+
+\paragraph{Tests that would decide the functional question.} Imaging ANs that receive the strongest excess during walking or grooming, with and without silencing the identified GABAergic relays, would test whether this routing suppresses self-generated components of ascending signals. The analysis here can rank candidate AN types and relays for such experiments; the per-type tables are in the code repository.
+
+\section*{Changes from version 1}
+Version~1 attributed the whole AN--MN difference in the two-hop GABAergic share (``61.88\% vs.\ 43.14\%'') to source-level corollary gating, presented effective rank as evidence that ascending feedback ``preserves high-dimensional state observability'', and reported integer algebraic lemmas checked in Lean. We now show that most of the share difference is a target baseline present for all sources. A smaller descending-specific excess survives, and it is what we now report. We reinterpret the effective-rank result, drop the Lean material (it did not bear on the empirical claims), and add a column-shuffle null, cell-type tests, threshold and glutamate sensitivity analyses. Version~1 also contained incorrect titles for several cited works; they are corrected here.
+
+\section*{Data and code availability}
+All analyses are in \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws}: \path{pipelines/neck_controls_claude/controls.py} (analysis; run as \texttt{controls.py mcns|banc [threshold] [glu]}), its JSON and NPZ outputs, and \path{papers/paper4_v2/make_tables_figs.py}, which builds every table and figure in this paper directly from those outputs. The Zenodo record contains a snapshot of the repository.
+
+\section*{Use of AI systems}
+The author initiated and directed this project, set its goals and priorities, built and supervised the workflow of AI systems used here (Claude models of Anthropic and Gemini models of Google), decided which results to release, and is responsible for the content. Within that workflow the AI systems contributed substantially to the data analysis, the programs and the text. The checks were done by AI systems and automated tests, not by human referees.
+
+\begin{thebibliography}{99}\small
+\bibitem{sturner2025} T.~St\"urner et al., Comparative connectomics of \emph{Drosophila} descending and ascending neurons, \emph{Nature} (2025), \href{https://doi.org/10.1038/s41586-025-08925-z}{doi:10.1038/s41586-025-08925-z}.
+\bibitem{cheong2025manc} H.~S.~J.~Cheong et al., Transforming descending input into motor output: an analysis of the \emph{Drosophila} Male Adult Nerve Cord connectome, \emph{eLife} RP96084 (2025), \href{https://elifesciences.org/reviewed-preprints/96084}{elifesciences.org/reviewed-preprints/96084}.
+\bibitem{cheong2024ahn} H.~S.~J.~Cheong et al., Organization of an ascending circuit that conveys flight motor state in \emph{Drosophila}, \emph{Curr.\ Biol.} 34 (2024), 1059--1075, \href{https://doi.org/10.1016/j.cub.2024.01.071}{doi:10.1016/j.cub.2024.01.071}.
+\bibitem{berg2026} S.~Berg et al., Sexual dimorphism in the complete connectome of the \emph{Drosophila} male central nervous system, \emph{Cell} (2026); preprint \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12636603/}{PMC12636603}. Data: \url{https://male-cns.janelia.org/download/}.
+\bibitem{bates2026} A.~S.~Bates et al., Distributed control circuits across a brain-and-cord connectome, preprint (2025--2026), \href{https://doi.org/10.1101/2025.07.31.667571}{doi:10.1101/2025.07.31.667571}. Data: \url{https://github.com/htem/BANC-project}.
+\bibitem{dallmann2025} C.~J.~Dallmann et al., Selective presynaptic inhibition of leg proprioception in behaving \emph{Drosophila}, \emph{Nature} (2025), \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC13070307/}{PMC13070307}.
+\bibitem{eckstein2024} N.~Eckstein et al., Neurotransmitter classification from electron microscopy images at synaptic sites in \emph{Drosophila melanogaster}, \emph{Cell} 187 (2024), 2574--2594.
+\bibitem{roy2007} O.~Roy and M.~Vetterli, The effective rank: a measure of effective dimensionality, \emph{Proc.\ EUSIPCO} (2007), 606--610.
+\end{thebibliography}
+\end{document}

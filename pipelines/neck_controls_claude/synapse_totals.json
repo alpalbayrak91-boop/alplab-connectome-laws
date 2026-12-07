@@ -1,0 +1,12 @@
+{
+ "banc": {
+  "total_synapses": 35733096,
+  "synapses_in_edges_ge5": 19794871,
+  "edges_ge5": 1614479
+ },
+ "mcns": {
+  "total_synapses": 311833243,
+  "synapses_in_edges_ge5": 97968785,
+  "edges_ge5": 7623947
+ }
+}
