@@ -246,14 +246,14 @@ Evaluating Equation~(\ref{eq:ffi_window}) across all **$363{,}779$ physical $E \
     \addplot[fill=primary!80,draw=primary] coordinates {(F18,6.25) (F20,7.41) (F40,-4.97) (F52,-5.67)};
     \addplot[fill=tealcol!80,draw=tealcol] coordinates {(F18,3.81) (F20,3.68) (F40,-3.19) (F52,-4.32)};
     \draw[slatecol,thick] (axis cs:F18,0) -- (axis cs:F52,0);
-    \legend{Static Linear Weights ($p{=}0.001$), Campagnola-2022 PV-STD + SST-STF ($p{\le}0.004$)}
+    \legend{Static Linear Weights ($p{\le}1/1001$), Campagnola-2022 PV-STD + SST-STF ($p{\le}4/1001$)}
   \end{axis}
 \end{tikzpicture}
 \caption{\textbf{Empirical feedforward-inhibitory coincidence windows ($363{,}779$ \texttt{MICrONS} triangles) and short-term-plasticity-weighted delay-resolvent spectral selectivity.} \textbf{(A)} Empirical probability densities of $\Delta T_{\mathrm{FFI}}$ across $199{,}968$ \texttt{PTC} and $161{,}107$ \texttt{DTC} triangles demonstrate a $+0.540\,\mathrm{ms}$ earlier perisomatic clamp ($1.281$ vs.\ $1.820\,\mathrm{ms}$). \textbf{(B)} Evaluating the exact delay-resolvent $(I - W(f) \circ e^{-i 2\pi f T})^{-1}$ on the $N=301$ recurrent \texttt{MICrONS} core against $1{,}000$ within-class delay shuffles confirms significant sub-millisecond phase sensitivity in both Beta ($+7.41\sigma$ static, $+3.68\sigma$ with empirical \texttt{PV} depression + \texttt{SST} facilitation \cite{campagnola2022}) and Gamma ($-5.67\sigma$ static, $-4.32\sigma$ STP, all $p \le 0.004$).}
 \label{fig:ffi_and_stp}
 \end{figure*}
 
-Furthermore, embedding the exact 3D delay matrix $T_{uv}$ into the frequency-domain recurrent resolvent $R(f) = (I - W(f) \circ e^{-i 2\pi f T})^{-1}$ across the $N = 301$ ($191$ inhibitory) densely proofread \texttt{MICrONS} core---even after incorporating frequency-dependent short-term synaptic depression (\texttt{PV-STD}) and facilitation (\texttt{SST-STF}) measured in \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9970277/}{Campagnola et~al.\ (\textit{Science} 2022)} \cite{campagnola2022}---proves that true 3D delays significantly shape spectral gain relative to $1{,}000$ within-class delay permutations ($20\,\mathrm{Hz}$ Beta: $z = +7.41$ static, **$z = +3.68$, $p = 0.001$** with STP; $52\,\mathrm{Hz}$ Gamma: $z = -5.67$ static, **$z = -4.32$, $p = 0.001$** with STP; Figure~\ref{fig:ffi_and_stp}B).
+Furthermore, embedding the exact 3D delay matrix $T_{uv}$ into the frequency-domain recurrent resolvent $R(f) = (I - W(f) \circ e^{-i 2\pi f T})^{-1}$ across the $N = 301$ ($191$ inhibitory) densely proofread \texttt{MICrONS} core---even after incorporating frequency-dependent short-term synaptic depression (\texttt{PV-STD}) and facilitation (\texttt{SST-STF}) measured in \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9970277/}{Campagnola et~al.\ (\textit{Science} 2022)} \cite{campagnola2022}---proves that true 3D delays significantly shape spectral gain relative to $1{,}000$ within-class delay permutations ($20\,\mathrm{Hz}$ Beta: $z = +7.41$ static, **$z = +3.68$, $p \le 1/1001$ ($1{,}000$ permutations)** with STP; $52\,\mathrm{Hz}$ Gamma: $z = -5.67$ static, **$z = -4.32$, $p \le 1/1001$ ($1{,}000$ permutations)** with STP; Figure~\ref{fig:ffi_and_stp}B).
 
 \subsection{Why Two-Photon \texttt{GCaMP6s} Misses Sub-Millisecond Geometry (\texttt{FALS-01} \& \texttt{FALS-07})}
 
@@ -340,7 +340,7 @@ Three high-resolution findings bridge 3D EM geometry to live electrophysiology (
 \textbf{Modality / Ledger ID} & \textbf{Observable / Circuit Test} & \textbf{Measured Value} & \textbf{Comparator / Null} & \textbf{Significance} & \textbf{Methodological \& Biological Conclusion} \\
 \midrule
 \texttt{MICrONS} 3D FFI ($363{,}779$) & \texttt{PTC} vs.\ \texttt{DTC} $\Delta T_{\mathrm{FFI}}$ & $+1.281$ vs.\ $+1.820$ ms & $\Delta = +0.540$ ms & $p < 10^{-300}$ & Perisomatic myelin enforces sub-2-ms gate \\
-\texttt{MICrONS} Resolvent ($N{=}301$) & Campagnola-STP $20$ / $52$ Hz & $z = +3.68 / -4.32$ & $1{,}000$ delay shuffles & $p = 0.001$ & Sub-ms 3D delays survive PV-STD \& SST-STF \\
+\texttt{MICrONS} Resolvent ($N{=}301$) & Campagnola-STP $20$ / $52$ Hz & $z = +3.68 / -4.32$ & $1{,}000$ delay shuffles & $p \le 1/1001$ & Sub-ms 3D delays survive PV-STD \& SST-STF \\
 Neuropixels $30\,\mathrm{kHz}$ ($8$ mice) & Disynaptic $E\to\mathrm{FS}\to E$ CCG & $+1.75$ ms trough & Human L2/3: $+2.48$ ms & Conserved motif & Matches EM $1.28$ ms $+ 0.47$ ms spike rise \\
 Neuropixels $30\,\mathrm{kHz}$ Censorship & $\pm 0.75$ ms refractory blanking & $3.21\times$ FS loss & Same- vs.\ cross-shank & Systematic bias & Spike sorting censors zero-lag FS inhibition \\
 Neuropixels Natural Movies & \texttt{FS/Pvalb} $50$--$65$ Hz PPC & $0.00839 \to 0.00585$ & Spont.\ vs.\ Movie & $q_{\mathrm{FDR}}{=}8.46{\times}10^{-4}$ & Narrowband $60$ Hz is subcortical \texttt{LGd} drive \cite{saleem2017} \\
