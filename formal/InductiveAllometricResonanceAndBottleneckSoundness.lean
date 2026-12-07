@@ -1,7 +1,9 @@
 /-!
-AlpLab Frontier Neuroscience Formal Verification (Papers #3 & #4: Inductive-Capacitive Allometric
-Resonance Locking, Two-Level Simpson's Reversal, and Neck Bottleneck Corollary Pruning)
-Pure Init Lean 4 (zero external dependencies, 0 sorry, 0 custom axioms, 0 warnings).
+AlpLab Connectome Laws — Integer Algebraic Lemmas (Papers #3 & #4: RLC Polynomial Identities, Two-Level Slope Sign & Flux Pruning)
+Scope note: This file checks integer algebraic identities and cross-multiplied arithmetic
+inequalities only (Pure Init Lean 4, --trust=0). It does NOT verify empirical connectome,
+transcriptomic, or electrophysiological findings, which are tested by the Python/C++ pipelines.
+
 -/
 
 namespace InductiveAllometricAndBottleneck
@@ -233,10 +235,10 @@ theorem vnc_source_pruning_strictly_reduces_neck_load_and_prevents_clipping
 
 /-- Theorem 3b (Empirical MaleCNS v0.9 & Female BANC v888 Disynaptic VNC Pure-GABA Gate Witness):
     10,000x scaled pure-GABA fraction `GABA / (ACh + GABA)` from `DN_ACh -> VNC_INT -> AN` vs `MOTOR`:
-    MaleCNS: `6188 > 4314` (+18.74 percentage points); BANC: `7045 > 5382` (+16.63 percentage points). -/
+    MaleCNS: `6188 >= 4314 + 1874` (61.88% vs 43.14%); BANC (SA-excluded): `6792 >= 5386 + 1405` (67.92% vs 53.86%). -/
 theorem malecns_and_banc_vnc_disynaptic_gaba_gate_witness :
     (4314 + 1874 <= 6188) ∧
-    (5382 + 1663 <= 7045) := by
+    (5386 + 1405 <= 6792) := by
   decide
 
 #print axioms inv_impedance_cross_diff

@@ -18,8 +18,8 @@ test-e2e-subsamples:
 	$(THREAD_ENV) PYTHONPATH=src $(PYTHON) -m unittest tests/test_end_to_end_subsamples.py -v
 
 verify-lean:
-	$(LEAN) --trust=0 -DwarningAsError=true formal/ConnectomeGeneratingLawsSoundness.lean
-	$(LEAN) --trust=0 -DwarningAsError=true formal/CorticalDelayDispersionAndFalsificationSoundness.lean
+	$(LEAN) --trust=0 -DwarningAsError=true formal/BilinearConnectomeGateSoundness.lean
+	$(LEAN) --trust=0 -DwarningAsError=true formal/MicronsDelayClampAndCalciumFilterSoundness.lean
 	$(LEAN) --trust=0 -DwarningAsError=true formal/InductiveAllometricResonanceAndBottleneckSoundness.lean
 
 check-full-data:
@@ -49,7 +49,7 @@ reproduce-paper4:
 reproduce-full: download-full-data reproduce-paper1 reproduce-paper2 reproduce-paper3 reproduce-paper4
 
 papers:
-	cd papers && for f in paper1_bilinear_gpcr_sleep_write_protection paper2_cortical_delay_dispersion_regime paper3_allometric_inductive_resonance_patchseq paper4_descending_ascending_neck_bottleneck; do \
+	cd papers && for f in paper1_bilinear_gpcr_sleep_write_protection paper2_cortical_conduction_delay_and_calcium_blindness paper3_allometric_inductive_resonance_patchseq paper4_neck_bottleneck_corollary_gate; do \
 		pdflatex -interaction=nonstopmode -halt-on-error $$f.tex > /dev/null && \
 		pdflatex -interaction=nonstopmode -halt-on-error $$f.tex > /dev/null; \
 	done

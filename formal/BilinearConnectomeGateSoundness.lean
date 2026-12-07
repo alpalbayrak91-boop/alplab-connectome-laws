@@ -1,6 +1,9 @@
 /-!
-AlpLab Frontier Neuroscience Formal Verification v2.0 (3-Phylum Bilinear Shunt & Write-Protect Algebra)
-Pure Init Lean 4 (zero external dependencies, 0 sorry, 0 custom axioms, 0 warnings).
+AlpLab Connectome Laws — Integer Algebraic Lemmas (Paper #1: Bilinear Shunt & Write-Protect Algebra)
+Scope note: This file checks integer algebraic identities and cross-multiplied arithmetic
+inequalities only (Pure Init Lean 4, --trust=0). It does NOT verify empirical connectome,
+transcriptomic, or electrophysiological findings, which are tested by the Python/C++ pipelines.
+
 
 Machine-verified theorems:
 1. `single_channel_gpcr_positivity_cone_no_go`: Diagonal GPCR gain-shunt modulation on a

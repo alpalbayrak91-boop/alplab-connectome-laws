@@ -1,6 +1,6 @@
 # alplab-connectome-laws (v1.2.1)
 
-Reproducible verification engine, raw open-data C++17/Python pipelines, negative-knowledge falsification guard (`FALS-01`..`FALS-10`), and Pure-Init Lean 4 (`--trust=0`, 21 zero-`sorry` theorems) proofs for four revised computational neuroscience monographs by **Alp Albayrak** ([ORCID: 0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)):
+Reproducible verification engine, raw open-data C++17/Python pipelines, negative-knowledge falsification guard (`FALS-01`..`FALS-10`), with supporting integer algebraic lemmas checked in Lean 4 (`--trust=0`), for four revised computational neuroscience monographs by **Alp Albayrak** ([ORCID: 0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)):
 
 ## Revised Monograph Suite (`papers/`)
 
@@ -43,9 +43,9 @@ Reproducible verification engine, raw open-data C++17/Python pipelines, negative
 
 ## Status, Data, and Use of AI Systems
 
-- **Status:** Research code, machine-checked Lean 4 (`--trust=0`) formalizations, and four self-contained revised preprint monographs (`papers/paper1_*.{tex,pdf}` through `papers/paper4_*.{tex,pdf}`). These preprints have **not yet undergone external journal peer review**; every reported statistic is reproducible via the pipelines in `pipelines/` and unit tests in `tests/`.
+- **Status:** Research code, supporting integer algebraic lemmas checked in Lean 4 (`--trust=0`; integer algebraic identities/inequalities only — empirical findings are evaluated by the Python/C++ statistical pipelines), and four self-contained revised preprint monographs (`papers/paper1_*.{tex,pdf}` through `papers/paper4_*.{tex,pdf}`). These preprints have **not yet undergone external journal peer review**; every reported statistic is reproducible via the pipelines in `pipelines/` and unit tests in `tests/`.
 - **Data:** All analyses use public open-science datasets (`WormNeuroAtlas`, `CeNGEN`, `Dag 2023` & `Atanas 2023` Zenodo NeuroPAL, `FlyWire v783`, `MaleCNS v0.9`, `Hemibrain v1.2.1`, `BANC v888`, `Allen SEA-AD MTG`, `Allen Human M1`, `Allen ABC`, `MICrONS v1412`, `Schneider-Mizell eLife 2021`, `Allen Visual Coding Neuropixels`, `Allen 2026 Excitatory Patch-seq`, `Berg 2021`, `Kalmbach 2021`, `Scala 2020`), remaining under their original licenses.
-- **Use of AI Systems:** Alp Albayrak initiated and directed this research program, required major multi-dataset biological and statistical expansions, and holds responsibility for the released work. Multi-agent AI workflows (Google Gemini and Anthropic Claude models, audited under independent producer-vs-prosecutor separation) contributed to pipeline engineering, statistical hardening, Lean 4 formalization, and manuscript drafting.
+- **Use of AI Systems:** Alp Albayrak initiated and directed this research program, required major multi-dataset biological and statistical expansions, and holds responsibility for the released work. Multi-agent AI workflows (Google Gemini and Anthropic Claude models, audited under independent producer-vs-prosecutor separation) contributed to pipeline engineering, statistical hardening, checking of integer algebraic lemmas in Lean 4, and manuscript drafting.
 
 ## Quick Verification
 

@@ -1,7 +1,9 @@
 /-!
-AlpLab Frontier Neuroscience Formal Verification (Paper #2: Sub-Millisecond Cortical Delay Clamp,
-Jitter-Invariant Multi-Bouton Centroid Variance, and Two-Photon Calcium Low-Pass Blindness)
-Pure Init Lean 4 (zero external dependencies, 0 sorry, 0 custom axioms, 0 warnings).
+AlpLab Connectome Laws — Integer Algebraic Lemmas (Paper #2: Multi-Bouton Jitter, FFI Window & First-Order Filter Bounds)
+Scope note: This file checks integer algebraic identities and cross-multiplied arithmetic
+inequalities only (Pure Init Lean 4, --trust=0). It does NOT verify empirical connectome,
+transcriptomic, or electrophysiological findings, which are tested by the Python/C++ pipelines.
+
 -/
 
 namespace MicronsDelayClamp

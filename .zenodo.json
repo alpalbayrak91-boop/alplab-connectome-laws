@@ -1,8 +1,8 @@
 {
-  "title": "alplab-connectome-laws v1.0.0: Three-Phylum Bilinear GPCR Write-Protection and Sub-Millisecond Cortical Conduction-Delay Verification Suite",
+  "title": "alplab-connectome-laws v1.2.1: Reproducible Multi-Phylum Connectome, Cortical Delay, Patch-seq Allometry, and Neck-Bottleneck Pipelines",
   "upload_type": "software",
   "publication_date": "2026-12-06",
-  "description": "Reproducible verification engine, C++17/Python raw open-data pipelines (C. elegans Randi 2023, Drosophila FlyWire v783 & MaleCNS v0.9, Mouse V1 Patch-seq, Allen MICrONS v1412, and Allen Visual Coding Neuropixels 30 kHz), 8-item negative-knowledge falsification ledger, and 11 Pure-Init Lean 4 (--trust=0) machine-checked theorems.",
+  "description": "Reproducible C++17/Python empirical verification pipelines across C. elegans, Drosophila whole-brain/CNS connectomes (FlyWire v783, MaleCNS v0.9, Hemibrain, BANC v888), Allen MICrONS 3D EM, 30 kHz Neuropixels, and three-species Patch-seq, with a 10-item falsification ledger (FALS-01..FALS-10) and supporting integer algebraic lemmas checked in Lean 4 (--trust=0).",
   "creators": [
     {
       "name": "Albayrak, Alp",
@@ -10,6 +10,6 @@
     }
   ],
   "license": "MIT",
-  "version": "1.0.0",
+  "version": "1.2.1",
   "access_right": "open"
 }
