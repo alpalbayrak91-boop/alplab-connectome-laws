@@ -29,18 +29,18 @@ WAVE10_DIR = Path(os.environ.get("ALPLAB_CONNECTOME_DATA_DIR", "/var/tmp/frontie
 PUBLIC_ARCHIVES: dict[str, list[dict[str, str]]] = {
     "1": [
         {
-            "name": "Witvliet_2021_Adult8_connectome",
-            "dest": str(PAPER1_DIR / "witvliet_2021_s1.xlsx"),
-            "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-021-03778-8/MediaObjects/41586_2021_3778_MOESM4_ESM.xlsx",
+            "name": "Atanas_2023_Cell_NeuroPAL_Quiescence_Zenodo",
+            "dest": str(PAPER1_DIR / "atanas2023"),
+            "url": "https://zenodo.org/api/records/19388374",
         },
         {
-            "name": "WormNeuroAtlas_FunAtlas_WT_unc31",
-            "dest": str(PAPER1_DIR / "wormneuroatlas"),
-            "url": "https://github.com/francescorandi/wormneuroatlas",
+            "name": "Allen_SEAAD_MTG_M1_ABC_46Gene_Orthologs",
+            "dest": str(PAPER1_DIR / "allen"),
+            "url": "https://portal.brain-map.org/atlases-and-data/rnaseq",
         },
         {
             "name": "Dag_2023_Cell_Flavell_sleep_Zenodo",
-            "dest": str(PAPER1_DIR / "dag_2023"),
+            "dest": str(PAPER1_DIR / "dag2023"),
             "url": "https://zenodo.org/api/records/19414639",
         },
     ],
@@ -60,7 +60,7 @@ PUBLIC_ARCHIVES: dict[str, list[dict[str, str]]] = {
     "3": [
         {
             "name": "Allen_2026_Human_Macaque_Mouse_PatchSeq",
-            "dest": str(WAVE10_DIR / "human_patchseq_2026"),
+            "dest": str(WAVE10_DIR / "exc2026_cross_species_ephys.csv"),
             "git_clone": "https://github.com/AllenInstitute/human_patchseq_excitatory.git",
             "url": "https://github.com/AllenInstitute/human_patchseq_excitatory",
         },

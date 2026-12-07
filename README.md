@@ -47,9 +47,18 @@ Reproducible verification engine, raw open-data C++17/Python pipelines, negative
 - **Data:** All analyses use public open-science datasets (`WormNeuroAtlas`, `CeNGEN`, `Dag 2023` & `Atanas 2023` Zenodo NeuroPAL, `FlyWire v783`, `MaleCNS v0.9`, `Hemibrain v1.2.1`, `BANC v888`, `Allen SEA-AD MTG`, `Allen Human M1`, `Allen ABC`, `MICrONS v1412`, `Schneider-Mizell eLife 2021`, `Allen Visual Coding Neuropixels`, `Allen 2026 Excitatory Patch-seq`, `Berg 2021`, `Kalmbach 2021`, `Scala 2020`), remaining under their original licenses.
 - **Use of AI Systems:** Alp Albayrak initiated and directed this research program, required major multi-dataset biological and statistical expansions, and holds responsibility for the released work. Multi-agent AI workflows (Google Gemini and Anthropic Claude models, audited under independent producer-vs-prosecutor separation) contributed to pipeline engineering, statistical hardening, checking of integer algebraic lemmas in Lean 4, and manuscript drafting.
 
+## Priority / Novelty Audit & Claim-to-Script Provenance
+
+- Full prior-art demarcation (`Dallmann et al. 2025`, `MANC/BANC` [`Cheong 2024/2026`, `Sturner 2025`, `Berg 2026`, `Bates 2026`], `Beaulieu-Laroche 2021`, `Kalmbach 2021`, `Dalley 2026`, `Randi/Dag 2023`, `Plitt 2026`, `MICrONS 2025`, `Campagnola 2022`) and the 36-row `Claim -> Data -> Script -> Output JSON Key -> Figure/Table` provenance matrix: [`docs/PROVENANCE_AND_NOVELTY_AUDIT.md`](docs/PROVENANCE_AND_NOVELTY_AUDIT.md).
+
 ## Quick Verification
 
 ```bash
+make test
+make verify-lean
+# Full raw-data verification / download & recomputation:
+make check-full-data
+# make reproduce-full
 PYTHONPATH=src python3 -W error::DeprecationWarning -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m pytest -q
 PYTHONPATH=src python3 -m alplab_connectome_laws.cli --verify-all
