@@ -6,11 +6,9 @@ import json, sys, time
 sys.path.insert(0, '/var/tmp/w10_py')
 import numpy as np
 import pandas as pd
-import pyarrow.feather as feather
-import xlrd
 from scipy import sparse
-from scipy.stats import t as student_t
-import statsmodels.formula.api as smf
+import math
+from scipy.special import stdtr as _stdtr
 
 DATA_DIR = '/var/tmp/frontier_pilot_wave10_data'
 OUT_DIR = '/home/alp/workspace/alplab-connectome-laws/pipelines/wave11_results'
@@ -36,7 +34,7 @@ def fast_cluster_boot_diff(df_a, df_b, val_col, cluster_col, n_boot=5000, seed=4
     se_boot = float(np.std(boot_diffs, ddof=1))
     df_eff = max(2, Ga + Gb - 2)
     t_stat = obs_diff / (se_boot + 1e-15)
-    p_two = float(2.0 * (1.0 - student_t.cdf(abs(t_stat), df=df_eff)))
+    p_two = float(2.0 * (1.0 - _stdtr(df_eff, abs(t_stat))))
     res = {
         'n_cells_a': int(len(xa)), 'n_clusters_a': int(Ga),
         'n_cells_b': int(len(xb)), 'n_clusters_b': int(Gb),
@@ -51,12 +49,18 @@ def fast_cluster_boot_diff(df_a, df_b, val_col, cluster_col, n_boot=5000, seed=4
     }
     # Closed-form Liang-Zeger CR1 cluster-robust OLS
     if Ga >= 2 and Gb >= 2:
-        comb = pd.concat([da.assign(_grp=1.0), db.assign(_grp=0.0)], ignore_index=True)
-        comb.columns = ['y', 'cluster', 'grp']
-        ols_cr = smf.ols('y ~ grp', data=comb).fit(cov_type='cluster', cov_kwds={'groups': comb['cluster']})
-        res['cr1_beta'] = float(ols_cr.params['grp'])
-        res['cr1_se'] = float(ols_cr.bse['grp'])
-        res['cr1_p'] = float(ols_cr.pvalues['grp'])
+        # Exact closed-form Liang-Zeger CR1 cluster-robust OLS variance for two-group y ~ grp
+        G_tot = float(Ga + Gb)
+        N_tot = float(len(xa) + len(xb))
+        dof_scale = (G_tot / (G_tot - 1.0)) * ((N_tot - 1.0) / max(1.0, N_tot - 2.0))
+        mean_a_val, mean_b_val = float(np.mean(xa)), float(np.mean(xb))
+        meat_a = float(np.sum((Sa - Na * mean_a_val) ** 2)) / (float(len(xa)) ** 2)
+        meat_b = float(np.sum((Sb - Nb * mean_b_val) ** 2)) / (float(len(xb)) ** 2)
+        cr1_se = float(np.sqrt(max(0.0, dof_scale * (meat_a + meat_b))))
+        z_cr1 = obs_diff / (cr1_se + 1e-15)
+        res['cr1_beta'] = obs_diff
+        res['cr1_se'] = cr1_se
+        res['cr1_p'] = float(math.erfc(abs(z_cr1) / math.sqrt(2.0)))
     if np.all(xa > 0) and np.all(xb > 0):
         da_l = da.assign(lv=np.log2(xa))
         db_l = db.assign(lv=np.log2(xb))
@@ -71,10 +75,12 @@ def fast_cluster_boot_diff(df_a, df_b, val_col, cluster_col, n_boot=5000, seed=4
         for bound in [0.25, 0.35, 0.50]:
             t1 = (obs_log2 - (-bound)) / (lse + 1e-15)
             t2 = (bound - obs_log2) / (lse + 1e-15)
-            res[f'p_log2_tost_{int(bound*100):02d}oct'] = float(max(1.0 - student_t.cdf(t1, df=df_eff), 1.0 - student_t.cdf(t2, df=df_eff)))
+            res[f'p_log2_tost_{int(bound*100):02d}oct'] = float(max(1.0 - _stdtr(df_eff, t1), 1.0 - _stdtr(df_eff, t2)))
     return res
 
 def run_p3():
+    import xlrd
+    import statsmodels.formula.api as smf
     t0 = time.time()
     out = {}
     eh_all = pd.read_csv(os.path.join(DATA_DIR, 'exc2026_human_ephys.csv'))
@@ -247,6 +253,7 @@ def eval_connectome_fast(name, role, nt, pre_idx, post_idx, weights):
     return out_ds
 
 def run_p4():
+    import pyarrow.feather as feather
     t0 = time.time()
     out = {}
     ann_m = pd.read_feather(os.path.join(DATA_DIR, 'mcns_v09_annot.feather'), columns=['bodyId', 'superclass'])
@@ -304,7 +311,45 @@ def run_p4():
     json.dump(out, open(p_out, 'w'), indent=2)
     print('SAVED_P4', p_out, out['elapsed_sec'], 's', flush=True)
 
+def run_p3_subsample(csv_path: str, n_boot: int = 2000, seed: int = 20261207) -> dict:
+    e_3sp = pd.read_csv(csv_path)
+    out_sub = {}
+    for feat in ['combined_input_resistance_SS', 'combined_sag', 'combined_peak_freq_chirp', 'combined_updown_ratio']:
+        out_sub[feat] = {
+            'POOLED_Blind_L5_Human_vs_Macaque': fast_cluster_boot_diff(
+                e_3sp[e_3sp['cross_species'] == 'human'],
+                e_3sp[e_3sp['cross_species'] == 'macaque'],
+                feat, 'donor_cluster', n_boot=n_boot, seed=seed
+            ),
+            'STRATIFIED_L5_ET_Human_vs_Macaque': fast_cluster_boot_diff(
+                e_3sp[(e_3sp['cross_species'] == 'human') & (e_3sp['cross_subclass'] == 'L5 ET')],
+                e_3sp[(e_3sp['cross_species'] == 'macaque') & (e_3sp['cross_subclass'] == 'L5 ET')],
+                feat, 'donor_cluster', n_boot=n_boot, seed=seed
+            ),
+            'STRATIFIED_L5_ET_Human_vs_Mouse': fast_cluster_boot_diff(
+                e_3sp[(e_3sp['cross_species'] == 'human') & (e_3sp['cross_subclass'] == 'L5 ET')],
+                e_3sp[(e_3sp['cross_species'] == 'mouse') & (e_3sp['cross_subclass'] == 'L5 ET')],
+                feat, 'donor_cluster', n_boot=n_boot, seed=seed
+            ),
+        }
+    return out_sub
+
+
 if __name__ == '__main__':
+    if '--subsample-input' in sys.argv:
+        import argparse
+        ap = argparse.ArgumentParser()
+        ap.add_argument('--subsample-input', required=True)
+        ap.add_argument('--output', default='')
+        ap.add_argument('--n-boot', type=int, default=2000)
+        ap.add_argument('--seed', type=int, default=20261207)
+        args = ap.parse_args()
+        res_sub = run_p3_subsample(args.subsample_input, n_boot=args.n_boot, seed=args.seed)
+        if args.output:
+            with open(args.output, 'w', encoding='utf-8') as fp:
+                json.dump(res_sub, fp, indent=2)
+        print(json.dumps(res_sub, indent=2))
+        sys.exit(0)
     mode = sys.argv[1] if len(sys.argv) > 1 else 'both'
     if mode in ('p3', 'both'):
         run_p3()
