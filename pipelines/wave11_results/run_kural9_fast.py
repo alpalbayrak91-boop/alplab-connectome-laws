@@ -13,6 +13,28 @@ from scipy.special import stdtr as _stdtr
 DATA_DIR = '/var/tmp/frontier_pilot_wave10_data'
 OUT_DIR = '/home/alp/workspace/alplab-connectome-laws/pipelines/wave11_results'
 
+def ols_cr1_cluster(y_arr, X_mat, cluster_arr):
+    y = np.asarray(y_arr, dtype=np.float64)
+    X = np.asarray(X_mat, dtype=np.float64)
+    cl = np.asarray(cluster_arr, dtype=str)
+    N, K = X.shape
+    uniq = np.unique(cl)
+    G = len(uniq)
+    XtX_inv = np.linalg.pinv(X.T @ X)
+    beta = XtX_inv @ (X.T @ y)
+    resid = y - X @ beta
+    meat = np.zeros((K, K), dtype=np.float64)
+    for g in uniq:
+        m = (cl == g)
+        score_g = X[m].T @ resid[m]
+        meat += np.outer(score_g, score_g)
+    dof = (G / max(1.0, G - 1.0)) * ((N - 1.0) / max(1.0, N - K))
+    cov = dof * (XtX_inv @ meat @ XtX_inv)
+    se = np.sqrt(np.maximum(0.0, np.diag(cov)))
+    z = beta / (se + 1e-15)
+    p = np.array([float(math.erfc(abs(zv) / math.sqrt(2.0))) for zv in z])
+    return beta, se, p, int(N), int(G)
+
 def fast_cluster_boot_diff(df_a, df_b, val_col, cluster_col, n_boot=5000, seed=42):
     da = df_a[[val_col, cluster_col]].dropna().copy()
     db = df_b[[val_col, cluster_col]].dropna().copy()
@@ -80,7 +102,6 @@ def fast_cluster_boot_diff(df_a, df_b, val_col, cluster_col, n_boot=5000, seed=4
 
 def run_p3():
     import xlrd
-    import statsmodels.formula.api as smf
     t0 = time.time()
     out = {}
     eh_all = pd.read_csv(os.path.join(DATA_DIR, 'exc2026_human_ephys.csv'))
@@ -146,12 +167,13 @@ def run_p3():
     for feat in ['sag', 'upstroke_downstroke_ratio_long_square', 'input_resistance', 'tau', 'width_long_square', 'rheobase_i']:
         berg_donor[feat] = fast_cluster_boot_diff(hm_h, hm_m, feat, 'donor_id')
     hm_hd = hm_h.dropna(subset=['depth_from_pia_um', 'upstroke_downstroke_ratio_long_square', 'sag', 'donor_id']).copy()
-    ols_u = smf.ols('upstroke_downstroke_ratio_long_square ~ depth_from_pia_um', data=hm_hd).fit(cov_type='cluster', cov_kwds={'groups': hm_hd['donor_id'].astype(str)})
-    ols_s = smf.ols('sag ~ depth_from_pia_um', data=hm_hd).fit(cov_type='cluster', cov_kwds={'groups': hm_hd['donor_id'].astype(str)})
+    X_dep = np.column_stack([np.ones(len(hm_hd)), hm_hd['depth_from_pia_um'].to_numpy(dtype=np.float64)])
+    bu, _, pu, _, _ = ols_cr1_cluster(hm_hd['upstroke_downstroke_ratio_long_square'].to_numpy(), X_dep, hm_hd['donor_id'].astype(str))
+    bs, _, ps, _, _ = ols_cr1_cluster(hm_hd['sag'].to_numpy(), X_dep, hm_hd['donor_id'].astype(str))
     berg_donor['within_human_depth_CR1'] = {
         'n_cells': int(len(hm_hd)), 'n_donors': int(hm_hd['donor_id'].nunique()),
-        'udr_slope_per_100um': float(ols_u.params['depth_from_pia_um'] * 100.0), 'udr_p': float(ols_u.pvalues['depth_from_pia_um']),
-        'sag_slope_per_100um': float(ols_s.params['depth_from_pia_um'] * 100.0), 'sag_p': float(ols_s.pvalues['depth_from_pia_um']),
+        'udr_slope_per_100um': float(bu[1] * 100.0), 'udr_p': float(pu[1]),
+        'sag_slope_per_100um': float(bs[1] * 100.0), 'sag_p': float(ps[1]),
     }
     out['Berg2021_DonorClustered'] = berg_donor
 
@@ -167,6 +189,42 @@ def run_p3():
         'Fr_ET_vs_IT': fast_cluster_boot_diff(ke[ke['is_ET']], ke[~ke['is_ET']], 'Fr', 'donor_cluster'),
         'Sag_ET_vs_IT': fast_cluster_boot_diff(ke[ke['is_ET']], ke[~ke['is_ET']], 'Sag_ratio', 'donor_cluster'),
         'SSRn_ET_vs_IT': fast_cluster_boot_diff(ke[ke['is_ET']], ke[~ke['is_ET']], 'SSRn', 'donor_cluster'),
+    }
+    prim = e_3sp[e_3sp['cross_species'].isin(['human', 'macaque']) & e_3sp['cross_subclass'].isin(['L5 IT', 'L5 ET'])].copy()
+    pr_rin = prim.dropna(subset=['combined_input_resistance_SS', 'donor_cluster']).copy()
+    h_r = (pr_rin['cross_species'] == 'human').astype(np.float64).to_numpy()
+    it_r = (pr_rin['cross_subclass'] == 'L5 IT').astype(np.float64).to_numpy()
+    yr = pr_rin['combined_input_resistance_SS'].to_numpy(dtype=np.float64)
+    clr = pr_rin['donor_cluster'].astype(str).to_numpy()
+    b_ru, _, p_ru, n_ru, g_ru = ols_cr1_cluster(yr, np.column_stack([np.ones(len(yr)), h_r]), clr)
+    b_ra, _, p_ra, _, _ = ols_cr1_cluster(yr, np.column_stack([np.ones(len(yr)), h_r, it_r]), clr)
+    b_ri, _, p_ri, _, _ = ols_cr1_cluster(np.log2(yr), np.column_stack([np.ones(len(yr)), h_r, it_r, h_r * it_r]), clr)
+    pr_fr = prim.dropna(subset=['combined_peak_freq_chirp', 'donor_cluster']).copy()
+    h_f = (pr_fr['cross_species'] == 'human').astype(np.float64).to_numpy()
+    it_f = (pr_fr['cross_subclass'] == 'L5 IT').astype(np.float64).to_numpy()
+    yf = pr_fr['combined_peak_freq_chirp'].to_numpy(dtype=np.float64)
+    clf = pr_fr['donor_cluster'].astype(str).to_numpy()
+    b_fu, _, p_fu, _, _ = ols_cr1_cluster(yf, np.column_stack([np.ones(len(yf)), h_f]), clf)
+    b_fa, _, p_fa, _, _ = ols_cr1_cluster(yf, np.column_stack([np.ones(len(yf)), h_f, it_f]), clf)
+    out['Multivariable_DonorClustered_CR1_Deconfounding'] = {
+        'n_primate_L5_cells_rin': n_ru,
+        'n_primate_donors_rin': g_ru,
+        'rin_unadjusted_human_beta_mohm': round(float(b_ru[1]), 3),
+        'rin_unadjusted_cr1_p': float(p_ru[1]),
+        'rin_adjusted_human_beta_mohm': round(float(b_ra[1]), 3),
+        'rin_adjusted_human_cr1_p': float(p_ra[1]),
+        'rin_adjusted_IT_vs_ET_beta_mohm': round(float(b_ra[2]), 3),
+        'rin_adjusted_IT_vs_ET_cr1_p': float(p_ra[2]),
+        'rin_pct_blind_gap_explained_by_IT_mixture': round(float((1.0 - b_ra[1] / b_ru[1]) * 100.0), 2),
+        'log2_rin_ET_human_vs_macaque_oct': round(float(b_ri[1]), 4),
+        'log2_rin_species_x_IT_interaction_oct': round(float(b_ri[3]), 4),
+        'log2_rin_species_x_IT_interaction_cr1_p': float(p_ri[3]),
+        'fres_unadjusted_human_beta_hz': round(float(b_fu[1]), 4),
+        'fres_unadjusted_cr1_p': float(p_fu[1]),
+        'fres_adjusted_human_beta_hz': round(float(b_fa[1]), 4),
+        'fres_adjusted_human_cr1_p': float(p_fa[1]),
+        'fres_adjusted_IT_vs_ET_beta_hz': round(float(b_fa[2]), 4),
+        'fres_adjusted_IT_vs_ET_cr1_p': float(p_fa[2]),
     }
     out['elapsed_sec'] = round(time.time() - t0, 2)
     p_out = os.path.join(OUT_DIR, 'kural9_paper3_hardened.json')

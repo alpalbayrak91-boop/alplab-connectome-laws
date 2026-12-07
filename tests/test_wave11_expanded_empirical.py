@@ -1,3 +1,4 @@
+import unittest
 import json
 from pathlib import Path
 
@@ -88,3 +89,15 @@ def test_all_four_registries_match_hardened_jsons_and_strict_rfc8259():
 
     p1_reg = THREE_PHYLUM_PAPER1_REGISTRY["celegans_live_optogenetics"]
     assert p1_reg["dag2023_wt_ser4_pct_unmask"] == 48.96
+
+
+class TestWave11ExpandedEmpirical(unittest.TestCase):
+    def test_wave11_json_integrity_and_kural3(self) -> None:
+        test_wave11_expanded_empirical_json_integrity_and_kural3()
+
+    def test_all_four_registries_and_rfc8259(self) -> None:
+        test_all_four_registries_match_hardened_jsons_and_strict_rfc8259()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -9,7 +9,7 @@ ALPLAB_NEUROPIXELS_DATA_DIR ?= /var/tmp/neuropixels_lab
 ALPLAB_CONNECTOME_DATA_DIR ?= /var/tmp/frontier_pilot_wave10_data
 
 .PHONY: test test-e2e-subsamples verify-lean check-full-data download-full-data \
-	reproduce-paper1 reproduce-paper2 reproduce-paper3 reproduce-paper4 reproduce-full papers
+	reproduce-paper1 reproduce-paper2 reproduce-paper3 reproduce-paper4 reproduce-full figures papers
 
 test:
 	$(THREAD_ENV) PYTHONPATH=src $(PYTHON) -m unittest discover -s tests -v
@@ -53,3 +53,7 @@ papers:
 		pdflatex -interaction=nonstopmode -halt-on-error $$f.tex > /dev/null && \
 		pdflatex -interaction=nonstopmode -halt-on-error $$f.tex > /dev/null; \
 	done
+
+
+figures:
+	mkdir -p /tmp/mpl_cfg && MPLCONFIGDIR=/tmp/mpl_cfg $(THREAD_ENV) $(PYTHON) -s pipelines/generate_readme_figures.py

@@ -162,6 +162,10 @@ class TestAlpLabConnectomeLawsSuite(unittest.TestCase):
         et = PAPER3_ALLOMETRIC_PATCHSEQ_REGISTRY["allen2026_three_species_excitatory"]
         self.assertGreater(et["l5_et_rin_mouse_mohm"] / et["l5_et_rin_human_mohm"], 3.30)
         self.assertLess(abs(et["l5_et_fres_human_hz"] - et["l5_et_fres_mouse_hz"]), 0.10)
+        mv = PAPER3_ALLOMETRIC_PATCHSEQ_REGISTRY["multivariable_cr1_deconfounding"]
+        self.assertGreater(mv["rin_pct_blind_gap_explained_by_IT_mixture"], 55.0)
+        self.assertLess(mv["log2_rin_species_x_IT_interaction_cr1_p"], 0.005)
+        self.assertGreater(mv["fres_adjusted_human_cr1_p"], 0.30)
         mrna = PAPER3_ALLOMETRIC_PATCHSEQ_REGISTRY["single_cell_mrna_regime_switch"]
         self.assertLess(mrna["kcnc1_ap_width_all_34c_rho"], -0.55)
         self.assertGreater(mrna["kcnc1_ap_width_human_l5_pyr_rho"], 0.0)

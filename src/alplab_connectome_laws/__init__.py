@@ -39,7 +39,7 @@ from .paper4_neck_bottleneck import (
     compute_spectral_participation_and_effective_rank,
 )
 
-__version__ = "1.2.1"
+__version__ = "1.3.0"
 __all__ = [
     "__version__",
     "FALSIFIED_HYPOTHESES_LEDGER",

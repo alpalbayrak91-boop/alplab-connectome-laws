@@ -144,6 +144,7 @@ def _load_paper3_registry() -> Dict[str, Dict[str, Any]]:
     tf = cs["tau_f_prod"]
     berg = k9["Berg2021_DonorClustered"]
     kalm = k9["Kalmbach2021_34C_ET_vs_IT"]
+    mv = k9["Multivariable_DonorClustered_CR1_Deconfounding"]
     mrna = cb["SingleCell_mRNA_to_Biophysics"]["pairs"]
 
     return {
@@ -195,6 +196,7 @@ def _load_paper3_registry() -> Dict[str, Dict[str, Any]]:
             "kalmbach2021_it_fres_hz": kalm["Fr_ET_vs_IT"]["mean_b"],
             "kalmbach2021_fres_cr1_p": kalm["Fr_ET_vs_IT"]["cr1_p"],
         },
+        "multivariable_cr1_deconfounding": dict(mv),
         "single_cell_mrna_regime_switch": {
             "kcnc1_ap_width_all_34c_rho": mrna["KCNC1_to_AP_Width"]["mouse_MOp_All_34C_phys"]["spearman_rho"],
             "kcnc1_ap_width_all_25c_rho": mrna["KCNC1_to_AP_Width"]["mouse_MOp_All_25C"]["spearman_rho"],

@@ -1,18 +1,21 @@
 cff-version: 1.2.0
 message: "If you use alplab-connectome-laws in scientific research, please cite it below."
-title: "alplab-connectome-laws: Three-Phylum Bilinear GPCR Write-Protection and Sub-Millisecond Cortical Conduction-Delay Verification Suite"
+title: "alplab-connectome-laws: Reproducible Multi-Phylum Connectome, Cortical Delay, Patch-seq Allometry, and Neck-Bottleneck Verification Suite"
 type: software
+repository-code: "https://github.com/alpalbayrak91-boop/alplab-connectome-laws"
 authors:
   - family-names: "Albayrak"
     given-names: "Alp"
     orcid: "https://orcid.org/0009-0008-9737-4477"
 license: "MIT"
-version: "1.0.0"
-date-released: "2026-12-06"
+version: "1.3.0"
+date-released: "2026-12-07"
 keywords:
   - connectomics
   - neuroscience
   - flywire
+  - malecns
+  - banc
   - allen-microns
   - neuropixels
   - patch-seq

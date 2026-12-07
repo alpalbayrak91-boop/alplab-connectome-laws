@@ -1,4 +1,4 @@
-# alplab-connectome-laws (v1.2.1)
+# alplab-connectome-laws (v1.3.0)
 
 Reproducible verification engine, raw open-data C++17/Python pipelines, negative-knowledge falsification guard (`FALS-01`..`FALS-10`), with supporting integer algebraic lemmas checked in Lean 4 (`--trust=0`), for four revised computational neuroscience monographs by **Alp Albayrak** ([ORCID: 0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)):
 
@@ -31,7 +31,7 @@ Reproducible verification engine, raw open-data C++17/Python pipelines, negative
 
 ![Paper 3 Empirical Overview](papers/figures/fig3_patchseq_l5_simpson_and_resonance.png)
 
-- **Layer-5 Subclass-Mixture Simpson's Paradox (`Allen Jan 2026` Area-Matched `34 C` `TemL/TEa` + `Kalmbach 2021`):** Human temporal L5 is **`92.95% L5 IT`** (`224/241`; `95.58%` in `Kalmbach 2021`, `108/113`) vs `48.75% L5 IT` in macaque `TemL` (`39/80`). Unstratified L5 pooling creates an apparent human `R_in` excess (`172.48 MOhm` human > `91.87 MOhm` macaque, donor-clustered CR1 `p = 2.32e-10`), whereas stratifying to true `L5 ET` **reverses the sign** (`36.49 MOhm` human < `47.90 MOhm` macaque < `122.01 MOhm` mouse, CR1 `p = 4.04e-8`), equalizes primate sag (`0.246 vs 0.289`, `p = 0.340`), and locks `34 C` `L5 ET` chirp resonance at **`3.901 Hz` (human) vs `3.215 Hz` (macaque, `p = 0.236`) vs `3.815 Hz` (mouse, `p = 0.939`)**.
+- **Layer-5 Subclass-Mixture Simpson's Paradox (`Allen Jan 2026` Area-Matched `34 C` `TemL/TEa` + `Kalmbach 2021`):** Human temporal L5 is **`92.95% L5 IT`** (`224/241`; `95.58%` in `Kalmbach 2021`, `108/113`) vs `48.75% L5 IT` in macaque `TemL` (`39/80`). Unstratified L5 pooling creates an apparent human `R_in` excess (`172.48 MOhm` human > `91.87 MOhm` macaque, donor-clustered CR1 `p = 2.32e-10`), whereas stratifying to true `L5 ET` **reverses the sign** (`36.49 MOhm` human < `47.90 MOhm` macaque < `122.01 MOhm` mouse, CR1 `p = 4.04e-8`), equalizes primate sag (`0.246 vs 0.289`, `p = 0.340`), and locks `34 C` `L5 ET` chirp resonance at **`3.901 Hz` (human) vs `3.215 Hz` (macaque, `p = 0.236`) vs `3.815 Hz` (mouse, `p = 0.939`)**. Joint multivariable CR1 regression across all `250` primate L5 neurons (`92` donors) confirms that `L5 IT` mixture weight mediates **`59.92%`** of the unadjusted `+80.61 MOhm` gap (`Species x Subclass` interaction `+0.887 octaves`, `CR1 p = 0.00173`) and completely abolishes the apparent blind human `f_res` deficit (`-0.85 Hz` [`p = 0.0038`] -> `-0.20 Hz` [`p = 0.411` NS]).
 - **Donor-Clustered Octave TOST Invariance & Two-Tier Spike Kinetics:** Across `54` human and `72` mouse donors in `Berg 2021` `L2/3 IT`, passive `tau_m` doubles (`23.22 vs 11.59 ms`, CR1 `p = 4.75e-30`) while AP half-width stays `+-0.25`-octave invariant (`1.016 vs 0.956 ms`, donor-clustered TOST `p = 5.90e-9`), and primate `L5 IT` `UDR` is conserved across human and macaque (`3.432 vs 3.574`, `+-0.25`-octave TOST `p = 0.0117`) below mouse (`4.881`, CR1 `p = 1.17e-41`), reversing sign relative to within-human depth (`+0.134 / 100 um`, CR1 `p = 8.20e-23`).
 
 ### 4. Whole-CNS Sensorimotor Neck-Bottleneck Rank Asymmetry & Source-Level VNC GABA Gate (`Paper #4`)
@@ -49,7 +49,8 @@ Reproducible verification engine, raw open-data C++17/Python pipelines, negative
 
 ## Priority / Novelty Audit & Claim-to-Script Provenance
 
-- Full prior-art demarcation (`Dallmann et al. 2025`, `MANC/BANC` [`Cheong 2024/2026`, `Sturner 2025`, `Berg 2026`, `Bates 2026`], `Beaulieu-Laroche 2021`, `Kalmbach 2021`, `Dalley 2026`, `Randi/Dag 2023`, `Plitt 2026`, `MICrONS 2025`, `Campagnola 2022`) and the 36-row `Claim -> Data -> Script -> Output JSON Key -> Figure/Table` provenance matrix: [`docs/PROVENANCE_AND_NOVELTY_AUDIT.md`](docs/PROVENANCE_AND_NOVELTY_AUDIT.md).
+- Full prior-art demarcation (`Dallmann et al. 2025`, `MANC/BANC` [`Cheong 2024/2026`, `Sturner 2025`, `Berg 2026`, `Bates 2026`], `Beaulieu-Laroche 2021`, `Kalmbach 2021`, `Dalley 2026`, `Randi/Dag 2023`, `Plitt 2026`, `MICrONS 2025`, `Campagnola 2022`) and the 37-row `Claim -> Data -> Script -> Output JSON Key -> Figure/Table` provenance matrix: [`docs/PROVENANCE_AND_NOVELTY_AUDIT.md`](docs/PROVENANCE_AND_NOVELTY_AUDIT.md).
+- Ready-to-submit bioRxiv metadata, subject classifications, disclosures, and cover letters for Papers #1-#4: [`docs/BIORXIV_SUBMISSION_AND_COVER_LETTERS.md`](docs/BIORXIV_SUBMISSION_AND_COVER_LETTERS.md).
 
 ## Quick Verification
 

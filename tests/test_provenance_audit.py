@@ -69,6 +69,14 @@ class TestProvenanceAndNoveltyAudit(unittest.TestCase):
             places=4,
         )
 
+    def test_latex_manuscripts_free_of_markdown_bold_and_resurrected_claims(self) -> None:
+        tex_files = sorted((REPO_ROOT / "papers").glob("paper*.tex"))
+        self.assertEqual(len(tex_files), 4)
+        for tf in tex_files:
+            raw = tf.read_text(encoding="utf-8")
+            self.assertNotIn("**", raw, f"Unconverted Markdown ** bold marker in {tf.name}")
+            self.assertEqual(scan_text_for_resurrected_claims(raw), [], f"Resurrected claim in {tf.name}")
+
 
 if __name__ == "__main__":
     unittest.main()

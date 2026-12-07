@@ -17,8 +17,8 @@ import urllib.request
 from pathlib import Path
 
 USER_AGENT = (
-    "Mozilla/5.0 (compatible; AlpLab-Connectome-Laws-Repro/1.2; "
-    "+https://github.com/alpalbayrak-lab/alplab-connectome-laws)"
+    "Mozilla/5.0 (compatible; AlpLab-Connectome-Laws-Repro/1.3; "
+    "+https://github.com/alpalbayrak91-boop/alplab-connectome-laws)"
 )
 
 PAPER1_DIR = Path(os.environ.get("ALPLAB_PAPER1_DATA_DIR", "/var/tmp/paper1_wave11"))
