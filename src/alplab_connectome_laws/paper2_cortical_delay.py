@@ -7,7 +7,9 @@ zero currency symbols (KURAL-3).
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 import math
+from pathlib import Path
 import random
 from typing import Any, Dict, List, Sequence, Tuple
 
@@ -193,47 +195,61 @@ def compute_stark_abeles_ccg(
     )
 
 
-PAPER2_MICRONS_AND_NEUROPIXELS_REGISTRY: Dict[str, Dict[str, Any]] = {
-    "microns_3d_em_5way_controls": {
-        "n_neurons_cohort2": 14271,
-        "n_multisyn_pairs": 52950,
-        "ptc_pure_axonal_sd_us": 55.8,
-        "dtc_pure_axonal_sd_us": 117.9,
-        "exc_pure_axonal_sd_us": 93.5,
-        "ptc_somatic_arrival_sd_us": 79.7,
-        "dtc_somatic_arrival_sd_us": 166.4,
-        "proximal_75um_ptc_vs_dtc_ax_us": (61.4, 125.7),
-        "exact_k2_ptc_vs_dtc_ax_us": (33.5, 78.2),
-        "fully_extended_ptc_vs_dtc_ax_us": (81.4, 145.3),
-        "pv_like_thick_ptc_sd_tot_us": 67.8,
-        "cck_like_thin_ptc_sd_tot_us": 128.7,
-        "ffi_triangles_n": 363779,
-        "ptc_ffi_lag_ms": 1.2805,
-        "dtc_ffi_lag_ms": 1.8203,
-        "two_photon_30hz_tests_n": 479,
-        "two_photon_30hz_q_lt_010": 0,
-        "gcamp6s_acf_tau50_ms": 151.0,
-    },
-    "neuropixels_30khz_12mice_105m_spikes": {
-        "n_awake_sessions": 12,
-        "n_lfp_sessions": 11,
-        "n_visp_units": 2018,
-        "total_spikes": 105511228,
-        "rs_to_ptc_peak_ms": 1.375,
-        "rs_to_sst_opto_peak_ms": 1.875,
-        "conduction_delta_ms": 0.500,
-        "microns_predicted_delta_ms": 0.540,
-        "conduction_mannwhitney_p": 0.0003297464,
-        "in_vivo_single_pair_fwhm_floor_us": (374.0, 391.0),
-        "pvalb_opto_to_rs_trough_ms": 1.750,
-        "sst_opto_to_rs_trough_ms": 2.250,
-        "inh_trough_mannwhitney_p": 0.0001698408,
-        "disynaptic_pv_window_cut_after_exc_ms": 1.750,
-        "disynaptic_sst_suppression_mean_ms": 4.063,
-        "flash_halfmax_pvalb_vs_rs_vs_sst_ms": (41.80, 51.42, 61.41),
-        "np2_linear_beta_braking_falsified": True,
-        "rs_gratings_beta_ppc_fold": 4.73,
-        "sst_opto_driven_15_34hz_q_fdr": 0.0048,
-        "vip_1s_laser_gamma_db_gains": (0.446, 1.072, 1.187),
-    },
-}
+def _load_paper2_registry() -> Dict[str, Dict[str, Any]]:
+    root = Path(__file__).resolve().parents[2]
+    presyn = json.loads((root / "pipelines/wave11_results/microns_presyn_cell_and_cdfs.json").read_text(encoding="utf-8"))["presynaptic_cell_level_no_pseudoreplication"]
+    laminar = json.loads((root / "pipelines/wave10_results/wave10_microns_laminar_and_subtypes.json").read_text(encoding="utf-8"))
+    chc = json.loads((root / "pipelines/wave11_results/chc_ais_empirical_elife2021.json").read_text(encoding="utf-8"))
+    stp = json.loads((root / "pipelines/microns_3d_2p/ref2_stp_resolvent_1000perm.json").read_text(encoding="utf-8"))
+    np_h = json.loads((root / "pipelines/wave11_results/neuropixels_30khz_hardened.json").read_text(encoding="utf-8"))
+
+    all_sub = laminar["all_inh_subclasses"]
+    stp_map = {(int(r["f_hz"]), bool(r["use_stp"])): r for r in stp["results"]}
+    c8 = np_h["cohort_8mice_4884units_v1_ccg_ppc"]
+    c12 = np_h["cohort_12sessions_2018visp_105m_spikes"]
+
+    return {
+        "microns_3d_em_5way_controls": {
+            "n_ptc_pairs": all_sub["PTC"]["n_pairs"],
+            "n_dtc_pairs": all_sub["DTC"]["n_pairs"],
+            "n_exc_pairs": all_sub["EXC_ALL"]["n_pairs"],
+            "ptc_pure_axonal_sd_us": all_sub["PTC"]["sd_ax_us"],
+            "dtc_pure_axonal_sd_us": all_sub["DTC"]["sd_ax_us"],
+            "exc_pure_axonal_sd_us": all_sub["EXC_ALL"]["sd_ax_us"],
+            "ptc_somatic_arrival_sd_us": all_sub["PTC"]["sd_tot_us"],
+            "dtc_somatic_arrival_sd_us": all_sub["DTC"]["sd_tot_us"],
+            "exc_somatic_arrival_sd_us": all_sub["EXC_ALL"]["sd_tot_us"],
+            "presyn_ptc_cells_n": presyn["PTC_cells_n"],
+            "presyn_dtc_cells_n": presyn["DTC_cells_n"],
+            "presyn_exc_cells_n": presyn["EXC_cells_n"],
+            "presyn_ptc_med_sd_ax_us": presyn["PTC_cell_med_sd_ax_us"],
+            "presyn_dtc_med_sd_ax_us": presyn["DTC_cell_med_sd_ax_us"],
+            "presyn_exc_med_sd_ax_us": presyn["EXC_cell_med_sd_ax_us"],
+            "presyn_ptc_vs_dtc_ax_p": presyn["p_mannwhitney_presyn_cell_PTC_vs_DTC_ax"],
+            "presyn_ptc_vs_exc_ax_p": presyn["p_mannwhitney_presyn_cell_PTC_vs_EXC_ax"],
+            "presyn_ptc_vs_dtc_tot_p": presyn["p_mannwhitney_presyn_cell_PTC_vs_DTC_tot"],
+            "chc_ais_cartridges_n": chc["chc_k_ge_2_cartridges_n"],
+            "chc_ais_med_sd_ax_us": chc["chc_med_sd_ax_us"],
+            "chc_ais_countercurrent_us": chc["chc_med_sd_soma_asc_countercurrent_us"],
+            "stp_resolvent_20hz_z": stp_map[(20, True)]["z_1000perm"],
+            "stp_resolvent_52hz_z": stp_map[(52, True)]["z_1000perm"],
+            "stp_resolvent_1000perm_p_upper": stp_map[(52, True)]["p_1000perm"],
+        },
+        "neuropixels_30khz_v1": {
+            "n_mice_8cohort": c8["n_mice"],
+            "n_v1_units_8cohort": c8["n_v1_quality_filtered_units"],
+            "e_to_fs_peak_ms": c8["e_to_fs_monosynaptic_peak_ms"],
+            "disynaptic_ffi_trough_ms": c8["disynaptic_e_fs_e_trough_ms"],
+            "refractory_censorship_fold": c8["same_shank_fs_inhibition_censorship_fold"],
+            "sst_beta_15_25hz_grating_fold": c8["sst_beta_15_25hz_grating_fold"],
+            "sst_beta_15_25hz_grating_q_fdr": c8["sst_beta_15_25hz_grating_q_fdr"],
+            "fs_gamma_50_65hz_natural_movie_pct_change": c8["fs_gamma_50_65hz_natural_movie_pct_change"],
+            "fs_gamma_50_65hz_natural_movie_q_fdr": c8["fs_gamma_50_65hz_natural_movie_q_fdr"],
+            "conduction_delta_ms": c12["conduction_delta_ms"],
+            "microns_predicted_delta_ms": c12["microns_predicted_delta_ms"],
+            "np2_linear_beta_braking_falsified": True,
+        },
+    }
+
+
+PAPER2_MICRONS_AND_NEUROPIXELS_REGISTRY: Dict[str, Dict[str, Any]] = _load_paper2_registry()

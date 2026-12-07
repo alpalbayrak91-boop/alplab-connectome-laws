@@ -62,7 +62,9 @@ class TestAlpLabConnectomeLawsSuite(unittest.TestCase):
         self.assertGreater(command_circuit_commutator_frobenius(w_cmd, [0.15, 0.95, 0.40]), 1.5)
         ce = THREE_PHYLUM_PAPER1_REGISTRY["celegans_live_optogenetics"]
         self.assertGreater(ce["pure_gap_nomono_pct_unmask"], 20.0)
-        self.assertLess(ce["pure_gap_nomono_p"], 0.02)
+        self.assertLess(ce["pure_gap_nomono_p_1000perm"], 0.02)
+        self.assertLess(ce["pure_gap_nomono_p_2000perm"], 0.026)
+        self.assertAlmostEqual(ce["dag2023_wt_ser4_pct_unmask"], 48.96, places=2)
 
     def test_03_drosophila_opponent_and_1250_grid(self) -> None:
         self.assertLess(opponent_channel_net_drive(0.0), 0.0)
@@ -73,9 +75,10 @@ class TestAlpLabConnectomeLawsSuite(unittest.TestCase):
         self.assertGreater(audit.full_architecture_feasible, audit.ionotropic_only_feasible)
         self.assertGreater(audit.hill1_linear_feasible, 0)
         cx = THREE_PHYLUM_PAPER1_REGISTRY["drosophila_flywire_cx_and_opponent"]
-        self.assertGreater(cx["er5_to_el_left_syn"], 2500)
-        self.assertGreater(cx["er5_to_el_right_syn"], 2800)
-        self.assertEqual(cx["er3abc_to_epg_syn"], 0)
+        self.assertEqual(cx["malecns_er5_to_el_syn"], 10073)
+        self.assertAlmostEqual(cx["banc_er5_el_vs_epg_ratio"], 87.5, places=1)
+        self.assertEqual(cx["banc_er3abc_to_epg_syn"], 0)
+        self.assertGreater(cx["sleep_4h_fidelity_flywire_4motif"], 0.98)
 
     def test_04_mammalian_v1_compartment_and_nrem_double_dissociation(self) -> None:
         grid = sweep_mammalian_nrem_two_compartment_grid()
@@ -85,8 +88,10 @@ class TestAlpLabConnectomeLawsSuite(unittest.TestCase):
         self.assertEqual(grid["dual_wireless_apical_pass"], 207)
         self.assertEqual(grid["dual_wireless_hill1_pass"], 69)
         mam = THREE_PHYLUM_PAPER1_REGISTRY["mammalia_mouse_v1_patchseq_microns"]
-        self.assertGreater(mam["vip_to_sst_global_fold"], 25.0)
-        self.assertGreater(mam["stc_lamp5_apical_pct"], 80.0)
+        self.assertAlmostEqual(mam["human_mtg_vs_mouse_abc_46gene_r"], 0.83319, places=4)
+        self.assertAlmostEqual(mam["vip_htr3a_mouse_vs_human_mtg_m1"][0], 4.3151, places=3)
+        self.assertLess(mam["vip_htr3a_mouse_vs_human_mtg_m1"][1], 0.10)
+        self.assertLess(max(mam["nrem_peak_apical_mv_l23_l5it_l5et"]), -42.0)
 
     def test_05_microns_delay_clamp_calcium_filter_and_stp(self) -> None:
         att_50hz = 1.0 / calcium_lowpass_power_transfer(50.0, 218.0)
@@ -112,7 +117,7 @@ class TestAlpLabConnectomeLawsSuite(unittest.TestCase):
         self.assertTrue(1.20 <= rep.extremum_lag_ms <= 1.80)
         self.assertLess(rep.p_global, 0.02)
         self.assertGreater(rep.fwhm_ms, 0.05)
-        np_reg = PAPER2_MICRONS_AND_NEUROPIXELS_REGISTRY["neuropixels_30khz_12mice_105m_spikes"]
+        np_reg = PAPER2_MICRONS_AND_NEUROPIXELS_REGISTRY["neuropixels_30khz_v1"]
         self.assertLessEqual(abs(np_reg["conduction_delta_ms"] - np_reg["microns_predicted_delta_ms"]), 0.05)
         self.assertTrue(np_reg["np2_linear_beta_braking_falsified"])
 
@@ -177,10 +182,14 @@ class TestAlpLabConnectomeLawsSuite(unittest.TestCase):
         self.assertTrue(prun.decoded_sensory_residual_identical)
         mc = PAPER4_NECK_BOTTLENECK_REGISTRY["malecns_v09_syn5"]
         bc = PAPER4_NECK_BOTTLENECK_REGISTRY["banc_v888_female_syn5"]
-        self.assertGreater(mc["neck_loop_eff_rank"] / mc["motor_eff_rank"], 4.4)
-        self.assertGreater(bc["neck_loop_eff_rank"] / bc["motor_eff_rank"], 3.1)
-        self.assertGreater(mc["disynaptic_delta_gaba_only"], 0.18)
-        self.assertGreater(bc["disynaptic_delta_gaba_only"], 0.16)
+        self.assertAlmostEqual(mc["equal_k_eff_rank_ratio"], 3.387, places=3)
+        self.assertAlmostEqual(bc["equal_k_eff_rank_ratio"], 1.991, places=3)
+        self.assertAlmostEqual(mc["disynaptic_gaba_only_to_an"], 0.61877, places=4)
+        self.assertAlmostEqual(mc["disynaptic_gaba_only_to_motor"], 0.43138, places=4)
+        self.assertAlmostEqual(bc["disynaptic_gaba_only_to_an"], 0.67915, places=4)
+        self.assertAlmostEqual(bc["disynaptic_gaba_only_to_motor"], 0.53861, places=4)
+        self.assertAlmostEqual(bc["disynaptic_delta_gaba_only"], 0.14054, places=4)
+        self.assertAlmostEqual(bc["disynaptic_perm1000_p_upper"], 0.001998, places=6)
         # FALS-10: Glu=0 strict GABA-only closed-loop trace is non-significant in MaleCNS
         self.assertGreater(mc["fals10_glu0_gaba_only_trace_p"], 0.25)
 

@@ -7,7 +7,9 @@ zero currency symbols (KURAL-3).
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 import math
+from pathlib import Path
 from typing import Any, Dict, Sequence
 
 
@@ -75,52 +77,75 @@ def audit_bottleneck_source_corollary_pruning(
     )
 
 
-PAPER4_NECK_BOTTLENECK_REGISTRY: Dict[str, Dict[str, Any]] = {
-    "malecns_v09_syn5": {
-        "source_url": "https://male-cns.janelia.org/download/",
-        "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12636603/",
-        "n_neurons_total": 211743,
-        "n_dn": 1314,
-        "n_an": 1846,
-        "n_vnc_int": 13160,
-        "n_motor": 822,
-        "n_edges_syn5": 6300931,
-        "motor_pr": 14.264,
-        "motor_eff_rank": 31.512,
-        "motor_top10_var": 0.6901,
-        "motor_null_z": -8.274,
-        "neck_loop_pr": 38.864,
-        "neck_loop_eff_rank": 139.453,
-        "neck_loop_top10_var": 0.3507,
-        "neck_loop_null_z": 8.758,
-        "disynaptic_gaba_only_to_an": 0.6188,
-        "disynaptic_gaba_only_to_motor": 0.4314,
-        "disynaptic_delta_gaba_only": 0.1874,
-        "disynaptic_side_perm_z": 4.834,
-        "disynaptic_side_perm_p": 0.000999,
-        "fals10_glu0_gaba_only_trace_z": -0.857,
-        "fals10_glu0_gaba_only_trace_p": 0.2747,
-    },
-    "banc_v888_female_syn5": {
-        "source_url": "https://github.com/htem/BANC-project",
-        "dataverse_doi": "https://doi.org/10.7910/DVN/7WTH1N",
-        "n_neurons_total": 188508,
-        "n_dn": 1316,
-        "n_an": 1849,
-        "n_vnc_int": 12866,
-        "n_motor": 1026,
-        "n_edges_syn5": 1535710,
-        "motor_pr": 18.890,
-        "motor_eff_rank": 37.339,
-        "motor_top10_var": 0.6151,
-        "motor_null_z": -10.397,
-        "neck_loop_pr": 37.805,
-        "neck_loop_eff_rank": 116.124,
-        "neck_loop_top10_var": 0.3885,
-        "disynaptic_gaba_only_to_an": 0.7045,
-        "disynaptic_gaba_only_to_motor": 0.5382,
-        "disynaptic_delta_gaba_only": 0.1663,
-        "disynaptic_side_perm_z": 3.655,
-        "disynaptic_side_perm_p": 0.000999,
-    },
-}
+def _load_paper4_registry() -> Dict[str, Dict[str, Any]]:
+    root = Path(__file__).resolve().parents[2]
+    k9 = json.loads((root / "pipelines/wave11_results/kural9_paper4_hardened.json").read_text(encoding="utf-8"))
+    rm = json.loads((root / "pipelines/neck_bottleneck/res_a_malecns.json").read_text(encoding="utf-8"))
+    rb = json.loads((root / "pipelines/neck_bottleneck/res_a_banc.json").read_text(encoding="utf-8"))
+
+    mc = k9["MaleCNS_v0.9"]
+    mc5 = mc["thresholds"]["w_ge_5"]
+    mc10 = mc["thresholds"]["w_ge_10"]
+    bc = k9["BANC_v888"]
+    bc5 = bc["thresholds"]["w_ge_5"]
+    bc10 = bc["thresholds"]["w_ge_10"]
+
+    return {
+        "malecns_v09_syn5": {
+            "source_url": "https://male-cns.janelia.org/download/",
+            "n_dn": mc["n_DN"],
+            "n_an_pure_no_sa": mc["n_AN_pure_no_SA"],
+            "n_vnc_int": mc["n_VNC_INT"],
+            "n_motor": mc["n_MOTOR"],
+            "equal_k": mc5["equal_k"],
+            "equal_k_an_eff_rank": mc5["equal_k_R_eff_AN_mean"],
+            "equal_k_motor_eff_rank": mc5["equal_k_R_eff_MOTOR_mean"],
+            "equal_k_eff_rank_ratio": mc5["equal_k_ratio_mean"],
+            "equal_k_w10_an_eff_rank": mc10["equal_k_R_eff_AN_mean"],
+            "equal_k_w10_motor_eff_rank": mc10["equal_k_R_eff_MOTOR_mean"],
+            "equal_k_w10_eff_rank_ratio": mc10["equal_k_ratio_mean"],
+            "full_unequal_dim_an_eff_rank": mc5["full_R_eff_AN"],
+            "full_unequal_dim_motor_eff_rank": mc5["full_R_eff_MOTOR"],
+            "full_unequal_dim_ratio": mc5["full_ratio_AN_over_MOTOR"],
+            "disynaptic_gaba_only_to_an": mc5["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_AN"],
+            "disynaptic_gaba_only_to_motor": mc5["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_MOTOR"],
+            "disynaptic_delta_gaba_only": mc5["twohop_GABA_diff"],
+            "disynaptic_perm1000_p_upper": mc5["twohop_GABA_perm1000_p"],
+            "disynaptic_w10_gaba_only_to_an": mc10["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_AN"],
+            "disynaptic_w10_gaba_only_to_motor": mc10["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_MOTOR"],
+            "disynaptic_w10_perm1000_p_upper": mc10["twohop_GABA_perm1000_p"],
+            "fals09_1hop_dn_to_an_gaba_frac": rm["direct_gate_A2_1"]["DN_to_AN"]["gaba_only_edge_frac"],
+            "fals09_1hop_dn_to_motor_gaba_frac": rm["direct_gate_A2_1"]["DN_to_MOTOR"]["gaba_only_edge_frac"],
+            "fals09_1hop_side_perm_p": rm["direct_gate_A2_1"]["side_stratified_DN_perm1000_gaba_only_p"],
+            "fals10_glu0_gaba_only_trace_z": mc["fals10_glu0_gaba_only_closed_loop_control"]["trace_glu0_gaba_only_z_perm1000"],
+            "fals10_glu0_gaba_only_trace_p": mc["fals10_glu0_gaba_only_closed_loop_control"]["trace_glu0_gaba_only_p_perm1000"],
+        },
+        "banc_v888_female_syn5": {
+            "source_url": "https://github.com/htem/BANC-project",
+            "n_dn": bc["n_DN"],
+            "n_an_pure_no_sa": bc["n_AN_pure_no_SA"],
+            "n_vnc_int": bc["n_VNC_INT"],
+            "n_motor": bc["n_MOTOR"],
+            "equal_k": bc5["equal_k"],
+            "equal_k_an_eff_rank": bc5["equal_k_R_eff_AN_mean"],
+            "equal_k_motor_eff_rank": bc5["equal_k_R_eff_MOTOR_mean"],
+            "equal_k_eff_rank_ratio": bc5["equal_k_ratio_mean"],
+            "equal_k_w10_eff_rank_ratio": bc10["equal_k_ratio_mean"],
+            "full_unequal_dim_an_eff_rank": bc5["full_R_eff_AN"],
+            "full_unequal_dim_motor_eff_rank": bc5["full_R_eff_MOTOR"],
+            "full_unequal_dim_ratio": bc5["full_ratio_AN_over_MOTOR"],
+            "disynaptic_gaba_only_to_an": bc5["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_AN"],
+            "disynaptic_gaba_only_to_motor": bc5["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_MOTOR"],
+            "disynaptic_delta_gaba_only": bc5["twohop_GABA_diff"],
+            "disynaptic_perm1000_p_upper": bc5["twohop_GABA_perm1000_p"],
+            "disynaptic_w10_gaba_only_to_an": bc10["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_AN"],
+            "disynaptic_w10_gaba_only_to_motor": bc10["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_MOTOR"],
+            "disynaptic_w10_perm1000_p_upper": bc10["twohop_GABA_perm1000_p"],
+            "fals09_1hop_dn_to_an_gaba_frac": rb["direct_gate_A2_1"]["DN_to_AN"]["gaba_only_edge_frac"],
+            "fals09_1hop_dn_to_motor_gaba_frac": rb["direct_gate_A2_1"]["DN_to_MOTOR"]["gaba_only_edge_frac"],
+            "fals09_1hop_fisher_or": rb["direct_gate_A2_1"]["fisher_DN_AN_vs_MOTOR_gaba_OR"],
+        },
+    }
+
+
+PAPER4_NECK_BOTTLENECK_REGISTRY: Dict[str, Dict[str, Any]] = _load_paper4_registry()

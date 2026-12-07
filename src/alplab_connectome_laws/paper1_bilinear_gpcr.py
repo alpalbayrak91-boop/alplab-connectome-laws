@@ -9,7 +9,9 @@ zero currency symbols (KURAL-3).
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 import math
+from pathlib import Path
 from typing import Any, Dict, Sequence, Tuple
 
 
@@ -199,59 +201,111 @@ def sweep_mammalian_nrem_two_compartment_grid() -> Dict[str, int]:
     }
 
 
-THREE_PHYLUM_PAPER1_REGISTRY: Dict[str, Dict[str, Any]] = {
-    "celegans_live_optogenetics": {
-        "wt_measured_pairs": 24074,
-        "unc31_measured_pairs": 9228,
-        "non_monoaminergic_neurons": 277,
-        "excluded_monoamine_neurons": 23,
-        "pure_gap_nomono_n": 150,
-        "pure_gap_nomono_pct_unmask": 24.40,
-        "pure_gap_nomono_p": 0.019,
-        "wired_nomono_silenced_frac": 0.4722,
-        "rial_to_rivr_wt_dff": 0.4066,
-        "rial_to_rivr_unc31_dff": -0.0441,
-        "pharyngeal_barrier_false_zero_frac": 0.2444,
-        "dmsr1_ec50_pm": 3.15,
-        "dmsr7_ec50_um": 1.39,
-        "dmsr1_lie_torque_z": 4.22,
-    },
-    "drosophila_flywire_cx_and_opponent": {
-        "flywire_n_neurons": 139248,
-        "malecns_n_neurons": 211743,
-        "compass_zero_shot_transfer_r": 0.9840,
-        "er5_to_el_fold": 18.06,
-        "er5_to_el_left_syn": 2559,
-        "er5_to_el_right_syn": 2889,
-        "er3abc_to_el_left_syn": 839,
-        "er3abc_to_el_right_syn": 528,
-        "er3abc_to_epg_syn": 0,
-        "er5_to_exr1_left_syn": 2445,
-        "er5_to_exr1_right_syn": 2529,
-        "sleep_erasure_reduction_fold": 58.06,
-        "pfl2_to_lal_inh_syn": 2839,
-        "pfl2_to_dna03_syn": 1260,
-        "lc10a_oa_pos_vs_neg_tpm": (837.6, 125.4),
-        "lc16_oa_pos_vs_neg_tpm": (290.1, 378.2),
-    },
-    "mammalia_mouse_v1_patchseq_microns": {
-        "tasic_visp_n_cells": 14659,
-        "gouwens_patchseq_paired_n": 3382,
-        "cross_platform_spearman_rho": 0.8952,
-        "rin_vs_girk_fl_r": -0.1631,
-        "rin_vs_girk_fl_z": -9.11,
-        "taum_vs_girk_fl_z": -12.21,
-        "rin_vs_unliganded_gio_acsf_p": 0.3828,
-        "microns_proofread_n": 1871,
-        "compartment_mapped_synapses": 128468,
-        "vip_to_sst_global_fold": 25.2092,
-        "vip_to_sst_local_100um_fold": 38.4123,
-        "vip_to_sst_inh_share_fold": 31.7564,
-        "vip_to_sst_z_ratio_2000perm": 305.29,
-        "ptc_perisomatic_35um_pct": 56.442,
-        "dtc_median_path_um": 85.075,
-        "stc_lamp5_apical_pct": 82.353,
-        "wake_bilinear_osi_vs_additive": (0.7787, 0.3976),
-        "wake_dark_crosstalk_reduction_fold": 2163.0,
-    },
-}
+def _load_paper1_registry() -> Dict[str, Dict[str, Any]]:
+    root = Path(__file__).resolve().parents[2]
+    w11 = json.loads((root / "pipelines/wave11_results/paper1_expanded_empirical.json").read_text(encoding="utf-8"))
+    w10_dros = json.loads((root / "pipelines/wave10_results/wave10_drosophila_3brain_and_mb.json").read_text(encoding="utf-8"))
+    ref2 = json.loads((root / "pipelines/flywire_malecns/ref2_paper1_controls_1000perm.json").read_text(encoding="utf-8"))
+
+    v1 = w11["validation_1_celegans_pleiotropy_and_wildtype_acute_controls"]
+    mc_gap = v1["multi_connectome_gap_unmasking"]
+    cen = v1["cengen_4threshold_controls"]
+    dag = v1["dag2023_wildtype_acute_5ht_shunt"]["nsm_deconfounded_residual_covariance_pure_gap_shunt"]
+    atn = v1["atanas2023_wildtype_acute_wake_vs_ris_quiescence"]["pc1_deconfounded_residual_covariance_ris_quiescence_vs_wake"]
+    v2_ep = w11["validation_2_drosophila_plitt2026_2factor_16wedge_3brain_sleep"]["four_hour_sleep_endpoints_summary"]
+    v3 = w11["validation_3_human_neocortex_vs_mouse_abc_46gene_ortholog_matrix"]
+    v3_g9 = v3["global_ortholog_matrix_correlations"]["9subclass_x_46genes_414entries"]
+    v3_div = v3["focal_biological_conservation_and_divergence_audit"]["divergent_or_broken_genes_exact_profiles"]
+    v4_sim = w11["validation_4_tamas_larkum_calibrated_mouse_v1_wake_nrem_rem_phase_surface"]["five_state_millivolt_simulations_and_time_series"]
+
+    return {
+        "celegans_live_optogenetics": {
+            "all300_pure_gap_n": mc_gap["wormneuroatlas_default_all300"]["n_pairs"],
+            "all300_pure_gap_pct_unmask": mc_gap["wormneuroatlas_default_all300"]["pct_change"],
+            "all300_pure_gap_p_2000perm": mc_gap["wormneuroatlas_default_all300"]["p_one_sided_2000perm"],
+            "pure_gap_nomono_n": mc_gap["paper1_baseline_nonmono277_n150_with_self"]["n_pairs"],
+            "pure_gap_nomono_pct_unmask": mc_gap["paper1_baseline_nonmono277_n150_with_self"]["pct_change"],
+            "pure_gap_nomono_p_2000perm": mc_gap["paper1_baseline_nonmono277_n150_with_self"]["p_one_sided_2000perm"],
+            "pure_gap_nomono_p_1000perm": ref2["celegans_controls"]["pure_gap_strictly_non_monoaminergic"]["p_one_sided"],
+            "pure_gap_nomono_noself_n": mc_gap["wormneuroatlas_default_nonmono277"]["n_pairs"],
+            "pure_gap_nomono_noself_pct_unmask": mc_gap["wormneuroatlas_default_nonmono277"]["pct_change"],
+            "cengen_t1_strict_n": cen["threshold_1_liberal"]["pure_gap_nonmono277_innexin_and_beets_gpcr_verified"]["n_pairs"],
+            "cengen_t1_strict_pct_unmask": cen["threshold_1_liberal"]["pure_gap_nonmono277_innexin_and_beets_gpcr_verified"]["pct_change"],
+            "cengen_t4_strict_n": cen["threshold_4_stringent"]["pure_gap_nonmono277_innexin_and_beets_gpcr_verified"]["n_pairs"],
+            "cengen_t4_strict_pct_unmask": cen["threshold_4_stringent"]["pure_gap_nonmono277_innexin_and_beets_gpcr_verified"]["pct_change"],
+            "cengen_t1_ultra_pure_n": cen["threshold_1_liberal"]["pure_gap_ultra_strict_no_cengen_tph1_cat2_tdc1_tbh1"]["n_pairs"],
+            "cengen_t1_ultra_pure_pct_unmask": cen["threshold_1_liberal"]["pure_gap_ultra_strict_no_cengen_tph1_cat2_tdc1_tbh1"]["pct_change"],
+            "cengen_t1_ultra_pure_p_2000perm": cen["threshold_1_liberal"]["pure_gap_ultra_strict_no_cengen_tph1_cat2_tdc1_tbh1"]["p_one_sided_2000perm"],
+            "witvliet_adult8_n": mc_gap["witvliet_2020_adult8_nonmono277"]["n_pairs"],
+            "witvliet_adult8_pct_unmask": mc_gap["witvliet_2020_adult8_nonmono277"]["pct_change"],
+            "witvliet_adult8_p_2000perm": mc_gap["witvliet_2020_adult8_nonmono277"]["p_one_sided_2000perm"],
+            "dag2023_wt_ser4_n": dag["ser4_GiO_gap_pairs"]["n_pairs"],
+            "dag2023_wt_ser4_high_nsm": dag["ser4_GiO_gap_pairs"]["abs_resid_cov_nsm_high_shunt_on"],
+            "dag2023_wt_ser4_low_nsm": dag["ser4_GiO_gap_pairs"]["abs_resid_cov_nsm_low_shunt_off"],
+            "dag2023_wt_ser4_pct_unmask": dag["ser4_GiO_gap_pairs"]["pct_cov_unmasking_when_nsm_drops"],
+            "dag2023_wt_ser4_z_2000perm": dag["ser4_GiO_gap_pairs"]["z_2000perm"],
+            "dag2023_wt_ser4_p_2000perm": dag["ser4_GiO_gap_pairs"]["p_one_sided_2000perm"],
+            "dag2023_wt_mod1_n": dag["mod1_Cl_only_gap_pairs"]["n_pairs"],
+            "dag2023_wt_mod1_p_2000perm": dag["mod1_Cl_only_gap_pairs"]["p_one_sided_2000perm"],
+            "atanas2023_pc1_null_n_pairs": atn["n_pairs"],
+            "atanas2023_pc1_null_pct_change": atn["pct_cov_unmasking_wake_over_quiescence"],
+            "atanas2023_pc1_null_p_2000perm": atn["p_one_sided_2000perm"],
+            "fals05_unc1_innexin_n_pairs": ref2["celegans_controls"]["unc1_stomatin_innexin_rectification"]["n_pure_gap_pairs"],
+            "fals05_unc1_innexin_auroc": ref2["celegans_controls"]["unc1_stomatin_innexin_rectification"]["auroc_with_unc1_stomatin_interaction"],
+            "fals05_unc1_innexin_p_1000perm": ref2["celegans_controls"]["unc1_stomatin_innexin_rectification"]["p_1000perm"],
+        },
+        "drosophila_flywire_cx_and_opponent": {
+            "malecns_er5_to_el_syn": w10_dros["MaleCNS_v0.9_Male"]["ER5_to_EL"]["tot_syn5"],
+            "malecns_er5_el_vs_epg_ratio": w10_dros["MaleCNS_v0.9_Male"]["ER5_EL_vs_EPG_per_target_ratio"],
+            "banc_er5_to_el_clefts": w10_dros["BANC_v888_Female2"]["ER5_to_EL"]["tot_syn5"],
+            "banc_er5_to_epg_clefts": w10_dros["BANC_v888_Female2"]["ER5_to_EPG"]["tot_syn5"],
+            "banc_er5_el_vs_epg_ratio": w10_dros["BANC_v888_Female2"]["ER5_EL_vs_EPG_per_target_ratio"],
+            "banc_er3abc_to_epg_syn": w10_dros["BANC_v888_Female2"]["ER3abc_to_EPG"]["tot_syn5"],
+            "malecns_mb_apl_to_dan_syn": w10_dros["MaleCNS_v0.9_Male"]["MB_sleep_topology"]["APL_to_DAN"],
+            "malecns_mb_apl_to_kc_syn": w10_dros["MaleCNS_v0.9_Male"]["MB_sleep_topology"]["APL_to_KC"],
+            "sleep_4h_fidelity_ungated_3p5hz": v2_ep["Ungated_Sleep_SpontER_3p5Hz"]["final_4h_map_fidelity"],
+            "sleep_4h_fidelity_flywire_rdl_only": v2_ep["FlyWire_v783_Female1_Partial_Rdl_Only_3p5Hz"]["final_4h_map_fidelity"],
+            "sleep_4h_fidelity_flywire_4motif": v2_ep["FlyWire_v783_Female1_Full4Motif_Gate_3p5Hz"]["final_4h_map_fidelity"],
+            "sleep_4h_fidelity_malecns_4motif": v2_ep["MaleCNS_v09_Male_Full4Motif_Gate_3p5Hz"]["final_4h_map_fidelity"],
+            "sleep_4h_fidelity_banc_4motif": v2_ep["BANC_v888_Female2_Full4Motif_Gate_3p5Hz"]["final_4h_map_fidelity"],
+            "fals06_pc1_left_fold": ref2["flywire_controls"]["hemisphere_replication"]["left_hemisphere"]["fold_enrichment"],
+            "fals06_pc1_left_p_1000perm": ref2["flywire_controls"]["hemisphere_replication"]["left_hemisphere"]["p_1000perm"],
+            "fals06_pc1_right_fold": ref2["flywire_controls"]["hemisphere_replication"]["right_hemisphere"]["fold_enrichment"],
+            "fals06_pc1_right_p_1000perm": ref2["flywire_controls"]["hemisphere_replication"]["right_hemisphere"]["p_1000perm"],
+        },
+        "mammalia_mouse_v1_patchseq_microns": {
+            "human_mtg_vs_mouse_abc_46gene_r": v3_g9["Human_MTG_SEAAD_vs_Mouse_ABC_WMB10X"]["pearson_r"],
+            "human_mtg_vs_mouse_abc_46gene_p": v3_g9["Human_MTG_SEAAD_vs_Mouse_ABC_WMB10X"]["pearson_p_parametric"],
+            "human_m1_vs_mouse_abc_46gene_r": v3_g9["Human_M1_10x_vs_Mouse_ABC_WMB10X"]["pearson_r"],
+            "vip_htr3a_mouse_vs_human_mtg_m1": (
+                v3_div["HTR3A"]["mouse_abc_log2cpm"]["VIP"],
+                v3_div["HTR3A"]["human_mtg_seaad_log2cpm"]["VIP"],
+                v3_div["HTR3A"]["human_m1_trimmed_mean_log2cpm"]["VIP"],
+            ),
+            "vip_adra1b_mouse_vs_human_mtg_m1": (
+                v3_div["ADRA1B"]["mouse_abc_log2cpm"]["VIP"],
+                v3_div["ADRA1B"]["human_mtg_seaad_log2cpm"]["VIP"],
+                v3_div["ADRA1B"]["human_m1_trimmed_mean_log2cpm"]["VIP"],
+            ),
+            "vip_vipr2_mouse_vs_human_mtg": (
+                v3_div["VIPR2"]["mouse_abc_log2cpm"]["VIP"],
+                v3_div["VIPR2"]["human_mtg_seaad_log2cpm"]["VIP"],
+            ),
+            "l23_it_hcn1_mouse_vs_human_mtg_m1": (
+                v3_div["HCN1"]["mouse_abc_log2cpm"]["L2/3_IT"],
+                v3_div["HCN1"]["human_mtg_seaad_log2cpm"]["L2/3_IT"],
+                v3_div["HCN1"]["human_m1_trimmed_mean_log2cpm"]["L2/3_IT"],
+            ),
+            "nrem_peak_apical_mv_l23_l5it_l5et": (
+                v4_sim["L2/3_IT"]["NREM"]["peak_V_apical_mV"],
+                v4_sim["L5_IT"]["NREM"]["peak_V_apical_mV"],
+                v4_sim["L5_ET"]["NREM"]["peak_V_apical_mV"],
+            ),
+            "rem_cmt_l5et_soma_hz": v4_sim["L5_ET"]["REM_with_Aime2022_CMT_thalamic_VIP_PV_drive"]["somatic_firing_rate_Hz"]
+            if "REM_with_Aime2022_CMT_thalamic_VIP_PV_drive" in v4_sim["L5_ET"]
+            else min(st["somatic_firing_rate_Hz"] for st in v4_sim["L5_ET"].values()),
+        },
+    }
+
+
+THREE_PHYLUM_PAPER1_REGISTRY: Dict[str, Dict[str, Any]] = _load_paper1_registry()

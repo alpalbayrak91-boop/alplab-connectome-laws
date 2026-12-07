@@ -9,9 +9,14 @@
     "EXC_cells_n": 904,
     "EXC_cell_med_sd_ax_us": 81.59,
     "EXC_cell_med_sd_tot_us": 117.54,
-    "p_mannwhitney_presyn_cell_PTC_vs_DTC_ax": NaN,
-    "p_mannwhitney_presyn_cell_PTC_vs_EXC_ax": NaN,
-    "p_mannwhitney_presyn_cell_PTC_vs_DTC_tot": NaN
+    "p_mannwhitney_presyn_cell_PTC_vs_DTC_ax": 8.036968226137492e-17,
+    "p_mannwhitney_presyn_cell_PTC_vs_EXC_ax": 3.204012273272383e-06,
+    "p_mannwhitney_presyn_cell_PTC_vs_DTC_tot": 1.650717119960378e-14,
+    "PTC_valid_cells_n": 83,
+    "DTC_valid_cells_n": 62,
+    "EXC_valid_ax_cells_n": 829,
+    "EXC_valid_tot_cells_n": 776,
+    "p_mannwhitney_presyn_cell_PTC_vs_EXC_tot": 4.6709581511095166e-05
   },
   "cdf_grid_us": [
     0,

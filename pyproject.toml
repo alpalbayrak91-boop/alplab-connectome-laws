@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "alplab-connectome-laws"
-version = "1.2.0"
+version = "1.2.1"
 description = "Reproducible 3-Phylum Bilinear GPCR Write-Protection & Sub-Millisecond Cortical Conduction-Delay Verification Suite"
 readme = "README.md"
 license = { text = "MIT" }

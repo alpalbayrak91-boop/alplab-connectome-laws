@@ -7,7 +7,9 @@ zero currency symbols (KURAL-3).
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 import math
+from pathlib import Path
 from typing import Any, Dict, Sequence, Tuple
 
 
@@ -129,93 +131,84 @@ def audit_two_group_simpson_paradox(
     )
 
 
-PAPER3_ALLOMETRIC_PATCHSEQ_REGISTRY: Dict[str, Dict[str, Any]] = {
-    "berg2021_human_mouse_l23": {
-        "source_url": "https://github.com/AllenInstitute/patchseq_human_L23",
-        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34616067/",
-        "n_human_ephys": 316,
-        "n_mouse_ephys": 131,
-        "n_human_paired_morpho_ephys": 96,
-        "n_mouse_paired_morpho_ephys": 53,
-        "apical_max_path_human_um": 642.13,
-        "apical_max_path_mouse_um": 290.43,
-        "apical_max_path_fold": 2.211,
-        "specific_rm_proxy_fold": 2.953,
-        "rheobase_ohm_drive_human_mv": 13.341,
-        "rheobase_ohm_drive_mouse_mv": 12.612,
-        "rheobase_ohm_drive_cohens_d": 0.163,
-        "rheobase_ohm_drive_p_perm": 0.1298,
-        "downstroke_human_vs": -89.452,
-        "downstroke_mouse_vs": -86.163,
-        "downstroke_p_perm": 0.0604,
-        "sag_human": 0.070,
-        "sag_mouse": 0.024,
-        "sag_fold": 2.982,
-        "updown_ratio_human_mean": 3.526,
-        "updown_ratio_mouse_mean": 4.372,
-        "updown_ratio_cross_species_d": -1.105,
-        "updown_ratio_within_human_apical_rho": 0.670,
-        "sag_within_human_apical_rho": 0.643,
-    },
-    "allen2026_three_species_excitatory": {
-        "source_url": "https://github.com/AllenInstitute/human_patchseq_excitatory",
-        "biorxiv_url": "https://www.biorxiv.org/content/10.64898/2026.01.08.698257.full",
-        "apical_path_mouse_um": 503.06,
-        "apical_path_human_um": 926.82,
-        "apical_path_macaque_um": 1254.13,
-        "l5_et_rin_mouse_mohm": 122.014,
-        "l5_et_rin_macaque_mohm": 47.896,
-        "l5_et_rin_human_mohm": 36.493,
-        "l5_et_rin_hm_cohens_d": -2.959,
-        "l5_et_sag_mouse": 0.096,
-        "l5_et_sag_human": 0.246,
-        "l5_et_sag_macaque": 0.289,
-        "l5_et_fres_mouse_hz": 3.815,
-        "l5_et_fres_macaque_hz": 3.215,
-        "l5_et_fres_human_hz": 3.901,
-        "l5_et_fres_hm_cohens_d": 0.026,
-        "l5_et_fres_hm_p_perm": 0.9668,
-        "l5_et_ap_height_human_mv": 82.675,
-        "l5_et_ap_height_macaque_mv": 82.725,
-        "l5_et_ap_height_mouse_mv": 83.381,
-        "l5_et_ap_width_ms": 1.0,
-        "l5_it_tau_human_ms": 29.0,
-        "l5_it_tau_macaque_ms": 31.0,
-        "l5_it_tau_mouse_ms": 27.0,
-        "l5_it_updown_mouse": 4.881,
-        "l5_it_updown_macaque": 3.574,
-        "l5_it_updown_human": 3.432,
-        "l5_it_updown_hm_cohens_d": -2.299,
-        "human_whole_cortex_depth_sag_n": 866,
-        "human_whole_cortex_depth_sag_rho": 0.516,
-    },
-    "allen_celltypes_2333_equivalence": {
-        "source_url": "http://celltypes.brain-map.org/cell_types_specimen_details.csv",
-        "spiny_n_human": 321,
-        "spiny_n_mouse": 892,
-        "spiny_updown_human": 3.553,
-        "spiny_updown_mouse": 3.526,
-        "spiny_updown_cohens_d": 0.037,
-        "spiny_updown_p_perm": 0.5735,
-        "aspiny_rin_human_mohm": 193.1,
-        "aspiny_rin_mouse_mohm": 180.0,
-    },
-    "single_cell_mrna_regime_switch": {
-        "kalmbach2021_pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8570452/",
-        "scala2020_github_url": "https://github.com/berenslab/mini-atlas",
-        "dandi_mouse_url": "https://dandiarchive.org/dandiset/000008",
-        "dandi_human_url": "https://dandiarchive.org/dandiset/000035",
-        "kcnc1_ap_width_all_34c_rho": -0.5743,
-        "kcnc1_ap_width_all_25c_rho": -0.5440,
-        "kcnc1_ap_width_human_l5_pyr_rho": 0.1917,
-        "kcnc1_ap_width_mouse_exc_34c_rho": 0.1593,
-        "kcnc1_ap_width_mouse_l5_25c_rho": 0.1272,
-        "scn8a_upstroke_human_l5_pyr_rho": 0.4408,
-        "scn8a_upstroke_human_l5_pyr_p": 0.0308,
-        "kcna1_ap_width_mouse_exc_34c_rho": -0.3167,
-        "kcna1_ap_width_mouse_exc_34c_p": 0.0176,
-        "scn1b_ap_width_mouse_l5_25c_rho": -0.2746,
-        "hcn1_sag_mouse_l5_25c_rho": 0.5184,
-        "hcn1_sag_mouse_exc_25c_rho": 0.3537,
-    },
-}
+def _load_paper3_registry() -> Dict[str, Dict[str, Any]]:
+    root = Path(__file__).resolve().parents[2]
+    k9 = json.loads((root / "pipelines/wave11_results/kural9_paper3_hardened.json").read_text(encoding="utf-8"))
+    cb = json.loads((root / "pipelines/allometric_patchseq/results_candidate_b.json").read_text(encoding="utf-8"))
+
+    cs = k9["CrossSpecies_L5_DonorClustered_and_Simpson"]
+    rin = cs["combined_input_resistance_SS"]
+    fres = cs["combined_peak_freq_chirp"]
+    sag = cs["combined_sag"]
+    udr = cs["combined_updown_ratio"]
+    tf = cs["tau_f_prod"]
+    berg = k9["Berg2021_DonorClustered"]
+    kalm = k9["Kalmbach2021_34C_ET_vs_IT"]
+    mrna = cb["SingleCell_mRNA_to_Biophysics"]["pairs"]
+
+    return {
+        "berg2021_human_mouse_l23": {
+            "source_url": "https://github.com/AllenInstitute/patchseq_human_L23",
+            "n_human_cells": berg["tau"]["n_cells_a"],
+            "n_human_donors": berg["tau"]["n_clusters_a"],
+            "n_mouse_cells": berg["tau"]["n_cells_b"],
+            "n_mouse_donors": berg["tau"]["n_clusters_b"],
+            "tau_human_ms": berg["tau"]["mean_a"] * 1000.0,
+            "tau_mouse_ms": berg["tau"]["mean_b"] * 1000.0,
+            "tau_cr1_p": berg["tau"]["cr1_p"],
+            "ap_width_human_ms": berg["width_long_square"]["mean_a"] * 1000.0,
+            "ap_width_mouse_ms": berg["width_long_square"]["mean_b"] * 1000.0,
+            "ap_width_tost_25oct_p": berg["width_long_square"]["p_log2_tost_25oct"],
+            "sag_human": berg["sag"]["mean_a"],
+            "sag_mouse": berg["sag"]["mean_b"],
+            "updown_ratio_human_mean": berg["upstroke_downstroke_ratio_long_square"]["mean_a"],
+            "updown_ratio_mouse_mean": berg["upstroke_downstroke_ratio_long_square"]["mean_b"],
+            "updown_ratio_cr1_p": berg["upstroke_downstroke_ratio_long_square"]["cr1_p"],
+            "within_human_depth_udr_slope_per_100um": berg["within_human_depth_CR1"]["udr_slope_per_100um"],
+            "within_human_depth_udr_cr1_p": berg["within_human_depth_CR1"]["udr_p"],
+        },
+        "allen2026_three_species_excitatory": {
+            "source_url": "https://github.com/AllenInstitute/human_patchseq_excitatory",
+            "pooled_l5_rin_human_mohm": rin["POOLED_Blind_L5_Human_vs_Macaque"]["mean_a"],
+            "pooled_l5_rin_macaque_mohm": rin["POOLED_Blind_L5_Human_vs_Macaque"]["mean_b"],
+            "pooled_l5_rin_hm_cr1_p": rin["POOLED_Blind_L5_Human_vs_Macaque"]["cr1_p"],
+            "l5_et_rin_human_mohm": rin["STRATIFIED_L5_ET_Human_vs_Macaque"]["mean_a"],
+            "l5_et_rin_macaque_mohm": rin["STRATIFIED_L5_ET_Human_vs_Macaque"]["mean_b"],
+            "l5_et_rin_mouse_mohm": rin["STRATIFIED_L5_ET_Human_vs_Mouse"]["mean_b"],
+            "l5_et_rin_h_vs_mouse_cr1_p": rin["STRATIFIED_L5_ET_Human_vs_Mouse"]["cr1_p"],
+            "l5_et_sag_human": sag["STRATIFIED_L5_ET_Human_vs_Macaque"]["mean_a"],
+            "l5_et_sag_macaque": sag["STRATIFIED_L5_ET_Human_vs_Macaque"]["mean_b"],
+            "l5_et_sag_mouse": sag["STRATIFIED_L5_ET_Human_vs_Mouse"]["mean_b"],
+            "l5_et_sag_h_vs_mac_cr1_p": sag["STRATIFIED_L5_ET_Human_vs_Macaque"]["cr1_p"],
+            "l5_et_fres_human_hz": fres["STRATIFIED_L5_ET_Human_vs_Macaque"]["mean_a"],
+            "l5_et_fres_macaque_hz": fres["STRATIFIED_L5_ET_Human_vs_Macaque"]["mean_b"],
+            "l5_et_fres_mouse_hz": fres["STRATIFIED_L5_ET_Human_vs_Mouse"]["mean_b"],
+            "l5_et_fres_h_vs_mac_cr1_p": fres["STRATIFIED_L5_ET_Human_vs_Macaque"]["cr1_p"],
+            "l5_et_fres_h_vs_mouse_cr1_p": fres["STRATIFIED_L5_ET_Human_vs_Mouse"]["cr1_p"],
+            "l5_et_tau_f_tost_50oct_h_vs_mac_p": tf["STRATIFIED_L5_ET_Human_vs_Macaque"]["p_log2_tost_50oct"],
+            "l5_it_updown_human": udr["STRATIFIED_L5_IT_Human_vs_Macaque"]["mean_a"],
+            "l5_it_updown_macaque": udr["STRATIFIED_L5_IT_Human_vs_Macaque"]["mean_b"],
+            "l5_it_updown_mouse": udr["STRATIFIED_L5_IT_Human_vs_Mouse"]["mean_b"],
+            "l5_it_updown_h_vs_mac_tost_25oct_p": udr["STRATIFIED_L5_IT_Human_vs_Macaque"]["p_log2_tost_25oct"],
+            "l5_it_updown_h_vs_mouse_cr1_p": udr["STRATIFIED_L5_IT_Human_vs_Mouse"]["cr1_p"],
+            "kalmbach2021_et_fres_hz": kalm["Fr_ET_vs_IT"]["mean_a"],
+            "kalmbach2021_it_fres_hz": kalm["Fr_ET_vs_IT"]["mean_b"],
+            "kalmbach2021_fres_cr1_p": kalm["Fr_ET_vs_IT"]["cr1_p"],
+        },
+        "single_cell_mrna_regime_switch": {
+            "kcnc1_ap_width_all_34c_rho": mrna["KCNC1_to_AP_Width"]["mouse_MOp_All_34C_phys"]["spearman_rho"],
+            "kcnc1_ap_width_all_25c_rho": mrna["KCNC1_to_AP_Width"]["mouse_MOp_All_25C"]["spearman_rho"],
+            "kcnc1_ap_width_human_l5_pyr_rho": mrna["KCNC1_to_AP_Width"]["human_L5_pyr"]["spearman_rho"],
+            "kcnc1_ap_width_mouse_exc_34c_rho": mrna["KCNC1_to_AP_Width"]["mouse_MOp_Exc_34C_phys"]["spearman_rho"],
+            "kcna1_ap_width_mouse_exc_34c_rho": mrna["KCNA1_to_AP_Width"]["mouse_MOp_Exc_34C_phys"]["spearman_rho"],
+            "kcna1_ap_width_mouse_exc_34c_p": mrna["KCNA1_to_AP_Width"]["mouse_MOp_Exc_34C_phys"]["p_perm_5k"],
+            "scn8a_upstroke_human_l5_pyr_rho": mrna["SCN8A_to_Upstroke_Human"]["human_L5_pyr"]["spearman_rho"],
+            "scn8a_upstroke_human_l5_pyr_p": mrna["SCN8A_to_Upstroke_Human"]["human_L5_pyr"]["p_perm_5k"],
+            "hcn1_sag_mouse_l5_25c_rho": mrna["HCN1_to_Sag"]["mouse_MOp_L5_IT_ET_25C"]["spearman_rho"],
+            "hcn1_sag_mouse_all_34c_rho": mrna["HCN1_to_Sag"]["mouse_MOp_All_34C_phys"]["spearman_rho"],
+            "hcn1_fres_human_l5_pearson_r": mrna["HCN1_to_ResonantFreq_Human"]["human_L5_pyr"]["pearson_r"],
+        },
+    }
+
+
+PAPER3_ALLOMETRIC_PATCHSEQ_REGISTRY: Dict[str, Dict[str, Any]] = _load_paper3_registry()

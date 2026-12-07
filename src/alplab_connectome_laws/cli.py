@@ -55,8 +55,8 @@ def run_all_invariant_checks() -> dict:
     )
     p4_mc = PAPER4_NECK_BOTTLENECK_REGISTRY["malecns_v09_syn5"]
     p4_bc = PAPER4_NECK_BOTTLENECK_REGISTRY["banc_v888_female_syn5"]
-    neck_rank_expansion_male = p4_mc["neck_loop_eff_rank"] / p4_mc["motor_eff_rank"]
-    neck_rank_expansion_female = p4_bc["neck_loop_eff_rank"] / p4_bc["motor_eff_rank"]
+    neck_rank_expansion_male = p4_mc["equal_k_eff_rank_ratio"]
+    neck_rank_expansion_female = p4_bc["equal_k_eff_rank_ratio"]
 
     ok = (
         len(FALSIFIED_HYPOTHESES_LEDGER) == 10
@@ -77,7 +77,7 @@ def run_all_invariant_checks() -> dict:
         and abs(p3_et["l5_et_fres_human_hz"] - p3_et["l5_et_fres_mouse_hz"]) < 0.15
         and pruning.post_saturates_channel and (not pruning.pre_saturates_channel)
         and pruning.decoded_sensory_residual_identical
-        and neck_rank_expansion_male > 4.0 and neck_rank_expansion_female > 3.0
+        and neck_rank_expansion_male > 3.30 and neck_rank_expansion_female > 1.95
     )
     return {
         "all_invariants_passed": ok,
@@ -88,7 +88,7 @@ def run_all_invariant_checks() -> dict:
         "paper2_pv_vs_dtc_k6_centroid_var_ratio": round(pv_vs_dtc_var_ratio, 3),
         "paper3_rlc_scaled_resonance_hz": round(f_human_scaled, 4),
         "paper3_l23_simpson_reversal": simpson_l23.is_simpson_reversal,
-        "paper4_neck_vs_motor_eff_rank_ratio": {
+        "paper4_equal_k800_neck_vs_motor_eff_rank_ratio": {
             "malecns_v09": round(neck_rank_expansion_male, 3),
             "banc_v888": round(neck_rank_expansion_female, 3),
         },

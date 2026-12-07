@@ -1,0 +1,45 @@
+{
+  "cohort_8mice_4884units_v1_ccg_ppc": {
+    "n_mice": 8,
+    "n_v1_quality_filtered_units": 4884,
+    "n_rs_pyramidal": 847,
+    "n_fs_pvalb": 231,
+    "n_sst_1s_laser_verified": 17,
+    "e_to_fs_monosynaptic_peak_ms": 1.35,
+    "disynaptic_e_fs_e_trough_ms": 1.75,
+    "human_l23_paired_patch_ffi_window_ms": 2.48,
+    "kilosort_refractory_blanking_window_ms": 0.75,
+    "same_shank_fs_inhibition_censorship_fold": 3.21,
+    "sst_beta_15_25hz_ppc_spont": 0.0029,
+    "sst_beta_15_25hz_ppc_grating": 0.01853,
+    "sst_beta_15_25hz_grating_fold": 6.39,
+    "sst_beta_15_25hz_grating_q_fdr": 0.000846,
+    "sst_beta_natural_movie_ppc_spont": 0.00412,
+    "sst_beta_natural_movie_ppc_evoked": 0.00448,
+    "sst_beta_natural_movie_q_fdr": 0.39,
+    "fs_gamma_50_65hz_ppc_spont": 0.008387,
+    "fs_gamma_50_65hz_ppc_natural_movie": 0.005849,
+    "fs_gamma_50_65hz_natural_movie_pct_change": -30.26,
+    "fs_gamma_50_65hz_natural_movie_q_fdr": 0.000846
+  },
+  "cohort_12sessions_2018visp_105m_spikes": {
+    "n_awake_sessions": 12,
+    "n_lfp_sessions": 11,
+    "n_visp_units": 2018,
+    "total_spikes": 105511228,
+    "rs_to_ptc_peak_ms": 1.375,
+    "rs_to_sst_opto_peak_ms": 1.875,
+    "conduction_delta_ms": 0.5,
+    "microns_predicted_delta_ms": 0.5398,
+    "conduction_mannwhitney_p": 0.0003297464,
+    "pvalb_opto_to_rs_trough_ms": 1.75,
+    "sst_opto_to_rs_trough_ms": 2.25,
+    "inh_trough_mannwhitney_p": 0.0001698408,
+    "rs_gratings_broad_15_30hz_beta_ppc_fold": 4.73,
+    "vip_1s_laser_gamma_db_gains": [
+      0.446,
+      1.072,
+      1.187
+    ]
+  }
+}

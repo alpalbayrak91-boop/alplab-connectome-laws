@@ -181,7 +181,14 @@
         "twohop_GABA_perm1000_p": 0.000999
       }
     },
-    "elapsed_sec": 8.75
+    "elapsed_sec": 8.75,
+    "fals10_glu0_gaba_only_closed_loop_control": {
+      "trace_glu_minus1": -0.142248,
+      "trace_glu_minus1_z_perm1000": -16.159,
+      "trace_glu0_gaba_only": -0.00709,
+      "trace_glu0_gaba_only_z_perm1000": -0.857,
+      "trace_glu0_gaba_only_p_perm1000": 0.2747
+    }
   },
   "total_elapsed_sec": 20.48
 }
