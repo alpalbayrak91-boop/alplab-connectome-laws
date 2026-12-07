@@ -77,6 +77,25 @@ class TestProvenanceAndNoveltyAudit(unittest.TestCase):
             self.assertNotIn("**", raw, f"Unconverted Markdown ** bold marker in {tf.name}")
             self.assertEqual(scan_text_for_resurrected_claims(raw), [], f"Resurrected claim in {tf.name}")
 
+    def test_bibliography_entries_use_verbatim_pubmed_titles_and_ai_disclosure(self) -> None:
+        banned_paraphrases = (
+            "eLife:100238",
+            "A.~Aguirre",
+            "Y.~Hiramatsu",
+            "Z.~Yan",
+            "M.~Sawchuk",
+            "Whole-central-nervous-system connectome of adult male",
+            "The Brain and Nerve Cord (BANC) connectome of adult female",
+            "Two-factor presynaptic plasticity and sub-2-",
+            "Transcriptomic determinants of fast action-potential repolarization",
+            "Cross-species Patch-seq atlas of human, macaque, and mouse",
+        )
+        for tf in sorted((REPO_ROOT / "papers").glob("paper*.tex")):
+            raw = tf.read_text(encoding="utf-8")
+            self.assertIn("Use of AI systems.", raw, f"Missing AI disclosure in {tf.name}")
+            for bad in banned_paraphrases:
+                self.assertNotIn(bad, raw, f"Paraphrased/mismatched bibliography token {bad!r} in {tf.name}")
+
 
 if __name__ == "__main__":
     unittest.main()
