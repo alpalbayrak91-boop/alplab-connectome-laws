@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+
+\title{\textbf{Target-Normalized Drosophila Sleep Ring Gating, Conserved Cortical Neuromodulatory Specificity, and Deconfounded C.~elegans Gap-Junction Unmasking: A Controlled Multi-Dataset Re-analysis}}
+\author{Alp Albayrak\\
+\small Independent Researcher, Istanbul, T\"urkiye \quad ORCID: \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{December 2026 \quad (Version 2: target-input-share, gene-demeaned and unconnected-baseline controls)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+How nervous systems maintain spontaneous or replay activity during sleep and behavioral quiescence without corrupting plastic representations requires testing neuromodulatory gating motifs against connectome-threshold artifacts, tautological scaling, housekeeping gene-abundance baselines and global behavioral state shifts. Here we perform a controlled re-analysis across three public open-science substrates: (1) three complete adult \emph{Drosophila} central-complex connectomes (FlyWire v783 female, MaleCNS v0.9 male and BANC v888 female), (2) $758{,}965$ human neocortical snRNA-seq nuclei (SEA-AD MTG and Allen M1) cross-mapped to the Mouse Allen ABC atlas across $46$ neuromodulatory receptor/channel genes and $11$ cortical subclasses, and (3) \emph{Caenorhabditis elegans} optogenetic signal-propagation (WormNeuroAtlas) and freely foraging wild-type NeuroPAL calcium-imaging archives. In \emph{Drosophila}, replacing arbitrary $w\ge 5$ edge thresholding and circular cleft scaling with unthresholded ($w\ge 1$) empirical target-total-input fractions ($w_{vu}/d_v^{\mathrm{in}}$) eliminates an $87.5\times$ sparsity artifact in BANC and reveals a consistent $8.0$--$18.1\times$ per-target synapse ($8.8$--$13.2\times$ target-input-share) selective routing of sleep-promoting ER5 ring neurons onto octopaminergic EL plasticity-teacher neurons over EPG head-direction compass neurons across all three brains (target-cell Mann--Whitney $p\le 7.3\times10^{-10}$; $20/21$ to $21/21$ individual ER5 neurons favoring EL, Wilcoxon $p\le 3.0\times10^{-5}$). Calibrating a $4\,\mathrm{h}$ ($3.5\,\mathrm{Hz}$) two-factor presynaptic $\mathrm{ER}\times\mathrm{EL}$ compass sleep simulation strictly from empirical target input shares preserves $91.5$--$98.6\%$ compass fidelity across all three brains versus $0.11\%$ ungated. In human versus mouse neocortex, subtracting each gene's mean expression across subclasses confirms genuine cell-type specificity conservation ($r=0.563$, $p=1.4\times10^{-43}$ in MTG; $r=0.427$, $p=8.0\times10^{-24}$ in M1; $41/46$ genes positively conserved, median $r=0.514$, binomial $p=2.2\times10^{-8}$) alongside selective collapse of human VIP \emph{HTR3A} ($4.32\to 0.08/0.00\,\log_2\mathrm{CPM}$, per-gene $r=+0.085$). In \emph{C.~elegans}, subtracting anatomically unconnected ($\mathrm{chem}=0,\mathrm{gap}=0$) network-excitability baselines reveals that chronic \emph{unc-31} peptidergic loss elevates unconnected multi-hop responsiveness globally ($+0.021\,\Delta F/F$), so that rank-based excess of pure gap-junction pairs over unconnected pairs does not reach significance even in Witvliet Adult~8 (mean excess $+0.026$, Mann--Whitney $p=0.144$; Default $+0.005$, $p=0.526$), whereas in wild-type NeuroPAL recordings speed-residualized \emph{ser-4}$^+$ pure gap pairs exceed unconnected \emph{ser-4}$^+$ pairs by $+0.083$ ($p=1.3\times10^{-5}$; positive in $8/8$ individual worms, animal-level Wilcoxon $p=3.9\times10^{-3}$) with underpowered \emph{mod-1}$^+$ sample size ($n=16$).\end{abstract}
+
+\section{Introduction}
+
+Plastic circuits face a write-protection dilemma during offline sleep and behavioral quiescence: ongoing spontaneous firing can drive associative weight drift unless plasticity-inducing compartments or neuromodulatory teacher signals are selectively shunted~\cite{plitt2026,aime2022}. Testing whether such bilinear or compartment-selective gating motifs recur across invertebrate and mammalian datasets requires strict methodological controls. First, comparing raw synapse counts across electron-microscopy (EM) volumes with different automated cleft-detection sensitivities can either inflate ratios when sparse off-target edges fall below a $w\ge 5$ threshold or introduce circularity if conductances are rescaled to match a reference pathway. Second, correlating flattened gene-by-subclass expression matrices between human and mouse cortex mixes true cell-type specificity with baseline gene abundance. Third, in whole-brain \emph{C.~elegans} perturbation and foraging datasets~\cite{randi2023,dag2023}, global state shifts (chronic peptidergic disinhibition in \emph{unc-31} mutants or reduced head-circuit variance during serotonergic dwelling) elevate responsiveness or covariance even across anatomically unconnected neuron pairs.
+
+Here we subject all three empirical pillars of version~1 to explicit baseline-subtraction and normalization controls, retaining what survives and narrowing claims where global baselines account for part of the raw signal.
+
+\section{Methods}
+
+\paragraph{Drosophila target-input-share normalization and non-tautological 4\,h sleep simulation.} Across FlyWire v783~\cite{dorkenwald2024}, MaleCNS v0.9~\cite{berg2026} and BANC v888~\cite{bates2026}, we stream the complete connectome edge lists to compute every neuron's exact whole-brain synaptic input degree $d_v^{\mathrm{in}}=\sum_{u\neq v} w_{vu}$ prior to thresholding. After aggregating parallel neuropil edges between each $(u,v)$ pair, we evaluate both unthresholded ($w\ge 1$) and thresholded ($w\ge 5$) projections from ER5, ER3a and ExR1 onto EL and EPG neurons using: (i) per-target synapse ratios, (ii) each target cell's empirical input share $s(v)=\sum_{u\in S} w_{vu}/d_v^{\mathrm{in}}$ tested across individual EL versus EPG target neurons by one-sided Mann--Whitney tests, and (iii) per-presynaptic ER5 neuron preference tested by paired Wilcoxon signed-rank tests. In the $16$-wedge ($14{,}400\,\mathrm{s}$, $3.5\,\mathrm{Hz}$) two-factor presynaptic $\mathrm{ER}\times\mathrm{EL}$ plasticity simulation parameterized after Plitt et al.~\cite{plitt2026} ($\lambda_{\mathrm{cAMP}}=1.6\,\mu\mathrm{m}$), sleep-gate conductances in MaleCNS and BANC are scaled strictly by each brain's unthresholded ($w\ge 1$) empirical target input shares relative to FlyWire, with zero pathway-specific rescaling.
+
+\paragraph{Gene-demeaned human--mouse cortical specificity.} Using the $46$-gene by $11$-subclass $\log_2(\mathrm{CPM}+1)$ neuromodulatory receptor/channel matrices from Human SEA-AD MTG ($689{,}146$ nuclei), Human Allen M1 ($69{,}819$ nuclei)~\cite{hodge2019} and Mouse Allen ABC~\cite{yao2023}, we compute raw flattened Pearson $r$ ($506$ entries), gene-demeaned correlations $D_{gs}=M_{gs}-\bar{M}_{g\cdot}$ (removing mean gene abundance), double-centered correlations (removing both gene and subclass means), and the distribution of the $46$ individual per-gene across-subclass correlations.
+
+\paragraph{C.~elegans unconnected-pair and speed-residualized controls.} In WormNeuroAtlas~\cite{randi2023}, we remove all self-diagonal $(u,u)$ entries, exclude monoaminergic neurons~\cite{bentley2016}, collapse symmetric $(u,v)/(v,u)$ measurements to unique undirected pairs $\{u,v\}$, and compare $|\Delta F/F|_{\text{unc-31}}-|\Delta F/F|_{\text{WT}}$ on pure electrical gap-junction pairs ($\mathrm{gap}>0,\mathrm{chem}=0$) directly against anatomically unconnected pairs ($\mathrm{gap}=0,\mathrm{chem}=0$) across Default, Witvliet Adult~8, Witvliet Adult~7~\cite{witvliet2021} and White~1986 Adult atlases. In the $N=8$ wild-type NeuroPAL recordings of Dag et al.~\cite{dag2023}, every trace is orthogonalized against $[1,\,\mathrm{NSM}(t),\,d\mathrm{NSM}/dt,\,|\mathrm{velocity}(t)|]$ before comparing NSM-low ($\le 35$th percentile) minus NSM-high ($\ge 65$th percentile) residual covariance $|\mathrm{Cov}|$ and within-epoch correlation $|r|$ across \emph{ser-4}$^+$ ($\mathrm{G_{i/o}}$), \emph{mod-1}$^+/\emph{ser-4}^-$ ($\mathrm{Cl}^-$), receptor-negative pure gap pairs, and anatomically unconnected \emph{ser-4}$^+$ pairs, both pooled and paired at the animal level ($N=8$ worms).
+
+\section{Results}
+
+\subsection{Unthresholded target-input-share routing and non-tautological sleep protection in Drosophila}
+
+Table~\ref{tab:dros} and Figure~\ref{fig:drosallen}A show why unthresholded ($w\ge 1$) target-input-share normalization is essential across EM connectomes of differing synapse density. At $w\ge 5$, sparser automated cleft counts in BANC reduce $\mathrm{ER5}\to\mathrm{EPG}$ to $11$ synapses against $385$ $\mathrm{ER5}\to\mathrm{EL}$ synapses, inflating the raw per-target ratio to $87.5\times$. Including all detected contacts ($w\ge 1$) restores $194$ $\mathrm{ER5}\to\mathrm{EPG}$ and $841$ $\mathrm{ER5}\to\mathrm{EL}$ synapses in BANC, yielding a $10.8\times$ per-target synapse ratio and a $13.2\times$ target-input-share enrichment ($5.88\%$ of EL total input versus $0.45\%$ of EPG total input, target Mann--Whitney $p=7.3\times10^{-10}$) that aligns closely with FlyWire v783 and MaleCNS v0.9 (Table~\ref{tab:dros}). At the individual presynaptic-neuron level ($w\ge 1$), $\ge 95\%$ of ER5 neurons in every connectome allocate higher per-target weight to EL than to EPG (Wilcoxon $p\le 3.0\times10^{-5}$). When the $4\,\mathrm{h}$ ($3.5\,\mathrm{Hz}$) two-factor $\mathrm{ER}\times\mathrm{EL}$ compass simulation is driven strictly by each connectome's unthresholded empirical target input shares, ungated spontaneous activity erases the initial heading map ($0.11\%$ retained), ionotropic Rdl-only gating retains $46.9$--$84.6\%$, and the full bilinear gate preserves $97.6\%$ (FlyWire), $98.6\%$ (MaleCNS) and $91.5\%$ (BANC) compass fidelity (Table~\ref{tab:dros}).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\linewidth}{!}{\input{tab_drosophila_controls.tex}}
+\caption{Empirical \emph{Drosophila} ER5 routing onto octopaminergic EL versus EPG compass targets across unthresholded ($w\ge 1$) and thresholded ($w\ge 5$) connectomes, target-neuron Mann--Whitney $p$-values on $w_{vu}/d_v^{\mathrm{in}}$, and non-tautological $4\,\mathrm{h}$ compass sleep fidelity.}
+\label{tab:dros}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_drosophila_and_allen_controls.pdf}
+\caption{Controlled \emph{Drosophila} and human--mouse cortical comparisons. (A) Unthresholded ($w\ge 1$) ER5 share of total synaptic input ($w_{vu}/d_v^{\mathrm{in}}$, $\%$) onto EL versus EPG target neurons across FlyWire v783, MaleCNS v0.9 and BANC v888. (B) Distribution of per-gene across-subclass Pearson $r$ values ($46$ neuromodulatory genes across $11$ cortical subclasses) between Human SEA-AD MTG and Mouse Allen ABC, highlighting conserved specificity versus collapsed \emph{HTR3A}.}
+\label{fig:drosallen}
+\end{figure}
+
+\subsection{Gene-demeaned cortical neuromodulatory specificity and selective human VIP HTR3A collapse}
+
+Across $46$ neuromodulatory GPCR, ionotropic receptor and channel orthologs profiled across $11$ homologous cortical subclasses ($506$ matrix entries; Table~\ref{tab:allen}; Figure~\ref{fig:drosallen}B), raw flattened $\log_2(\mathrm{CPM}+1)$ expression correlates at $r=0.822$ ($p=2.0\times10^{-125}$) between Human SEA-AD MTG and Mouse Allen ABC ($r=0.833$ across $9$ core subclasses). Subtracting each gene's mean expression across the $11$ subclasses removes baseline gene-abundance effects and confirms highly significant across-subclass specificity conservation in both Human MTG ($r=0.563$, $p=1.4\times10^{-43}$; double-centered $r=0.539$, $p=1.8\times10^{-39}$) and Human M1 ($r=0.427$, $p=8.0\times10^{-24}$). Individually, $41/46$ genes correlate positively across the $11$ subclasses between human and mouse (median per-gene $r=0.514$, IQR $[0.212,0.701]$, binomial $p=2.2\times10^{-8}$; $25/46$ exceed $r>0.50$), including apical/neurogliaform \emph{GABBR2}/\emph{KCNJ3}, sleep-active \emph{SST CHODL} \emph{CHRM2}, and pyramidal \emph{ADORA1}/\emph{KCNJ6}. Against this conserved background, ionotropic \emph{HTR3A} in VIP interneurons collapses from $4.32\,\log_2\mathrm{CPM}$ in mouse to $0.08$ in Human MTG and $0.00$ in Human M1 (per-gene $r=+0.085$), consistent with reliance on conserved adrenergic/peptidergic and thalamic CMT--VIP--PV gating during REM sleep~\cite{hodge2019,aime2022}.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_allen_specificity.tex}}
+\caption{Human (SEA-AD MTG and Allen M1) versus Mouse Allen ABC neuromodulatory conservation before and after gene-mean and double centering ($46$ genes $\times$ $11$ cortical subclasses).}
+\label{tab:allen}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_celegans_baseline_deconfounding.pdf}
+\caption{Unconnected-pair baseline controls in \emph{C.~elegans}. (A) Chronic \emph{unc-31} minus wild-type $|\Delta F/F|$ on pure electrical gap-junction pairs versus anatomically unconnected ($\mathrm{chem}=0,\mathrm{gap}=0$) baseline pairs across four connectome annotations. (B) Speed-residualized wild-type NeuroPAL covariance swing ($|\mathrm{Cov}|_{\mathrm{NSM\text{-}low}}-|\mathrm{Cov}|_{\mathrm{NSM\text{-}high}}$) paired within each of $N=8$ worms for anatomically unconnected versus pure gap-coupled \emph{ser-4}$^+$ pairs.}
+\label{fig:celegans}
+\end{figure}
+
+\FloatBarrier
+\subsection{Unconnected-pair baseline subtraction in C.~elegans unc-31 and wild-type NeuroPAL}
+
+Comparing pure gap-junction pairs against anatomically unconnected pairs substantially refines the \emph{C.~elegans} interpretation from version~1 (Table~\ref{tab:cel}; Figure~\ref{fig:celegans}). In WormNeuroAtlas~\cite{randi2023}, chronic loss of dense-core-vesicle release (\emph{unc-31}) elevates stimulus-evoked $|\Delta F/F|$ across thousands of anatomically unconnected non-monoaminergic pairs by $+0.0207$ to $+0.0212$ ($+42\%$), reflecting global multi-hop network disinhibition. Relative to this unconnected baseline, pure electrical gap-junction pairs show a positive mean excess in Witvliet Adult~8 ($+0.0469$ versus $+0.0212$, mean excess $+0.0256$; $61$ undirected pairs Wilcoxon versus zero $p=0.018$), but rank-based Mann--Whitney comparison against the heavy-tailed unconnected baseline does not reach significance ($p=0.144$ in Witvliet Adult~8, $p=0.526$ in Default, and $p\ge 0.98$ in Witvliet Adult~7 and White~1986 Adult). Thus chronic \emph{unc-31} optogenetic hyper-responsiveness cannot by itself isolate gap-junction unmasking from global multi-hop disinhibition.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_celegans_deconfounded.tex}}
+\caption{Deconfounded \emph{C.~elegans} gap-junction controls against anatomically unconnected ($\mathrm{chem}=0,\mathrm{gap}=0$) baselines in WormNeuroAtlas (\emph{unc-31} minus WT, self-diagonal excluded) and speed-residualized Dag et al.~(2023) wild-type NeuroPAL recordings ($N=8$ worms).}
+\label{tab:cel}
+\end{table}
+
+Similarly, in freely foraging wild-type NeuroPAL worms~\cite{dag2023}, residualizing every neuron's trace against $[1,\,\mathrm{NSM},\,d\mathrm{NSM}/dt,\,|\mathrm{velocity}|]$ reveals two distinct effects (Table~\ref{tab:cel}; Figure~\ref{fig:celegans}B). First, unnormalized residual covariance $|\mathrm{Cov}|$ is globally higher during NSM-low roaming than NSM-high dwelling even across $14{,}789$ anatomically unconnected \emph{ser-4}$^+$ pairs ($+0.0646$, $p=3.7\times10^{-131}$) and $160$ receptor-negative gap pairs ($+0.0827$, $p=8.6\times10^{-3}$), while ionotropic \emph{mod-1}$^+/\emph{ser-4}^-$ gap pairs ($n=16$ across $7$ worms, $+0.1079$, $p=0.144$) are too sparse to support a receptor-dissociation claim against \emph{ser-4}$^+$. Second, however, anatomically gap-coupled \emph{ser-4}$^+$ pairs ($n=483$, $+0.1476$) exhibit a $+0.0830$ ($2.28\times$) larger speed-residualized covariance swing than anatomically unconnected \emph{ser-4}$^+$ pairs ($p=1.3\times10^{-5}$; positive excess in all $8/8$ individual worms, mean animal-level excess $+0.0911$, paired Wilcoxon $p=3.9\times10^{-3}$; marginal $+0.0649$ over receptor-negative gap pairs, $p=0.060$), whereas normalized within-epoch correlation $|r|$ does not increase ($-0.023$), consistent with state-dependent amplitude shunting across electrically coupled nodes rather than correlation sharpening.
+
+\section{Discussion and limitations}
+
+Across the three controlled analyses, the \emph{Drosophila} ER5-to-EL sleep ring gate ($8.8$--$13.2\times$ unthresholded target-input-share enrichment across three complete brains) and human--mouse cortical neuromodulatory specificity conservation ($r=0.563$ after gene-mean removal, $41/46$ genes positive, with selective human VIP \emph{HTR3A} loss) are robust to normalization and cell-level testing. By contrast, \emph{C.~elegans} whole-brain perturbation and foraging signals are strongly mixed with global multi-hop excitability and roaming--dwelling variance shifts, eliminating chronic \emph{unc-31} excess over unconnected baselines ($p\ge 0.144$) while preserving acute wild-type speed-residualized \emph{ser-4}$^+$ gap-versus-unconnected covariance amplitude across $8/8$ worms ($p=3.9\times10^{-3}$), but refuting any strong \emph{ser-4}$^+$ versus \emph{mod-1}$^+$ dissociation given $n=16$ \emph{mod-1}$^+$ pairs.
+
+\paragraph{Limitations.} (1) The $4\,\mathrm{h}$ \emph{Drosophila} compass and two-compartment mammalian sleep simulations are deterministic biophysical models parameterized by empirical connectome and transcriptomic weights, not live sleep plasticity recordings. (2) Bulk subclass $\log_2(\mathrm{CPM}+1)$ means in SEA-AD and Allen ABC measure mRNA rather than subcellular receptor trafficking. (3) In Dag et al.~\cite{dag2023}, cell-class 5-HT receptor assignments come from reference expression tables rather than single-worm Patch-seq, and $N=8$ worms ($n=16$ \emph{mod-1}$^+$ gap pairs) limit statistical power for between-receptor comparisons.
+
+\section*{Changes from version 1}
+Version~1 reported an $87.5\times$ BANC $\mathrm{ER5}\to\mathrm{EL}/\mathrm{EPG}$ ratio at $w\ge 5$ and scaled MaleCNS/BANC sleep conductances by $\mathrm{ER5}\to\mathrm{EL}$ cleft totals relative to FlyWire; reported raw flattened $46\times 11$ human--mouse correlation ($r=0.833$) without gene-mean centering; included $6$ self-diagonal entries in the $n=150$ WormNeuroAtlas baseline without subtracting anatomically unconnected \emph{unc-31} responsiveness; interpreted $p=0.162$ on $n=16$ \emph{mod-1}$^+$ pairs as evidence of receptor selectivity without noting the $+25$--$31\%$ covariance shift on receptor-negative and unconnected pairs; and included a Lean algebraic appendix. All five issues are corrected here, and every table and figure is generated programmatically from \texttt{controls\_p1.json}.
+
+\section*{Data and code availability}
+Code, JSON/NPZ outputs and deterministic reproduction scripts are at \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws} (\path{pipelines/paper1_controls_v2/controls_p1.py} and \path{papers/paper1_v2/make_tables_figs.py}), re-analyzing public FlyWire, MaleCNS, BANC, Allen SEA-AD/ABC, WormNeuroAtlas and Zenodo (`19414639`, `19388374`) archives.
+
+\section*{Use of AI systems}
+The author initiated and directed this project, set its goals and priorities, built and supervised the workflow of AI systems used here (Gemini models of Google and Claude models of Anthropic), decided which results to release, and is responsible for the content. Within that workflow the AI systems contributed substantially to the data analysis, the programs and the text. The checks were done by AI systems and automated tests, not by human referees.
+
+\begin{thebibliography}{99}\small
+\bibitem{plitt2026} M.~H.~Plitt et al., Two-factor synaptic consolidation reconciles fast learning and slow forgetting in a ring attractor, \emph{bioRxiv} (2026) (and Plitt \& Wilson \emph{Drosophila} ellipsoid-body $\mathrm{ER}\times\mathrm{EL}$ plasticity framework).
+\bibitem{aime2022} M.~Aime et al., Paradoxical somatodendritic decoupling supports cortical plasticity during REM sleep, \emph{Science} 376 (2022), 724--730, \href{https://pubmed.ncbi.nlm.nih.gov/35549416/}{PMID:35549416}.
+\bibitem{dorkenwald2024} S.~Dorkenwald et al., Neuronal wiring diagram of an adult brain, \emph{Nature} 634 (2024), 124--138, \href{https://pubmed.ncbi.nlm.nih.gov/39358518/}{PMID:39358518}.
+\bibitem{berg2026} S.~Berg et al., Sexual dimorphism in the complete connectome of the \emph{Drosophila} male central nervous system, \emph{Cell} 189 (2026), \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12636603/}{PMC12636603}.
+\bibitem{bates2026} A.~S.~Bates et al., Distributed control circuits across a brain-and-cord connectome, \emph{bioRxiv} (2025/2026), \href{https://www.biorxiv.org/content/10.1101/2025.07.31.667571v3}{doi:10.1101/2025.07.31.667571v3}.
+\bibitem{hodge2019} R.~D.~Hodge et al., Conserved cell types with divergent features in human versus mouse cortex, \emph{Nature} 573 (2019), 61--68, \href{https://pubmed.ncbi.nlm.nih.gov/31435019/}{PMID:31435019}.
+\bibitem{yao2023} Z.~Yao et al., A high-resolution transcriptomic and spatial atlas of cell types in the whole mouse brain, \emph{Nature} 624 (2023), 317--332, \href{https://pubmed.ncbi.nlm.nih.gov/38092916/}{PMID:38092916}.
+\bibitem{randi2023} F.~Randi, A.~K.~Sharma, S.~Dvali and A.~M.~Leifer, Neural signal propagation atlas of \emph{Caenorhabditis elegans}, \emph{Nature} 623 (2023), 406--414, \href{https://pubmed.ncbi.nlm.nih.gov/37938779/}{PMID:37938779}.
+\bibitem{dag2023} U.~Dag et al., Dissecting the global organization of serotonergic neuromodulation in \emph{C.~elegans}, \emph{Cell} 186 (2023), 2574--2592, \href{https://pubmed.ncbi.nlm.nih.gov/37267950/}{PMID:37267950}.
+\bibitem{bentley2016} B.~Bentley et al., The Multilayer Connectome of \emph{Caenorhabditis elegans}, \emph{PLoS Comput.\ Biol.} 12 (2016), e1005283.
+\bibitem{witvliet2021} D.~Witvliet et al., Connectomes across development reveal principles of brain maturation, \emph{Nature} 596 (2021), 257--261, \href{https://pubmed.ncbi.nlm.nih.gov/34349261/}{PMID:34349261}.
+\end{thebibliography}
+\end{document}

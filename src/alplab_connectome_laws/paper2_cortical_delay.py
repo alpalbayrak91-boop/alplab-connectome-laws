@@ -202,6 +202,7 @@ def _load_paper2_registry() -> Dict[str, Dict[str, Any]]:
     chc = json.loads((root / "pipelines/wave11_results/chc_ais_empirical_elife2021.json").read_text(encoding="utf-8"))
     stp = json.loads((root / "pipelines/microns_3d_2p/ref2_stp_resolvent_1000perm.json").read_text(encoding="utf-8"))
     np_h = json.loads((root / "pipelines/wave11_results/neuropixels_30khz_hardened.json").read_text(encoding="utf-8"))
+    p2v2 = json.loads((root / "pipelines/microns_controls_v2/controls_p2.json").read_text(encoding="utf-8"))
 
     all_sub = laminar["all_inh_subclasses"]
     stp_map = {(int(r["f_hz"]), bool(r["use_stp"])): r for r in stp["results"]}
@@ -209,6 +210,7 @@ def _load_paper2_registry() -> Dict[str, Dict[str, Any]]:
     c12 = np_h["cohort_12sessions_2018visp_105m_spikes"]
 
     return {
+        "paper2_v2_deconfounded_controls": p2v2,
         "microns_3d_em_5way_controls": {
             "n_ptc_pairs": all_sub["PTC"]["n_pairs"],
             "n_dtc_pairs": all_sub["DTC"]["n_pairs"],

@@ -9,7 +9,7 @@ ALPLAB_NEUROPIXELS_DATA_DIR ?= /var/tmp/neuropixels_lab
 ALPLAB_CONNECTOME_DATA_DIR ?= /var/tmp/frontier_pilot_wave10_data
 
 .PHONY: test test-e2e-subsamples verify-lean check-full-data download-full-data \
-	reproduce-paper1 reproduce-paper2 reproduce-paper3 reproduce-paper4 reproduce-paper3-v2 reproduce-paper4-v2 reproduce-full figures papers papers-v2
+	reproduce-paper1 reproduce-paper2 reproduce-paper3 reproduce-paper4 reproduce-paper1-v2 reproduce-paper2-v2 reproduce-paper3-v2 reproduce-paper4-v2 reproduce-full figures papers papers-v2
 
 test:
 	$(THREAD_ENV) PYTHONPATH=src $(PYTHON) -m unittest discover -s tests -v
@@ -58,6 +58,12 @@ papers:
 figures:
 	mkdir -p /tmp/mpl_cfg && MPLCONFIGDIR=/tmp/mpl_cfg $(THREAD_ENV) $(PYTHON) -s pipelines/generate_readme_figures.py
 
+reproduce-paper1-v2:
+	$(THREAD_ENV) /var/tmp/microns_2p_lab/.venv/bin/python pipelines/paper1_controls_v2/controls_p1.py
+
+reproduce-paper2-v2:
+	$(THREAD_ENV) /var/tmp/microns_2p_lab/.venv/bin/python pipelines/microns_controls_v2/controls_p2.py
+
 reproduce-paper3-v2:
 	$(PYTHON) pipelines/download_all_full_data.py --paper 3 --download
 	$(THREAD_ENV) PYTHONPATH=/var/tmp/w10_py ALPLAB_CONNECTOME_DATA_DIR=$(ALPLAB_CONNECTOME_DATA_DIR) $(PYTHON) pipelines/patchseq_controls_v2/controls_p3.py
@@ -67,5 +73,4 @@ reproduce-paper4-v2:
 	$(THREAD_ENV) $(PYTHON) pipelines/neck_controls_claude/controls.py mcns 5 && $(THREAD_ENV) $(PYTHON) pipelines/neck_controls_claude/controls.py banc 5
 
 papers-v2:
-	mkdir -p /tmp/mpl_cfg && cd papers/paper3_v2 && MPLCONFIGDIR=/tmp/mpl_cfg $(THREAD_ENV) $(PYTHON) -s make_tables_figs.py && pdflatex -interaction=nonstopmode -halt-on-error paper3_v2.tex > /dev/null && pdflatex -interaction=nonstopmode -halt-on-error paper3_v2.tex > /dev/null && rm -f paper3_v2.aux paper3_v2.log paper3_v2.out
-	mkdir -p /tmp/mpl_cfg && cd papers/paper4_v2 && MPLCONFIGDIR=/tmp/mpl_cfg $(THREAD_ENV) $(PYTHON) -s make_tables_figs.py && pdflatex -interaction=nonstopmode -halt-on-error paper4_v2.tex > /dev/null && pdflatex -interaction=nonstopmode -halt-on-error paper4_v2.tex > /dev/null && rm -f paper4_v2.aux paper4_v2.log paper4_v2.out
+	mkdir -p /tmp/mpl_cfg && for d in paper1_v2 paper2_v2 paper3_v2 paper4_v2; do (cd papers/$$d && MPLCONFIGDIR=/tmp/mpl_cfg $(THREAD_ENV) $(PYTHON) -s make_tables_figs.py && pdflatex -interaction=nonstopmode -halt-on-error $$d.tex > /dev/null && pdflatex -interaction=nonstopmode -halt-on-error $$d.tex > /dev/null && rm -f $$d.aux $$d.log $$d.out); done

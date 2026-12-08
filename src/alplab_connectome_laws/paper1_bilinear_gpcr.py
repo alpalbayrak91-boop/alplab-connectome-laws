@@ -206,6 +206,7 @@ def _load_paper1_registry() -> Dict[str, Dict[str, Any]]:
     w11 = json.loads((root / "pipelines/wave11_results/paper1_expanded_empirical.json").read_text(encoding="utf-8"))
     w10_dros = json.loads((root / "pipelines/wave10_results/wave10_drosophila_3brain_and_mb.json").read_text(encoding="utf-8"))
     ref2 = json.loads((root / "pipelines/flywire_malecns/ref2_paper1_controls_1000perm.json").read_text(encoding="utf-8"))
+    p1v2 = json.loads((root / "pipelines/paper1_controls_v2/controls_p1.json").read_text(encoding="utf-8"))
 
     v1 = w11["validation_1_celegans_pleiotropy_and_wildtype_acute_controls"]
     mc_gap = v1["multi_connectome_gap_unmasking"]
@@ -219,6 +220,7 @@ def _load_paper1_registry() -> Dict[str, Dict[str, Any]]:
     v4_sim = w11["validation_4_tamas_larkum_calibrated_mouse_v1_wake_nrem_rem_phase_surface"]["five_state_millivolt_simulations_and_time_series"]
 
     return {
+        "paper1_v2_deconfounded_controls": p1v2,
         "celegans_live_optogenetics": {
             "all300_pure_gap_n": mc_gap["wormneuroatlas_default_all300"]["n_pairs"],
             "all300_pure_gap_pct_unmask": mc_gap["wormneuroatlas_default_all300"]["pct_change"],

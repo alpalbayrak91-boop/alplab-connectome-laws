@@ -1,0 +1,12 @@
+\begin{tabular}{llrr}
+\toprule
+Human vs.\ Mouse Comparison (46 genes $\times$ 11 subclasses) & Normalization / Metric & Value & $p$-value\\
+\midrule
+Human SEA-AD MTG vs.\ Mouse Allen ABC (506 entries) & Raw flattened log2(CPM+1) $r$ & 0.8222 & $2.0\times 10^{-125}$\\
+Human SEA-AD MTG vs.\ Mouse Allen ABC (506 entries) & Gene-demeaned across-subclass $r$ & 0.5626 & $1.4\times 10^{-43}$\\
+Human SEA-AD MTG vs.\ Mouse Allen ABC (506 entries) & Double-centered (gene + subclass) $r$ & 0.5390 & $1.8\times 10^{-39}$\\
+Human Allen M1 vs.\ Mouse Allen ABC (506 entries) & Gene-demeaned across-subclass $r$ & 0.4268 & $8.0\times 10^{-24}$\\
+Per-gene across-11-subclass conservation (46 genes) & Median $r$ (positively conserved count) & 0.514 (41/46) & $2.2\times 10^{-8}$ (binom)\\
+Selective human VIP HTR3A collapse & Mouse ABC vs.\ Human MTG / M1 & 4.32 $\to$ 0.08 / 0.00 & per-gene $r = 0.09$\\
+\bottomrule
+\end{tabular}

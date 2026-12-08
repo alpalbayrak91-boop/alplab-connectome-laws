@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+
+\title{\textbf{Presynaptic-Cell-Controlled Sub-Millisecond Cortical Conduction Synchronization, Spike-Sorting Refractory Censorship, and Two-Photon Calcium Low-Pass Blindness Across MICrONS 3D EM and 30\,kHz Neuropixels V1}}
+\author{Alp Albayrak\\
+\small Independent Researcher, Istanbul, T\"urkiye \quad ORCID: \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{December 2026 \quad (Version 2: presynaptic-cell, path-length and myelin-ablation controls)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+Whether different classes of neocortical inhibitory interneurons enforce distinct sub-millisecond arrival-time precision across multi-synapse connections---and why standard two-photon calcium imaging fails to detect such timing structure---requires separating intrinsic branching geometry from axonal path length, soma-to-soma proximity, bouton multiplicity, myelination assumptions and pair- or triangle-level pseudoreplication. Re-analyzing $325{,}537$ three-dimensional skeleton-traced synapses onto excitatory neurons in the MICrONS mouse visual-cortex electron-microscopy volume alongside live $30\,\mathrm{kHz}$ Allen Visual Coding Neuropixels recordings ($8$ mice, $4{,}884$ V1 units; $12$-session $105.5$-million-spike replication), we collapse all multi-synapse connections ($k\ge 2$) to one median per unique presynaptic neuron ($83$ perisomatic basket cells [PTC], $62$ distal-targeting [DTC/SST] interneurons and $829$ excitatory neurons). Despite nearly identical median axonal path lengths to excitatory targets ($235.5$ versus $240.1\,\mu\mathrm{m}$), PTC boutons achieve $2.0$--$2.7\times$ tighter axonal arrival-time dispersion than DTC boutons ($53.1$ versus $117.3\,\mu\mathrm{s}$ across all 3D pairs, cell Mann--Whitney $p=8.0\times10^{-17}$; dimensionless $\mathrm{CV}_{\mathrm{ax}}=0.103$ versus $0.174$, $p=2.9\times10^{-9}$; tightening to $30.1\,\mu\mathrm{s}$ axonal and $16.1\,\mu\mathrm{s}$ ascending counter-current across $273$ chandelier-to-AIS cartridges). Controlling simultaneously for $\log_2 L_{\mathrm{ax}}$, $\log_2 d_{\mathrm{soma}}$ and $\log_2 k$ in presynaptic-cell-clustered CR1 regression ($14{,}483$ pairs across $147$ PTC/DTC neurons) preserves $101.3\%$ of the octave dispersion gap ($+1.077$ versus $+1.063$ octaves unadjusted, $p=2.7\times10^{-20}$). Collapsing $363{,}779$ physical $\mathrm{E}\to\mathrm{I}\to\mathrm{E}$ feedforward-inhibitory (FFI) triangles to $83$ unique PTC versus $66$ unique DTC interneurons yields a $+0.615\,\mathrm{ms}$ coincidence-window split ($1.322$ versus $1.936\,\mathrm{ms}$, cell $p=2.1\times10^{-19}$), of which $66.5\%$ ($+0.409\,\mathrm{ms}$, $1.567$ versus $1.976\,\mathrm{ms}$, $p=2.9\times10^{-11}$) survives complete removal of PTC myelination. Analytically and empirically, $30\,\mathrm{Hz}$ two-photon GCaMP6s imaging attenuates $50\,\mathrm{Hz}$ power by $4{,}691\times$ ($-36.7\,\mathrm{dB}$, $0/479$ FDR-significant delay pairs; degree--distance--subclass Null-4 $z=-1.79$, $p=0.073$), whereas $30\,\mathrm{kHz}$ Neuropixels confirms the $+0.500\,\mathrm{ms}$ $\mathrm{RS}\to\mathrm{FS}$ versus $\mathrm{RS}\to\mathrm{Sst}^+$ conduction split ($p=3.3\times10^{-4}$), exposes a $3.21\times$ $\pm0.75\,\mathrm{ms}$ same-shank spike-sorting refractory censorship bias, and separates grating-evoked $\mathrm{Sst}^+$ Beta phase-locking ($6.39\times$, $q_{\mathrm{FDR}}=8.5\times10^{-4}$) from natural-movie FS Gamma suppression ($-30.3\%$).\end{abstract}
+
+\section{Introduction}
+
+Multi-contact cortical connections place $k\ge 2$ synaptic boutons from a single presynaptic axon onto distinct locations of a postsynaptic neuron~\cite{microns2025,schneider2021}. For perisomatic basket cells (PTC) and chandelier cells (ChC) to enforce sub-millisecond somatic coincidence windows while distal-targeting Martinotti/somatostatin interneurons (DTC) integrate over broader dendritic windows, sibling boutons of a PTC axon must achieve tighter arrival-time dispersion than DTC boutons. However, three confounds threaten naive pair- or triangle-level analyses in 3D electron-microscopy (EM) reconstructions: (1) testing $52{,}950$ pairs or $363{,}779$ feedforward-inhibitory (FFI) triangles treats repeated connections from the same $85$ PTC and $62$ DTC neurons as independent observations; (2) sample standard deviation grows mechanically with bouton multiplicity $k$ and could reflect target distance if DTC axons simply traveled farther than PTC axons; and (3) FFI latency differences could depend entirely on assumed axonal myelination rather than measured 3D cable geometry.
+
+In parallel, two observational barriers obscure sub-millisecond conduction structure in physiological recordings. Two-photon calcium imaging ($\sim30\,\mathrm{Hz}$ GCaMP6s) applies a steep cascade low-pass filter, while extracellular $30\,\mathrm{kHz}$ silicon-probe recordings processed with template spike sorters (Kilosort2)~\cite{siegle2021} suffer same-shank refractory shadowing within $\pm0.75\,\mathrm{ms}$. Here we address each of these confounds directly at the unique-cell level.
+
+\section{Methods}
+
+\paragraph{3D cable delays and presynaptic-cell collapse.} From the public MICrONS \texttt{minnie65\_public} ($v1181/v1412$) reconstruction~\cite{microns2025}, we extract all $325{,}537$ 3D-traced synapses onto excitatory targets (out of $451{,}923$ total 3D-traced synapses) with geodesic axonal path length $L_{\mathrm{ax}}$, caliber integral $I_{\mathrm{ax}}=\int ds/\sqrt{r(s)}$, and postsynaptic dendritic path length $L_{\mathrm{dend}}$. Cable conduction delays follow $\tau_{\mathrm{ax}}=(\sqrt{r_0}/v_0)I_{\mathrm{ax}}$ ($v_0=0.40\,\mathrm{m/s}$ at median caliber $r_0$; myelinated segments from \path{vortex_manual_myelination_v0} scaled in FFI myelinated runs) and $\tau_{\mathrm{dend}}=(\sqrt{0.35\,\mu\mathrm{m}}/0.25\,\mathrm{m/s})I_{\mathrm{dend}}$. For every multi-synapse pair $(u,v)$ with $k\ge 2$ boutons, we compute unbiased sample dispersion $\mathrm{SD}_{\mathrm{ax}}$ ($\mathrm{ddof}=1$), dimensionless relative dispersion $\mathrm{CV}_{\mathrm{ax}}=\mathrm{SD}_{\mathrm{ax}}/\bar{\tau}_{\mathrm{ax}}$, mean axonal path length $\bar{L}_{\mathrm{ax}}$ and 3D soma distance $d_{\mathrm{soma}}$, then collapse to one median per unique presynaptic neuron $u$ (requiring $\ge 3$ multi-synapse targets in baseline strata and $\ge 2$ in restricted strata). Chandelier ($\mathrm{ChC}\to\mathrm{AIS}$) cartridges ($n=273$, $k\ge 2$ across $1{,}767$ AIS synapses) are analyzed from Schneider-Mizell et al.~\cite{schneider2021}.
+
+\paragraph{Cluster-robust regression, interneuron-collapsed FFI and 30\,kHz Neuropixels.} Across all $14{,}483$ dendrite-complete PTC and DTC pairs ($G=147$ presynaptic cells), we estimate ordinary least squares for $y=\log_2(\mathrm{SD}_{\mathrm{ax}}+1\,\mu\mathrm{s})$ with Liang--Zeger CR1 covariance clustered by presynaptic neuron $u$ and two-sided $t_{G-1}$ $p$-values. All $363{,}779$ physical $\mathrm{E}\to w\to\mathrm{E}$ FFI triangles ($w\in\{\mathrm{PTC},\mathrm{DTC}\}$) are collapsed to one median $\Delta t_{\mathrm{FFI}}=\tau_{uw}+\tau_{\mathrm{syn}}+\tau_{wv}-\tau_{uv}$ per unique intermediate interneuron $w$ ($83$ PTC, $66$ DTC) under both myelin-calibrated ($\Delta t_{\mathrm{myel}}$) and strictly unmyelinated ($\Delta t_{\mathrm{cal}}$) cable velocities, as well as matched 3D triangle detour $d_{uw}+d_{wv}-d_{uv}\in[100,250]\,\mu\mathrm{m}$. Frequency-domain delay-resolvent phase selectivity $R(\omega)=\mathrm{Tr}[(I-e^{-i\omega T}\odot W_{\mathrm{STP}}(\omega))^{-1}]$ is evaluated on the $N=301$ core network ($191$ inhibitory neurons) with Campagnola et al.~\cite{campagnola2022} short-term plasticity (PV depression, SST facilitation) against $1{,}000$ delay-shuffle permutations ($p\le k/1001$). Live $30\,\mathrm{kHz}$ V1 spike trains, optotagging and LFP pairwise phase consistency (PPC) come from Allen Visual Coding Neuropixels~\cite{siegle2021} ($8$-mouse $4{,}884$-unit cohort and $12$-session $2{,}018$-VISp-unit $105.5\mathrm{M}$-spike replication).
+
+\section{Results}
+
+\subsection{Intrinsic axonal isochronicity survives path-length, distance and multiplicity controls}
+
+Collapsing all multi-synapse pairs onto excitatory targets to unique presynaptic neurons confirms that PTC basket cells achieve $2.21\times$ tighter axonal arrival dispersion than DTC interneurons ($53.1$ versus $117.3\,\mu\mathrm{s}$, cell Mann--Whitney $p=8.0\times10^{-17}$; total axo-dendritic dispersion $77.5$ versus $159.9\,\mu\mathrm{s}$, $p=1.7\times10^{-14}$) and $1.54\times$ tighter dispersion than local excitatory axons ($81.6\,\mu\mathrm{s}$, $p=3.2\times10^{-6}$; Table~\ref{tab:strata}). Across $273$ chandelier-to-AIS cartridges ($k\ge 2$), median axonal dispersion tightens further to $30.14\,\mu\mathrm{s}$ ($16.07\,\mu\mathrm{s}$ for ascending counter-current soma-directed spikes).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_presyn_strata.tex}}
+\caption{Presynaptic-cell-collapsed axonal arrival dispersion $\mathrm{SD}_{\mathrm{ax}}$ ($\mu\mathrm{s}$), median axonal path length $L_{\mathrm{ax}}$ ($\mu\mathrm{m}$), and two-sided cell-level Mann--Whitney $p$-values for absolute dispersion ($\mathrm{SD}_{\mathrm{ax}}$) and dimensionless relative dispersion ($\mathrm{CV}_{\mathrm{ax}}=\mathrm{SD}_{\mathrm{ax}}/\bar{\tau}_{\mathrm{ax}}$).}
+\label{tab:strata}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_microns_deconfounded_dispersion_ffi.pdf}
+\caption{Cell-level geometric controls in MICrONS 3D EM. (A) Presynaptic-cell-median axonal arrival dispersion ($\mu\mathrm{s}$) across all $k\ge 2$ pairs, exact $k=2$ pairs, and matched axonal path length $L_{\mathrm{ax}}\in[150,300]\,\mu\mathrm{m}$. (B) Interneuron-collapsed feedforward-inhibitory coincidence window ($\mathrm{ms}$) across $83$ PTC versus $66$ DTC interneurons with and without axonal myelination.}
+\label{fig:microns}
+\end{figure}
+
+Crucially, the PTC-versus-DTC precision split is not an artifact of shorter axonal paths or bouton counts (Table~\ref{tab:strata}; Figure~\ref{fig:microns}A). In the dendrite-complete cohort ($82$ PTC, $58$ DTC, $557$ EXC cells), median axonal path lengths to excitatory targets are nearly identical between PTC ($235.5\,\mu\mathrm{m}$) and DTC ($240.1\,\mu\mathrm{m}$), yet PTC dispersion is half that of DTC both in absolute microseconds ($61.5$ versus $124.6\,\mu\mathrm{s}$, $p=3.4\times10^{-14}$) and in dimensionless coefficient of variation ($\mathrm{CV}_{\mathrm{ax}}=0.103$ versus $0.174$, $p=2.9\times10^{-9}$). The separation holds at exact bouton multiplicity $k=2$ ($31.8$ versus $85.7\,\mu\mathrm{s}$, $p=5.2\times10^{-12}$), $k=3$ ($56.1$ versus $123.7\,\mu\mathrm{s}$, $p=1.1\times10^{-12}$) and $k\ge 4$ ($75.5$ versus $153.2\,\mu\mathrm{s}$, $p=4.2\times10^{-15}$, where median $d_{\mathrm{soma}}$ is $95.6$ versus $96.1\,\mu\mathrm{m}$), within $L_{\mathrm{ax}}\in[150,300]\,\mu\mathrm{m}$ ($63.2$ versus $116.1\,\mu\mathrm{s}$, $p=1.1\times10^{-9}$), and within $d_{\mathrm{soma}}\in[50,150]\,\mu\mathrm{m}$ ($62.4$ versus $121.7\,\mu\mathrm{s}$, $p=1.1\times10^{-10}$). In multivariable CR1 regression across $14{,}483$ PTC/DTC pairs ($147$ cells; Table~\ref{tab:cr1ffi}), adjusting simultaneously for $\log_2 L_{\mathrm{ax}}$, $\log_2 d_{\mathrm{soma}}$ and $\log_2 k$ leaves the DTC-versus-PTC dispersion shift unchanged ($+1.077\pm0.100$ octaves, $p=2.7\times10^{-20}$, versus $+1.063\pm0.102$ octaves unadjusted).
+
+\subsection{Interneuron-collapsed FFI windows and myelin-ablation control}
+
+Collapsing all $363{,}779$ physical $\mathrm{E}\to w\to\mathrm{E}$ FFI triangles to one median per intermediate interneuron ($83$ PTC versus $66$ DTC cells; Table~\ref{tab:cr1ffi}; Figure~\ref{fig:microns}B) confirms a $+0.615\,\mathrm{ms}$ cell-level coincidence-window split ($1.322$ versus $1.936\,\mathrm{ms}$, Mann--Whitney $p=2.1\times10^{-19}$; triangle-pooled medians $1.281$ versus $1.820\,\mathrm{ms}$, $\Delta=+0.540\,\mathrm{ms}$). When myelination speedups are completely removed ($\Delta t_{\mathrm{cal}}$, pure unmyelinated $r^{1/2}$ cable conduction plus somatic versus distal dendritic landing distance: median $L_{\mathrm{dend}}=31.6\,\mu\mathrm{m}$ for PTC versus $88.8\,\mu\mathrm{m}$ for DTC), $66.5\%$ of the cell-level FFI split remains ($1.567$ versus $1.976\,\mathrm{ms}$, $\Delta=+0.409\,\mathrm{ms}$, $p=2.9\times10^{-11}$), and restricting 3D triangle detour to $[100,250]\,\mu\mathrm{m}$ yields $1.410$ versus $1.910\,\mathrm{ms}$ ($p=1.3\times10^{-21}$). In the $N=301$ cortical core delay resolvent incorporating Campagnola et al.~\cite{campagnola2022} short-term depression and facilitation, true 3D conduction delays selectively amplify $20\,\mathrm{Hz}$ Beta ($z=+3.68$, $p\le 1/1001$) while damping $52\,\mathrm{Hz}$ Gamma ($z=-4.32$, $p\le 1/1001$) relative to $1{,}000$ delay-shuffled networks.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_cr1_and_ffi.tex}}
+\caption{Multivariable presynaptic-cell-clustered CR1 regression ($t_{146}$ inference) for $\log_2(\mathrm{SD}_{\mathrm{ax}}+1\,\mu\mathrm{s})$ and unique-interneuron-collapsed FFI coincidence-window controls.}
+\label{tab:cr1ffi}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_gcamp_blindness_and_neuropixels.pdf}
+\caption{Observational low-pass blindness in 2p calcium imaging versus live $30\,\mathrm{kHz}$ Neuropixels V1 timing. (A) Analytical GCaMP6s cascade power transfer ($\tau_r=70\,\mathrm{ms}$, $\tau_d=550\,\mathrm{ms}$). (B) Live $30\,\mathrm{kHz}$ V1 monosynaptic conduction peaks and optotagged disynaptic inhibition troughs across $12$ awake sessions ($105.5\mathrm{M}$ spikes).}
+\label{fig:obs}
+\end{figure}
+
+\FloatBarrier
+\subsection{Two-photon GCaMP6s low-pass blindness and 30\,kHz Neuropixels validation}
+
+For a cascade sensor with $\tau_r=0.07\,\mathrm{s}$ and $\tau_d=0.55\,\mathrm{s}$ sampled at $30\,\mathrm{Hz}$, power transfer $|H(\omega)|^2=[(1+(\omega\tau_r)^2)(1+(\omega\tau_d)^2)]^{-1}$ attenuates $20\,\mathrm{Hz}$ power by $131.7\times$ ($-21.2\,\mathrm{dB}$) and $50\,\mathrm{Hz}$ power by $4{,}691.4\times$ ($-36.7\,\mathrm{dB}$; Figure~\ref{fig:obs}A; Table~\ref{tab:obs}). Consistently, $0/479$ co-registered MICrONS 2p pairs show FDR-significant delay correlations (FALS-07), and apparent negative 2p pairwise correlations collapse under degree-, 3D-distance- and subclass-preserving Null-4 permutations ($z=-20.65\to -1.79$, $p=0.073$, FALS-01).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_2p_and_neuropixels.tex}}
+\caption{Two-photon GCaMP6s low-pass attenuation and live $30\,\mathrm{kHz}$ Allen Neuropixels V1 validation.}
+\label{tab:obs}
+\end{table}
+
+In contrast, $30\,\mathrm{kHz}$ Allen Visual Coding Neuropixels recordings ($12$ awake sessions, $2{,}018$ VISp units, $105.5\mathrm{M}$ spikes; Table~\ref{tab:obs}; Figure~\ref{fig:obs}B) resolve a $+0.500\,\mathrm{ms}$ monosynaptic $\mathrm{RS}\to\mathrm{FS}$ ($1.375\,\mathrm{ms}$) versus $\mathrm{RS}\to\mathrm{Sst}^+$ ($1.875\,\mathrm{ms}$, $p=3.3\times10^{-4}$) peak split matching the MICrONS 3D prediction, alongside a $+1.75\,\mathrm{ms}$ $\mathrm{Pvalb}^+\to\mathrm{RS}$ versus $+2.25\,\mathrm{ms}$ $\mathrm{Sst}^+\to\mathrm{RS}$ inhibition trough ($p=1.7\times10^{-4}$; $+2.48\,\mathrm{ms}$ in human L2/3 paired patch~\cite{campagnola2022}). Comparing cross-shank against same-shank pairs within $\pm0.75\,\mathrm{ms}$ exposes a $3.21\times$ Kilosort refractory blanking censorship of fast-spiking inhibition, while stimulus-specific LFP phase-locking separates grating-evoked $\mathrm{Sst}^+$ $15$--$25\,\mathrm{Hz}$ Beta amplification ($6.39\times$, $q_{\mathrm{FDR}}=8.5\times10^{-4}$, FALS-08) from natural-movie FS $50$--$65\,\mathrm{Hz}$ Gamma suppression ($-30.3\%$, $q_{\mathrm{FDR}}=8.5\times10^{-4}$; Saleem et al.~\cite{saleem2017}).
+
+\section{Discussion and limitations}
+
+Across presynaptic-cell-collapsed 3D EM reconstructions, perisomatic basket axons achieve two-fold tighter sub-millisecond arrival synchrony than distal-targeting interneurons at identical mean axonal path lengths, soma distances and bouton multiplicities, and two-thirds of the cell-level FFI coincidence-window split persists even when myelination differences are ablated.
+
+\paragraph{Limitations.} (1) EM conduction delays are biophysical cable estimates from static 3D morphology ($r^{1/2}$ scaling and manual myelination annotations) rather than direct multi-bouton voltage-imaging measurements, and unmodeled nodes of Ranvier or branch-point impedance mismatches add biological jitter. (2) MICrONS EM and Allen Neuropixels come from separate mice, preventing single-synapse EM-to-30\,kHz matching in the same animal. (3) Optotagged $1\,\mathrm{s}$-pulse $\mathrm{Sst}^+$ unit counts in V1 ($n=17$ in the strict 8-mouse cohort) are modest compared with broad-waveform RS and FS populations.
+
+\section*{Changes from version 1}
+Version~1 reported cell-collapsed dispersion without stratifying by axonal path length $L_{\mathrm{ax}}$, soma distance $d_{\mathrm{soma}}$ or exact bouton multiplicity $k$, reported FFI coincidence medians pooled across $363{,}779$ triangles without collapsing to unique intermediate interneurons or testing unmyelinated cable ablation, and included a Lean algebraic appendix. Here we add dimensionless $\mathrm{CV}_{\mathrm{ax}}$, path-length/distance/multiplicity strata, $147$-cell multivariable CR1 regression, unique-interneuron ($83$ PTC versus $66$ DTC) FFI collapse with myelin-ablation and 3D-detour controls, and build all tables and figures programmatically from \texttt{controls\_p2.json}.
+
+\section*{Data and code availability}
+Code, JSON/NPZ outputs and deterministic reproduction scripts are at \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws} (\path{pipelines/microns_controls_v2/controls_p2.py} and \path{papers/paper2_v2/make_tables_figs.py}), re-analyzing public MICrONS (\url{https://www.microns-explorer.org}) and Allen Brain Observatory Neuropixels (\url{https://portal.brain-map.org}) archives.
+
+\section*{Use of AI systems}
+The author initiated and directed this project, set its goals and priorities, built and supervised the workflow of AI systems used here (Gemini models of Google and Claude models of Anthropic), decided which results to release, and is responsible for the content. Within that workflow the AI systems contributed substantially to the data analysis, the programs and the text. The checks were done by AI systems and automated tests, not by human referees.
+
+\begin{thebibliography}{99}\small
+\bibitem{microns2025} The MICrONS Consortium et al., Functional connectomics spanning multiple areas of mouse visual cortex, \emph{Nature} 640 (2025), 435--447, \href{https://doi.org/10.1038/s41586-025-08790-w}{doi:10.1038/s41586-025-08790-w}.
+\bibitem{schneider2021} C.~M.~Schneider-Mizell et al., Structure and function of axo-axonic inhibition, \emph{eLife} 10 (2021), e73783, \href{https://elifesciences.org/articles/73783}{eLife:73783}.
+\bibitem{campagnola2022} L.~Campagnola et al., Local connectivity and synaptic dynamics in mouse and human neocortex, \emph{Science} 375 (2022), eabj5861, \href{https://pubmed.ncbi.nlm.nih.gov/35271334/}{PMID:35271334}.
+\bibitem{siegle2021} J.~H.~Siegle et al., Survey of spiking in the mouse visual system reveals functional hierarchy, \emph{Nature} 592 (2021), 86--92, \href{https://pubmed.ncbi.nlm.nih.gov/33473216/}{PMID:33473216}.
+\bibitem{saleem2017} A.~B.~Saleem et al., Subcortical Source and Modulation of the Narrowband Gamma Oscillation in Mouse Visual Cortex, \emph{Neuron} 93 (2017), 315--322, \href{https://pubmed.ncbi.nlm.nih.gov/28103479/}{PMID:28103479}.
+\bibitem{veit2017} J.~Veit, R.~Hakim, M.~P.~Jadi, T.~J.~Sejnowski and H.~Adesnik, Cortical gamma band synchronization through somatostatin interneurons, \emph{Nat.\ Neurosci.} 20 (2017), 951--959, \href{https://pubmed.ncbi.nlm.nih.gov/28481348/}{PMID:28481348}.
+\bibitem{chen2013} T.-W.~Chen et al., Ultrasensitive fluorescent proteins for imaging neuronal activity, \emph{Nature} 499 (2013), 295--300, \href{https://pubmed.ncbi.nlm.nih.gov/23868258/}{PMID:23868258}.
+\end{thebibliography}
+\end{document}
