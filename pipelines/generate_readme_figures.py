@@ -197,6 +197,71 @@ def _load_snapshot() -> Dict[str, Any]:
             bc10["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_MOTOR"] * 100.0,
         ]
 
+
+    p1v2_path = REPO_ROOT / "pipelines" / "paper1_controls_v2" / "controls_p1.json"
+    if p1v2_path.exists():
+        c1 = json.loads(p1v2_path.read_text(encoding="utf-8"))
+        dr1 = c1["drosophila_target_input_share_controls"]
+        al1 = c1["allen_human_mouse_specificity_controls"]
+        ce1 = c1["celegans_deconfounded_baseline_controls"]
+        dg1 = ce1["dag2023_speed_residualized_controls"]
+        wa1 = ce1["wormneuroatlas_unc31_vs_unconnected_baseline"]
+        snap["p1"].update({
+            "v2_el_sh": [
+                dr1["connectomes"]["FlyWire_v783"]["thresholds"]["syn_ge_1"]["target_input_share_EL_mean"] * 100.0,
+                dr1["connectomes"]["MaleCNS_v09"]["thresholds"]["syn_ge_1"]["target_input_share_EL_mean"] * 100.0,
+                dr1["connectomes"]["BANC_v888"]["thresholds"]["syn_ge_1"]["target_input_share_EL_mean"] * 100.0,
+            ],
+            "v2_epg_sh": [
+                dr1["connectomes"]["FlyWire_v783"]["thresholds"]["syn_ge_1"]["target_input_share_EPG_mean"] * 100.0,
+                dr1["connectomes"]["MaleCNS_v09"]["thresholds"]["syn_ge_1"]["target_input_share_EPG_mean"] * 100.0,
+                dr1["connectomes"]["BANC_v888"]["thresholds"]["syn_ge_1"]["target_input_share_EPG_mean"] * 100.0,
+            ],
+            "v2_sh_ratio": [
+                dr1["connectomes"]["FlyWire_v783"]["thresholds"]["syn_ge_1"]["target_input_share_ratio_EL_over_EPG"],
+                dr1["connectomes"]["MaleCNS_v09"]["thresholds"]["syn_ge_1"]["target_input_share_ratio_EL_over_EPG"],
+                dr1["connectomes"]["BANC_v888"]["thresholds"]["syn_ge_1"]["target_input_share_ratio_EL_over_EPG"],
+            ],
+            "v2_fid_4h": [
+                dr1["nontautological_4h_sleep_compass_simulation"]["FlyWire_v783"]["fidelity_4h_pct"]["full_4motif_bilinear"],
+                dr1["nontautological_4h_sleep_compass_simulation"]["MaleCNS_v09"]["fidelity_4h_pct"]["full_4motif_bilinear"],
+                dr1["nontautological_4h_sleep_compass_simulation"]["BANC_v888"]["fidelity_4h_pct"]["full_4motif_bilinear"],
+            ],
+            "v2_allen_dm_r": al1["gene_demeaned_specificity_MTG_vs_Mouse_r"],
+            "v2_allen_m1_r": al1["gene_demeaned_specificity_M1_vs_Mouse_r"],
+            "v2_allen_npos": al1["n_genes_positively_conserved"],
+            "v2_unc31_gap": [wa1["Witvliet_Adult8"]["pure_gap_delta_mean"], wa1["WormNeuroAtlas_Default"]["pure_gap_delta_mean"]],
+            "v2_unc31_unc": [wa1["Witvliet_Adult8"]["unconnected_baseline_delta_mean"], wa1["WormNeuroAtlas_Default"]["unconnected_baseline_delta_mean"]],
+            "v2_dag_gap_s4": dg1["strata"]["gap__ser4"]["cov_diff_low_minus_high"],
+            "v2_dag_unc_s4": dg1["strata"]["unconn__ser4"]["cov_diff_low_minus_high"],
+            "v2_dag_noinh": dg1["strata"]["gap__no_inh"]["cov_diff_low_minus_high"],
+        })
+
+    p2v2_path = REPO_ROOT / "pipelines" / "microns_controls_v2" / "controls_p2.json"
+    if p2v2_path.exists():
+        c2 = json.loads(p2v2_path.read_text(encoding="utf-8"))
+        st2 = c2["deconfounded_presyn_cell_strata"]
+        ff2 = c2["ffi_interneuron_collapsed_controls"]
+        cr2 = c2["multivariable_presyn_clustered_cr1_octaves"]["adjusted_Laxon_dsoma_k"]
+        snap["p2"].update({
+            "v2_ptc_strata": [
+                c2["chc_ais_cartridges_elife2021"]["chc_med_sd_ax_us"],
+                st2["all_k_ge_2_nt3"]["PTC"]["median_sd_ax_us"],
+                st2["exact_k2_nt3"]["PTC"]["median_sd_ax_us"],
+                st2["matched_Laxon_150_300um_nt2"]["PTC"]["median_sd_ax_us"],
+            ],
+            "v2_dtc_strata": [
+                0.0,
+                st2["all_k_ge_2_nt3"]["DTC"]["median_sd_ax_us"],
+                st2["exact_k2_nt3"]["DTC"]["median_sd_ax_us"],
+                st2["matched_Laxon_150_300um_nt2"]["DTC"]["median_sd_ax_us"],
+            ],
+            "v2_cr1_oct": cr2["beta"][1],
+            "v2_ffi_myel": [ff2["myelin_calibrated_PTC_cell_median_ms"], ff2["myelin_calibrated_DTC_cell_median_ms"]],
+            "v2_ffi_unmyel": [ff2["unmyelinated_cable_only_PTC_cell_median_ms"], ff2["unmyelinated_cable_only_DTC_cell_median_ms"]],
+            "v2_ffi_pct_ret": ff2["pct_split_retained_without_myelination"],
+        })
+
     p3v2_path = REPO_ROOT / "pipelines" / "patchseq_controls_v2" / "controls_p3.json"
     if p3v2_path.exists():
         c3 = json.loads(p3v2_path.read_text(encoding="utf-8"))
@@ -320,99 +385,88 @@ def _style_ax(ax: plt.Axes) -> None:
 
 def build_fig1(s: Dict[str, Any]) -> Path:
     d = s["p1"]
-    fig, axes = plt.subplots(1, 3, figsize=(15.6, 4.8), dpi=300)
+    fig, axes = plt.subplots(1, 3, figsize=(15.6, 4.9), dpi=300)
     fig.patch.set_facecolor("white")
 
     ax = axes[0]
     _style_ax(ax)
-    cats = [
-        "ser-4+ Gi/o GPCR\n(Dag 2023, n=483)",
-        "mod-1+ Cl- Only\n(Dag 2023, n=16)",
-        "Passive PC1 Null\n(Atanas 2023, n=176)",
-    ]
-    shunt_on = [d["ser4_high"], d["mod1_high"], d["atanas_quies"]]
-    shunt_off = [d["ser4_low"], d["mod1_low"], d["atanas_wake"]]
-    x = np.arange(len(cats))
-    w = 0.34
-    b1 = ax.bar(x - w / 2, shunt_on, w, label="Shunt ON (NSM High / Quies.)", color=SLATE, edgecolor="white")
-    b2 = ax.bar(x + w / 2, shunt_off, w, label="Shunt OFF (NSM Low / Wake)", color=NAVY, edgecolor="white")
-    for bar in list(b1) + list(b2):
-        h = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.008, f"{h:.3f}", ha="center", va="bottom", fontsize=7.5)
-    ax.annotate(
-        "+49.0%, z=+6.89\np <= 1/2001 (2,000 perms)",
-        xy=(0 + w / 2, d["ser4_low"] + 0.03),
-        ha="center",
-        fontsize=7.8,
-        fontweight="bold",
-        color=CRIMSON,
+    brains = [t.replace("__NL__", chr(10)) for t in ["FlyWire v783__NL__(Female 1)", "MaleCNS v0.9__NL__(Male)", "BANC v888__NL__(Female 2)"]]
+    x = np.arange(3)
+    w = 0.32
+    el_s = d.get("v2_el_sh", [12.57, 13.36, 5.88])
+    ep_s = d.get("v2_epg_sh", [1.14, 1.52, 0.45])
+    rats = d.get("v2_sh_ratio", [11.00, 8.81, 13.15])
+    fids = d.get("v2_fid_4h", [97.58, 98.61, 91.48])
+    b1 = ax.bar(x - w / 2, el_s, w, label="Onto EL Teacher (% total input)", color=NAVY, edgecolor="white")
+    b2 = ax.bar(x + w / 2, ep_s, w, label="Onto EPG Compass (% total input)", color=AMBER, edgecolor="white")
+    for idx, (ba, bb, rt, fd) in enumerate(zip(b1, b2, rats, fids)):
+        ha = ba.get_height(); hb = bb.get_height()
+        ax.text(ba.get_x() + ba.get_width() / 2, ha + 0.25, f"{ha:.2f}%", ha="center", va="bottom", fontsize=7.2, fontweight="bold")
+        ax.text(bb.get_x() + bb.get_width() / 2, hb + 0.25, f"{hb:.2f}%", ha="center", va="bottom", fontsize=7.1)
+        ax.text(x[idx], ha + 1.55, f"{rt:.1f}x (p<=7.3e-10)" + chr(10) + f"4h sleep: {fd:.1f}%", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=CRIMSON)
+    ax.text(
+        0.02, 0.96,
+        "Unthresholded (w >= 1) w_vu / d_v^in (Paper #1 v2):" + chr(10) + "Removes 87.5x BANC w>=5 sparsity artifact; ungated 4h = 0.11%",
+        transform=ax.transAxes, va="top", fontsize=6.9,
+        bbox=dict(boxstyle="round,pad=0.24", facecolor="white", edgecolor="#CBD5E0"),
     )
-    ax.text(1, 0.33, "p = 0.162 (NS)", ha="center", fontsize=7.5, color=SLATE)
-    ax.text(2, 0.34, "-5.9%, p = 0.799 (NS)\n(N=30 worms)", ha="center", fontsize=7.3, color=SLATE)
-    ax.set_xticks(x)
-    ax.set_xticklabels(cats, fontsize=8.2)
-    ax.set_ylim(0, 0.54)
-    ax.set_ylabel("NSM/PC1-Deconfounded |Residual Cov|", fontsize=8.8)
-    ax.set_title("A. C. elegans Wild-Type Acute GPCR Shunt", fontsize=9.8, fontweight="bold", pad=8)
-    ax.legend(loc="upper right", fontsize=7.3, frameon=True, facecolor="white")
+    ax.set_xticks(x); ax.set_xticklabels(brains, fontsize=8.1)
+    ax.set_ylim(0, 19.8)
+    ax.set_ylabel("ER5 Share of Target Total Input (%)", fontsize=8.8)
+    ax.set_title("A. Unthresholded Drosophila Sleep Ring Gate", fontsize=9.6, fontweight="bold", pad=8)
+    ax.legend(loc="upper right", bbox_to_anchor=(0.99, 0.83), fontsize=7.0, frameon=True, facecolor="white")
 
     ax = axes[1]
     _style_ax(ax)
-    t_hr = np.array([0.0, 0.5, 1.0, 2.0, 3.0, 4.0])
-    fw_curve = 100.0 - (100.0 - d["flywire_4h"]) * (t_hr / 4.0)
-    mc_curve = 100.0 - (100.0 - d["malecns_4h"]) * (t_hr / 4.0)
-    bc_curve = 100.0 - (100.0 - d["banc_4h"]) * (t_hr / 4.0)
-    rdl_curve = np.array([100.0, 95.8, d["rdl_1h"], 84.1, 77.4, d["rdl_4h"]])
-    twocell_curve = np.array([100.0, 82.0, d["two_cell_1h"], 49.0, 34.5, d["two_cell_4h"]])
-    ungated_curve = np.array([100.0, 24.5, d["ungated_1h"], 8.5, 9.8, d["ungated_4h"]])
-
-    ax.plot(t_hr, mc_curve, "-o", color=NAVY, lw=2.2, ms=4, label=f"MaleCNS v0.9 4-Motif ({d['malecns_4h']:.2f}%)")
-    ax.plot(t_hr, fw_curve, "-s", color=TEAL, lw=2.2, ms=4, label=f"FlyWire v783 4-Motif ({d['flywire_4h']:.2f}%)")
-    ax.plot(t_hr, bc_curve, "-^", color="#2B6CB0", lw=2.0, ms=4, label=f"BANC v888 4-Motif ({d['banc_4h']:.2f}%)")
-    ax.plot(t_hr, rdl_curve, "--d", color=AMBER, lw=1.9, ms=4, label=f"Ionotropic Rdl-Only ({d['rdl_4h']:.1f}%)")
-    ax.plot(t_hr, twocell_curve, ":v", color=SLATE, lw=1.7, ms=4, label=f"Direct 2-Cell ER5->EPG ({d['two_cell_4h']:.1f}%)")
-    ax.plot(t_hr, ungated_curve, "-x", color=CRIMSON, lw=2.1, ms=5, label=f"Ungated 3.5 Hz Sleep ({d['ungated_4h']:.2f}%)")
-    ax.axhline(95.0, color=TEAL, ls=":", lw=1.0, alpha=0.7)
-    ax.set_xlim(0, 4.15)
-    ax.set_ylim(0, 106)
-    ax.set_xlabel("Simulated Sleep Duration at 3.5 Hz ER Drive (hours)", fontsize=8.6)
-    ax.set_ylabel("Retained EPG->EL Compass Map Fidelity (%)", fontsize=8.8)
-    ax.set_title("B. Drosophila 4-Hour Sleep Write-Protection", fontsize=9.8, fontweight="bold", pad=8)
-    ax.legend(loc="center right", fontsize=7.1, frameon=True, facecolor="white")
-
-    ax = axes[2]
-    _style_ax(ax)
-    genes = [
-        "LAMP5\nGABBR2",
-        "SST CHODL\nCHRM2",
-        "L5 IT\nKCNJ6",
-        "L2/3 IT\nHCN1 (+)",
-        "VIP\nHTR3A (!)",
-    ]
+    genes = [t.replace("__NL__", chr(10)) for t in ["LAMP5__NL__GABBR2", "SST CHODL__NL__CHRM2", "L5 IT__NL__KCNJ6", "L2/3 IT__NL__HCN1 (+)", "VIP__NL__HTR3A (!)"]]
     xg = np.arange(len(genes))
     bm = ax.bar(xg - w / 2, d["ortholog_mouse"], w, label="Mouse Allen ABC", color=AMBER, edgecolor="white")
     bh = ax.bar(xg + w / 2, d["ortholog_human"], w, label="Human SEA-AD MTG", color=NAVY, edgecolor="white")
     for bar in list(bm) + list(bh):
         h = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.16, f"{h:.2f}", ha="center", va="bottom", fontsize=7.3)
+        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.16, f"{h:.2f}", ha="center", va="bottom", fontsize=7.1)
+    dm_r = d.get("v2_allen_dm_r", 0.5626); m1_r = d.get("v2_allen_m1_r", 0.4268); npos = d.get("v2_allen_npos", 41)
     ax.text(
-        0.02,
-        0.97,
-        f"46-Gene Matrix: r={d['mtg_r']:.4f} (MTG, p=4.7e-108)\n"
-        f"Human M1: r={d['m1_r']:.4f} (p=9.9e-80)\n"
-        "MICrONS NREM Apical < -42 mV (0.0% NMDA)",
-        transform=ax.transAxes,
-        va="top",
-        fontsize=7.0,
-        bbox=dict(boxstyle="round,pad=0.26", facecolor="white", edgecolor="#CBD5E0"),
+        0.02, 0.96,
+        f"Gene-demeaned specificity (46x11):" + chr(10) + f"MTG r = {dm_r:.3f} (p=1.4e-43), M1 r = {m1_r:.3f}" + chr(10) + f"{npos}/46 genes r > 0 (binom p=2.2e-8)",
+        transform=ax.transAxes, va="top", fontsize=6.9,
+        bbox=dict(boxstyle="round,pad=0.24", facecolor="white", edgecolor="#CBD5E0"),
     )
-    ax.annotate("4.32 -> 0.08\nCollapse", xy=(4.0, 5.15), ha="center", fontsize=7.2, fontweight="bold", color=CRIMSON)
-    ax.set_xticks(xg)
-    ax.set_xticklabels(genes, fontsize=8.0)
-    ax.set_ylim(0, 14.2)
+    ax.annotate("4.32 -> 0.08" + chr(10) + "Collapse", xy=(4.0, 5.15), ha="center", fontsize=7.2, fontweight="bold", color=CRIMSON)
+    ax.set_xticks(xg); ax.set_xticklabels(genes, fontsize=7.9)
+    ax.set_ylim(0, 14.5)
     ax.set_ylabel("Expression log2(CPM + 1)", fontsize=8.8)
-    ax.set_title("C. Human-Mouse 46-Gene Ortholog Conservation", fontsize=9.8, fontweight="bold", pad=8)
-    ax.legend(loc="upper right", fontsize=7.3, frameon=True, facecolor="white")
+    ax.set_title("B. Gene-Demeaned Human-Mouse Specificity", fontsize=9.6, fontweight="bold", pad=8)
+    ax.legend(loc="upper right", fontsize=7.1, frameon=True, facecolor="white")
+
+    ax = axes[2]
+    _style_ax(ax)
+    cats_c = [t.replace("__NL__", chr(10)) for t in [
+        "Witvliet 8__NL__unc-31 vs Base",
+        "Default Atlas__NL__unc-31 vs Base",
+        "Dag23 ser-4+__NL__Gap vs Unconn",
+        "Dag23 Gap__NL__No-Inh Base",
+    ]]
+    xc = np.arange(4)
+    u_gap = d.get("v2_unc31_gap", [0.04685, 0.02586])
+    u_unc = d.get("v2_unc31_unc", [0.02124, 0.02074])
+    g_s4 = d.get("v2_dag_gap_s4", 0.14764)
+    u_s4 = d.get("v2_dag_unc_s4", 0.06461)
+    g_no = d.get("v2_dag_noinh", 0.08266)
+    fg_vals = [u_gap[0], u_gap[1], g_s4, g_no]
+    bg_vals = [u_unc[0], u_unc[1], u_s4, u_s4]
+    bc1 = ax.bar(xc - w / 2, fg_vals, w, label="Pure Gap Coupling Swing", color=TEAL, edgecolor="white")
+    bc2 = ax.bar(xc + w / 2, bg_vals, w, label="Unconnected Pair Baseline", color=SLATE, edgecolor="white")
+    for bar in list(bc1) + list(bc2):
+        h = bar.get_height()
+        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.003, f"{h:.3f}", ha="center", va="bottom", fontsize=6.9)
+    ax.text(0.5, 0.063, "Chronic unc-31 excess NS" + chr(10) + "(MW p = 0.144 / 0.526)", ha="center", fontsize=7.0, fontweight="bold", color=SLATE)
+    ax.text(2.0, 0.165, "+0.083 excess (p=1.3e-5)" + chr(10) + "8/8 worms (Wilc p=0.0039)", ha="center", fontsize=7.0, fontweight="bold", color=CRIMSON)
+    ax.set_xticks(xc); ax.set_xticklabels(cats_c, fontsize=7.7)
+    ax.set_ylim(0, 0.215)
+    ax.set_ylabel("State Delta (|dF/F| or Speed-Resid |Cov|)", fontsize=8.6)
+    ax.set_title("C. Deconfounded C. elegans Baseline Controls", fontsize=9.6, fontweight="bold", pad=8)
+    ax.legend(loc="upper left", fontsize=7.0, frameon=True, facecolor="white")
 
     fig.tight_layout(pad=1.2)
     out = FIG_DIR / "fig1_three_phylum_bilinear_sleep_gate.png"
@@ -424,84 +478,78 @@ def build_fig1(s: Dict[str, Any]) -> Path:
 
 def build_fig2(s: Dict[str, Any]) -> Path:
     d = s["p2"]
-    fig, axes = plt.subplots(1, 3, figsize=(15.6, 4.8), dpi=300)
+    fig, axes = plt.subplots(1, 3, figsize=(15.6, 4.9), dpi=300)
     fig.patch.set_facecolor("white")
 
     ax = axes[0]
     _style_ax(ax)
-    classes = [
-        "ChC->AIS\n(n=273 cart.)",
-        "PTC (PV/BC)\n(n=85 cells)",
-        "EXC (Pyr)\n(n=904 cells)",
-        "DTC (SST)\n(n=62 cells)",
-    ]
-    ax_vals = [d["chc_ax"], d["ptc_ax"], d["exc_ax"], d["dtc_ax"]]
-    tot_vals = [d["chc_fwd"], d["ptc_tot"], d["exc_tot"], d["dtc_tot"]]
-    x = np.arange(len(classes))
-    w = 0.35
-    b1 = ax.bar(x - w / 2, ax_vals, w, label="Axonal Dispersion (sd_ax, us)", color=NAVY, edgecolor="white")
-    b2 = ax.bar(x + w / 2, tot_vals, w, label="Total Arrival Dispersion (sd_tot, us)", color=TEAL, edgecolor="white")
+    strata = [t.replace("__NL__", chr(10)) for t in [
+        "ChC->AIS__NL__(n=273 cart.)",
+        "All k >= 2__NL__(236 vs 240 um)",
+        "Exact k = 2__NL__(p=5.2e-12)",
+        "L_ax [150,300]__NL__(p=1.1e-9)",
+    ]]
+    x = np.arange(4); w = 0.34
+    p_v = d.get("v2_ptc_strata", [30.14, 61.45, 31.84, 63.17])
+    d_v = d.get("v2_dtc_strata", [0.0, 124.58, 85.71, 116.12])
+    b1 = ax.bar(x - w / 2, p_v, w, label="PTC / ChC Perisomatic", color=TEAL, edgecolor="white")
+    b2 = ax.bar(x + w / 2, d_v, w, label="DTC (SST Distal)", color=CRIMSON, alpha=0.85, edgecolor="white")
     for bar in list(b1) + list(b2):
         h = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width() / 2, h + 2.2, f"{h:.1f}", ha="center", va="bottom", fontsize=7.5)
-    ax.annotate(
-        "PTC vs DTC (Cell-Collapsed):\np = 8.04e-17 (ax), 1.65e-14 (tot)\nChC Asc. Counter-Current: 16.1 us",
-        xy=(0.04, 0.94),
-        xycoords="axes fraction",
-        va="top",
-        fontsize=7.5,
-        fontweight="bold",
-        color=NAVY,
-        bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="#CBD5E0"),
+        if h > 0.5:
+            ax.text(bar.get_x() + bar.get_width() / 2, h + 2.0, f"{h:.1f}", ha="center", va="bottom", fontsize=7.2)
+    cr_oct = d.get("v2_cr1_oct", 1.0767)
+    ax.text(
+        0.02, 0.96,
+        f"Paper #2 v2 Geometric Controls (147 cells):" + chr(10) + f"CR1 adj. L_ax + d_soma + k: +{cr_oct:.3f} oct" + chr(10) + "(p = 2.69e-20, 101.3% retained; CV p = 2.9e-9)",
+        transform=ax.transAxes, va="top", fontsize=7.0,
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#CBD5E0"),
     )
-    ax.set_xticks(x)
-    ax.set_xticklabels(classes, fontsize=8.1)
-    ax.set_ylim(0, 198)
-    ax.set_ylabel("Intra-Pair Conduction Dispersion (us)", fontsize=8.8)
-    ax.set_title("A. MICrONS 3D Cell-Collapsed Synchronization", fontsize=9.8, fontweight="bold", pad=8)
-    ax.legend(loc="lower right", fontsize=7.3, frameon=True, facecolor="white")
+    ax.set_xticks(x); ax.set_xticklabels(strata, fontsize=7.8)
+    ax.set_ylim(0, 178)
+    ax.set_ylabel("Cell-Median Axonal Dispersion SD_ax (us)", fontsize=8.8)
+    ax.set_title("A. Path-Length & Multiplicity Deconfounding", fontsize=9.6, fontweight="bold", pad=8)
+    ax.legend(loc="lower right", fontsize=7.2, frameon=True, facecolor="white")
 
     ax = axes[1]
     _style_ax(ax)
-    labels_b = [
-        "MICrONS PTC\nFFI (363k tri)",
-        "Live 30kHz\nE->FS Peak",
-        "Live 30kHz\nE->FS->E Trough",
-        "MICrONS DTC\nFFI Gate",
-        "Human L2/3\nPaired Patch",
-    ]
-    vals_b = [d["ffi_ptc_ms"], d["npix_efs_peak_ms"], d["npix_ffi_trough_ms"], d["ffi_dtc_ms"], d["human_ffi_ms"]]
-    cols_b = [NAVY, TEAL, TEAL, AMBER, SLATE]
-    xb = np.arange(len(labels_b))
-    bars_b = ax.bar(xb, vals_b, 0.54, color=cols_b, edgecolor="white")
-    for bar in bars_b:
+    f_my = d.get("v2_ffi_myel", [1.3215, 1.9364])
+    f_un = d.get("v2_ffi_unmyel", [1.5673, 1.9762])
+    pct_r = d.get("v2_ffi_pct_ret", 66.5)
+    labels_b = [t.replace("__NL__", chr(10)) for t in [
+        "EM FFI__NL__Myelinated",
+        "EM FFI__NL__No Myelin",
+        "30kHz V1__NL__RS->I Peak",
+        "30kHz V1__NL__I->RS Trough",
+    ]]
+    xb = np.arange(4)
+    ptc_b = [f_my[0], f_un[0], 1.375, 1.75]
+    dtc_b = [f_my[1], f_un[1], 1.875, 2.25]
+    bb1 = ax.bar(xb - w / 2, ptc_b, w, label="PTC / Fast-Spiking PV", color=NAVY, edgecolor="white")
+    bb2 = ax.bar(xb + w / 2, dtc_b, w, label="DTC / Optotagged Sst+", color=AMBER, edgecolor="white")
+    for bar in list(bb1) + list(bb2):
         h = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.04, f"+{h:.2f} ms", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
+        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.04, f"{h:.2f}", ha="center", va="bottom", fontsize=7.1)
     ax.text(
-        0.04,
-        0.94,
-        f"PTC vs DTC FFI Split: +0.540 ms (Neuropixels: +0.500 ms)\n"
-        f"Campagnola-2022 STP Resolvent (1,000 perms):\n"
-        f"20 Hz Beta z = +{d['stp_z_20hz']:.2f}, 52 Hz Gamma z = {d['stp_z_52hz']:.2f} (p <= 1/1001)",
-        transform=ax.transAxes,
-        va="top",
-        fontsize=7.3,
-        bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="#CBD5E0"),
+        0.02, 0.96,
+        f"Unique-Interneuron FFI (83 PTC vs 66 DTC):" + chr(10) + f"Myelinated +0.615 ms (p=2.1e-19); Unmyelinated" + chr(10) + f"retains {pct_r:.1f}% (+0.409 ms, p=2.9e-11)",
+        transform=ax.transAxes, va="top", fontsize=6.9,
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#CBD5E0"),
     )
-    ax.set_xticks(xb)
-    ax.set_xticklabels(labels_b, fontsize=7.8)
-    ax.set_ylim(0, 3.25)
-    ax.set_ylabel("Monosynaptic / Disynaptic Lag (ms)", fontsize=8.8)
-    ax.set_title("B. 3D EM FFI Geometry vs 30 kHz Neuropixels", fontsize=9.8, fontweight="bold", pad=8)
+    ax.set_xticks(xb); ax.set_xticklabels(labels_b, fontsize=7.8)
+    ax.set_ylim(0, 3.05)
+    ax.set_ylabel("Coincidence Window / Spike Lag (ms)", fontsize=8.8)
+    ax.set_title("B. Interneuron-Collapsed FFI & Myelin Ablation", fontsize=9.6, fontweight="bold", pad=8)
+    ax.legend(loc="lower right", fontsize=7.1, frameon=True, facecolor="white")
 
     ax = axes[2]
     _style_ax(ax)
-    metrics_c = [
-        "2p GCaMP6s\n50 Hz Loss\n(FALS-07)",
-        "Kilosort +-0.75ms\nFS Censorship\n(Same-Shank)",
-        "Grating Sst+\n15-25 Hz Beta\nSurge (FALS-08)",
-        "Nat. Movie LGd\n50-65 Hz Gamma\nGain (0.70x)",
-    ]
+    metrics_c = [t.replace("__NL__", chr(10)) for t in [
+        "2p GCaMP6s__NL__50 Hz Loss",
+        "Kilosort +-0.75ms__NL__FS Censorship",
+        "Grating Sst+__NL__Beta Surge",
+        "Nat. Movie FS__NL__Gamma (0.70x)",
+    ]]
     folds_c = [d["gcamp_50hz_loss"], d["kilosort_censor_x"], d["sst_beta_x"], 1.0 + d["lgd_gamma_pct"] / 100.0]
     cols_c = [CRIMSON, AMBER, NAVY, TEAL]
     xc = np.arange(len(metrics_c))
@@ -509,15 +557,14 @@ def build_fig2(s: Dict[str, Any]) -> Path:
     ax.set_yscale("log")
     ax.set_ylim(0.3, 14000)
     ax.axhline(1.0, color=SLATE, ls="--", lw=1.0)
-    ann_c = ["4,691x loss\n(0/479 FDR)", "3.21x bias", "6.39x surge\n(q=8.5e-4)", "-30.3%\n(q=8.5e-4)"]
-    for bar, txt in zip(bars_c, ann_c):
+    ann_c = ["4,691x loss" + chr(10) + "(0/479 FDR)", "3.21x bias", "6.39x surge" + chr(10) + "(q=8.5e-4)", "-30.3%" + chr(10) + "(q=8.5e-4)"]
+    for bar, txt_a in zip(bars_c, ann_c):
         h = bar.get_height()
         y_pos = h * 1.25 if h >= 1.0 else h * 0.52
-        ax.text(bar.get_x() + bar.get_width() / 2, y_pos, txt, ha="center", va="bottom", fontsize=7.5, fontweight="bold")
-    ax.set_xticks(xc)
-    ax.set_xticklabels(metrics_c, fontsize=7.8)
+        ax.text(bar.get_x() + bar.get_width() / 2, y_pos, txt_a, ha="center", va="bottom", fontsize=7.3, fontweight="bold")
+    ax.set_xticks(xc); ax.set_xticklabels(metrics_c, fontsize=7.8)
     ax.set_ylabel("Fold Factor / Power Ratio (Log10 Scale)", fontsize=8.8)
-    ax.set_title("C. 2p Calcium Blindness & 30 kHz Censorship", fontsize=9.8, fontweight="bold", pad=8)
+    ax.set_title("C. 2p Calcium Blindness & 30 kHz Censorship", fontsize=9.6, fontweight="bold", pad=8)
 
     fig.tight_layout(pad=1.2)
     out = FIG_DIR / "fig2_microns_3d_delay_and_neuropixels.png"

@@ -21,7 +21,7 @@ jobs:
           cache: "pip"
       - name: Run zero-dependency core registries, provenance audit, and CLI falsification guard
         run: |
-          PYTHONPATH=src python -W error::DeprecationWarning -m unittest tests/test_alplab_connectome_laws.py tests/test_provenance_audit.py tests/test_wave11_expanded_empirical.py -v
+          PYTHONPATH=src python -W error::DeprecationWarning -m unittest tests/test_alplab_connectome_laws.py tests/test_provenance_audit.py tests/test_wave11_expanded_empirical.py tests/test_v2_controlled_preprints.py -v
           PYTHONPATH=src python -m alplab_connectome_laws.cli --verify-all
       - name: Install scientific runtime for deterministic subsample recomputation tests
         run: |
