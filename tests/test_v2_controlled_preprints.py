@@ -104,6 +104,7 @@ class TestV2ControlledPreprints(unittest.TestCase):
             "README.md",
             "docs/PROVENANCE_AND_NOVELTY_AUDIT.md",
             "docs/BIORXIV_SUBMISSION_AND_COVER_LETTERS.md",
+            "docs/PORTFOLIO_SHOWCASE_TR_EN.md",
             "pipelines/paper1_controls_v2/controls_p1.py",
             "pipelines/microns_controls_v2/controls_p2.py",
             "pipelines/patchseq_controls_v2/controls_p3.py",

@@ -2,6 +2,8 @@
 
 Reproducible verification engine, raw open-data C++17/Python pipelines, negative-knowledge falsification guard (`FALS-01`..`FALS-10`), with supporting integer algebraic lemmas checked in Lean 4 (`--trust=0`), for four computational neuroscience monographs by **Alp Albayrak** ([ORCID: 0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)):
 
+- **Plain-Language Bilingual Guide (Turkce / English):** [`docs/PORTFOLIO_SHOWCASE_TR_EN.md`](docs/PORTFOLIO_SHOWCASE_TR_EN.md)
+
 ## Authoritative Monograph Suite (`papers/`)
 
 - **Paper #1 v2 (Controlled Multi-Dataset Preprint — `7` pages, 2 programmatic figures + 3 full-width tables; supersedes [`papers/paper1_bilinear_gpcr_sleep_write_protection.pdf`](papers/paper1_bilinear_gpcr_sleep_write_protection.pdf)):** [`papers/paper1_v2/paper1_v2.pdf`](papers/paper1_v2/paper1_v2.pdf) ([LaTeX source](papers/paper1_v2/paper1_v2.tex), [pipeline](pipelines/paper1_controls_v2/controls_p1.py)) — *Target-Normalized Drosophila Sleep Ring Gating, Conserved Cortical Neuromodulatory Specificity, and Deconfounded C. elegans Gap-Junction Unmasking: A Controlled Multi-Dataset Re-analysis*.
