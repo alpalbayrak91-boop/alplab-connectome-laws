@@ -83,6 +83,11 @@ def _load_paper4_registry() -> Dict[str, Dict[str, Any]]:
     rm = json.loads((root / "pipelines/neck_bottleneck/res_a_malecns.json").read_text(encoding="utf-8"))
     rb = json.loads((root / "pipelines/neck_bottleneck/res_a_banc.json").read_text(encoding="utf-8"))
 
+    ctrl_dir = root / "pipelines/neck_controls_claude"
+    p4v2 = {
+        tag: json.loads((ctrl_dir / f"controls_{tag}.json").read_text(encoding="utf-8"))
+        for tag in ("mcns_syn5", "mcns_syn10", "mcns_syn5_glu", "banc_syn5", "banc_syn10", "banc_syn5_glu")
+    }
     mc = k9["MaleCNS_v0.9"]
     mc5 = mc["thresholds"]["w_ge_5"]
     mc10 = mc["thresholds"]["w_ge_10"]
@@ -91,6 +96,7 @@ def _load_paper4_registry() -> Dict[str, Dict[str, Any]]:
     bc10 = bc["thresholds"]["w_ge_10"]
 
     return {
+        "paper4_v2_target_baseline_controls": p4v2,
         "malecns_v09_syn5": {
             "source_url": "https://male-cns.janelia.org/download/",
             "n_dn": mc["n_DN"],

@@ -7,3 +7,7 @@ dist/
 *.egg-info/
 archive_wave1_to_9_modules/
 pipelines/flywire_malecns/mcns_fw_edge_comp_mappings.json
+
+*.aux
+*.log
+*.out

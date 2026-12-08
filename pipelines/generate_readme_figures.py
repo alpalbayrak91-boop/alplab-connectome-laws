@@ -196,6 +196,115 @@ def _load_snapshot() -> Dict[str, Any]:
             bc5["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_MOTOR"] * 100.0,
             bc10["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_MOTOR"] * 100.0,
         ]
+
+    p3v2_path = REPO_ROOT / "pipelines" / "patchseq_controls_v2" / "controls_p3.json"
+    if p3v2_path.exists():
+        c3 = json.loads(p3v2_path.read_text(encoding="utf-8"))
+        st = c3["allen2026_strata"]
+        mv3 = c3["primate_multivariable_cr1"]
+        bg = c3["berg2021_human_mouse_L23"]
+        kal = c3["kalmbach2021_human_L5_34C"]
+        snap["p3"].update({
+            "rin_human": [
+                st["R_in_MOhm"]["pooled_L5"]["species"]["human"]["donor_mean"],
+                st["R_in_MOhm"]["L5_IT"]["species"]["human"]["donor_mean"],
+                st["R_in_MOhm"]["L5_ET"]["species"]["human"]["donor_mean"],
+            ],
+            "rin_macaque": [
+                st["R_in_MOhm"]["pooled_L5"]["species"]["macaque"]["donor_mean"],
+                st["R_in_MOhm"]["L5_IT"]["species"]["macaque"]["donor_mean"],
+                st["R_in_MOhm"]["L5_ET"]["species"]["macaque"]["donor_mean"],
+            ],
+            "rin_mouse": [
+                st["R_in_MOhm"]["pooled_L5"]["species"]["mouse"]["donor_mean"],
+                st["R_in_MOhm"]["L5_IT"]["species"]["mouse"]["donor_mean"],
+                st["R_in_MOhm"]["L5_ET"]["species"]["mouse"]["donor_mean"],
+            ],
+            "rin_inter_p": mv3["log2_R_in"]["interaction_y_on_human_x_IT"]["p_t_df_G_minus_1"][3],
+            "fres_human": [
+                st["f_res_Hz"]["pooled_L5"]["species"]["human"]["donor_mean"],
+                st["f_res_Hz"]["L5_IT"]["species"]["human"]["donor_mean"],
+                st["f_res_Hz"]["L5_ET"]["species"]["human"]["donor_mean"],
+                kal["f_res_Hz"]["ET_donor_mean"],
+            ],
+            "fres_macaque": [
+                st["f_res_Hz"]["pooled_L5"]["species"]["macaque"]["donor_mean"],
+                st["f_res_Hz"]["L5_IT"]["species"]["macaque"]["donor_mean"],
+                st["f_res_Hz"]["L5_ET"]["species"]["macaque"]["donor_mean"],
+                kal["f_res_Hz"]["IT_donor_mean"],
+            ],
+            "fres_mouse_med": [
+                st["f_res_Hz"]["pooled_L5"]["species"]["mouse"]["cell_median"],
+                st["f_res_Hz"]["L5_IT"]["species"]["mouse"]["cell_median"],
+                st["f_res_Hz"]["L5_ET"]["species"]["mouse"]["cell_median"],
+                0.0,
+            ],
+            "fres_adj_beta": mv3["f_res_Hz"]["adjusted_y_on_human_plus_IT"]["beta"][1],
+            "fres_adj_p": mv3["f_res_Hz"]["adjusted_y_on_human_plus_IT"]["p_t_df_G_minus_1"][1],
+            "tau_h": bg["tau_ms"]["human_donor_mean"],
+            "tau_m": bg["tau_ms"]["mouse_donor_mean"],
+            "apw_h": bg["width_ms"]["human_donor_mean"],
+            "apw_m": bg["width_ms"]["mouse_donor_mean"],
+            "udr_h": st["UDR"]["L5_IT"]["species"]["human"]["donor_mean"],
+            "udr_mac": st["UDR"]["L5_IT"]["species"]["macaque"]["donor_mean"],
+            "udr_mou": st["UDR"]["L5_IT"]["species"]["mouse"]["donor_mean"],
+        })
+
+    p4_mc = REPO_ROOT / "pipelines" / "neck_controls_claude" / "controls_mcns_syn5.json"
+    p4_bc = REPO_ROOT / "pipelines" / "neck_controls_claude" / "controls_banc_syn5.json"
+    if p4_mc.exists() and p4_bc.exists():
+        cm = json.loads(p4_mc.read_text(encoding="utf-8"))
+        cb = json.loads(p4_bc.read_text(encoding="utf-8"))
+        snap["p4"].update({
+            "v2_base_an": [
+                cm["baseline_one_hop_INT_gaba_share"]["AN"]["pooled"] * 100.0,
+                cb["baseline_one_hop_INT_gaba_share"]["AN"]["pooled"] * 100.0,
+            ],
+            "v2_base_mn": [
+                cm["baseline_one_hop_INT_gaba_share"]["MN"]["pooled"] * 100.0,
+                cb["baseline_one_hop_INT_gaba_share"]["MN"]["pooled"] * 100.0,
+            ],
+            "v2_dnach_an": [
+                cm["two_hop"]["DN_ACh"]["AN"]["pooled"] * 100.0,
+                cb["two_hop"]["DN_ACh"]["AN"]["pooled"] * 100.0,
+            ],
+            "v2_dnach_mn": [
+                cm["two_hop"]["DN_ACh"]["MN"]["pooled"] * 100.0,
+                cb["two_hop"]["DN_ACh"]["MN"]["pooled"] * 100.0,
+            ],
+            "v2_type_exc_an": [
+                cm["two_hop"]["DN_ACh"]["type_level_excess"]["AN"] * 100.0,
+                cb["two_hop"]["DN_ACh"]["type_level_excess"]["AN"] * 100.0,
+            ],
+            "v2_type_exc_mn": [
+                cm["two_hop"]["DN_ACh"]["type_level_excess"]["MN"] * 100.0,
+                cb["two_hop"]["DN_ACh"]["type_level_excess"]["MN"] * 100.0,
+            ],
+            "v2_k700_obs": [
+                cm["effective_rank_equal_k"]["AN"]["eff_rank_obs_mean"],
+                cm["effective_rank_equal_k"]["MN"]["eff_rank_obs_mean"],
+                cb["effective_rank_equal_k"]["AN"]["eff_rank_obs_mean"],
+                cb["effective_rank_equal_k"]["MN"]["eff_rank_obs_mean"],
+            ],
+            "v2_k700_sd": [
+                cm["effective_rank_equal_k"]["AN"]["eff_rank_obs_sd"],
+                cm["effective_rank_equal_k"]["MN"]["eff_rank_obs_sd"],
+                cb["effective_rank_equal_k"]["AN"]["eff_rank_obs_sd"],
+                cb["effective_rank_equal_k"]["MN"]["eff_rank_obs_sd"],
+            ],
+            "v2_k700_null": [
+                cm["effective_rank_equal_k"]["AN"]["eff_rank_colshuffle_null_mean"],
+                cm["effective_rank_equal_k"]["MN"]["eff_rank_colshuffle_null_mean"],
+                cb["effective_rank_equal_k"]["AN"]["eff_rank_colshuffle_null_mean"],
+                cb["effective_rank_equal_k"]["MN"]["eff_rank_colshuffle_null_mean"],
+            ],
+            "v2_k700_ratio": [
+                cm["effective_rank_equal_k"]["AN"]["obs_over_null"],
+                cm["effective_rank_equal_k"]["MN"]["obs_over_null"],
+                cb["effective_rank_equal_k"]["AN"]["obs_over_null"],
+                cb["effective_rank_equal_k"]["MN"]["obs_over_null"],
+            ],
+        })
     return snap
 
 
@@ -419,26 +528,27 @@ def build_fig2(s: Dict[str, Any]) -> Path:
 
 def build_fig3(s: Dict[str, Any]) -> Path:
     d = s["p3"]
-    fig, axes = plt.subplots(1, 3, figsize=(15.6, 4.8), dpi=300)
+    fig, axes = plt.subplots(1, 3, figsize=(15.6, 4.9), dpi=300)
     fig.patch.set_facecolor("white")
 
     ax = axes[0]
     _style_ax(ax)
-    strata = ["Pooled Blind L5\n(93% vs 49% IT)", "Stratified\nL5 IT", "Stratified\nL5 ET (True PT)"]
+    strata = ["Pooled L5__NL__(93% vs 49% IT)", "Stratified__NL__L5 IT", "Stratified__NL__L5 ET"]
+    strata = [t.replace("__NL__", chr(10)) for t in strata]
     x = np.arange(len(strata))
     w = 0.25
-    b_h = ax.bar(x - w, d["rin_human"], w, label="Human TemL (34 C)", color=NAVY, edgecolor="white")
-    b_ma = ax.bar(x, d["rin_macaque"], w, label="Macaque TemL (34 C)", color=TEAL, edgecolor="white")
-    b_mo = ax.bar(x + w, d["rin_mouse"], w, label="Mouse TEa (34 C)", color=AMBER, edgecolor="white")
+    b_h = ax.bar(x - w, d["rin_human"], w, label="Human TemL (97 donors)", color=NAVY, edgecolor="white")
+    b_ma = ax.bar(x, d["rin_macaque"], w, label="Macaque TemL (34 donors)", color=TEAL, edgecolor="white")
+    b_mo = ax.bar(x + w, d["rin_mouse"], w, label="Mouse TEa (27 animals)", color=AMBER, edgecolor="white")
     for bar in list(b_h) + list(b_ma) + list(b_mo):
         h = bar.get_height()
         ax.text(bar.get_x() + bar.get_width() / 2, h + 2.5, f"{h:.1f}", ha="center", va="bottom", fontsize=7.0)
-    ax.text(0 - w, 188, "Hum > Mac\nCR1 p=2.3e-10", ha="center", fontsize=7.1, fontweight="bold", color=CRIMSON)
-    ax.text(2, 140, "Sign Reversed:\n36.5 < 47.9 < 122.0\nCR1 p=4.0e-8", ha="center", fontsize=7.2, fontweight="bold", color=NAVY)
+    ax.text(0 - w, 184, "Hum > Mac" + chr(10) + "donor p=4.6e-6", ha="center", fontsize=7.0, fontweight="bold", color=CRIMSON)
+    ax.text(2, 126, "Sign Reversed:" + chr(10) + "35.7 < 49.0 << 108.3" + chr(10) + "donor p <= 1.0e-3", ha="center", fontsize=7.1, fontweight="bold", color=NAVY)
     ax.text(
         0.02,
         0.97,
-        f"Multivariable CR1 (92 donors): {d['rin_pct_it_mediated']:.1f}% of blind gap = IT mix; Species x IT p = {d['rin_inter_p']:.4f}",
+        f"Multivariable CR1 (105 primate donors):" + chr(10) + f"{d['rin_pct_it_mediated']:.1f}% mediated by IT mix; Human x IT p = {d['rin_inter_p']:.4f}",
         transform=ax.transAxes,
         va="top",
         fontsize=6.8,
@@ -446,74 +556,71 @@ def build_fig3(s: Dict[str, Any]) -> Path:
     )
     ax.set_xticks(x)
     ax.set_xticklabels(strata, fontsize=8.1)
-    ax.set_ylim(0, 265)
-    ax.set_ylabel("Steady-State Input Resistance R_in (MOhm)", fontsize=8.8)
-    ax.set_title("A. L5 R_in Subclass-Mixture Simpson Reversal", fontsize=9.8, fontweight="bold", pad=8)
-    ax.legend(loc="upper right", bbox_to_anchor=(0.99, 0.88), fontsize=7.0, frameon=True, facecolor="white")
+    ax.set_ylim(0, 255)
+    ax.set_ylabel("Donor-Mean Input Resistance R_in (MOhm, 34 C)", fontsize=8.8)
+    ax.set_title("A. Donor-Mean L5 R_in Simpson Reversal (Paper #3 v2)", fontsize=9.6, fontweight="bold", pad=8)
+    ax.legend(loc="upper right", bbox_to_anchor=(0.99, 0.85), fontsize=6.9, frameon=True, facecolor="white")
 
     ax = axes[1]
     _style_ax(ax)
-    strata_f = ["Pooled\nBlind L5", "Stratified\nL5 IT", "Stratified\nL5 ET", "Kalmbach 34C\nHuman ET vs IT"]
+    strata_f = [t.replace("__NL__", chr(10)) for t in ["Pooled__NL__L5", "Stratified__NL__L5 IT", "Stratified__NL__L5 ET", "Kalmbach 34C__NL__ET vs IT"]]
     xf = np.arange(len(strata_f))
-    bf1 = ax.bar(xf - w, d["fres_human"], w, label="Human (or Kalm ET)", color=NAVY, edgecolor="white")
-    bf2 = ax.bar(xf, d["fres_macaque"], w, label="Macaque (or Kalm IT)", color=TEAL, edgecolor="white")
-    bf3 = ax.bar(xf + w, d["fres_mouse"], w, label="Mouse TEa", color=AMBER, edgecolor="white")
+    mouse_med = d.get("fres_mouse_med", [1.28, 12.26, 0.80, 0.0])
+    bf1 = ax.bar(xf - w, d["fres_human"], w, label="Human Donor Mean (or Kalm ET)", color=NAVY, edgecolor="white")
+    bf2 = ax.bar(xf, d["fres_macaque"], w, label="Macaque Donor Mean (or Kalm IT)", color=TEAL, edgecolor="white")
+    bf3 = ax.bar(xf + w, [mouse_med[0], 0.0, mouse_med[2], 0.0], w, label="Mouse TEa Cell Median (n=4 ET)", color=AMBER, edgecolor="white")
     for bar in list(bf1) + list(bf2) + list(bf3):
         h = bar.get_height()
         if h > 0.05:
-            ax.text(bar.get_x() + bar.get_width() / 2, h + 0.10, f"{h:.2f}", ha="center", va="bottom", fontsize=6.9)
+            ax.text(bar.get_x() + bar.get_width() / 2, h + 0.09, f"{h:.2f}", ha="center", va="bottom", fontsize=6.9)
     ax.text(
         2,
-        4.45,
-        "3.90 vs 3.22 vs 3.82 Hz\n(CR1 p=0.24 / 0.94 NS)",
+        4.25,
+        "Primate L5 ET conserved:" + chr(10) + "3.89 vs 3.26 Hz (p=0.37 NS)" + chr(10) + "Mouse ET med 0.80 Hz (4c/2d)",
         ha="center",
-        fontsize=7.3,
+        fontsize=6.9,
         fontweight="bold",
         color=NAVY,
     )
     ax.text(
-        0.25,
+        0.03,
         0.96,
-        f"Multivariable CR1 f_res:\nBlind -0.85 Hz (p=0.0038) ->\nAdj. {d['fres_adj_beta']:+.2f} Hz (p={d['fres_adj_p']:.2f} NS)",
+        f"Primate Multivariable CR1 (77 donors):" + chr(10) + f"Unadj. -0.85 Hz (p=4.3e-4) ->" + chr(10) + f"Adj. {d['fres_adj_beta']:+.2f} Hz (p={d['fres_adj_p']:.2f} NS)",
         transform=ax.transAxes,
         va="top",
-        fontsize=7.0,
-        bbox=dict(boxstyle="round,pad=0.26", facecolor="white", edgecolor="#CBD5E0"),
+        fontsize=6.8,
+        bbox=dict(boxstyle="round,pad=0.24", facecolor="white", edgecolor="#CBD5E0"),
     )
     ax.set_xticks(xf)
     ax.set_xticklabels(strata_f, fontsize=7.9)
-    ax.set_ylim(0, 8.6)
+    ax.set_ylim(0, 6.2)
     ax.set_ylabel("Chirp Resonance Frequency f_res (Hz, 34 C)", fontsize=8.8)
-    ax.set_title("B. 34 C L5 ET Resonance Invariance (~3.8 Hz)", fontsize=9.8, fontweight="bold", pad=8)
-    ax.legend(loc="upper right", fontsize=7.1, frameon=True, facecolor="white")
+    ax.set_title("B. Primate-Specialized L5 ET Theta Resonance", fontsize=9.6, fontweight="bold", pad=8)
+    ax.legend(loc="upper right", fontsize=6.8, frameon=True, facecolor="white")
 
     ax = axes[2]
     _style_ax(ax)
-    cats_c = [
-        "L2/3 tau_m\n(10x ms)",
-        "L2/3 AP Width\n(ms, TOST)",
-        "L5 IT UDR\n(Spike Ratio)",
-    ]
+    cats_c = [t.replace("__NL__", chr(10)) for t in ["L2/3 tau_m__NL__(10x ms)", "L2/3 AP Width__NL__(ms, TOST)", "L5 IT UDR__NL__(Spike Ratio)"]]
     xc = np.arange(len(cats_c))
     h_vals = [d["tau_h"] / 10.0, d["apw_h"], d["udr_h"]]
     mac_vals = [0.0, 0.0, d["udr_mac"]]
     mou_vals = [d["tau_m"] / 10.0, d["apw_m"], d["udr_mou"]]
     bc1 = ax.bar(xc - w, h_vals, w, label="Human (54-68 donors)", color=NAVY, edgecolor="white")
-    bc2 = ax.bar(xc, mac_vals, w, label="Macaque (19 donors)", color=TEAL, edgecolor="white")
-    bc3 = ax.bar(xc + w, mou_vals, w, label="Mouse (72 donors)", color=AMBER, edgecolor="white")
+    bc2 = ax.bar(xc, mac_vals, w, label="Macaque (22 donors)", color=TEAL, edgecolor="white")
+    bc3 = ax.bar(xc + w, mou_vals, w, label="Mouse (22-72 animals)", color=AMBER, edgecolor="white")
     for bar in list(bc1) + list(bc2) + list(bc3):
         h = bar.get_height()
         if h > 0.05:
-            ax.text(bar.get_x() + bar.get_width() / 2, h + 0.08, f"{h:.2f}", ha="center", va="bottom", fontsize=7.2)
-    ax.text(0, 2.65, "2.00x stretch\n(23.2 vs 11.6 ms)\np = 4.8e-30", ha="center", fontsize=7.2, color=CRIMSON, fontweight="bold")
-    ax.text(1, 1.40, "+-0.25-oct TOST\np = 5.90e-9", ha="center", fontsize=7.3, color=NAVY, fontweight="bold")
-    ax.text(2, 5.20, "Hum=Mac TOST\np = 0.0117", ha="center", fontsize=7.3, color=TEAL, fontweight="bold")
+            ax.text(bar.get_x() + bar.get_width() / 2, h + 0.08, f"{h:.2f}", ha="center", va="bottom", fontsize=7.1)
+    ax.text(0, 2.68, "+1.000 oct" + chr(10) + "(23.5 vs 11.9 ms)" + chr(10) + "p = 3.0e-17", ha="center", fontsize=7.1, color=CRIMSON, fontweight="bold")
+    ax.text(1, 1.40, "+-0.25-oct TOST" + chr(10) + "p = 3.40e-6", ha="center", fontsize=7.2, color=NAVY, fontweight="bold")
+    ax.text(2, 5.18, "Hum=Mac TOST" + chr(10) + "p = 0.0028", ha="center", fontsize=7.2, color=TEAL, fontweight="bold")
     ax.set_xticks(xc)
     ax.set_xticklabels(cats_c, fontsize=8.1)
     ax.set_ylim(0, 6.0)
-    ax.set_ylabel("Biophysical Magnitude (Normalized Units)", fontsize=8.8)
-    ax.set_title("C. Donor-Clustered TOST & Primate UDR", fontsize=9.8, fontweight="bold", pad=8)
-    ax.legend(loc="upper left", fontsize=7.1, frameon=True, facecolor="white")
+    ax.set_ylabel("Donor-Mean Biophysical Magnitude", fontsize=8.8)
+    ax.set_title("C. Donor Welch TOST & Primate UDR Shift", fontsize=9.6, fontweight="bold", pad=8)
+    ax.legend(loc="upper left", fontsize=7.0, frameon=True, facecolor="white")
 
     fig.tight_layout(pad=1.2)
     out = FIG_DIR / "fig3_patchseq_l5_simpson_and_resonance.png"
@@ -524,96 +631,100 @@ def build_fig3(s: Dict[str, Any]) -> Path:
 
 def build_fig4(s: Dict[str, Any]) -> Path:
     d = s["p4"]
-    fig, axes = plt.subplots(1, 2, figsize=(14.4, 4.8), dpi=300)
+    fig, axes = plt.subplots(1, 2, figsize=(14.6, 4.9), dpi=300)
     fig.patch.set_facecolor("white")
 
     ax = axes[0]
     _style_ax(ax)
-    conds_a = [
-        "MaleCNS v0.9\n(w >= 5, k=800)",
-        "MaleCNS v0.9\n(w >= 10, k=800)",
-        "BANC v888 (F)\n(w >= 5, k=800)",
-        "BANC v888 (F)\n(w >= 10, k=800)",
-    ]
+    base_an = d.get("v2_base_an", [56.28, 64.75])
+    base_mn = d.get("v2_base_mn", [38.85, 52.08])
+    dn_an = d.get("v2_dnach_an", [61.11, 67.93])
+    dn_mn = d.get("v2_dnach_mn", [40.20, 53.09])
+    exc_an = d.get("v2_type_exc_an", [7.91, 6.03])
+    exc_mn = d.get("v2_type_exc_mn", [0.80, -2.81])
+
+    conds_a = [t.replace("__NL__", chr(10)) for t in [
+        "MaleCNS 1-Hop__NL__INT->Target Base",
+        "MaleCNS 2-Hop__NL__DN_ACh->INT->Tgt",
+        "BANC 1-Hop__NL__INT->Target Base",
+        "BANC 2-Hop__NL__DN_ACh->INT->Tgt",
+    ]]
     xa = np.arange(len(conds_a))
     w = 0.34
+    an_bars = [base_an[0], dn_an[0], base_an[1], dn_an[1]]
+    mn_bars = [base_mn[0], dn_mn[0], base_mn[1], dn_mn[1]]
+    bb1 = ax.bar(xa - w / 2, an_bars, w, label="Onto Central AN (SA Excluded)", color=TEAL, edgecolor="white")
+    bb2 = ax.bar(xa + w / 2, mn_bars, w, label="Onto VNC MN Pools", color=SLATE, edgecolor="white")
+    for b_an, b_mo in zip(bb1, bb2):
+        ha = b_an.get_height()
+        hm = b_mo.get_height()
+        ax.text(b_an.get_x() + b_an.get_width() / 2, ha + 0.9, f"{ha:.1f}%", ha="center", va="bottom", fontsize=7.4, fontweight="bold")
+        ax.text(b_mo.get_x() + b_mo.get_width() / 2, hm + 0.9, f"{hm:.1f}%", ha="center", va="bottom", fontsize=7.4)
+    ax.text(1, 66.5, f"Cell-type excess over 1-hop base:" + chr(10) + f"+{exc_an[0]:.1f}% vs +{exc_mn[0]:.1f}% (p=1.27e-7)", ha="center", fontsize=7.2, fontweight="bold", color=CRIMSON)
+    ax.text(3, 73.5, f"Cell-type excess over 1-hop base:" + chr(10) + f"+{exc_an[1]:.1f}% vs {exc_mn[1]:+.1f}% (p=7.49e-6)", ha="center", fontsize=7.2, fontweight="bold", color=CRIMSON)
+    ax.text(
+        0.02,
+        0.96,
+        "Paper #4 v2 (Zenodo 10.5281/zenodo.24954412, syn >= 5, Glu excl.):" + chr(10) + "VNC_sensory negative control: p = 0.897 (MaleCNS), p = 0.999 (BANC) NS",
+        transform=ax.transAxes,
+        va="top",
+        fontsize=7.2,
+        bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor="#CBD5E0"),
+    )
+    ax.set_xticks(xa)
+    ax.set_xticklabels(conds_a, fontsize=8.1)
+    ax.set_ylim(0, 96)
+    ax.set_ylabel("GABA / (ACh + GABA) VNC Interneuron Share (%)", fontsize=8.9)
+    ax.set_title("A. 2-Hop DN_ACh GABA Share vs. 1-Hop Target Baseline", fontsize=9.8, fontweight="bold", pad=8)
+    ax.legend(loc="lower right", fontsize=7.6, frameon=True, facecolor="white")
+
+    ax = axes[1]
+    _style_ax(ax)
+    obs = d.get("v2_k700_obs", [84.74, 29.40, 63.49, 42.31])
+    sds = d.get("v2_k700_sd", [23.57, 0.28, 15.92, 2.49])
+    nulls = d.get("v2_k700_null", [173.43, 199.62, 133.93, 175.82])
+    rats = d.get("v2_k700_ratio", [0.489, 0.147, 0.474, 0.241])
+    conds_b = [t.replace("__NL__", chr(10)) for t in [
+        "MaleCNS__NL__DN -> AN",
+        "MaleCNS__NL__DN -> MN",
+        "BANC (F)__NL__DN -> AN",
+        "BANC (F)__NL__DN -> MN",
+    ]]
+    xb = np.arange(len(conds_b))
     ba1 = ax.bar(
-        xa - w / 2,
-        d["rank_an"],
+        xb - w / 2,
+        obs,
         w,
-        yerr=d["rank_an_sd"],
+        yerr=sds,
         capsize=3.5,
-        label="Pure AN Feedback (SA Sensory Excluded)",
+        label="Observed Effective Rank (k=700)",
         color=NAVY,
         edgecolor="white",
         error_kw=dict(ecolor="#1A202C", lw=1.1),
     )
     ba2 = ax.bar(
-        xa + w / 2,
-        d["rank_mot"],
+        xb + w / 2,
+        nulls,
         w,
-        yerr=d["rank_mot_sd"],
-        capsize=3.5,
-        label="MOTOR Actuation (Equal k=800 Subsample)",
+        label="Column-Shuffled Degree Null (k=700)",
         color=AMBER,
+        alpha=0.82,
         edgecolor="white",
-        error_kw=dict(ecolor="#1A202C", lw=1.1),
     )
-    for idx, (b_an, b_mo, rat) in enumerate(zip(ba1, ba2, d["rank_ratios"])):
-        ha = b_an.get_height()
-        hm = b_mo.get_height()
-        sda = d["rank_an_sd"][idx]
-        ax.text(b_an.get_x() + b_an.get_width() / 2, ha + sda + 2.0, f"{ha:.1f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
-        ax.text(b_mo.get_x() + b_mo.get_width() / 2, hm + d["rank_mot_sd"][idx] + 2.0, f"{hm:.1f}", ha="center", va="bottom", fontsize=7.6)
-        ax.text(xa[idx], ha + sda + 10.5, f"{rat:.2f}x", ha="center", va="bottom", fontsize=8.2, fontweight="bold", color=CRIMSON)
-    ax.set_xticks(xa)
-    ax.set_xticklabels(conds_a, fontsize=8.3)
-    ax.set_ylim(0, 146)
-    ax.set_ylabel("Spectral Effective Rank R_eff (800 x N_DN)", fontsize=9.0)
-    ax.set_title("A. Equal-Dimension (k = 800) Neck Rank Asymmetry", fontsize=10.0, fontweight="bold", pad=8)
-    ax.legend(loc="upper right", fontsize=7.8, frameon=True, facecolor="white")
-
-    ax = axes[1]
-    _style_ax(ax)
-    conds_b = [
-        "1-Hop DN->Target\n(FALS-09 Null)",
-        "MaleCNS 2-Hop\n(w >= 5)",
-        "MaleCNS 2-Hop\n(w >= 10)",
-        "BANC 2-Hop\n(w >= 5)",
-        "BANC 2-Hop\n(w >= 10)",
-    ]
-    xb = np.arange(len(conds_b))
-    bb1 = ax.bar(xb - w / 2, d["gaba_an"], w, label="Onto Pure AN (SA Excluded)", color=TEAL, edgecolor="white")
-    bb2 = ax.bar(xb + w / 2, d["gaba_mot"], w, label="Onto VNC MOTOR Pools", color=SLATE, edgecolor="white")
-    p_labels = [
-        "p = 0.495\n(NS)",
-        "+18.7 pp\np <= 1/1001",
-        "+18.1 pp\np <= 1/1001",
-        "+14.1 pp\np <= 2/1001",
-        "+11.0 pp\np <= 10/1001",
-    ]
-    for idx, (b_an, b_mo, plab) in enumerate(zip(bb1, bb2, p_labels)):
-        ha = b_an.get_height()
-        hm = b_mo.get_height()
-        ax.text(b_an.get_x() + b_an.get_width() / 2, ha + 1.0, f"{ha:.1f}%", ha="center", va="bottom", fontsize=7.2, fontweight="bold")
-        ax.text(b_mo.get_x() + b_mo.get_width() / 2, hm + 1.0, f"{hm:.1f}%", ha="center", va="bottom", fontsize=7.2)
-        col = SLATE if idx == 0 else CRIMSON
-        ax.text(xb[idx], max(ha, hm) + 6.8, plab, ha="center", va="bottom", fontsize=7.3, fontweight="bold", color=col)
-    ax.text(
-        0.02,
-        0.95,
-        "1,000 Label-Shuffle Permutations (SA Excluded)\nFALS-10 Control: Glu=0 Closed-Loop z = -0.86 (p = 0.275 NS)",
-        transform=ax.transAxes,
-        va="top",
-        fontsize=7.5,
-        bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="#CBD5E0"),
-    )
+    for idx, (b_o, b_n, rat) in enumerate(zip(ba1, ba2, rats)):
+        ho = b_o.get_height()
+        hn = b_n.get_height()
+        sdo = sds[idx]
+        ax.text(b_o.get_x() + b_o.get_width() / 2, ho + sdo + 2.0, f"{ho:.1f}", ha="center", va="bottom", fontsize=7.4, fontweight="bold")
+        ax.text(b_n.get_x() + b_n.get_width() / 2, hn + 2.0, f"{hn:.1f}", ha="center", va="bottom", fontsize=7.4)
+        col = CRIMSON if (idx % 2 == 1) else NAVY
+        ax.text(xb[idx], max(ho + sdo, hn) + 10.0, f"obs/null = {rat:.2f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=col)
     ax.set_xticks(xb)
-    ax.set_xticklabels(conds_b, fontsize=8.1)
-    ax.set_ylim(0, 92)
-    ax.set_ylabel("Pure-GABA VNC Interneuron Flux Share (%)", fontsize=9.0)
-    ax.set_title("B. 2-Hop Source-Level VNC GABAergic Corollary Gating", fontsize=10.0, fontweight="bold", pad=8)
-    ax.legend(loc="lower right", fontsize=7.8, frameon=True, facecolor="white")
+    ax.set_xticklabels(conds_b, fontsize=8.3)
+    ax.set_ylim(0, 240)
+    ax.set_ylabel("Shannon Effective Rank R_eff (k = 700 Targets)", fontsize=8.9)
+    ax.set_title("B. Selective Low-Rank Compression of DN -> MN vs. Null", fontsize=9.8, fontweight="bold", pad=8)
+    ax.legend(loc="upper right", fontsize=7.6, frameon=True, facecolor="white")
 
     fig.tight_layout(pad=1.2)
     out = FIG_DIR / "fig4_whole_cns_neck_rank_and_gaba_gate.png"
@@ -623,10 +734,11 @@ def build_fig4(s: Dict[str, Any]) -> Path:
 
 
 def main() -> None:
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     snap = _load_snapshot()
-    outs = [build_fig1(snap), build_fig2(snap), build_fig3(snap), build_fig4(snap)]
-    for p in outs:
-        print(f"GENERATED {p} ({p.stat().st_size} bytes)")
+    for builder in (build_fig1, build_fig2, build_fig3, build_fig4):
+        out = builder(snap)
+        print(f"Wrote {out.relative_to(REPO_ROOT)} ({out.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":

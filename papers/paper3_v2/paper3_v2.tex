@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{placeins}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\parskip}{4pt}
+
+\title{\textbf{Subclass composition explains the apparent human Layer-5 input-resistance anomaly: a donor-level re-analysis of mouse, macaque and human cortical Patch-seq}}
+\author{Alp Albayrak\\[2pt]
+\small Independent researcher, Istanbul, T\"urkiye\\
+\small ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{8 December 2026 (version 2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Unstratified slice recordings of human Layer~5 pyramidal neurons have reported higher somatic input resistance ($R_{\mathrm{in}}$), weaker hyperpolarization-activated sag and lower subthreshold resonance frequency than expected from rodent and macaque allometric scaling. Using area-matched ($34\,^\circ\mathrm{C}$) temporal association cortex Patch-seq recordings from human ($241$ cells, $97$ donors), macaque ($80$ cells, $34$ donors) and mouse ($35$ cells, $27$ animals), together with an independent human middle temporal gyrus L5 cohort ($113$ cells, $22$ donors) and supragranular L2/3 cohorts ($403$ cells, $126$ donors), we evaluate every cross-species contrast at the level of biological donors rather than individual cells. In the cross-species temporal L5 dataset, $92.9\%$ of sampled human neurons are intratelencephalic (L5~IT, $224/241$; $95.6\%$ in the independent human MTG cohort) compared with $48.8\%$ in macaque ($39/80$). Pooling L5 subclasses therefore compares an almost pure L5~IT sample in human against an even IT/ET mixture in macaque, producing an apparent human $R_{\mathrm{in}}$ excess ($167.6$ versus $103.2\,\mathrm{M\Omega}$ across donors, Mann--Whitney $p=4.6\times10^{-6}$) and lower chirp resonance ($1.76$ versus $2.45\,\mathrm{Hz}$, $p=1.7\times10^{-3}$). Within transcriptomically identified extratelencephalic (L5~ET) neurons the $R_{\mathrm{in}}$ ordering reverses ($35.7\,\mathrm{M\Omega}$ in human, $49.0\,\mathrm{M\Omega}$ in macaque, $108.3\,\mathrm{M\Omega}$ in mouse; human versus mouse donor $p=1.0\times10^{-3}$), while human and macaque L5~ET neurons share similar $3$--$4\,\mathrm{Hz}$ resonance ($3.89$ versus $3.26\,\mathrm{Hz}$, $p=0.37$) and sag ($0.253$ versus $0.300$, $p=0.30$). By contrast, human L5~IT neurons genuinely have higher $R_{\mathrm{in}}$ than macaque and mouse L5~IT neurons ($181.4$ versus $141.5$ and $147.7\,\mathrm{M\Omega}$, $p\le0.011$), yielding a significant species-by-subclass interaction ($+0.887$ octaves, $p=3.0\times10^{-3}$). Separately, action-potential upstroke/downstroke ratio in L5~IT is conserved between human and macaque ($\pm0.25$-octave equivalence $p=2.8\times10^{-3}$) below mouse, and human L2/3 action-potential half-width remains equivalent to mouse ($p=3.4\times10^{-6}$) despite a two-fold doubling of passive membrane $\tau_m$. This version replaces version~1, correcting donor-identifier truncation in macaque and mouse and retiring an underpowered mouse L5~ET chirp claim ($n=4$ cells).
+\end{abstract}
+
+\section{Introduction}
+
+As mammalian neocortex expands from mouse to macaque and human, pyramidal dendrites elongate and passive membrane capacitance grows~\cite{kalmbach2018,berg2021,beaulieu2021}. Under standard passive cable scaling, larger extratelencephalic projection neurons should exhibit lower somatic input resistance ($R_{\mathrm{in}}$). Several influential human slice studies pooling Layer~5 pyramidal neurons instead observed unexpectedly high human $R_{\mathrm{in}}$ and modest $I_h$-mediated sag, motivating proposals that human cortical dendrites depart from mammalian allometric scaling through reduced ion-channel density~\cite{beaulieu2021,moradi2021}.
+
+Two biological factors complicate cross-species comparisons in Layer~5. First, Layer~5 contains two principal excitatory subclasses with sharply different biophysics: intratelencephalic (L5~IT) corticocortical neurons, which are relatively compact, resistive and weakly resonant, and extratelencephalic (L5~ET) subcortical-projecting neurons, which have large somata, low $R_{\mathrm{in}}$ and prominent HCN1-mediated theta resonance~\cite{kalmbach2021,bakken2021,dembrow2024}. In human middle temporal gyrus (MTG), single-nucleus transcriptomics and Patch-seq show that L5~ET neurons represent only a few percent of Layer~5 excitatory cells~\cite{kalmbach2021,bakken2021,dalley2026}, whereas rodent L5 contains a much larger ET fraction and non-human primate slice datasets often enrich deep ET somata~\cite{dembrow2024,dalley2026}. Second, multi-cell Patch-seq studies record variable numbers of neurons from each surgical donor or animal. Treating cells as independent observations inflates significance when donor counts are modest.
+
+The January~2026 Allen Institute cross-species excitatory Patch-seq release~\cite{dalley2026} provides physiological ($34\,^\circ\mathrm{C}$) recordings from homologous temporal association cortex across human (TemL/MTG), macaque (TemL) and mouse (TEa) mapped to a shared transcriptomic taxonomy. Here we re-analyze this release alongside the independent $34\,^\circ\mathrm{C}$ human L5 dataset of Kalmbach et al.~\cite{kalmbach2021} and the supragranular L2/3 datasets of Berg et al.~\cite{berg2021} and Gouwens et al.~\cite{gouwens2020}, aggregating observations strictly by biological donor.
+
+\section{Data and methods}
+
+\paragraph{Datasets and exact donor identifiers.} Table~\ref{tab:cohorts} summarizes the cohorts. From the Allen cross-species excitatory Patch-seq repository~\cite{dalley2026} we analyze all $356$ Layer-5 cells in temporal association cortex ($241$ human TemL, $80$ macaque TemL, $35$ mouse TEa; $34\,^\circ\mathrm{C}$). Biological donor identifiers are parsed directly from canonical specimen prefixes (\texttt{H\{YY\}.\{site\}.\{donor\}} in human, case-normalized; \texttt{Q[N|M]\{YY\}.26.\{donor\}} in macaque, verified against the macaque donor metadata table; and animal specimen ID before slice/cell suffixes in mouse), yielding $97$ human donors, $34$ macaque donors and $27$ mouse animals with zero unmapped cells. We pair these with Kalmbach et al.~\cite{kalmbach2021} ($113$ human MTG L5 neurons across $22$ donors at $34\,^\circ\mathrm{C}$) and Berg et al.~\cite{berg2021} / Gouwens et al.~\cite{gouwens2020} ($283$ human MTG L2/3~IT neurons across $54$ donors and $120$ mouse VISp L2/3~IT neurons across $72$ mice).
+
+\begin{table}[H]
+\centering\small
+\resizebox{\linewidth}{!}{\input{tab_cohorts.tex}}
+\caption{Datasets, donor counts and Layer-5 transcriptomic subclass composition.}
+\label{tab:cohorts}
+\end{table}
+
+\paragraph{Donor-level statistics.} Because cells from the same surgical patient or animal are not independent, our primary cross-species unit of analysis is the donor mean: for each observable and stratum we average all valid cells within each donor and compare donor distributions across species with two-sided Mann--Whitney $U$ tests. Equivalence of conserved spike-timing ratios on a logarithmic scale is tested with donor-level Welch two-one-sided tests (TOST) at a pre-specified $\pm0.25$-octave ($\pm18.9\%$) bound. To quantify how much of the pooled primate L5 difference is mediated by subclass composition while using all cells, we also fit multivariable ordinary least-squares models with Liang--Zeger CR1 donor-clustered standard errors evaluated against $t_{G-1}$ degrees of freedom ($G$ = total primate donors).
+
+\section{Results}
+
+\subsection{Opposite-sign divergence in Layer-5 input resistance across subclasses}
+
+In the temporal L5 cross-species cohort, $92.9\%$ of human cells are L5~IT ($224$ IT versus $17$ ET), closely matching the $95.6\%$ L5~IT share ($108$ IT versus $5$ ET) in Kalmbach et al.~\cite{kalmbach2021}. By contrast, macaque TemL sampling is $48.8\%$ L5~IT ($39$ IT, $41$ ET) and mouse TEa is $77.1\%$ L5~IT ($27$ IT, $8$ ET). Because L5~IT neurons are roughly four times more resistive than L5~ET neurons in primates, pooling all Layer-5 cells produces a textbook Simpson's reversal (Table~\ref{tab:l5donor}; Figure~\ref{fig:simpson}A). Unstratified donor-mean $R_{\mathrm{in}}$ is $167.6\,\mathrm{M\Omega}$ in human ($73$ donors) versus $103.2\,\mathrm{M\Omega}$ in macaque ($32$ donors, $p=4.6\times10^{-6}$) and $138.8\,\mathrm{M\Omega}$ in mouse ($26$ donors, $p=0.031$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_l5_donor_simpson.pdf}
+\caption{Donor-mean Layer-5 biophysics in homologous temporal association cortex ($34\,^\circ\mathrm{C}$). (A) Steady-state input resistance $R_{\mathrm{in}}$ across human, macaque and mouse donors before and after transcriptomic stratification. (B) Chirp resonance frequency $f_{\mathrm{res}}$ across human and macaque donors (mouse omitted because only $6$ mouse cells have chirp sweeps). Boxes show quartiles across donors; whiskers $1.5\times\mathrm{IQR}$; outliers omitted.}
+\label{fig:simpson}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_l5_donor.tex}}
+\caption{Donor-mean Layer-5 observables and two-sided donor-level Mann--Whitney $p$-values in Allen Jan~2026 ($34\,^\circ\mathrm{C}$ TemL/TEa). For mouse chirp $f_{\mathrm{res}}$, where only $6$ cells ($4$ ET, $2$ IT) have recordings, cell medians and cell/donor counts are shown instead of underpowered tests.}
+\label{tab:l5donor}
+\end{table}
+
+Stratifying by transcriptomic subclass resolves two distinct biological effects. Within L5~ET, donor-mean $R_{\mathrm{in}}$ follows the expected allometric direction: $35.7\,\mathrm{M\Omega}$ in human ($10$ donors, median $30.4$) and $49.0\,\mathrm{M\Omega}$ in macaque ($22$ donors, median $44.0$; human versus macaque $p=0.070$), both far below mouse L5~ET ($108.3\,\mathrm{M\Omega}$, $6$ donors; human versus mouse $p=1.0\times10^{-3}$, macaque versus mouse $p=3.4\times10^{-4}$). Independently, in Kalmbach et al.~\cite{kalmbach2021}, human MTG L5~ET donor-mean $R_{\mathrm{in}}$ is $35.0\,\mathrm{M\Omega}$ ($4$ donors) versus $119.1\,\mathrm{M\Omega}$ in L5~IT ($22$ donors, donor Mann--Whitney $p=1.6\times10^{-3}$). Within L5~IT, however, human neurons are more resistive ($181.4\,\mathrm{M\Omega}$, $68$ donors) than both macaque ($141.5\,\mathrm{M\Omega}$, $24$ donors, $p=1.1\times10^{-3}$) and mouse ($147.7\,\mathrm{M\Omega}$, $22$ donors, $p=0.011$). In multivariable donor-clustered regression across all $250$ primate L5 cells ($105$ donors; Table~\ref{tab:multi}), controlling for L5~IT identity accounts for $59.9\%$ of the unadjusted $+80.6\,\mathrm{M\Omega}$ human--macaque gap, while a $+0.887$-octave species-by-subclass interaction ($p=3.0\times10^{-3}$) confirms that L5~ET and L5~IT diverged in opposite directions.
+
+\subsection{Primate L5~ET theta resonance and the mouse chirp sample-size limit}
+
+Pooled primate L5 data also create an apparent human deficit in subthreshold chirp resonance ($1.76$ versus $2.45\,\mathrm{Hz}$ across donors, $p=1.7\times10^{-3}$; Figure~\ref{fig:simpson}B). In multivariable CR1 regression across $158$ primate cells ($77$ donors; Table~\ref{tab:multi}), adding a single indicator for L5~IT versus L5~ET ($\beta_{\mathrm{IT}}=-1.84\,\mathrm{Hz}$, $p=3.1\times10^{-10}$) reduces the human--macaque difference from $-0.85\,\mathrm{Hz}$ ($p=4.2\times10^{-4}$) to $-0.20\,\mathrm{Hz}$ ($p=0.34$). Within L5~ET, human ($3.89\,\mathrm{Hz}$, $9$ donors, median $3.82$) and macaque ($3.26\,\mathrm{Hz}$, $22$ donors, median $3.18$) do not differ significantly ($p=0.37$), matching Kalmbach et al.~\cite{kalmbach2021} ($3.56\,\mathrm{Hz}$ in human L5~ET versus $1.69\,\mathrm{Hz}$ in L5~IT, donor $p=1.3\times10^{-4}$). Human and macaque L5~ET sag ratios are likewise comparable ($0.253$ versus $0.300$, $p=0.30$) and $2.3$--$2.8\times$ higher than mouse L5~ET sag ($0.108$, $6$ donors, $p\le3.0\times10^{-3}$).
+
+Inspecting individual mouse TEa chirp sweeps reveals why mouse resonance equivalence cannot be claimed from this dataset. Only $6$ of the $35$ mouse L5 cells have chirp recordings: $4$ L5~ET cells from $2$ mice ($0.40, 0.40, 1.20$ and $13.26\,\mathrm{Hz}$; cell median $0.80\,\mathrm{Hz}$) and $2$ L5~IT cells ($1.35$ and $23.18\,\mathrm{Hz}$). Three of the four mouse L5~ET cells show low-pass or sub-$1.2\,\mathrm{Hz}$ responses consistent with weak mouse temporal/visual L5~ET sag~\cite{kalmbach2021}, while a single $13.26\,\mathrm{Hz}$ outlier inflated the arithmetic mean to $3.815\,\mathrm{Hz}$ in version~1. Strong $3$--$4\,\mathrm{Hz}$ temporal L5~ET theta resonance is therefore supported here as a conserved \emph{primate} feature relative to weakly sagging mouse L5~ET neurons, not a three-species invariant.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_multivariable_and_l23.tex}}
+\caption{Multivariable donor-clustered CR1 regression ($t_{G-1}$ inference) across primate Layer~5 and donor-level supragranular L2/3 comparisons.}
+\label{tab:multi}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_udr_and_l23_tost.pdf}
+\caption{Action-potential kinetic conservation across primate and supragranular donors. (A) Donor-mean spike upstroke/downstroke ratio (UDR) in L5~IT (Allen Jan~2026) and L2/3~IT (Berg 2021 / Gouwens 2020). (B) Donor-level $\log_2$ octave shifts ($\pm95\%$ CI) between human ($54$ donors) and mouse ($72$ donors) L2/3~IT relative to the $\pm0.25$-octave equivalence zone.}
+\label{fig:kinetics}
+\end{figure}
+
+\FloatBarrier
+\subsection{Conserved primate spike repolarization balance and L2/3 spike-width equivalence}
+
+Fast action-potential kinetics show a clean separation from passive membrane stretching (Figure~\ref{fig:kinetics}; Table~\ref{tab:multi}). In L5~IT, donor-mean spike upstroke/downstroke ratio (UDR) is conserved between human ($3.46$, $68$ donors) and macaque ($3.57$, $22$ donors; Mann--Whitney $p=0.95$, $\pm0.25$-octave donor TOST $p=2.8\times10^{-3}$), whereas both primates sit well below mouse L5~IT ($4.86$, $22$ donors, $p\le3.4\times10^{-5}$). A parallel cross-species reduction appears in supragranular L2/3~IT between human ($3.52$, $54$ donors) and mouse ($4.41$, $72$ donors, $p=7.4\times10^{-14}$), even though within human L2/3~IT UDR increases steeply with pial depth ($+0.134$ per $100\,\mu\mathrm{m}$ across $258$ cells in $49$ donors, CR1 $p=4.4\times10^{-13}$, Spearman $\rho=0.58$). Meanwhile, although human L2/3~IT passive $\tau_m$ is almost exactly twice mouse $\tau_m$ ($23.49$ versus $11.90\,\mathrm{ms}$, $+1.00$ octave, $p=3.0\times10^{-17}$), donor-mean action-potential half-width remains equivalent within $\pm0.25$ octaves ($1.017$ versus $0.972\,\mathrm{ms}$, $+0.070$ octaves, TOST $p=3.4\times10^{-6}$).
+
+\section{Discussion and limitations}
+
+Across independent Patch-seq cohorts aggregated at the donor level, the apparent human Layer-5 $R_{\mathrm{in}}$ and resonance outlier in pooled temporal-cortex recordings is largely explained by mixing abundant, high-resistance L5~IT neurons ($\sim93$--$96\%$) with rare, low-resistance, theta-resonant L5~ET neurons. At the same time, stratification does not reduce every human cortical property to rodent-like scaling: human temporal L5~IT neurons are genuinely more resistive than macaque and mouse L5~IT neurons, while primate L5~ET neurons share much stronger sag and $3$--$4\,\mathrm{Hz}$ resonance than mouse temporal L5~ET neurons.
+
+\paragraph{Limitations.} (1) Whether the $93\%$ versus $49\%$ L5~IT difference between human and macaque TemL Patch-seq reflects intrinsic cortical abundance alone or also differential soma-targeting during slice patching cannot be separated from Patch-seq counts alone, though reference snRNA-seq independently confirms that L5~ET is $<5\%$ of human MTG L5 excitatory neurons~\cite{bakken2021,dalley2026}. (2) Sample sizes for human L5~ET ($13$ cells across $10$ donors in Allen 2026; $5$ cells across $4$ donors in Kalmbach 2021) and mouse L5~ET ($8$ cells across $6$ animals for $R_{\mathrm{in}}$, $4$ cells for chirp) remain modest. (3) Human tissue comes from neurosurgical resections (epilepsy or tumor margins), whereas macaque and mouse tissue comes from healthy adult animals. (4) Somatic whole-cell $R_{\mathrm{in}}$ and sag do not directly isolate dendritic channel density from axial coupling resistance~\cite{beaulieu2021}.
+
+\section*{Changes from version 1}
+Version~1 truncated macaque and mouse donor fallback strings at six characters (merging macaques within the same collection year and mice sharing a Cre-line prefix), reported asymptotic CR1 $z$-test $p$-values on small L5~ET cluster counts, and interpreted the arithmetic mean of $n=4$ mouse TEa L5~ET chirp cells ($3.815\,\mathrm{Hz}$, driven by one $13.26\,\mathrm{Hz}$ outlier against a $0.80\,\mathrm{Hz}$ median) as evidence of three-species mouse--macaque--human resonance invariance. Here we parse exact specimen donor IDs ($97$ human, $34$ macaque, $27$ mouse), use non-parametric donor-mean Mann--Whitney tests and $t_{G-1}$ inference throughout, drop the Lean algebraic appendix (which did not test empirical data), build all tables and figures directly from \texttt{controls\_p3.json}, and restrict the L5~ET resonance conservation claim strictly to primates.
+
+\section*{Data and code availability}
+Code, JSON/NPZ outputs and deterministic reproduction scripts are at \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws} (\path{pipelines/patchseq_controls_v2/controls_p3.py} and \path{papers/paper3_v2/make_tables_figs.py}), re-analyzing public data from \url{https://github.com/AllenInstitute/human_patchseq_excitatory}, \url{https://github.com/AllenInstitute/patchseq_human_L23} and Ref.~\cite{kalmbach2021}.
+
+\section*{Use of AI systems}
+The author initiated and directed this project, set its goals and priorities, built and supervised the workflow of AI systems used here (Gemini models of Google and Claude models of Anthropic), decided which results to release, and is responsible for the content. Within that workflow the AI systems contributed substantially to the data analysis, the programs and the text. The checks were done by AI systems and automated tests, not by human referees.
+
+\begin{thebibliography}{99}\small
+\bibitem{kalmbach2018} B.~E.~Kalmbach et al., h-Channels contribute to divergent intrinsic membrane properties of supragranular pyramidal neurons in human versus mouse cerebral cortex, \emph{Neuron} 100 (2018), 1194--1208.
+\bibitem{berg2021} J.~Berg et al., Human neocortical expansion involves glutamatergic neuron diversification, \emph{Nature} 598 (2021), 151--158, \href{https://pubmed.ncbi.nlm.nih.gov/34616067/}{PMID:34616067}.
+\bibitem{beaulieu2021} L.~Beaulieu-Laroche et al., Allometric rules for mammalian cortical layer~5 neuron biophysics, \emph{Nature} 600 (2021), 274--278, \href{https://pubmed.ncbi.nlm.nih.gov/34759318/}{PMID:34759318}.
+\bibitem{moradi2021} H.~Moradi~Chameh et al., Diversity amongst human cortical pyramidal neurons revealed via their sag currents and frequency preferences, \emph{Nat.\ Commun.} 12 (2021), 2497, \href{https://pubmed.ncbi.nlm.nih.gov/33941783/}{PMID:33941783}.
+\bibitem{kalmbach2021} B.~E.~Kalmbach et al., Signature morpho-electric, transcriptomic, and dendritic properties of human layer~5 neocortical pyramidal neurons, \emph{Neuron} 109 (2021), 2914--2927, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8570452/}{PMC8570452}.
+\bibitem{bakken2021} T.~E.~Bakken et al., Comparative cellular analysis of motor cortex in human, marmoset and mouse, \emph{Nature} 598 (2021), 111--119.
+\bibitem{dembrow2024} N.~C.~Dembrow et al., Areal specializations in the morpho-electric and transcriptomic properties of primate layer~5 extratelencephalic projection neurons, \emph{Cell Rep.} 43 (2024), 114718, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11488157/}{PMC11488157}.
+\bibitem{dalley2026} R.~Dalley et al., Human neocortical glutamatergic neurons revealed through multimodal profiling, \emph{bioRxiv} (2026), \href{https://www.biorxiv.org/content/10.64898/2026.01.08.698257.full}{doi:10.64898/2026.01.08.698257}.
+\bibitem{gouwens2020} N.~W.~Gouwens et al., Integrated morphoelectric and transcriptomic classification of cortical GABAergic cells, \emph{Cell} 183 (2020), 935--953 (and companion Allen Mouse VISp excitatory Patch-seq dataset).
+\bibitem{radaelli2026} C.~Radaelli et al., HCN channels reveal conserved and divergent physiology in supragranular pyramidal neurons in primate species, \emph{Commun.\ Biol.} 9 (2026), 279, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12920742/}{PMC12920742}.
+\end{thebibliography}
+\end{document}
