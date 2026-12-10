@@ -1,0 +1,9 @@
+{
+ "rows_streamed": 151871794,
+ "synapses_streamed": 311833243,
+ "min_row_weight": 1,
+ "dataset": "malecns",
+ "n_S": 436,
+ "rows_kept": 351287,
+ "synapses_kept": 1342616
+}

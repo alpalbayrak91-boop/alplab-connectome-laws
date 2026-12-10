@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{placeins}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\parskip}{4pt}
+\input{numbers.tex}
+
+\title{\textbf{ER5 ring neurons contact EL neurons far more strongly than EPG compass neurons: a controlled comparison across four \emph{Drosophila} connectomes}}
+\author{Alp Albayrak\\[2pt]
+\small Independent Researcher, Istanbul, T\"urkiye\\
+\small ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{December 2026}
+
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.88}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+ER5 ring neurons of the \emph{Drosophila} ellipsoid body (EB) have been linked to sleep homeostasis. The hemibrain connectome paper noted that they make strong contacts with EL neurons, a columnar cell type of unknown function, but the connection has not been quantified or compared across animals. We measure it in four public connectomes (hemibrain, FlyWire, MaleCNS and BANC; three females and one male) without a synapse threshold. ER5 neurons supply \num{x.shELmin}--\num{x.shELmax}\% of the synaptic input of an EL neuron and \num{x.shEPGmin}--\num{x.shEPGmax}\% of that of an EPG compass neuron; the ratio is \num{x.shmin} to \num{x.shmax} in the four brains. \num{x.prefsum} of \num{x.ERsum} ER5 neurons give more synapses to an average EL neuron than to an average EPG neuron. This is not a general property of ring neurons: all ring types together supply slightly less of the input of EL than of EPG, and only one other ring type, ER3a, shows a similar preference. It remains when only synapses inside the EB are counted. EL is nevertheless only one of three main targets of ER5, next to other ER5 neurons and ExR1. Applying the common five-synapse threshold inflates the ratio by a factor of \num{x.inflmin} to \num{x.inflmax}. The data are anatomical and support no conclusion about sleep or plasticity.
+\end{abstract}
+
+\section{Introduction}
+
+The ellipsoid body (EB) of the fly central complex contains the head-direction system: the activity of EPG ``compass'' neurons forms a bump that tracks the fly's heading~\cite{seelig2015}. Ring neurons (ER types) bring sensory and other signals into the EB. They are GABAergic, and most types synapse onto EPG neurons. Synapses from visual ring neurons onto EPG neurons are plastic, which lets the compass anchor to the visual scene~\cite{fisher2019,kim2019}.
+
+One ring neuron type stands apart. ER5 neurons do not seem to carry visual signals. The neurons studied by Liu et al.~\cite{liu2016}, which correspond to ER5 in the connectome nomenclature~\cite{hulse2021}, change their activity and synaptic strength with sleep need, and activating them increases subsequent sleep. Their slow oscillations synchronise when sleep need is high~\cite{raccuglia2019}. Where the output of ER5 goes inside the EB is therefore of interest. In the first central-complex connectome, Hulse et al.~\cite{hulse2021} noted that ER6 neurons, and most ER3a and ER5 neurons, make strong contacts with EL neurons, a second columnar cell type that innervates the whole EB like EPG but has never been recorded from. They wrote that the functional significance of EL neurons and of these connections is unknown.
+
+This short paper quantifies that observation and tests how far it holds. We ask four questions. How large is the difference between ER5 input to EL and to EPG neurons when it is normalised by the total input of each cell? Does it replicate in four connectomes from four animals? Is it specific to ER5, or do ring neurons in general, or everything in the EB, connect more to EL? And does it survive a simple control for spatial opportunity? We use the same code for all four datasets, do not threshold synapse counts, and report controls that limit the claim as well as those that support it.
+
+\section{Related work and what is new}
+
+\paragraph{Hulse et al.\ 2021~\cite{hulse2021}.} This is the closest work and the source of the observation. In the hemibrain~\cite{scheffer2020}, Hulse et al.\ show the neuron-to-neuron matrix from ring neurons to EL and EPG (their Figure~11A) and the normalised contribution of each ring type to EL and EPG (their Figure~13B). They state that ER6, most ER3a and ER5 neurons contact EL strongly, that EL neurons feed back onto most ring types, and that ER5 synapses onto EL ``may allow ER5 neurons to impact activity throughout the EB circuit''. They do not give a number for the ER5 preference or compare it with a null, and they had one brain. What we add: the size of the effect per cell with confidence intervals; three more animals, including a male; a baseline over all ring types that shows which part is specific to ER5; an opportunity control; the output budget of ER5; and the effect of thresholding. We do not claim the discovery of the connection.
+
+\paragraph{Sleep studies of ER5~\cite{liu2016,raccuglia2019,donlea2018}.} These papers establish a role of ER5 (R5) neurons in sleep homeostasis with physiology and behaviour. Donlea et al.~\cite{donlea2018} describe ``helicon cells'', identified with ExR1 in the connectome~\cite{hulse2021}, that link ER5 to the dorsal fan-shaped body. None of these papers analyses the EL neurons. Our analysis is anatomical only and adds no evidence about sleep.
+
+\paragraph{Cell types and transmitters of the central complex~\cite{wolff2025}.} Wolff et al.\ made driver lines for central-complex cell types, measured transmitter and neuropeptide gene expression, and screened cell types for effects on sleep and activity. They list EL among cell types ``likely to play a role'' in sleep or activity when activated, and report that ER5 neurons express the neuropeptide Dh31. We use their work for the description of the cells (Section~\ref{sec:labels}); they do not quantify ER5$\to$EL connectivity.
+
+\paragraph{Cross-connectome comparison.} Schlegel et al.~\cite{schlegel2024} showed that cell types and many connections can be matched between FlyWire and the hemibrain, and that connection weights vary between animals. Our comparison follows this approach for one connection in four datasets.
+
+\section{Data and methods}
+
+\paragraph{Connectomes.} (1) Hemibrain v1.2~\cite{scheffer2020}: the public export of all traced, non-cropped neurons (\num{hb.rows} million connections, \num{hb.allsyn} million synapses), female, with connections split by brain region. (2) FlyWire v783~\cite{dorkenwald2024,schlegel2024}: connections between proofread neurons split by neuropil (\num{fw.rows} million rows, \num{fw.allsyn} million synapses), female. (3) MaleCNS v0.9~\cite{berg2025}: the body-to-body weight table (\num{mc.rows} million rows, \num{mc.allsyn} million synapses), male. (4) BANC v888~\cite{bates2025}: the edge list (\num{ba.rows} million rows, \num{ba.allsyn} million synapses), female. All tables contain connections down to a single synapse. Each table was read in full; autapses were removed.
+
+\paragraph{Cell types.} We use the cell-type labels of each dataset's annotation table (hemibrain \texttt{type}; FlyWire \texttt{cell\_type}; MaleCNS \texttt{type}; BANC \texttt{cell\_type}). Ring neuron subtypes are named at different levels of detail in the four tables (for example ER3a\_a to ER3a\_d in some, a merged label in others), so we merge subtypes into eleven ER types (ER1, ER2, ER3a, ER3d, ER3m, ER3p, ER3w, ER4d, ER4m, ER5, ER6). ER5, EL and EPG carry the same names in all four tables. The numbers of cells agree closely (Table~\ref{tab:cells}): 20--21 ER5, 17--18 EL and 45--47 EPG neurons per brain. The labels are not four independent typings: all go back to the hemibrain typology~\cite{scheffer2020,hulse2021}, transferred to the other datasets by matching morphology and connectivity.
+
+\begin{table}[!htb]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_cells.tex}}
+\caption{Cells and synapse totals, no threshold. F, female; M, male. Total input counts all synapses that a cell receives from other neurons in the respective table. BANC has several-fold fewer detected synapses per cell than the other datasets.}
+\label{tab:cells}
+\end{table}
+
+\paragraph{Measures.} For a target cell $v$ let $d_v$ be its total number of input synapses and $c_v$ the number it receives from ER5 neurons. We report (i) the mean of $c_v$ over EL cells and over EPG cells (synapses per target cell), (ii) the input share $s_v=c_v/d_v$, and the ratio of the mean share of EL cells to the mean share of EPG cells, and (iii) for each ER5 cell, its mean number of synapses per EL cell and per EPG cell. The numbers of EL and EPG cells differ by a factor of \num{x.nratiomin} to \num{x.nratiomax}, so totals are never compared directly. For type-level matrices we use the pooled share: all synapses from a source type onto a target type, divided by the summed total input of the target type's cells. Pooled shares and means of per-cell shares differ slightly.
+
+\paragraph{Uncertainty and tests.} Ratios have 95\% bootstrap intervals (\num{x.nboot} resamples of EL cells and of EPG cells). We give the area under the ROC curve (AUC), the probability that a random EL cell has a larger ER5 share than a random EPG cell, and one-sided Mann--Whitney and Wilcoxon signed-rank $p$-values. Cells of one brain are not independent animals. These intervals and $p$-values describe the consistency of the pattern across cells within a brain. Replication is across brains, and there $n=4$.
+
+\paragraph{Baselines.} (a) \emph{Other ring types.} The same share ratio is computed for every ER type and for the extrinsic ring (ExR) types, and for all ER types together. (b) \emph{Ring-proportional null.} If the synapses that a ring type sends to the six EB columnar types (EL, EPG, EPGt, PEG, PEN\_a, PEN\_b) were divided among them in proportion to the input that each columnar type receives from all ring neurons, how many would go to EL and to EPG? We report observed over expected. (c) \emph{EB-opportunity null.} In the hemibrain and FlyWire, where synapses are assigned to brain regions, we count only synapses inside the EB and divide the EB synapses that ER5 makes onto ring and columnar neurons among those neurons in proportion to each neuron's total EB input. This asks whether EL receives more ER5 synapses than expected from how much input it receives in the EB at all. (d) \emph{EB-restricted share.} The share ratio with numerator and denominator both counted inside the EB.
+
+\paragraph{Robustness.} Minimum synapses per connection of 1 (main analysis), 3, 5 and 10; left and right ER5 cells, and left and right target cells, by annotated side; and, where the annotation table carries a second set of type labels from another source (FlyWire \texttt{hemibrain\_type}, MaleCNS \texttt{flywireType}, BANC \texttt{fafb\_cell\_type}), the analysis repeated with those labels.
+
+\section{Results}
+
+\subsection{ER5 input is about ten times larger for EL than for EPG neurons}
+
+Table~\ref{tab:main} and Figure~\ref{fig:cells} give the main comparison. An EL neuron receives on average \num{ba.perEL} (BANC) to \num{hb.perEL} (hemibrain) synapses from ER5 neurons. An EPG neuron receives \num{ba.perEPG} to \num{hb.perEPG}. The per-target ratio is \num{x.synmin} to \num{x.synmax}. Normalised by each cell's total input, ER5 provides \num{x.shELmin}--\num{x.shELmax}\% of the input of EL neurons and \num{x.shEPGmin}--\num{x.shEPGmax}\% of the input of EPG neurons. The share ratio is \num{hb.shratio} in the hemibrain, \num{fw.shratio} in FlyWire, \num{mc.shratio} in MaleCNS and \num{ba.shratio} in BANC (geometric mean \num{x.shgm}). In three brains every EL cell has a larger ER5 share than every EPG cell (AUC 1.00); in BANC the AUC is \num{ba.auc}. Seen from the presynaptic side, \num{x.prefsum} of \num{x.ERsum} ER5 neurons make more synapses onto an average EL cell than onto an average EPG cell (Figure~\ref{fig:cells}B). Within-brain tests are accordingly significant (Mann--Whitney $p\le\num{x.mwpmax}$ over target cells, Wilcoxon $p\le\num{x.wilpmax}$ over ER5 cells), but the evidence for generality is the agreement of four animals. Among the presynaptic types of EL, ranked by synapses, ER5 is number \num{hb.ERfiverank} in the hemibrain, \num{fw.ERfiverank} in FlyWire, \num{mc.ERfiverank} in MaleCNS and \num{ba.ERfiverank} in BANC.
+
+The ratio differs about twofold between brains. The hemibrain has the lowest value because its EPG neurons receive more ER5 synapses than in the other datasets, not because EL receives fewer. BANC has by far the fewest detected synapses (Table~\ref{tab:cells}) and the widest interval.
+
+\begin{table}[!htb]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_main.tex}}
+\caption{ER5 input to EL and EPG neurons, no synapse threshold. Ratios are EL over EPG with bootstrap intervals over cells. AUC: probability that a random EL cell has a larger ER5 input share than a random EPG cell. Last column: ER5 cells that make more synapses per EL cell than per EPG cell.}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig1_cells.pdf}
+\caption{(A) Share of each cell's total synaptic input that comes from ER5 neurons. One dot per EL (blue) or EPG (orange) neuron; black line, median. (B) One dot per ER5 neuron: its number of synapses per EL cell divided by its number per EPG cell (log scale); dashed line, no preference.}
+\label{fig:cells}
+\end{figure}
+
+\subsection{The preference is specific to ER5 and ER3a, not a property of ring neurons or of EL}
+
+If EL simply received more ring-neuron input than EPG, the result above would say little about ER5. The opposite holds (Table~\ref{tab:null}, Figure~\ref{fig:matrix}). All ER types together supply \num{x.allELmin}--\num{x.allELmax}\% of the input of EL and \num{x.allEPGmin}--\num{x.allEPGmax}\% of the input of EPG, a ratio of \num{x.allmin}--\num{x.allmax}. As a class, ring neurons favour EPG slightly. ER5 accounts for \num{x.ringELmin}--\num{x.ringELmax}\% of the ring-neuron input of EL and for \num{x.ringEPGmin}--\num{x.ringEPGmax}\% of that of EPG.
+
+Table~\ref{tab:ring} gives the share ratio for each ring type. The other nine ER types have ratios between \num{x.othermin} and \num{x.othermax}; without ER6, whose four cells give inconsistent values (\num{x.ERsixmin}--\num{x.ERsixmax}), the range is \num{x.othersixmin}--\num{x.othersixmax}. Two types stand out in all four brains: ER5 and ER3a (\num{x.ERthreeamin}--\num{x.ERthreeamax}). ER5 is therefore not unique. ER3a shares the preference, as Hulse et al.\ already noted qualitatively, while their third example, ER6, does not show a consistent preference by this measure. Among the extrinsic ring neurons, the two ExR3 cells also favour EL (\num{x.ExRthreemin}--\num{x.ExRthreemax}), and ExR1 and ExR6 do so weakly (ExR1 \num{x.ExRonemin}--\num{x.ExRonemax}).
+
+Under the ring-proportional null, ER5 makes \num{x.nullAELmin}--\num{x.nullAELmax} times as many synapses onto EL as expected and \num{x.nullAEPGmin}--\num{x.nullAEPGmax} times as many onto EPG (Table~\ref{tab:null}).
+
+\begin{table}[!htb]
+\centering\small
+\input{tab_ring.tex}
+\caption{Ratio of a presynaptic type's pooled share of EL input to its pooled share of EPG input, no threshold. Values above 1 mean that the type provides a larger part of the input of EL than of EPG. ExR types with a ratio below 1.5 in all datasets are shown only in Figure~\ref{fig:matrix}.}
+\label{tab:ring}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig2_matrix.pdf}
+\caption{(A) Pooled input share from each ring neuron type (rows) to the six EB columnar types (columns) in the four connectomes; logarithmic colour scale, values below 0.05\% drawn as 0.05\%. Numbers are the shares for EL and EPG in per cent. The orange frame marks ER5. (B) EL/EPG ratio of these shares for each type and connectome (purple, larger share of EL input; brown, larger share of EPG input; blank, no synapses onto EL).}
+\label{fig:matrix}
+\end{figure}
+
+\subsection{The preference remains inside the EB}
+
+EL and EPG neurons receive most of their input in the EB (EL \num{hb.ebfracEL}\% and \num{fw.ebfracEL}\%, EPG \num{hb.ebfracEPG}\% and \num{fw.ebfracEPG}\%, in the hemibrain and FlyWire), and ER5 neurons make \num{fw.ebout}--\num{hb.ebout}\% of their output synapses there. Counting only EB synapses changes little: the share ratio is \num{hb.ebratio} in the hemibrain and \num{fw.ebratio} in FlyWire (Table~\ref{tab:null}). Under the EB-opportunity null, EL receives \num{hb.nullBEL} and \num{fw.nullBEL} times the expected number of ER5 synapses and EPG \num{hb.nullBEPG} and \num{fw.nullBEPG} times. In 2{,}000 multinomial reallocations of the ER5 synapses, the largest number that fell on EL was \num{hb.mnmax} (hemibrain) and \num{fw.mnmax} (FlyWire); the observed numbers are \num{hb.mnobs} and \num{fw.mnobs}. This control is coarse. It treats the EB as one compartment, whereas ring neuron types occupy different rings and depths of the EB~\cite{hulse2021}. It rules out the explanation that EL is simply a larger target in the EB; it does not rule out that EL dendrites overlap ER5 axons more than EPG dendrites do. MaleCNS and BANC tables used here have no region assignment, so this control was not run for them.
+
+\begin{table}[!htb]
+\centering\small
+\resizebox{\linewidth}{!}{\input{tab_null.tex}}
+\caption{Baselines. Ring-proportional null: a ring type's synapses onto the six EB columnar types are divided in proportion to the input each columnar type receives from all ER neurons. EB-opportunity null: ER5 synapses inside the EB onto ring and columnar neurons are divided in proportion to each neuron's total EB input. n/a: the table used has no region assignment.}
+\label{tab:null}
+\end{table}
+
+\subsection{EL is one of three main targets of ER5}
+
+The output budget of ER5 puts the result in proportion (Table~\ref{tab:budget}, Figure~\ref{fig:budget}A). ER5 neurons send \num{x.outERmin}--\num{x.outERmax}\% of their output synapses to other ER5 neurons, \num{x.outELmin}--\num{x.outELmax}\% to EL, \num{x.outExRmin}--\num{x.outExRmax}\% to ExR1 and \num{x.outEPGmin}--\num{x.outEPGmax}\% to EPG. The connection to EL is thus one of three large outputs. The connection to EPG is weak but present: in the hemibrain it comprises \num{hb.synEPG} synapses and reaches all EPG cells. In the other direction, EL neurons provide \num{x.inELmin}--\num{x.inELmax}\% of the input of ER5 and EPG neurons at most \num{x.inEPGmax}\%.
+
+\begin{table}[!htb]
+\centering\small
+\input{tab_budget.tex}
+\caption{ER5 output and input by partner type, and the EL/EPG share ratio in subsets of cells. Sides are those of the annotation tables. Second set of type labels: FlyWire \texttt{hemibrain\_type}, MaleCNS \texttt{flywireType}, BANC \texttt{fafb\_cell\_type}.}
+\label{tab:budget}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig3_budget_threshold.pdf}
+\caption{(A) Targets of ER5 output synapses in per cent. In MaleCNS the table also contains bodies without a type label, which make up most of ``all other targets''. (B) EL/EPG ratio of the ER5 input share as a function of the minimum number of synapses per connection. Missing points: no ER5$\to$EPG connection passes the threshold.}
+\label{fig:budget}
+\end{figure}
+
+\subsection{Robustness: sides, labels and the synapse threshold}
+
+The share ratio is similar for left and right ER5 cells and for left and right target cells (\num{x.sidemin}--\num{x.sidemax} over all subsets and datasets; Table~\ref{tab:budget}). The second set of type labels gives the same cells in FlyWire and MaleCNS. In BANC, \num{ba.altdis} more cells carry the FAFB-derived label ER5; with them the ratio is \num{ba.altratio} instead of \num{ba.shratio}.
+
+The synapse threshold matters a great deal (Table~\ref{tab:thr}, Figure~\ref{fig:budget}B). ER5$\to$EPG connections consist of many weak contacts, whereas ER5$\to$EL connections are strong. A threshold of five synapses per connection, common in connectome analyses, removes many or most ER5$\to$EPG synapses and few of the ER5$\to$EL synapses. The ratio grows by a factor of \num{x.inflmin} to \num{x.inflmax}. In FlyWire it rises from \num{fw.shratio} to \num{fw.thrfiveratio}, with only \num{fw.thrfivecells} EPG cells keeping any ER5 input; in BANC it rises from \num{ba.shratio} to \num{ba.thrfiveratio} (\num{ba.thrfivesynEPG} remaining ER5$\to$EPG synapses on \num{ba.thrfivecells} cells). At ten synapses the ratio is undefined in both. Thresholded ratios for this connection reflect the threshold and the synapse detection rate of the dataset. The unthresholded values are the comparable ones.
+
+\begin{table}[!htb]
+\centering\small
+\input{tab_threshold.tex}
+\caption{Effect of a minimum number of synapses per ER5$\to$target connection. Input shares always use the unthresholded total input of the target cell. Undefined: no ER5$\to$EPG connection remains.}
+\label{tab:thr}
+\end{table}
+
+\subsection{What the annotation tables say about the cells}
+\label{sec:labels}
+
+\emph{ER5.} Predicted GABAergic from synapse images~\cite{eckstein2024} in FlyWire, MaleCNS and BANC (the hemibrain export has no prediction). The FlyWire table records GABA and the neuropeptide Dh31 as known from expression data, in agreement with Wolff et al.~\cite{wolff2025}. The link to sleep comes from physiology and behaviour~\cite{liu2016,raccuglia2019}, not from the connectome.
+
+\emph{EL.} The image-based predictions disagree: GABA in FlyWire, octopamine in MaleCNS and BANC. The FlyWire table lists octopamine as the known transmitter, citing immunostaining~\cite{sinakevitch2006} and expression data~\cite{wolff2025}. Hulse et al.~\cite{hulse2021} observed that EL synapses are of the elongated-bar type and contain dense-core vesicles. EL neurons are thus probably octopaminergic, which we did not verify independently. Their activity has not been recorded, and we found no published evidence that they instruct plasticity at other synapses.
+
+\emph{EPG.} Cholinergic in all predictions and in expression data; the compass function is established~\cite{seelig2015}.
+
+\section{Discussion and limitations}
+
+In four connectomes from four flies, ER5 ring neurons provide roughly ten times more of the synaptic input of EL neurons than of EPG neurons. The connection itself was described in the hemibrain by Hulse et al.~\cite{hulse2021}. The present analysis shows that it is quantitatively stable across animals and both sexes, that almost every ER5 neuron and every EL neuron takes part, that it is not explained by EL receiving more ring input in general or more input in the EB, and that ER3a neurons share it.
+
+\paragraph{Interpretation.} We keep this short because the data are anatomical. Ring neurons are GABAergic, so ER5 probably inhibits EL neurons, and it does so far more than it inhibits the compass neurons directly. EL neurons synapse onto most ring neuron types~\cite{hulse2021}. If ER5 activity rises with sleep need~\cite{liu2016}, one consequence could be reduced EL output onto other ring neurons rather than direct suppression of the compass. Whether this happens, and what EL output does, is unknown: the transmitter of EL is not settled, its sign of action on ring neurons is unknown, and EL activity has never been measured. A report that activating EL neurons affects sleep or activity~\cite{wolff2025} makes the question worth an experiment. Imaging EL neurons while ER5 is activated, and after sleep deprivation, would test the idea directly.
+
+\paragraph{Limitations.} (1) Four brains are four observations, three of them female. The ratio varies about twofold between them, and we cannot separate biological from technical variation. (2) Cell-type labels in all four datasets derive from one typology; a mislabelled type would be mislabelled consistently. (3) Synapse counts are not synaptic strengths, and automatic synapse detection differs between datasets: BANC contains about an order of magnitude fewer ER5$\to$EL synapses than the hemibrain or MaleCNS. Ratios within a dataset are less affected than absolute counts, but weak connections such as ER5$\to$EPG are the most sensitive to detection. (4) The hemibrain export contains only traced, non-cropped neurons and the FlyWire table only proofread neurons, so total input is defined slightly differently in each dataset. (5) The opportunity control uses the EB as a single compartment and was possible in two datasets. A control based on synapse positions or on axon--dendrite overlap would be stronger. (6) ER5 neurons change structurally with sleep history~\cite{liu2016}; the sleep state of the four animals at fixation is unknown, and connection strengths could depend on it. (7) $P$-values are within-brain descriptions and are not corrected for multiple comparisons.
+
+\section*{Data and code availability}
+Code and outputs are at \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws}: \path{pipelines/paper1_controls_v3/} (\path{extract.py}, \path{analyze.py}, \path{results.json}, \path{arrays.npz} and the compact EB extracts) and \path{papers/paper1_v3/} (\path{make_tables_figs.py}, which generates every table, figure and in-text number from \path{results.json}). Source data: hemibrain v1.2 traced adjacency export (\url{https://storage.googleapis.com/hemibrain/v1.2/exported-traced-adjacencies-v1.2.tar.gz})~\cite{scheffer2020}; FlyWire v783 connection and annotation tables~\cite{dorkenwald2024,schlegel2024}; MaleCNS v0.9 weight, annotation and transmitter tables~\cite{berg2025}; BANC v888 edge list and metadata~\cite{bates2025}. Raw tables are not redistributed.
+
+\section*{Use of AI systems}
+The author initiated and directed this project, set its goals and priorities, built and supervised the workflow of AI systems used here (Gemini models of Google and Claude models of Anthropic), decided which results to release, and is responsible for the content. Within that workflow the AI systems contributed substantially to the data analysis, the programs and the text. The checks were done by AI systems and automated tests, not by human referees.
+
+\begin{thebibliography}{99}\small
+\bibitem{seelig2015} J.~D.~Seelig and V.~Jayaraman, Neural dynamics for landmark orientation and angular path integration, \emph{Nature} 521 (2015), 186--191, \href{https://doi.org/10.1038/nature14446}{doi:10.1038/nature14446}.
+\bibitem{fisher2019} Y.~E.~Fisher, J.~Lu, I.~D'Alessandro and R.~I.~Wilson, Sensorimotor experience remaps visual input to a heading-direction network, \emph{Nature} 576 (2019), 121--125, \href{https://doi.org/10.1038/s41586-019-1772-4}{doi:10.1038/s41586-019-1772-4}.
+\bibitem{kim2019} S.~S.~Kim, A.~M.~Hermundstad, S.~Romani, L.~F.~Abbott and V.~Jayaraman, Generation of stable heading representations in diverse visual scenes, \emph{Nature} 576 (2019), 126--131, \href{https://doi.org/10.1038/s41586-019-1767-1}{doi:10.1038/s41586-019-1767-1}.
+\bibitem{liu2016} S.~Liu, Q.~Liu, M.~Tabuchi and M.~N.~Wu, Sleep drive is encoded by neural plastic changes in a dedicated circuit, \emph{Cell} 165 (2016), 1347--1360, \href{https://doi.org/10.1016/j.cell.2016.04.013}{doi:10.1016/j.cell.2016.04.013}.
+\bibitem{hulse2021} B.~K.~Hulse, H.~Haberkern, R.~Franconville, D.~B.~Turner-Evans et al., A connectome of the \emph{Drosophila} central complex reveals network motifs suitable for flexible navigation and context-dependent action selection, \emph{eLife} 10 (2021), e66039, \href{https://doi.org/10.7554/eLife.66039}{doi:10.7554/eLife.66039}.
+\bibitem{raccuglia2019} D.~Raccuglia et al., Network-specific synchronization of electrical slow-wave oscillations regulates sleep drive in \emph{Drosophila}, \emph{Curr.\ Biol.} 29 (2019), 3611--3621, \href{https://doi.org/10.1016/j.cub.2019.08.070}{doi:10.1016/j.cub.2019.08.070}.
+\bibitem{scheffer2020} L.~K.~Scheffer et al., A connectome and analysis of the adult \emph{Drosophila} central brain, \emph{eLife} 9 (2020), e57443, \href{https://doi.org/10.7554/eLife.57443}{doi:10.7554/eLife.57443}.
+\bibitem{donlea2018} J.~M.~Donlea et al., Recurrent circuitry for balancing sleep need and sleep, \emph{Neuron} 97 (2018), 378--389, \href{https://doi.org/10.1016/j.neuron.2017.12.016}{doi:10.1016/j.neuron.2017.12.016}.
+\bibitem{wolff2025} T.~Wolff et al., Cell type-specific driver lines targeting the \emph{Drosophila} central complex and their use to investigate neuropeptide expression and sleep regulation, \emph{eLife} 14 (2025), RP104764, \href{https://doi.org/10.7554/eLife.104764}{doi:10.7554/eLife.104764}.
+\bibitem{schlegel2024} P.~Schlegel et al., Whole-brain annotation and multi-connectome cell typing of \emph{Drosophila}, \emph{Nature} 634 (2024), 139--152, \href{https://doi.org/10.1038/s41586-024-07686-5}{doi:10.1038/s41586-024-07686-5}.
+\bibitem{dorkenwald2024} S.~Dorkenwald et al., Neuronal wiring diagram of an adult brain, \emph{Nature} 634 (2024), 124--138, \href{https://doi.org/10.1038/s41586-024-07558-y}{doi:10.1038/s41586-024-07558-y}.
+\bibitem{berg2025} S.~Berg et al., Sexual dimorphism in the complete connectome of the \emph{Drosophila} male central nervous system, \emph{bioRxiv} (2025), \href{https://doi.org/10.1101/2025.10.09.680999}{doi:10.1101/2025.10.09.680999}.
+\bibitem{bates2025} A.~S.~Bates et al., Distributed control circuits across a brain-and-cord connectome, \emph{bioRxiv} (2025), \href{https://doi.org/10.1101/2025.07.31.667571}{doi:10.1101/2025.07.31.667571}.
+\bibitem{eckstein2024} N.~Eckstein et al., Neurotransmitter classification from electron microscopy images at synaptic sites in \emph{Drosophila melanogaster}, \emph{Cell} 187 (2024), 2574--2594, \href{https://doi.org/10.1016/j.cell.2024.03.016}{doi:10.1016/j.cell.2024.03.016}.
+\bibitem{sinakevitch2006} I.~Sinakevitch and N.~J.~Strausfeld, Comparison of octopamine-like immunoreactivity in the brains of the fruit fly and blow fly, \emph{J.\ Comp.\ Neurol.} 494 (2006), 460--475, \href{https://doi.org/10.1002/cne.20799}{doi:10.1002/cne.20799}.
+\end{thebibliography}
+\end{document}

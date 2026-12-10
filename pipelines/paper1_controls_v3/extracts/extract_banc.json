@@ -1,0 +1,9 @@
+{
+ "rows_streamed": 11752828,
+ "synapses_streamed": 35733096,
+ "min_row_weight": 1,
+ "dataset": "banc",
+ "n_S": 423,
+ "rows_kept": 52240,
+ "synapses_kept": 268465
+}

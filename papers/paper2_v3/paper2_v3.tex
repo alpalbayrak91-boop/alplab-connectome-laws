@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{placeins}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\parskip}{4pt}
+\newcommand{\um}{\,\textmu m}
+\newcommand{\us}{\,\textmu s}
+\input{numbers.tex}
+
+\title{\textbf{Axonal path-length dispersion among sibling synapses of cortical interneurons follows their spatial spread, not the presynaptic cell class: a controlled analysis of the MICrONS volume}}
+\author{Alp Albayrak\\[2pt]
+\small Independent Researcher, Istanbul, T\"urkiye\\
+\small ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a cortical interneuron makes several synapses onto one target cell, a spike reaches these sibling synapses at slightly different times, because their axonal path lengths from the soma differ. Using public skeletons of the MICrONS mouse visual cortex electron-microscopy volume, we measured this path-length dispersion in \regN{} multi-synapse connections of \regG{} interneurons onto excitatory cells. Perisomatic-targeting cells have half the dispersion of distal-dendrite-targeting cells (cell medians \mainDLA{} versus \mainDLB\um; ratio \mainDLR, 95\% CI \mainDLCI). The difference is present in every subset examined and in a recomputation with the original authors' cell labels. It is not evidence that perisomatic axons equalise delays to a target. Sibling synapses of perisomatic-targeting cells also lie closer together in space (\mainDEA{} versus \mainDEB\um), and once this spatial spread is adjusted for, the class difference disappears (fold \regS, CI \regSCI). Within an axon, sibling synapses differ in path length exactly as much as two boutons onto different targets at the same separation. A residual difference of about 15--25\% at separations of 30--160\um{} is shared by non-sibling boutons and is a property of the arbor. At assumed conduction velocities of 0.25--1.5\,m/s the dispersions correspond to \tPFast--\tPSlow\us{} and \tDFast--\tDSlow\us; these times are conversions, not measurements.
+\end{abstract}
+
+\section{Introduction}
+
+Most connections between neocortical neurons consist of more than one synapse. This is especially true of inhibitory connections: a single basket cell can place ten or more boutons on one pyramidal cell~\cite{tamas1997,kubota2015}. A presynaptic spike does not reach these sibling synapses simultaneously. Each bouton sits at its own distance from the soma along the axon, and the spike arrives later at the more distant ones. How much the arrival times differ depends on how much the axonal path lengths differ and on the conduction velocity.
+
+Perisomatic inhibition is often described as temporally precise, and fast signalling is a hallmark of parvalbumin-expressing basket cells~\cite{hu2014}. It is therefore natural to ask whether the axons of perisomatic-targeting interneurons are arranged so that their sibling synapses receive the spike more nearly at the same time than those of interneurons that target distal dendrites. Dense electron-microscopy (EM) reconstructions make it possible to ask the morphological half of this question directly. The MICrONS volume of mouse visual cortex~\cite{microns2025} contains proofread axons of about two hundred interneurons, with a classification into perisomatic-targeting (PTC), distal-targeting (DTC), sparsely targeting (STC) and inhibitory-targeting (ITC) cells~\cite{schneidermizell2025}.
+
+A comparison of this kind has an obvious pitfall. Perisomatic-targeting cells are defined by where they place their synapses: on the soma and proximal dendrites, a region a few tens of micrometres across. Sibling synapses confined to such a region are close together in space, and boutons that are close together in space will usually be close together along the axon. A smaller path-length dispersion could then be a geometric consequence of the target compartment, and say nothing about the axon. The purpose of this paper is to measure the difference and to decide between these two readings. We report the dispersion in micrometres, which is what the EM data measure. Conversion to time requires a conduction velocity that the EM data do not provide; we give it only as a range under stated assumptions.
+
+\section{Related work and what is new}
+
+Three published studies are closest to this one.
+
+\emph{Schneider-Mizell et al.}~\cite{schneidermizell2025} produced the inhibitory census of the MICrONS column and the cell classes used here. One of the features of their classifier is the fraction of a cell's synapses in multi-synapse connections that are ``clumped'', meaning within 15\um{} along the axon of another synapse onto the same target, and they show distributions of the along-axon distance to the nearest sibling for each class. In their public table this clumped fraction is higher for PTCs than for DTCs (per-cell medians \colClumpPTC{} versus \colClumpDTC; our computation from their data). Since the difference in path length between two boutons can never exceed the distance between them along the axon, a smaller path-length dispersion in PTCs is largely implied by that result. The census does not analyse soma-to-bouton path length, its dispersion within a connection, or timing.
+
+\emph{Budd et al.}~\cite{budd2010} reconstructed whole axonal arbors of cat visual cortex neurons by light microscopy and found that the temporal dispersion of latencies across the arbor of basket cells was about half that of spiny cells, under an assumed velocity. That is a statement about whole arbors. It does not concern the synapses onto one target, and it includes no dendrite-targeting interneurons.
+
+\emph{Micheva et al.}~\cite{micheva2021} combined paired recordings with array tomography in mouse neocortex and related the latency of parvalbumin basket cell connections to axonal path length and myelin coverage. They measured single connections physiologically and did not compare the spread among sibling synapses between cell classes.
+
+Work on other systems shows that axons can be tuned so that spikes arrive simultaneously at distant targets, by adjusting myelination, calibre or path~\cite{salami2003,seidl2010}. Whether anything comparable holds among the sibling synapses of cortical interneurons has, to our knowledge, not been tested.
+
+What this paper adds is therefore limited and specific. (i) It quantifies soma-to-bouton path-length dispersion within multi-synapse connections for the interneuron classes of the census, at the level of cells and with confidence intervals. (ii) It tests whether the class difference exceeds what the spatial arrangement of the synapses implies, and finds that it does not. (iii) It compares sibling synapses with other boutons of the same axon, and finds no sign of path-length equalisation toward individual targets in either class. The first point is a quantification of something the census already implies. The second and third are negative results that constrain how the first may be interpreted.
+
+\section{Data and methods}
+
+\paragraph{Source data.} All data are from the public release of the MICrONS cubic-millimetre volume~\cite{microns2025}. The synapse table analysed here was assembled by an earlier step of our pipeline (\path{pipelines/microns_3d_2p/step2_build_3d_cable_connectome.py}) from four public resources: the synapse list and cell annotations of a packaged version of release 1412~\cite{reimann2025}; the public neuron skeletons in SWC format (the ``proofread'' set built on release 1300, with the release-661 skeletons as a fallback for cells without a matching file); the release-661 annotation files, which give the position of each synapse; and the release-1412 tables for proofreading status and cell class. The skeletons were generated by the data providers from the segmentation, with the method described in~\cite{schneidermizell2025}; their vertices are about 1\um{} apart and carry a compartment label (soma, axon, dendrite).
+
+\paragraph{Cells and synapses.} Presynaptic cells are the \nCellsProof{} neurons whose axon and dendrite both have a proofreading entry in the release-1412 status table. Postsynaptic cells are these neurons and further excitatory neurons of the volume (\nCellsTable{} cells in total). The table holds \nSynTable{} synapses between them, of which \nSynPos{} have a position. For each of these, the presynaptic point was assigned to the nearest axon-labelled vertex of the presynaptic skeleton, and the \emph{axonal path length} $L$ of the synapse is the length of the skeleton path from the root (the soma) to that vertex. We kept the \nSynGood{} synapses whose presynaptic point lies within 5\um{} of the skeleton (median distance \snapMed\um). They belong to \nPreCells{} presynaptic cells. Cell classes are those of the release table (\texttt{aibs\_metamodel\_mtypes\_v661\_v2}), which extends the census classification to the volume: PTC, DTC, STC and ITC for inhibitory cells, and layer-specific excitatory types, which we pool as ``excitatory''.
+
+\paragraph{Checks on the table.} We could not rebuild the table from the segmentation, so we checked it in three ways. No synapse identifier is duplicated, and no two synapses of a presynaptic cell share a position. The path length of a synapse is never more than 5\um{} shorter than its straight-line distance from the soma, as geometry requires (median ratio of the two \tortMed). And for \colShared{} synapses that also occur in the independently published column data (below), we recomputed $L$ from the files of that release with separate code: the two values agree with correlation \colR{} and a median absolute difference of \colAbsMed\um; \colFracBig\% differ by more than 10\um, which reflects the assignment of some synapses to a different nearby branch.
+
+\paragraph{Dispersion and spread.} A multi-synapse connection is a pair of cells $(u,v)$ with $k\ge2$ retained synapses from $u$ onto $v$; there are \nConn. For each we compute
+\[
+D_L=\frac{2}{k(k-1)}\sum_{i<j}\lvert L_i-L_j\rvert ,\qquad
+D_E=\frac{2}{k(k-1)}\sum_{i<j}\lVert\mathbf{x}_i-\mathbf{x}_j\rVert ,
+\]
+the mean absolute difference in axonal path length between sibling synapses, and the mean straight-line distance between their positions $\mathbf{x}_i$. $D_L$ is the path-length dispersion; $D_E$ is the spatial spread. Unlike the standard deviation, a mean pairwise difference does not depend systematically on $k$. We also record $k$, the mean path length $\bar L$, and the mean straight-line distance of the siblings from the target soma. The main analysis uses connections onto excitatory targets.
+
+\paragraph{Cell-level statistics.} Connections of one axon are not independent. Each presynaptic cell with at least three multi-synapse connections contributes one value, the median over its connections. Classes are compared by the ratio of the medians of these cell values, with a 95\% percentile bootstrap interval obtained by resampling cells (5{,}000 resamples), a two-sided Mann--Whitney test, and the probability that a random cell of one class exceeds a random cell of the other (AUC). $p$-values are not corrected for multiple comparisons.
+
+\paragraph{Controls for spatial spread.} (i) \emph{Strata}: connections are grouped by $D_E$, and cell medians of $D_L$ (cells with at least two connections in the stratum) are compared within each group. (ii) \emph{Regression}: $\log_2(D_L+1\um)$ of each PTC or DTC connection is regressed on class and on covariates, with standard errors clustered by presynaptic cell. (iii) \emph{Target compartment}: connections are grouped by the mean distance of their synapses from the target soma (below 15\um, 15--50\um, above 50\um), irrespective of presynaptic class. (iv) \emph{Within-axon comparison}: for each presynaptic cell we form all pairs of its synapses onto excitatory targets. Pairs onto the same target are sibling pairs; pairs onto different targets are non-sibling pairs. Pairs are binned by straight-line separation (22 bins from 0 to above 420\um). Each sibling pair is compared with the non-sibling pairs of the same cell in the same bin: we record the percentile of its path-length difference among them, and draw one of them at random as a matched control. A cell's summary values are the mean percentile (0.5 if siblings are like other boutons) and the ratio of the median sibling difference to the median matched non-sibling difference. Cells with fewer than 20 comparable sibling pairs are omitted; for the few cells with more than 3{,}500 synapses a random 3{,}500 are used.
+
+\paragraph{Recomputation from the column data.} The census authors published the data of their column separately~\cite{columndata}: skeleton files, a table of the synapses that \colCells{} interneurons make onto cells of the column, and their own cell classes. We computed $L$, $D_L$ and $D_E$ from these files with separate code (\path{column_replication.py}). This is the same EM volume and, as the synapse-level comparison above shows, largely the same skeletons, so it is not an independent dataset. It is independent in the code, the selection of cells and synapses, and the class labels, which agree with those of the main table for \colLabel\% of the \colCellsBoth{} cells present in both.
+
+\paragraph{Conversion to time.} A path-length difference $\Delta L$ corresponds to an arrival-time difference $\Delta L/v$ if the conduction velocity $v$ is uniform along the paths. Velocity was not measured in this tissue. We use three values guided by direct measurements in unmyelinated and interneuron axons: 0.25\,m/s (close to the value for hippocampal mossy fibres at room temperature~\cite{schmidthieber2008}), and 0.5 and 1.5\,m/s (basket cell axons at room and near-physiological temperature~\cite{hu2014}).
+
+\section{Results}
+
+\subsection{Sibling synapses of perisomatic-targeting cells differ less in path length}
+
+Table~\ref{tab:classes} and Figure~\ref{fig:main}A give the cell-level values. The median path-length dispersion is \mainDLA\um{} for the \mainDLNA{} PTCs (95\% CI \mainDLciA) and \mainDLB\um{} for the \mainDLNB{} DTCs (\mainDLciB). The ratio is \mainDLR{} (CI \mainDLCI; Mann--Whitney $p=$ \mainDLP; AUC \mainDLAUC). The two classes reach their targets over the same mean path length (\mainLmA{} and \mainLmB\um), so the difference is not one of scale. Expressed as a standard deviation the result is the same (\mainSDA{} versus \mainSDB\um, ratio \mainSDR). Excitatory axons lie in between (\excDLB\um). The STC and ITC groups are small (\stcN{} and \itcN{} cells with enough multi-synapse connections onto excitatory cells) and their intervals are wide (\stcCI{} and \itcCI\um); we do not interpret them further.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_classes.tex}}
+\caption{Multi-synapse connections onto excitatory cells, by presynaptic class. One value per presynaptic cell (median over its connections; cells with at least three connections); the table gives the median over cells. $D_L$: path-length dispersion among sibling synapses, with bootstrap 95\% CI. $D_E$: spatial spread of the siblings. Path length: mean soma-to-synapse axonal path length. Last column: mean straight-line distance of the siblings from the target soma.}
+\label{tab:classes}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_main.pdf}
+\caption{Path-length dispersion and spatial spread of sibling synapses onto excitatory cells. Each point is one presynaptic cell (median over its multi-synapse connections); bars are class medians. (A) Path-length dispersion $D_L$. (B) Spatial spread $D_E$. (C) The two quantities against each other; the dotted line is equality. PTC and DTC cells lie on one common trend.}
+\label{fig:main}
+\end{figure}
+
+\subsection{The difference follows the spatial spread of the synapses}
+
+The sibling synapses of PTCs are also closer together in space. Their median spread is \mainDEA\um, against \mainDEB\um{} for DTCs, a ratio of \mainDER{} (CI \mainDECI; Figure~\ref{fig:main}B). This ratio is larger than the ratio of the dispersions. Across PTC and DTC cells, $D_L$ and $D_E$ are tightly related (Spearman $\rho=$ \rhoCell), and the two classes occupy different parts of one common trend (Figure~\ref{fig:main}C).
+
+When connections are compared at equal spread, little of the class difference is left (Table~\ref{tab:strata}, Figure~\ref{fig:controls}A). For connections whose siblings are less than 20\um{} apart, PTC and DTC cells have the same dispersion; here the path-length difference is simply close to the separation itself. A difference appears only among widely spread connections, and it is modest: a factor of 1.10 at 20--40\um, and about 1.25 above 40\um. The overall factor of two arises mostly because the classes populate the strata differently. \shareSmallPTC\% of PTC connections but \shareSmallDTC\% of DTC connections have a spread below 20\um, and \shareLargePTC\% against \shareLargeDTC\% have a spread above 80\um.
+
+\begin{table}[t]
+\centering\small
+\input{tab_strata.tex}
+\caption{Path-length dispersion within strata of spatial spread. Cell medians of $D_L$ over the connections in the stratum (cells with at least two such connections); medians over cells, the DTC/PTC ratio with bootstrap 95\% CI, and the Mann--Whitney $p$-value for PTC versus DTC. In the first stratum the values are at the resolution of the skeletons.}
+\label{tab:strata}
+\end{table}
+
+The regression gives the same answer in one number (Table~\ref{tab:regression}). Without covariates, DTC connections have \regU{} times the dispersion of PTC connections (\regN{} connections, \regG{} cells). Adjusting for the number of synapses and the mean path length does not change this (\regKL). Adjusting for $\log_2 D_E$ alone removes it: the fold difference becomes \regS{} (CI \regSCI, $p=$ \regSP), and the model's $R^2$ rises from \regURsq{} to \regSRsq. A more flexible adjustment gives \regSQ{} (CI \regSQCI). Even the distance of the synapses from the target soma, used alone, accounts for the class difference (\regT, CI \regTCI). The recomputation from the column data shows the same pattern: \colRegU{} unadjusted, \colRegS{} after adjusting for spread.
+
+\begin{table}[t]
+\centering\small
+\input{tab_regression.tex}
+\caption{Regression of $\log_2(D_L+1\um)$ on presynaptic class (DTC versus PTC) for multi-synapse connections onto excitatory cells, with standard errors clustered by presynaptic cell. The fold difference is $2^{\beta}$ for the class coefficient $\beta$. $k$: number of sibling synapses; $\bar L$: mean path length; $D_E$: spatial spread.}
+\label{tab:regression}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_controls.pdf}
+\caption{Controls for spatial spread. (A) Cell medians of $D_L$ within strata of the spread $D_E$; bars are medians over cells. (B) Median path-length difference between two boutons of the same axon as a function of their straight-line separation, for pairs onto the same excitatory target (solid lines, circles) and onto different targets (dashed lines; band: interquartile range over cells). Curves are medians over cells of the per-cell medians, shown where at least 20 cells contribute; the dotted line is equality. (C) Per cell, the median path-length difference of sibling pairs divided by that of matched non-sibling pairs of the same axon at the same separation; a value of 1 means that siblings are like any other pair of boutons.}
+\label{fig:controls}
+\end{figure}
+
+\subsection{Within an axon, sibling synapses are like any other pair of boutons}
+
+If an axon were arranged to deliver a spike simultaneously to the synapses on one target, sibling pairs should differ less in path length than other pairs of boutons of the same axon that are equally far apart. They do not (Figure~\ref{fig:controls}B,C). For PTCs the ratio of the sibling difference to the matched non-sibling difference has a median of \nullPTCratio{} over \nullPTCn{} cells (CI \nullPTCratioCI), and for DTCs \nullDTCratio{} over \nullDTCn{} cells (CI \nullDTCratioCI). The mean percentile of sibling pairs among matched non-sibling pairs is \nullPTCpct{} and \nullDTCpct; the two classes do not differ ($p=$ \nullPDpctP). In both classes, the path-length dispersion of a connection is what the cell's own arbor produces for any two boutons at that separation. Excitatory axons show a slightly smaller sibling difference than expected (ratio \nullEXCratio, CI \nullEXCratioCI); we did not pursue this.
+
+The same analysis shows where the residual class difference of Table~\ref{tab:strata} comes from. The curves for pairs onto different targets, which involve no multi-synapse connection at all, already differ between the classes (Figure~\ref{fig:controls}B). Up to a separation of about 25\um{} they nearly coincide (ratios between \nsSmallLo{} and \nsSmallHi{} across bins). Between 32 and 160\um{} two boutons of a DTC axon differ in path length by \nsRatioLo--\nsRatioHi{} times as much as two boutons of a PTC axon; at 100--130\um, for example, by \binHundredNSB{} versus \binHundredNSA\um{} ($p=$ \binHundredNSP). Sibling pairs follow the non-sibling curve of their class. The residual difference is therefore a property of the arbor as a whole. Boutons of a PTC arbor that are far apart are more often at similar distances from the soma, as expected for an arbor that surrounds its soma, whereas a DTC axon that runs toward the upper layers places distant boutons in series. This is in line with the whole-arbor observation of Budd et al.~\cite{budd2010} for basket cells.
+
+\subsection{Target compartment, and comparison with excitatory axons}
+
+Grouping connections by where they land on the target gives a third view (Table~\ref{tab:compartment}). \compPeriPTC\% of PTC connections lie on average within 15\um{} of the target soma and \compProxPTC\% between 15 and 50\um; \compDistDTC\% of DTC connections lie beyond 50\um. Dispersion and spread grow together with distance from the soma in every class. Where both classes are present in numbers, the difference between them is small. For connections beyond 50\um, where the spread is the same for PTCs and DTCs (\distDEA{} and \distDEB\um), the dispersion is \distDLA{} versus \distDLB\um{} (ratio \distDLR, CI \distDLCI, $p=$ \distDLP). Between 15 and 50\um{} the ratio is \proxDLR{} (CI \proxDLCI), with a ratio of spreads of \proxDER.
+
+PTC axons are not more uniform than excitatory axons once the compartment is fixed. In both dendritic compartments excitatory connections have a smaller dispersion than PTC connections (\proxExcB{} versus \proxExcA\um{} and \distExcB{} versus \distExcA\um), because their siblings are closer together. At equal spread the order reverses slightly: in the regression with all three classes, excitatory connections have \regExc{} times the dispersion of PTC connections (CI \regExcCI).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_compartment.tex}}
+\caption{Connections onto excitatory cells grouped by the mean straight-line distance of their sibling synapses from the target soma. Cell medians (cells with at least two connections in the group); medians over cells. Few DTC or excitatory cells make connections in the perisomatic group.}
+\label{tab:compartment}
+\end{table}
+
+\subsection{Robustness within the volume}
+
+The raw class difference is stable (Figure~\ref{fig:replication}). In \repCount{} subsets the ratio of cell medians ranges from \repMin{} to \repMax, and no interval includes 1. It holds for connections of exactly two synapses (\repKtwoR) and of three or more (\repKthreeR), for inhibitory targets (\repInhR), for interneurons with somata in layers 2/3, 4 and 5/6 (\repLaR, \repLbR, \repLcR), in both halves of the volume along either horizontal axis, when all sibling synapses lie within 1\um{} of the skeleton (\repSnapR), and for connections with a mean path length of 150--300\um{} (\repLenR). Requiring ten connections per cell, or using cell means, gives \sensTenR{} and \sensMeanR. In the column data, with the census authors' own labels, the ratio is \colDLR{} (CI \colDLCI; \colDLNA{} PTCs, \colDLNB{} DTCs), and per-cell values agree with those of the main table (Spearman $\rho=$ \colCellRho{} over \colCellN{} cells). In every subset the ratio of spatial spreads is as large as or larger than the ratio of dispersions. Only \repFullNA{} PTCs have an axon marked as fully extended, so the comparison cannot be restricted to complete axons.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig3_replication.pdf}
+\caption{DTC/PTC ratio of cell medians in subsets of the data, for the path-length dispersion $D_L$ (black circles) and the spatial spread $D_E$ (grey squares), with bootstrap 95\% intervals. Layers of interneuron somata are assigned from the 15 nearest excitatory somata. The last row is the recomputation from the separately published column data.}
+\label{fig:replication}
+\end{figure}
+
+\subsection{What the dispersions would mean in time}
+
+If a spike travels at 0.5\,m/s, the median dispersions correspond to \tPMid\us{} for PTCs and \tDMid\us{} for DTCs. At 0.25\,m/s they correspond to \tPSlow{} and \tDSlow\us, and at 1.5\,m/s to \tPFast{} and \tDFast\us. For any uniform velocity in this range, the spread of arrival times among sibling synapses is well below a millisecond in both classes, and the factor of two between the classes is the factor of two in path length. These figures are conversions. They ignore differences in calibre and myelination between and along axons, slowing at branch points and boutons, and temperature. Axons of parvalbumin basket cells are frequently myelinated~\cite{stedehouder2017,micheva2021}, which would affect absolute delays more than the differences among neighbouring boutons of one terminal branch. We make no claim about measured timing.
+
+\FloatBarrier
+\section{Discussion}
+
+In the MICrONS volume the sibling synapses of perisomatic-targeting interneurons differ about half as much in axonal path length as those of distal-targeting interneurons. This is a robust description, and it holds with two sets of class labels. Its explanation is geometric. Perisomatic-targeting cells place the synapses of a connection within a small region around the soma, distal-targeting cells spread them over a dendritic tree, and path-length dispersion follows the spatial spread in the same way in both classes. Three analyses agree on this: comparison within strata of spread, regression, and comparison with other boutons of the same axon. None of them shows a feature of PTC axons that brings the path lengths to one target closer together than the placement of the synapses already implies.
+
+For function this means the following. A target cell does receive the inhibition of a basket cell connection with less temporal scatter than that of a dendrite-targeting connection, if velocities are comparable. But this follows from the fact that the synapses are placed around the soma. It is one more consequence of perisomatic targeting, and not a separate specialisation of the axon for timing. Since the census classes are defined by target compartment and by the clumping of multi-synapse connections~\cite{schneidermizell2025}, the difference in spread is partly built into the labels. The one difference between the axons themselves is the modest one found for boutons more than about 30\um{} apart, which reflects the overall shape of the arbor.
+
+\paragraph{Limitations.} (1) All data come from one volume of one mouse. The column data share its skeletons and are a check on the computation and the labels, not a second dataset. In a brief search we found no other public EM dataset with classified interneuron axons that could be analysed without new reconstruction or classification work. (2) Path length is not delay. Calibre, myelin, branch points, boutons and temperature all affect conduction; none is used here. (3) The skeletons are derived from a coarse representation of the segmentation, and their providers advise that distances below about 5\um{} are imprecise~\cite{columndata}. Values in the lowest stratum of Table~\ref{tab:strata} are at this limit. Synapses assigned to a wrong nearby branch add noise to $D_L$; the cross-check suggests that this affects a few per cent of synapses. (4) Most axons are incomplete (``partially extended'' in the proofreading table), so the synapses analysed are a sample of each arbor, biased toward its proximal part. (5) The table we analysed is an intermediate product. We verified it against independently published files for the synapses the two share, but did not rebuild it from the segmentation, and it does not record which cells used the fallback skeleton. (6) Cell classes are the output of a classifier; the two label sets we used disagree for a fifth of the cells. (7) The spatial spread is measured as straight-line distance, a coarse stand-in for the geometry of the target. (8) Chandelier cells and their synapses onto axon initial segments are not analysed. (9) Many tests are reported without correction for multiplicity; the conclusions rest on effects that are very large or clearly absent.
+
+\paragraph{A test that would decide the timing question.} The morphological result predicts that, in paired recordings or bouton imaging, the temporal scatter of release sites within a basket cell connection should match that of any equally compact group of boutons on the same axon. A scatter smaller than that would indicate tuning of calibre or myelin that path length cannot show.
+
+\section*{Data and code availability}
+All analyses are in \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws}. \path{pipelines/paper2_controls_v3/} contains the analysis (\path{controls.py}), the recomputation from the column data (\path{column_replication.py}) and their JSON and NPZ outputs. \path{papers/paper2_v3/} contains this manuscript and \path{make_tables_figs.py}, which builds every table, figure and number in the text from those outputs. The scripts that assembled the synapse table from the public MICrONS resources are in \path{pipelines/microns_3d_2p/}. Source data: MICrONS (\url{https://www.microns-explorer.org}), the packaged connectome~\cite{reimann2025} and the column data~\cite{columndata}; they are not redistributed.
+
+\section*{Use of AI systems}
+The author initiated and directed this project, set its goals and priorities, built and supervised the workflow of AI systems used here (Gemini models of Google and Claude models of Anthropic), decided which results to release, and is responsible for the content. Within that workflow the AI systems contributed substantially to the data analysis, the programs and the text. The checks were done by AI systems and automated tests, not by human referees.
+
+\begin{thebibliography}{99}\small
+\bibitem{microns2025} The MICrONS Consortium, Functional connectomics spanning multiple areas of mouse visual cortex, \emph{Nature} 640 (2025), 435--447, \href{https://doi.org/10.1038/s41586-025-08790-w}{doi:10.1038/s41586-025-08790-w}.
+\bibitem{schneidermizell2025} C.~M.~Schneider-Mizell, A.~L.~Bodor, D.~Brittain et al., Inhibitory specificity from a connectomic census of mouse visual cortex, \emph{Nature} 640 (2025), 448--458, \href{https://doi.org/10.1038/s41586-024-07780-8}{doi:10.1038/s41586-024-07780-8}.
+\bibitem{columndata} C.~Schneider-Mizell, A.~Bodor, D.~Brittain et al., Data for Cell-type-specific inhibitory circuitry from a connectomic census of mouse visual cortex, Zenodo (2025), \href{https://doi.org/10.5281/zenodo.16905603}{doi:10.5281/zenodo.16905603}.
+\bibitem{reimann2025} M.~W.~Reimann, Connectomics of (part of) the MICrONS mm3 dataset, version 3.0.0, Zenodo (2025), \href{https://doi.org/10.5281/zenodo.16744240}{doi:10.5281/zenodo.16744240}.
+\bibitem{budd2010} J.~M.~L.~Budd, K.~Kov\'acs, A.~S.~Ferecsk\'o, P.~Buz\'as, U.~T.~Eysel and Z.~F.~Kisv\'arday, Neocortical axon arbors trade-off material and conduction delay conservation, \emph{PLoS Comput.\ Biol.} 6(3) (2010), e1000711, \href{https://doi.org/10.1371/journal.pcbi.1000711}{doi:10.1371/journal.pcbi.1000711}.
+\bibitem{micheva2021} K.~D.~Micheva, M.~Kiraly, M.~M.~Perez and D.~V.~Madison, Conduction velocity along the local axons of parvalbumin interneurons correlates with the degree of axonal myelination, \emph{Cereb.\ Cortex} 31(7) (2021), 3374--3392, \href{https://doi.org/10.1093/cercor/bhab018}{doi:10.1093/cercor/bhab018}.
+\bibitem{hu2014} H.~Hu and P.~Jonas, A supercritical density of Na$^+$ channels ensures fast signaling in GABAergic interneuron axons, \emph{Nat.\ Neurosci.} 17(5) (2014), 686--693, \href{https://doi.org/10.1038/nn.3678}{doi:10.1038/nn.3678}.
+\bibitem{schmidthieber2008} C.~Schmidt-Hieber, P.~Jonas and J.~Bischofberger, Action potential initiation and propagation in hippocampal mossy fibre axons, \emph{J.\ Physiol.} 586(7) (2008), 1849--1857, \href{https://doi.org/10.1113/jphysiol.2007.150151}{doi:10.1113/jphysiol.2007.150151}.
+\bibitem{tamas1997} G.~Tam\'as, E.~H.~Buhl and P.~Somogyi, Fast IPSPs elicited via multiple synaptic release sites by different types of GABAergic neurone in the cat visual cortex, \emph{J.\ Physiol.} 500(3) (1997), 715--738, \href{https://doi.org/10.1113/jphysiol.1997.sp022054}{doi:10.1113/jphysiol.1997.sp022054}.
+\bibitem{kubota2015} Y.~Kubota, S.~Kondo, M.~Nomura et al., Functional effects of distinct innervation styles of pyramidal cells by fast spiking cortical interneurons, \emph{eLife} 4 (2015), e07919, \href{https://doi.org/10.7554/eLife.07919}{doi:10.7554/eLife.07919}.
+\bibitem{salami2003} M.~Salami, C.~Itami, T.~Tsumoto and F.~Kimura, Change of conduction velocity by regional myelination yields constant latency irrespective of distance between thalamus and cortex, \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} 100(10) (2003), 6174--6179, \href{https://doi.org/10.1073/pnas.0937380100}{doi:10.1073/pnas.0937380100}.
+\bibitem{seidl2010} A.~H.~Seidl, E.~W.~Rubel and D.~M.~Harris, Mechanisms for adjusting interaural time differences to achieve binaural coincidence detection, \emph{J.\ Neurosci.} 30(1) (2010), 70--80, \href{https://doi.org/10.1523/JNEUROSCI.3464-09.2010}{doi:10.1523/JNEUROSCI.3464-09.2010}.
+\bibitem{stedehouder2017} J.~Stedehouder, J.~J.~Couey, D.~Brizee et al., Fast-spiking parvalbumin interneurons are frequently myelinated in the cerebral cortex of mice and humans, \emph{Cereb.\ Cortex} 27(10) (2017), 5001--5013, \href{https://doi.org/10.1093/cercor/bhx203}{doi:10.1093/cercor/bhx203}.
+\end{thebibliography}
+\end{document}

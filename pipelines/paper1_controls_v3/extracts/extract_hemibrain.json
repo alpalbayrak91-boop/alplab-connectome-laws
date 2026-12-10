@@ -1,0 +1,9 @@
+{
+ "rows_streamed": 3550403,
+ "synapses_streamed": 14329229,
+ "min_row_weight": 1,
+ "dataset": "hemibrain",
+ "n_S": 411,
+ "rows_kept": 143493,
+ "synapses_kept": 1399399
+}

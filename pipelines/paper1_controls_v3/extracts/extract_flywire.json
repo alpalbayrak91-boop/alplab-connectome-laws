@@ -1,0 +1,9 @@
+{
+ "rows_streamed": 16847997,
+ "synapses_streamed": 54492922,
+ "min_row_weight": 1,
+ "dataset": "flywire",
+ "n_S": 434,
+ "rows_kept": 74543,
+ "synapses_kept": 428887
+}
