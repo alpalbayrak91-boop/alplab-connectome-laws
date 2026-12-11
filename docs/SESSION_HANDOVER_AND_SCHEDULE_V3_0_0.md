@@ -1,3 +1,5 @@
+> **Superseded (11 Dec 2026).** Pre-review handover; several claims below were withdrawn in the editorial review. See README.md.
+
 # AlpLab Computational Neuroscience Consolidated Portfolio (`v3.0.0`, 5 Definitive Papers) & Opus Publication Handover
 
 - **Date (TRT):** `2026-12-11`

@@ -1,3 +1,5 @@
+> **Superseded (11 Dec 2026).** Pre-review handover; several claims below were withdrawn in the editorial review. See README.md.
+
 > **UPDATE (`2026-12-11`, SUPERSEDED BY `v3.0.0`):** Following Alp's skeptical editorial directive, the 9-manuscript `v2.9.0` suite has been consolidated into **5 definitive final manuscripts (`v3.0.0`)**: 4 major Zenodo version upgrades (`papers/paper1_v4`, `papers/paper2_v4`, `papers/paper3_v4`, `papers/paper4_v3`) and 1 standalone cross-phylum larval *Drosophila* whole-brain preprint (`papers/paper5_v2`, `CC BY-SA 4.0`), passing `97/97` SHA-256 file checks and `270/270` zero-shared-code verifier checks (`0` discrepancies). See [`SESSION_HANDOVER_AND_SCHEDULE_V3_0_0.md`](SESSION_HANDOVER_AND_SCHEDULE_V3_0_0.md) for the authoritative `v3.0.0` Opus publication handover.
 
 # AlpLab Computational Neuroscience Monograph (`v2.9.0`, 9 Papers) & `Kimi v3.0` Autonomous Schedule / Fresh-Chat Handover Envelope
