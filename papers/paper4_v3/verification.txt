@@ -1,45 +1,112 @@
-Paper 4 v3 independent COI=0 verification (COO-CSR second implementation; independent bootstrap CIs: MaleCNS +7.18 to +10.34 vs +7.21 to +10.35, BANC +5.15 to +9.07 vs +5.09 to +9.06):
-PASS pFourMcRankMN: independent=15 == numbers.tex=15
-PASS pFourMcRankAN: independent=49 == numbers.tex=49
-PASS pFourBcRankMN: independent=24 == numbers.tex=24
-PASS pFourBcRankAN: independent=47 == numbers.tex=47
-PASS mcANDendPolPct: independent=91.6 == numbers.tex=91.6
-PASS bcANDendPolPct: independent=91.4 == numbers.tex=91.4
-PASS mcANDendAllPct: independent=90.4 == numbers.tex=90.4
-PASS bcANDendAllPct: independent=87.8 == numbers.tex=87.8
-PASS mcANAxAllPct: independent=8.3 == numbers.tex=8.3
-PASS bcANAxAllPct: independent=8.3 == numbers.tex=8.3
-PASS mcDendEx: independent=+8.76 == numbers.tex=+8.76
-PASS bcDendEx: independent=+7.09 == numbers.tex=+7.09
-PASS mcDualN: independent=228 == numbers.tex=228
-PASS mcDualDendEx: independent=+9.17 == numbers.tex=+9.17
-PASS mcDualAxEx: independent=+3.34 == numbers.tex=+3.34
-PASS bcDualN: independent=131 == numbers.tex=131
-PASS bcDualDendEx: independent=+6.88 == numbers.tex=+6.88
-PASS bcDualAxEx: independent=+2.20 == numbers.tex=+2.20
-PASS mcVSensBase: independent=99.5 == numbers.tex=99.5
-PASS bcVSensBase: independent=98.4 == numbers.tex=98.4
-PASS mcGTEx: independent=+8.40 == numbers.tex=+8.40
-PASS bcGTEx: independent=+6.90 == numbers.tex=+6.90
-PASS mcGTGabaN: independent=4,252 == numbers.tex=4,252
-PASS mcGTAchN: independent=4,838 == numbers.tex=4,838
-PASS bcGTGabaN: independent=4,344 == numbers.tex=4,344
-PASS bcGTAchN: independent=4,534 == numbers.tex=4,534
-PASS mcHLN: independent=29 == numbers.tex=29
-PASS mcHLEx: independent=+6.60 == numbers.tex=+6.60
-PASS bcHLN: independent=28 == numbers.tex=28
-PASS bcHLEx: independent=+5.67 == numbers.tex=+5.67
-PASS homologN: independent=398 == numbers.tex=398
-PASS homologShareRho: independent=0.729 == numbers.tex=0.729
-PASS homologExRho: independent=0.657 == numbers.tex=0.657
-PASS mancHomologN: independent=427 == numbers.tex=427
-PASS mancShareRho: independent=0.737 == numbers.tex=0.737
-PASS mcDisinhPct: independent=28.1 == numbers.tex=28.1
-PASS bcDisinhPct: independent=32.4 == numbers.tex=32.4
-PASS mcTwoHopEx: independent=+7.94 == numbers.tex=+7.94
-PASS mcThreeHopEx: independent=-1.24 == numbers.tex=-1.24
-PASS mcAttenDelta: independent=+9.18 == numbers.tex=+9.18
-PASS bcTwoHopEx: independent=+6.12 == numbers.tex=+6.12
-PASS bcThreeHopEx: independent=-0.88 == numbers.tex=-0.88
-PASS bcAttenDelta: independent=+7.00 == numbers.tex=+7.00
-ALL 43/43 PAPER 4 V3 DETERMINISTIC MACRO CHECKS + 2/2 BOOTSTRAP CI CHECKS PASSED (0 DISCREPANCIES).
+Paper 4 v3 verification: second implementation from the intermediate compartment tables (bootstrap CIs for the dendritic-compartment excess: MaleCNS +7.18 to +10.34 vs +7.21 to +10.35, BANC +5.15 to +9.07 vs +5.09 to +9.06):
+PASS pFourMcRankMN: recomputed=15 == numbers.tex=15
+PASS pFourMcRankAN: recomputed=49 == numbers.tex=49
+PASS pFourBcRankMN: recomputed=24 == numbers.tex=24
+PASS pFourBcRankAN: recomputed=47 == numbers.tex=47
+PASS mcANDendPolPct: recomputed=91.6 == numbers.tex=91.6
+PASS mcUnlab: recomputed=1.4 == numbers.tex=1.4
+PASS mcDendEx: recomputed=+8.76 == numbers.tex=+8.76
+PASS mcDendN: recomputed=541 == numbers.tex=541
+PASS mcDendP: recomputed=1.4e-24 == numbers.tex=1.4e-24
+PASS mcDendMNEx: recomputed=-0.02 == numbers.tex=-0.02
+PASS mcDendANvsMNp: recomputed=1.2e-7 == numbers.tex=1.2e-7
+PASS mcDendTenEx: recomputed=+6.30 == numbers.tex=+6.30
+PASS mcDendTenN: recomputed=477 == numbers.tex=477
+PASS mcDendTenP: recomputed=1.3e-10 == numbers.tex=1.3e-10
+PASS mcDendTenMNEx: recomputed=-0.81 == numbers.tex=-0.81
+PASS mcDendTenANvsMNp: recomputed=1.8e-6 == numbers.tex=1.8e-6
+PASS mcAxEx: recomputed=+3.30 == numbers.tex=+3.30
+PASS mcAxN: recomputed=231 == numbers.tex=231
+PASS mcAxBase: recomputed=73 == numbers.tex=73
+PASS mcDendBase: recomputed=56 == numbers.tex=56
+PASS mcDualN: recomputed=228 == numbers.tex=228
+PASS mcDualDendEx: recomputed=+9.17 == numbers.tex=+9.17
+PASS mcDualAxEx: recomputed=+3.34 == numbers.tex=+3.34
+PASS mcDualP: recomputed=1.1e-5 == numbers.tex=1.1e-5
+PASS mcGTEx: recomputed=+8.40 == numbers.tex=+8.40
+PASS mcGTMNEx: recomputed=-0.92 == numbers.tex=-0.92
+PASS mcGTGabaN: recomputed=4,252 == numbers.tex=4,252
+PASS mcGTAchN: recomputed=4,838 == numbers.tex=4,838
+PASS mcGTCover: recomputed=77.6 == numbers.tex=77.6
+PASS mcGTAgree: recomputed=100.0 == numbers.tex=100.0
+PASS mcGTUnlab: recomputed=1,767 == numbers.tex=1,767
+PASS mcGluInhEx: recomputed=+6.74 == numbers.tex=+6.74
+PASS mcGluExcEx: recomputed=+8.04 == numbers.tex=+8.04
+PASS mcHLN: recomputed=29 == numbers.tex=29
+PASS mcHLEx: recomputed=+6.60 == numbers.tex=+6.60
+PASS mcHLP: recomputed=1.9e-4 == numbers.tex=1.9e-4
+PASS mcHLPos: recomputed=22 == numbers.tex=22
+PASS mcHLANvsMNp: recomputed=0.0040 == numbers.tex=0.0040
+PASS mcTwoHopEx: recomputed=+7.94 == numbers.tex=+7.94
+PASS mcThreeHopEx: recomputed=-1.30 == numbers.tex=-1.30
+PASS mcThreeHopP: recomputed=0.0056 == numbers.tex=0.0056
+PASS mcLastHopEx: recomputed=+1.82 == numbers.tex=+1.82
+PASS mcLastHopP: recomputed=3.9e-7 == numbers.tex=3.9e-7
+PASS mcLastHopMNEx: recomputed=-0.02 == numbers.tex=-0.02
+PASS mcDisinhPct: recomputed=28.1 == numbers.tex=28.1
+PASS mcDisinhMNPct: recomputed=16.2 == numbers.tex=16.2
+PASS mcDNdirect: recomputed=11 == numbers.tex=11
+PASS mcINTin: recomputed=42 == numbers.tex=42
+PASS bcANDendPolPct: recomputed=91.4 == numbers.tex=91.4
+PASS bcUnlab: recomputed=3.9 == numbers.tex=3.9
+PASS bcDendEx: recomputed=+7.09 == numbers.tex=+7.09
+PASS bcDendN: recomputed=446 == numbers.tex=446
+PASS bcDendP: recomputed=1.2e-12 == numbers.tex=1.2e-12
+PASS bcDendMNEx: recomputed=-4.47 == numbers.tex=-4.47
+PASS bcDendANvsMNp: recomputed=2.7e-9 == numbers.tex=2.7e-9
+PASS bcDendTenEx: recomputed=+4.07 == numbers.tex=+4.07
+PASS bcDendTenN: recomputed=317 == numbers.tex=317
+PASS bcDendTenP: recomputed=9.1e-4 == numbers.tex=9.1e-4
+PASS bcDendTenMNEx: recomputed=-3.70 == numbers.tex=-3.70
+PASS bcDendTenANvsMNp: recomputed=0.0044 == numbers.tex=0.0044
+PASS bcAxEx: recomputed=+2.13 == numbers.tex=+2.13
+PASS bcAxN: recomputed=135 == numbers.tex=135
+PASS bcAxBase: recomputed=80 == numbers.tex=80
+PASS bcDendBase: recomputed=61 == numbers.tex=61
+PASS bcDualN: recomputed=131 == numbers.tex=131
+PASS bcDualDendEx: recomputed=+6.88 == numbers.tex=+6.88
+PASS bcDualAxEx: recomputed=+2.20 == numbers.tex=+2.20
+PASS bcDualP: recomputed=0.0047 == numbers.tex=0.0047
+PASS bcGTEx: recomputed=+6.90 == numbers.tex=+6.90
+PASS bcGTMNEx: recomputed=+0.72 == numbers.tex=+0.72
+PASS bcGTGabaN: recomputed=4,344 == numbers.tex=4,344
+PASS bcGTAchN: recomputed=4,534 == numbers.tex=4,534
+PASS bcGTCover: recomputed=77.5 == numbers.tex=77.5
+PASS bcGTAgree: recomputed=99.0 == numbers.tex=99.0
+PASS bcGTUnlab: recomputed=1,801 == numbers.tex=1,801
+PASS bcGluInhEx: recomputed=+5.55 == numbers.tex=+5.55
+PASS bcGluExcEx: recomputed=+6.54 == numbers.tex=+6.54
+PASS bcHLN: recomputed=28 == numbers.tex=28
+PASS bcHLEx: recomputed=+5.67 == numbers.tex=+5.67
+PASS bcHLP: recomputed=0.0022 == numbers.tex=0.0022
+PASS bcHLPos: recomputed=19 == numbers.tex=19
+PASS bcHLANvsMNp: recomputed=0.011 == numbers.tex=0.011
+PASS bcTwoHopEx: recomputed=+6.12 == numbers.tex=+6.12
+PASS bcThreeHopEx: recomputed=-0.88 == numbers.tex=-0.88
+PASS bcThreeHopP: recomputed=0.25 == numbers.tex=0.25
+PASS bcLastHopEx: recomputed=+1.12 == numbers.tex=+1.12
+PASS bcLastHopP: recomputed=0.0042 == numbers.tex=0.0042
+PASS bcLastHopMNEx: recomputed=+1.00 == numbers.tex=+1.00
+PASS bcDisinhPct: recomputed=32.4 == numbers.tex=32.4
+PASS bcDisinhMNPct: recomputed=22.0 == numbers.tex=22.0
+PASS bcDNdirect: recomputed=11 == numbers.tex=11
+PASS bcINTin: recomputed=43 == numbers.tex=43
+PASS homologN: recomputed=398 == numbers.tex=398
+PASS homologShareRho: recomputed=0.73 == numbers.tex=0.73
+PASS homologExRho: recomputed=0.66 == numbers.tex=0.66
+PASS homologBaseRho: recomputed=0.82 == numbers.tex=0.82
+PASS homologMultiMap: recomputed=130 == numbers.tex=130
+PASS bcVtwoDendPolPct: review output=90.5 == numbers.tex=90.5 (consistency only)
+PASS bcVtwoUnlab: review output=31 == numbers.tex=31 (consistency only)
+PASS bcVtwoSumEx: review output=+6.03 == numbers.tex=+6.03 (consistency only)
+PASS bcVtwoDendEx: review output=+7.97 == numbers.tex=+7.97 (consistency only)
+PASS bcVtwoDendN: review output=370 == numbers.tex=370 (consistency only)
+PASS bcVtwoDendP: review output=4.5e-12 == numbers.tex=4.5e-12 (consistency only)
+PASS bcVtwoDendMNEx: review output=-3.53 == numbers.tex=-3.53 (consistency only)
+PASS bcVtwoDendANvsMNp: review output=5.3e-7 == numbers.tex=5.3e-7 (consistency only)
+PASS bcVtwoTenDendEx: review output=+3.51 == numbers.tex=+3.51 (consistency only)
+PASS bcVtwoTenDendP: review output=0.014 == numbers.tex=0.014 (consistency only)
+PASS bcVtwoTenANvsMNp: review output=0.018 == numbers.tex=0.018 (consistency only)
+PASS bcVtwoTenSumANvsMNp: review output=0.15 == numbers.tex=0.15 (consistency only)
+97 macros recomputed and matched; 12 BANC v2-synapse macros consistent with the referee output; 2 bootstrap intervals within 0.15 points.
+Not checked here (taken from the version-2 outputs or bootstrap/ablation summaries of the pipeline): bcDendCI, bcHLCI, bcLOHOMin, bcLOHON, homologExCI, mcDendCI, mcHLCI, mcLOHOMin, mcLOHON, pFourBcShareAN, pFourBcShareMN, pFourMcShareAN, pFourMcShareMN

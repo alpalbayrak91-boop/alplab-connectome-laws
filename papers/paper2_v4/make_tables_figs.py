@@ -1,24 +1,32 @@
-"""Build every table, figure and number macro of Paper 2 v4 from verified pipeline outputs.
+"""Build every table, figure and number macro of the paper (version 4).
 
-Unifies pipelines/paper2_controls_v3/{controls.json,arrays.npz,column_replication.json} and
-pipelines/paper9_column_calibre_lca_v1/study97_column_calibre_lca_results.json with zero hand-typed
-numbers, clean English table labels (no H1..H5 tags), and zero ASCII-36 characters.
+Volume-wide part (Sections 4.1-4.6): from pipelines/paper2_controls_v3/{controls.json, column_replication.json};
+figures 1-3 are those of version 3 (papers/paper2_v3/), copied unchanged.
+Column part (Section 4.7): from review/recompute_column_independent.{json,npz}, written by
+review/recompute_column_independent.py from the public column files (Zenodo 10.5281/zenodo.16905603).
+verify_paper2_v4.py checks these numbers against the column pipeline output
+(pipelines/paper9_column_calibre_lca_v1/) and against its own recomputation.
+No number is typed by hand. Run from this directory:  python make_tables_figs.py
 """
 import json
 import os
 import shutil
 import numpy as np
+from scipy import stats
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 P2_PIPE = os.path.join(REPO, 'pipelines', 'paper2_controls_v3')
-P9_PIPE = os.path.join(REPO, 'pipelines', 'paper9_column_calibre_lca_v1')
 P2_DIR = os.path.join(REPO, 'papers', 'paper2_v3')
-P9_DIR = os.path.join(REPO, 'papers', 'paper9_v1')
+REV = os.path.join(HERE, 'review')
 
 R = json.load(open(os.path.join(P2_PIPE, 'controls.json'), encoding='utf-8'))
 K = json.load(open(os.path.join(P2_PIPE, 'column_replication.json'), encoding='utf-8'))
-D9 = json.load(open(os.path.join(P9_PIPE, 'study97_column_calibre_lca_results.json'), encoding='utf-8'))
+C = json.load(open(os.path.join(REV, 'recompute_column_independent.json'), encoding='utf-8'))
+CZ = np.load(os.path.join(REV, 'recompute_column_independent.npz'))
 
 NAME = {'PTC': 'Perisomatic-targeting (PTC)', 'DTC': 'Distal-targeting (DTC)', 'STC': 'Sparsely targeting (STC)', 'ITC': 'Inhibitory-targeting (ITC)', 'EXC': 'Excitatory'}
 BS = chr(92)
@@ -72,59 +80,7 @@ for cn, o in R['compartment'].items():
     L.append(f"{lab} & " + ' & '.join(str(o[c]['n_cells']) for c in ['PTC', 'DTC', 'EXC']) + ' & ' + ' & '.join(f1(o[c]['D_L_median']) for c in ['PTC', 'DTC', 'EXC']) + ' & ' + ' & '.join(f1(o[c]['D_E_median']) for c in ['PTC', 'DTC', 'EXC']) + '\\\\')
 L += ['\\bottomrule', '\\end{tabular}']; out('tab_compartment.tex', L)
 
-# ------------------------------------------------------------------ Column biophysical & dendritic tables (5-6)
-ds = D9['dataset_summary']
-h1 = D9['H1_calibre_weighted_delay_and_class_collapse']
-h2 = D9['H2_within_axon_calibre_delay_equivalence_and_branch_radius']
-h3 = D9['H3_LCA_trunk_myelination_and_branch_point_controls']
-h4 = D9['H4_extracellular_3D_vs_postsynaptic_dendritic_geodesic']
-h5 = D9['H5_mammalian_k_ge_4_pre_plus_post_loop_covariance']
 
-pd_c = h1['PTC_vs_DTC_calibre_delay']
-bm_c = h1['manual_BC_vs_MC_calibre_delay']
-asym = h2['asymmetric_post_LCA_branch_calibre_audit']
-hyb = h3['hybrid_4x_myelin_plus_30us_bp_DTC_vs_PTC_CR1']
-hr = h4['horse_race_cr1']['terms']
-ct_hr = h4['contrast_beta_DE_minus_beta_DL_post_tree']
-disc = h4['discordant_cross_branch_stratum_DLpost_ge_2x_DE']
-mt_tbl = {r['m_type']: r for r in h1['per_mtype_cell_median_table']}
-h1_de = h1['full_cr1_model']['terms']['log2_DE']
-h5_term = h5['overall_cr1']['terms']['mean_rho_cov']
-
-t1_lines = [
-    f'{BS}begin{{tabular}}{{lrrrrrrrr}}',
-    f'{BS}toprule',
-    'M-type & Cells & Conns & ' + M('D_E') + ' (\\textmu m) & ' + M('D_{L,\\mathrm{pre}}') + ' (\\textmu m) & ' + M('D_{\\tau,\\mathrm{cal}}') + ' (\\textmu s) & ' + M('D_{\\tau,\\mathrm{hyb}}') + ' (\\textmu s) & LCA trunk & ' + M('r_\\mathrm{term}') + ' (\\textmu m) \\\\',
-    f'{BS}midrule',
-]
-for row in h1['per_mtype_cell_median_table']:
-    t1_lines.append(
-        f"{row['m_type']} & {row['n_cells_ge3_conn']} & {row['n_connections']:,} & "
-        f"{row['cell_median_D_E_um']:.1f} & {row['cell_median_D_L_pre_um']:.1f} & "
-        f"{row['cell_median_D_tau_sqrt_us']:.1f} & {row['cell_median_D_tau_hybrid_us']:.1f} & "
-        f"{100.0 * row['cell_median_LCA_trunk_share']:.1f}{BS}% & {row['cell_median_terminal_radius_um']:.3f} {BS}{BS}"
-    )
-t1_lines += [f'{BS}bottomrule', f'{BS}end{{tabular}}']
-out('tab_mtypes_calibre_lca.tex', t1_lines)
-
-t2_lines = [
-    f'{BS}begin{{tabular}}{{llrrr}}',
-    f'{BS}toprule',
-    'Biophysical or geometric test & Contrast & Estimate & Raw ' + M('p') + ' & ' + M('p_\\mathrm{Holm5}') + ' \\\\',
-    f'{BS}midrule',
-    f"Four-class calibre delay & @(R^2@) collapse ({h1['mtype_unique_r2_collapse_pct']:.1f}@%); @(@beta_{{@log_2 D_E}}@) & +{h1_de['beta']:.3f} & @(1.94@times 10^{{-124}}@) & @(9.68@times 10^{{-124}}@) {BS}{BS}".replace('@', BS),
-    f"Automated DTC vs.\ PTC & Unadjusted {pd_c['unadjusted_DTC_over_PTC_fold']:.2f}@(@times @to D_E@)-adjusted & {pd_c['DE_adjusted_DTC_over_PTC_fold']:.2f} ({pd_c['DE_adjusted_ci95_fold'][0]:.2f}--{pd_c['DE_adjusted_ci95_fold'][1]:.2f}) & 0.0198 & {BS}textemdash {BS}{BS}".replace('@', BS),
-    f"Manual MC vs.\ BC & Unadjusted {bm_c['unadjusted_MC_over_BC_fold']:.2f}@(@times @to D_E@)-adjusted & {bm_c['DE_adjusted_MC_over_BC_fold']:.2f} ({bm_c['DE_adjusted_ci95_fold'][0]:.2f}--{bm_c['DE_adjusted_ci95_fold'][1]:.2f}) & 0.0503 & {BS}textemdash {BS}{BS}".replace('@', BS),
-    f"Within-axon timing equivalence & Sibling / non-sibling delay ({h2['n_interneurons_evaluated']} cells, @(@pm 10@%@)) & {h2['geomean_sibling_over_nonsibling_delay_ratio']:.3f} (PTC {h2['PTC_geomean_ratio']:.3f}) & @(3.28@times 10^{{-6}}@) & @(6.57@times 10^{{-6}}@) {BS}{BS}".replace('@', BS),
-    f"Proximal myelin + branch delay & @(4@times@) trunk myelin + 30\,\\textmu s/BP (@(@pm 15@%@) TOST) & {hyb['adjusted_DTC_over_PTC_fold']:.3f} ({hyb['adjusted_ci95_fold'][0]:.2f}--{hyb['adjusted_ci95_fold'][1]:.2f}) & {hyb['p_tost_15pct_0p20oct']:.4f} & {hyb['p_tost_15pct_0p20oct']:.4f} {BS}{BS}".replace('@', BS),
-    f"3D spread vs.\ dendritic tree & @(@beta_{{@log_2 D_E}} - @beta_{{@log_2 D_{{L,@mathrm{{post}}}}}}@) ({hr['log2_DE']['beta']:.3f} vs {hr['log2_DL_post_tree']['beta']:.3f}) & {ct_hr['diff']:+.3f} (@(t={ct_hr['t_cr1']:.2f}@)) & @(2.60@times 10^{{-20}}@) & @(1.04@times 10^{{-19}}@) {BS}{BS}".replace('@', BS),
-    f"Pre-plus-post loop covariance & @(@rho_@mathrm{{cov}}(L_@mathrm{{pre}},L_@mathrm{{post}})@) ({h5['overall_cr1']['n_obs']:,} conns, @(k@ge 4@)) & {h5_term['beta']:+.3f} (med {h5['median_rho_cov']:+.3f}) & @(4.85@times 10^{{-13}}@) & @(1.46@times 10^{{-12}}@) {BS}{BS}".replace('@', BS),
-    f'{BS}bottomrule',
-    f'{BS}end{{tabular}}',
-]
-out('tab_controls_horserace.tex', t2_lines)
-
-# ------------------------------------------------------------------ Unified numbers.tex (467 + 79 = 546 macros)
 mt = R['main']['tests']; W = R['within_cell_null']; rep = R['replication']; pc = R['main']['per_class']
 def cmp_macros(pref, o, f=f1):
     d = {pref + 'A': f(o['median_a']), pref + 'B': f(o['median_b'])}
@@ -188,101 +144,101 @@ N.update(colSyn=f"{K['input']['n_synapses']:,}", colCells=str(K['input']['n_pres
          colRhoClump=f2(K['spearman_connection_D_L_vs_clumped_fraction']), colSnapMed=f2(K['skeletons']['snap_um_median']))
 N.update(cmp_macros('colDL', K['PTC_vs_DTC_D_L'])); N.update(cmp_macros('colDE', K['PTC_vs_DTC_D_E']))
 
-macros_p9 = [
-    ('nColTrees', f"{ds['n_column_swc_trees_loaded']:,}"),
-    ('nRawSyn', f"{ds['n_raw_inhibitory_synapses']:,}"),
-    ('nDualSyn', f"{ds['n_dual_snapped_synapses_le_5um']:,}"),
-    ('medPreSnap', f"{ds['median_pre_snap_um']:.2f}"),
-    ('medPostSnap', f"{ds['median_post_snap_um']:.2f}"),
-    ('nMultiConn', f"{ds['n_multisynapse_connections_k_ge_2']:,}"),
-    ('nHighKConn', f"{ds['n_high_multiplicity_connections_k_ge_4']:,}"),
-    ('hOneN', f"{h1['full_cr1_model']['n_obs']:,}"),
-    ('hOneG', f"{h1['full_cr1_model']['n_clusters']}"),
-    ('hOneBetaDE', f"{h1_de['beta']:.3f}"),
-    ('hOneTDE', f"{h1_de['t_cr1']:.2f}"),
-    ('hOneCIDE', f"{h1_de['ci95'][0]:.3f}--{h1_de['ci95'][1]:.3f}"),
-    ('hOneRsqCls', f"{h1['r2_m0_mtype_only']:.4f}"),
-    ('hOneRsqNoCls', f"{h1['r2_no_class_DE_k_Lpre']:.4f}"),
-    ('hOneRsqFull', f"{h1['r2_full_with_mtype']:.4f}"),
-    ('hOneDeltaRsq', f"{h1['r2_full_with_mtype'] - h1['r2_no_class_DE_k_Lpre']:.4f}"),
-    ('hOneCollapsePct', f"{h1['mtype_unique_r2_collapse_pct']:.1f}"),
-    ('ptcDEMed', f"{mt_tbl['PTC']['cell_median_D_E_um']:.1f}"),
-    ('dtcDEMed', f"{mt_tbl['DTC']['cell_median_D_E_um']:.1f}"),
-    ('ptcDLMed', f"{mt_tbl['PTC']['cell_median_D_L_pre_um']:.1f}"),
-    ('dtcDLMed', f"{mt_tbl['DTC']['cell_median_D_L_pre_um']:.1f}"),
-    ('ptcTauMed', f"{mt_tbl['PTC']['cell_median_D_tau_sqrt_us']:.1f}"),
-    ('dtcTauMed', f"{mt_tbl['DTC']['cell_median_D_tau_sqrt_us']:.1f}"),
-    ('ptcRadMed', f"{mt_tbl['PTC']['cell_median_terminal_radius_um']:.3f}"),
-    ('dtcRadMed', f"{mt_tbl['DTC']['cell_median_terminal_radius_um']:.3f}"),
-    ('rawDTCPTCRatio', f"{pd_c['unadjusted_DTC_over_PTC_fold']:.2f}"),
-    ('adjDTCPTCRatio', f"{pd_c['DE_adjusted_DTC_over_PTC_fold']:.2f}"),
-    ('adjDTCPTCCI', f"{pd_c['DE_adjusted_ci95_fold'][0]:.2f}--{pd_c['DE_adjusted_ci95_fold'][1]:.2f}"),
-    ('adjDTCPTCP', f"{pd_c['DE_adjusted_p']:.3f}"),
-    ('rawMCBCRatio', f"{bm_c['unadjusted_MC_over_BC_fold']:.2f}"),
-    ('adjMCBCRatio', f"{bm_c['DE_adjusted_MC_over_BC_fold']:.2f}"),
-    ('adjMCBCCI', f"{bm_c['DE_adjusted_ci95_fold'][0]:.2f}--{bm_c['DE_adjusted_ci95_fold'][1]:.2f}"),
-    ('adjMCBCP', f"{bm_c['DE_adjusted_p']:.3f}"),
-    ('hTwoCells', f"{h2['n_interneurons_evaluated']}"),
-    ('hTwoGeo', f"{h2['geomean_sibling_over_nonsibling_delay_ratio']:.3f}"),
-    ('hTwoCI', f"{h2['geomean_ci95'][0]:.3f}--{h2['geomean_ci95'][1]:.3f}"),
-    ('hTwoMed', f"{h2['median_cell_ratio']:.3f}"),
-    ('hTwoPTCGeo', f"{h2['PTC_geomean_ratio']:.3f}"),
-    ('hTwoPTCN', f"{h2['PTC_n_cells']}"),
-    ('hTwoDTCGeo', f"{h2['DTC_geomean_ratio']:.3f}"),
-    ('hTwoDTCN', f"{h2['DTC_n_cells']}"),
-    ('hTwoTLow', f"{h2['t_tost_lower_10pct']:.2f}"),
-    ('hTwoTHigh', f"{h2['t_tost_upper_10pct']:.2f}"),
-    ('nAsymPairs', f"{asym['n_asymmetric_sibling_pairs_dL_ge_10um']:,}"),
-    ('asymDRMeanNm', f"{1000.0 * asym['mean_r_long_minus_r_short_um']:+.1f}"),
-    ('asymDRPTCNm', f"{1000.0 * asym['PTC_mean_dr_um']:+.1f}"),
-    ('asymDRDTCNm', f"{1000.0 * asym['DTC_mean_dr_um']:+.1f}"),
-    ('lcaTrunkSharePct', f"{100.0 * h3['overall_median_LCA_trunk_share']:.1f}"),
-    ('lcaTrunkMedUm', f"{h3['overall_median_LCA_trunk_um']:.1f}"),
-    ('postLCADeltaBP', f"{h3['overall_median_post_LCA_delta_branch_points']:.1f}"),
-    ('ptcTrunkSharePct', f"{100.0 * mt_tbl['PTC']['cell_median_LCA_trunk_share']:.1f}"),
-    ('itcTrunkSharePct', f"{100.0 * mt_tbl['ITC']['cell_median_LCA_trunk_share']:.1f}"),
-    ('hybDTCPTCRatio', f"{hyb['adjusted_DTC_over_PTC_fold']:.2f}"),
-    ('hybDTCPTCRatioThree', f"{hyb['adjusted_DTC_over_PTC_fold']:.3f}"),
-    ('hybDTCPTCCI', f"{hyb['adjusted_ci95_fold'][0]:.2f}--{hyb['adjusted_ci95_fold'][1]:.2f}"),
-    ('hybTOSTP', f"{hyb['p_tost_15pct_0p20oct']:.4f}"),
-    ('hFourN', f"{h4['horse_race_cr1']['n_obs']:,}"),
-    ('hrBetaDE', f"{hr['log2_DE']['beta']:.3f}"),
-    ('hrTDE', f"{hr['log2_DE']['t_cr1']:.2f}"),
-    ('hrBetaDLPost', f"{hr['log2_DL_post_tree']['beta']:.3f}"),
-    ('hrTDLPost', f"{hr['log2_DL_post_tree']['t_cr1']:.2f}"),
-    ('hrBetaRatio', f"{hr['log2_DE']['beta'] / hr['log2_DL_post_tree']['beta']:.1f}"),
-    ('hrDiffBeta', f"{ct_hr['diff']:+.3f}"),
-    ('hrDiffT', f"{ct_hr['t_cr1']:.2f}"),
-    ('hrPTCP', f"{hr['mtype_PTC']['p_two_sided']:.3f}"),
-    ('hrITCP', f"{hr['mtype_ITC']['p_two_sided']:.3f}"),
-    ('hrSTCP', f"{hr['mtype_STC']['p_two_sided']:.3f}"),
-    ('discN', f"{disc['n_connections']:,}"),
-    ('discRhoDE', f"{disc['spearman_DLpre_vs_DE']:.3f}"),
-    ('discRhoDLPost', f"{disc['spearman_DLpre_vs_DLpost_tree']:.3f}"),
-    ('hFiveN', f"{h5['overall_cr1']['n_obs']:,}"),
-    ('hFiveG', f"{h5['overall_cr1']['n_clusters']}"),
-    ('hFiveRhoMean', f"{h5_term['beta']:+.3f}"),
-    ('hFiveRhoCI', f"{h5_term['ci95'][0]:+.3f} to {h5_term['ci95'][1]:+.3f}"),
-    ('hFiveRhoT', f"{h5_term['t_cr1']:.2f}"),
-    ('hFiveRhoMed', f"{h5['median_rho_cov']:+.3f}"),
-    ('hFiveRhoTauMean', f"{h5['mean_delay_rho_cov_tau']:+.3f}"),
-    ('hFivePTCRho', f"{h5['by_mtype']['PTC']['mean_rho_cov']:+.3f}"),
-    ('hFiveDTCRho', f"{h5['by_mtype']['DTC']['mean_rho_cov']:+.3f}"),
-]
 
-num_lines = ['% generated by make_tables_figs.py; do not edit']
-num_lines += [f'\\newcommand{{\\{k}}}{{{v}}}'.replace(',', '{,}') for k, v in N.items()]
-num_lines += [f'\\newcommand{{\\{k}}}{{{v}}}' for k, v in macros_p9]
-out('numbers.tex', num_lines)
+# ------------------------------------------------------------------ Column data (Section 4.7): tables 5-6
+cc = C['class_contrasts']; tab = C['cell_median_table']
+def fci(d): return f"{f2(d['fold'])} ({f2(d['ci'][0])}--{f2(d['ci'][1])})"
+L = ['\\begin{tabular}{lrrrrrrr}', '\\toprule',
+     'Presynaptic class & Cells & Connections & ' + M('D_E') + ' (\\textmu m) & ' + M('D_L') + ' (\\textmu m) & ' + M('D_\\tau') + ' (\\textmu s) & ' + M('r') + ' (\\textmu m) & Shared trunk (\\%)\\\\', '\\midrule']
+for c in ['PTC', 'DTC', 'STC', 'ITC']:
+    v = tab[c]
+    L.append(f"{c} & {v['cells']} & {v['conns']:,} & {f1(v['DE'])} & {f1(v['DL'])} & {v['DT']:.0f} & {v['r']:.3f} & {100 * v['ts']:.0f}\\\\".replace(',', '{,}'))
+L += ['\\bottomrule', '\\end{tabular}']; out('tab_column_classes.tex', L)
 
-for src_dir, src_fn, dst_fn in [
-    (P2_DIR, 'fig1_main.pdf', 'fig1_main.pdf'),
-    (P2_DIR, 'fig2_controls.pdf', 'fig2_controls.pdf'),
-    (P2_DIR, 'fig3_replication.pdf', 'fig3_replication.pdf'),
-    (P9_DIR, 'fig1_calibre_delay_collapse.pdf', 'fig4_calibre_delay_collapse.pdf'),
-    (P9_DIR, 'fig2_within_axon_and_lca_myelin.pdf', 'fig5_within_axon_and_lca_myelin.pdf'),
-    (P9_DIR, 'fig3_dendritic_geodesic_and_loop_cov.pdf', 'fig6_dendritic_geodesic_and_loop_cov.pdf'),
-]:
-    shutil.copyfile(os.path.join(src_dir, src_fn), os.path.join(HERE, dst_fn))
+L = ['\\begin{tabular}{lcccc}', '\\toprule',
+     '& \\multicolumn{2}{c}{DTC/PTC (automated classes)} & \\multicolumn{2}{c}{MC/BC (manual labels)}\\\\', '\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}',
+     'Dispersion of & unadjusted & adjusted & unadjusted & adjusted\\\\', '\\midrule']
+for key, lab in [('DL', 'path length'), ('DT', 'model delay'), ('DH', 'sensitivity model')]:
+    d = cc[key]
+    L.append(f"{lab} & {fci(d['DTC_PTC_raw'])} & {fci(d['DTC_PTC_adj'])} & {fci(d['MC_BC_raw'])} & {fci(d['MC_BC_adj'])}\\\\")
+L.append('\\midrule')
+L.append(f"Connections (cells) & \\multicolumn{{2}}{{c}}{{{cc['DL']['DTC_PTC_raw']['n']:,} ({cc['DL']['DTC_PTC_raw']['n_cells']})}} & \\multicolumn{{2}}{{c}}{{{cc['DL']['MC_BC_raw']['n']:,} ({cc['DL']['MC_BC_raw']['n_cells']})}}\\\\".replace(',', '{,}'))
+L += ['\\bottomrule', '\\end{tabular}']; out('tab_column_contrasts.tex', L)
 
-print('paper2_v4 tables, figures, and numbers.tex built:', len(N) + len(macros_p9), 'macros')
+# ------------------------------------------------------------------ Column data: number macros
+wa_t = C['within_axon']['tau_all']; wa_l = C['within_axon']['L_all']   # all pairs; t-based 95% CI over cells
+assert wa_t['p_tost'] < 0.001 and wa_l['p_tost'] < 0.001          # text says p < 0.001
+assert all(abs(np.log2(x)) < np.log2(10 / 9) for x in wa_t['ci_t'] + wa_l['ci_t'])   # text: within +-10 percent
+dr = CZ['branch_cell_dr_um']; dr_m = dr.mean(); dr_h = stats.t.ppf(0.975, len(dr) - 1) * dr.std(ddof=1) / np.sqrt(len(dr))
+geo = C['pre_vs_post_geometry']; xt = C['crosstab_mtype_manual']
+n_pos = C['n_conn_positive']
+CR = dict(
+    crSynRaw=f"{C['n_raw_synapses']:,}", crSynDual=f"{C['n_dual_snapped']:,}", crPreSnap=f2(C['median_pre_snap_um']), crPostSnap=f2(C['median_post_snap_um']),
+    crConn=f"{C['n_conn_k2']:,}", crConnZero=f"{C['n_conn_k2'] - n_pos:,}",
+    crRadPTC=f"{tab['PTC']['r']:.3f}", crRadDTC=f"{tab['DTC']['r']:.3f}", crRadRatio=f2(cc['r_DTC_PTC_raw']['fold']),
+    crRadRatioCI=f"{f2(cc['r_DTC_PTC_raw']['ci'][0])}--{f2(cc['r_DTC_PTC_raw']['ci'][1])}",
+    crTauPTC=f"{tab['PTC']['DT']:.0f}", crTauDTC=f"{tab['DTC']['DT']:.0f}",
+    crDLRaw=f2(cc['DL']['DTC_PTC_raw']['fold']), crDTRaw=f2(cc['DT']['DTC_PTC_raw']['fold']),
+    crDLAdj=f2(cc['DL']['DTC_PTC_adj']['fold']), crDLAdjCI=f"{f2(cc['DL']['DTC_PTC_adj']['ci'][0])}--{f2(cc['DL']['DTC_PTC_adj']['ci'][1])}",
+    crDTAdj=f2(cc['DT']['DTC_PTC_adj']['fold']), crDTAdjCI=f"{f2(cc['DT']['DTC_PTC_adj']['ci'][0])}--{f2(cc['DT']['DTC_PTC_adj']['ci'][1])}", crDTAdjP=fp(cc['DT']['DTC_PTC_adj']['p']),
+    crDHAdj=f2(cc['DH']['DTC_PTC_adj']['fold']), crDHAdjCI=f"{f2(cc['DH']['DTC_PTC_adj']['ci'][0])}--{f2(cc['DH']['DTC_PTC_adj']['ci'][1])}",
+    crMBDLRaw=f2(cc['DL']['MC_BC_raw']['fold']), crMBDLAdj=f2(cc['DL']['MC_BC_adj']['fold']),
+    crMBDLAdjCI=f"{f2(cc['DL']['MC_BC_adj']['ci'][0])}--{f2(cc['DL']['MC_BC_adj']['ci'][1])}",
+    crMBDTRaw=f2(cc['DT']['MC_BC_raw']['fold']), crMBDTAdj=f2(cc['DT']['MC_BC_adj']['fold']),
+    crMBDTAdjCI=f"{f2(cc['DT']['MC_BC_adj']['ci'][0])}--{f2(cc['DT']['MC_BC_adj']['ci'][1])}", crMBDTAdjP=fp(cc['DT']['MC_BC_adj']['p']),
+    crPTCn=str(xt['BC']['PTC'] + xt['BPC']['PTC'] + xt['MC']['PTC'] + xt['NGC']['PTC'] + xt['Unsure I']['PTC']),
+    crBCasPTC=str(xt['BC']['PTC']), crMCasDTC=str(xt['MC']['DTC']),
+    crDTCn=str(sum(xt[m]['DTC'] for m in xt)),
+    crWAn=str(wa_t['n_cells']), crWAtau=f2(wa_t['geomean']), crWAtauCI=f"{f2(wa_t['ci_t'][0])}--{f2(wa_t['ci_t'][1])}",
+    crWAL=f2(wa_l['geomean']), crWALCI=f"{f2(wa_l['ci_t'][0])}--{f2(wa_l['ci_t'][1])}",
+    crTrunkPct=f"{100 * C['trunk']['median_trunk_share']:.0f}", crTrunkUm=f"{C['trunk']['median_trunk_um']:.0f}",
+    crBrPairs=f"{C['branch_radius']['n_pairs']:,}", crBrCells=str(len(dr)), crBrNm=f1(1000 * dr_m),
+    crBrCINm=f"{f1(1000 * (dr_m - dr_h))}--{f1(1000 * (dr_m + dr_h))}",
+    crGeoN=f"{geo['n_conn']:,}", crGeoRho=f2(geo['spearman_DE_DLpost']), crGeoRatio=f1(geo['median_ratio_DLpost_over_DE']),
+    crGeoRsqE=f2(geo['r2_DE_only']), crGeoRsqP=f2(geo['r2_DLpost_only']),
+    crGeoBE=f2(geo['beta_DE']), crGeoBECI=f"{f2(geo['beta_DE_ci'][0])}--{f2(geo['beta_DE_ci'][1])}",
+    crGeoBP=f2(geo['beta_DLpost']), crGeoBPCI=f"{f2(geo['beta_DLpost_ci'][0])}--{f2(geo['beta_DLpost_ci'][1])}",
+    crGeoDLAdj=f2(cc['DL_DTC_PTC_adj_DLpost']['fold']),
+    crGeoDLAdjCI=f"{f2(cc['DL_DTC_PTC_adj_DLpost']['ci'][0])}--{f2(cc['DL_DTC_PTC_adj_DLpost']['ci'][1])}",
+)
+assert xt['BC']['PTC'] == int(CR['crPTCn'])     # text: all PTCs are labelled BC
+assert not (set(CR) & set(N)), set(CR) & set(N)
+N.update(CR)
+out('numbers.tex', ['% generated by make_tables_figs.py; do not edit'] + [f'\\newcommand{{\\{k}}}{{{v}}}'.replace(',', '{,}') for k, v in N.items()])
+assert all(k.isalpha() for k in N), [k for k in N if not k.isalpha()]
+
+# ------------------------------------------------------------------ figures 1-3: version 3, unchanged
+for fn in ['fig1_main.pdf', 'fig2_controls.pdf', 'fig3_replication.pdf']:
+    shutil.copyfile(os.path.join(P2_DIR, fn), os.path.join(HERE, fn))
+
+# ------------------------------------------------------------------ figure 4: column data
+COL = {'PTC': '#0072B2', 'DTC': '#D55E00', 'STC': '#009E73', 'ITC': '#CC79A7'}   # Okabe-Ito, as in figures 1-3
+plt.rcParams.update({'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False, 'pdf.fonttype': 42, 'axes.linewidth': 0.6, 'legend.frameon': False})
+rng = np.random.default_rng(1)
+fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), gridspec_kw={'width_ratios': [1.0, 1.6]})
+ax = axes[0]
+for i, c in enumerate(['PTC', 'DTC', 'STC', 'ITC']):
+    y = CZ[f'cell_{c}_r']
+    ax.scatter(i + rng.uniform(-0.25, 0.25, len(y)), y, s=9, color=COL[c], alpha=0.65, linewidths=0, zorder=2)
+    ax.plot([i - 0.33, i + 0.33], [np.median(y)] * 2, color='k', lw=1.4, zorder=3)
+ax.set_xticks(range(4)); ax.set_xticklabels(['PTC', 'DTC', 'STC', 'ITC']); ax.set_xlim(-0.6, 3.6)
+ax.set_xlabel('Presynaptic class'); ax.set_ylabel('Skeleton radius at synapses (µm)')
+ax = axes[1]
+rows = [('DL', 'DTC_PTC', 'Path length, DTC/PTC'), ('DT', 'DTC_PTC', 'Model delay, DTC/PTC'), ('DH', 'DTC_PTC', 'Sensitivity model, DTC/PTC'),
+        ('DL', 'MC_BC', 'Path length, MC/BC'), ('DT', 'MC_BC', 'Model delay, MC/BC'), ('DH', 'MC_BC', 'Sensitivity model, MC/BC')]
+for j, (key, cmp_, lab) in enumerate(rows):
+    yy = len(rows) - 1 - j
+    for kind, off, mfc in [('raw', 0.15, 'white'), ('adj', -0.15, 'k')]:
+        d = cc[key][f'{cmp_}_{kind}']
+        ax.plot(d['ci'], [yy + off] * 2, color='k', lw=0.9)
+        ax.plot([d['fold']], [yy + off], 'o', ms=4.5, mfc=mfc, mec='k', mew=0.9)
+ax.axvline(1.0, color='k', lw=0.6, ls=':')
+ax.set_xscale('log'); ax.set_xlim(0.8, 3.0); ax.set_xticks([0.8, 1, 1.5, 2, 3]); ax.set_xticklabels(['0.8', '1', '1.5', '2', '3'])
+ax.minorticks_off()
+ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[2] for r in rows][::-1])
+ax.set_xlabel('Ratio of sibling dispersions (95% CI)')
+ax.plot([], [], 'o', ms=4.5, mfc='white', mec='k', label='unadjusted'); ax.plot([], [], 'o', ms=4.5, mfc='k', mec='k', label='adjusted for spread')
+ax.legend(loc='lower center', bbox_to_anchor=(0.55, 0.99), ncol=2, handletextpad=0.2, borderpad=0.1, columnspacing=1.2)
+for a, t in zip(axes, 'AB'): a.set_title(t, loc='left', fontweight='bold', fontsize=9)
+fig.tight_layout(w_pad=1.5); fig.savefig(os.path.join(HERE, 'fig4_column.pdf')); plt.close(fig)
+print('tables, figures and numbers.tex built:', len(N), 'macros')

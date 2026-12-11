@@ -4,7 +4,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 import urllib.request
 
-UA = 'Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)'
+UA = 'alplab-connectome-laws research script (python-requests)'
 DATA_DIR = '/var/tmp/frontier_pilot_wave10_data'
 os.makedirs(DATA_DIR, exist_ok=True)
 

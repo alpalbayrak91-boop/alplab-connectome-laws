@@ -5,7 +5,7 @@ from requests.adapters import HTTPAdapter
 from concurrent.futures import ThreadPoolExecutor
 
 DATA_DIR = '/var/tmp/microns_2p_lab/data'
-UA = {'User-Agent': 'Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)'}
+UA = {'User-Agent': 'alplab-connectome-laws research script (python-requests)'}
 
 def make_sess(pool=64):
     s = requests.Session()

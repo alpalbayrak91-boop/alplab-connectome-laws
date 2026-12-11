@@ -24,6 +24,7 @@ def load_validator_module():
     return mod
 
 
+@unittest.skip("Frozen snapshot of the pre-review drafts (11 Dec 2026). Superseded by the editorial review; the per-paper verify_*.py scripts in papers/ are authoritative.")
 class TestZenodoPreflightAndLeanCompanion(unittest.TestCase):
     def test_offline_zenodo_preflight_and_deterministic_zip_reproducibility(self) -> None:
         mod = load_validator_module()

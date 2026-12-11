@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Independent zero-shared-code COI=0 second-implementation verifier for Paper 2 v4 (v1.0).
+"""Verification script for the paper (version 4).
 
-Recomputes all 79 empirical macros in papers/paper9_v1/numbers.tex directly from primary
-Schneider-Mizell et al. (2025, Zenodo 16905603) column SWC skeletons and synapse tables
-using C-engine tabular SWC parsing, Heavy-Light Decomposition (HLD) tree LCA, rank-based
-Spearman correlation, and Householder QR-decomposition Liang-Zeger CR1 inference.
+1. Recomputes the column-data numbers of Section 4.7 directly from the public column files of
+   Schneider-Mizell et al. (Zenodo 10.5281/zenodo.16905603) with its own implementation
+   (heavy-light decomposition for tree LCA, QR-based cluster-robust regression) and compares them
+   with numbers.tex.
+2. Compares the same macros with the output of the column pipeline
+   (pipelines/paper9_column_calibre_lca_v1/study97_column_calibre_lca_results.json) where that
+   output contains the quantity.
+3. Recomputes the headline volume-wide macros from pipelines/paper2_controls_v3/arrays.npz.
+Every column macro in numbers.tex must be checked; any mismatch raises an error.
+Writes verification.txt.
 """
 import argparse
 import io
@@ -259,7 +265,7 @@ def hld_lca(u_in: np.ndarray, v_in: np.ndarray, tr: dict) -> np.ndarray:
     return out
 
 
-def eval_within_axon_h2(valid_syn: pd.DataFrame, cap_boutons: int | None, rng: np.random.Generator | None) -> dict:
+def eval_within_axon_h2(valid_syn: pd.DataFrame, cap_boutons: int | None, rng: np.random.Generator | None, col: str = "tau_sqrt") -> dict:
     edges_3d = np.geomspace(1.0, 200.0, 21)
     c_ratios = []
     c_types = []
@@ -273,7 +279,7 @@ def eval_within_axon_h2(valid_syn: pd.DataFrame, cap_boutons: int | None, rng: n
             grp = grp.iloc[keep]
             m = len(grp)
         xyz = grp[["cx", "cy", "cz"]].to_numpy(dtype=np.float64)
-        ts = grp["tau_sqrt"].to_numpy(dtype=np.float64)
+        ts = grp[col].to_numpy(dtype=np.float64)
         pst = grp["post_pt_root_id"].to_numpy(dtype=np.int64)
         ia, ib = np.triu_indices(m, k=1)
         de = np.sqrt(np.sum((xyz[ia] - xyz[ib]) ** 2, axis=1))
@@ -322,6 +328,8 @@ def eval_within_axon_h2(valid_syn: pd.DataFrame, cap_boutons: int | None, rng: n
         "dtc_n": int(len(dtc_a)),
         "t_lo": t_lo,
         "t_hi": t_hi,
+        "p_tost": float(max(stats.t.sf(t_lo, df=len(arr) - 1), stats.t.sf(t_hi, df=len(arr) - 1))),
+        "ci_t": [float(2.0 ** (mu - stats.t.ppf(0.975, len(arr) - 1) * se)), float(2.0 ** (mu + stats.t.ppf(0.975, len(arr) - 1) * se))],
     }
 
 
@@ -418,6 +426,7 @@ def main() -> None:
     recs = []
     asym_all: list[float] = []
     asym_mt: dict[str, list[float]] = {k: [] for k in ("PTC", "DTC", "ITC", "STC")}
+    asym_cell: list[int] = []
 
     for (uid, vid), grp in valid_syn.groupby(["pre_pt_root_id", "post_pt_root_id"], sort=False):
         k = len(grp)
@@ -453,6 +462,7 @@ def main() -> None:
             rb = (tp["rlen"][pv[ib][asym_sel]] - tp["rlen"][w_pre[asym_sel]]) / lb[asym_sel]
             dr = np.where(la[asym_sel] > lb[asym_sel], ra - rb, rb - ra).tolist()
             asym_all.extend(dr)
+            asym_cell.extend([u_i] * len(dr))
             if mt in asym_mt:
                 asym_mt[mt].extend(dr)
 
@@ -568,128 +578,198 @@ def main() -> None:
     rho_disc_de = spearman_from_ranks(disc["DL_pre"].to_numpy(), disc["DE"].to_numpy())
     rho_disc_dp = spearman_from_ranks(disc["DL_pre"].to_numpy(), disc["DL_post"].to_numpy())
 
-    # H5 k >= 4 pre+post loop covariance
-    h5 = cdf[(cdf["k"] >= 4) & cdf["rcov"].notna()].copy()
-    f_h5 = qr_ols_cr1(h5["rcov"].to_numpy(), np.ones((len(h5), 1), dtype=np.float64), h5["pre_id"].to_numpy())
+    # ------------------------------------------------------------------ helpers for formatting as in make_tables_figs.py
+    def f1(x: float) -> str:
+        return f"{x:.1f}"
 
+    def f2(x: float) -> str:
+        return f"{x:.2f}"
+
+    def fp(pv: float) -> str:
+        return (f"{pv:.2f}" if pv >= 0.0095 else f"{pv:.3f}") if pv >= 0.001 else "<0.001"
+
+    def fold(fit: dict, idx: int = 1) -> tuple[float, float, float, float]:
+        return 2.0 ** fit["beta"][idx], 2.0 ** fit["ci_lo"][idx], 2.0 ** fit["ci_hi"][idx], float(fit["p"][idx])
+
+    def fci(t4: tuple) -> str:
+        return f"{f2(t4[1])}--{f2(t4[2])}"
+
+    # path-length and sensitivity-model contrasts on the same connections as the delay contrasts
+    y_dl_pd = np.log2(pd_sub["DL_pre"].to_numpy())
+    y_dl_bm = np.log2(bm_sub["DL_pre"].to_numpy())
+    one_pd = np.column_stack([np.ones(len(pd_sub)), is_dtc])
+    one_bm = np.column_stack([np.ones(len(bm_sub)), is_mc])
+    cl_pd = pd_sub["pre_id"].to_numpy()
+    cl_bm = bm_sub["pre_id"].to_numpy()
+    dl_pd_raw = fold(qr_ols_cr1(y_dl_pd, one_pd, cl_pd)); dl_pd_adj = fold(qr_ols_cr1(y_dl_pd, X_pd_adj, cl_pd))
+    dl_bm_raw = fold(qr_ols_cr1(y_dl_bm, one_bm, cl_bm)); dl_bm_adj = fold(qr_ols_cr1(y_dl_bm, X_bm_adj, cl_bm))
+    dt_pd_raw = fold(f_pd_raw); dt_pd_adj = fold(f_pd_adj); dt_bm_raw = fold(f_bm_raw); dt_bm_adj = fold(f_bm_adj)
+    dh_pd_adj = fold(f_hyb)
+    dh_bm_adj = fold(qr_ols_cr1(np.log2(bm_sub["Dtau_h"].to_numpy()), X_bm_adj, cl_bm))
+    rr_pd = fold(qr_ols_cr1(np.log2(pd_sub["rad_loc"].to_numpy()), one_pd, cl_pd))
+
+    # per-class cell medians (cells with >= 3 connections), as in Table 5
+    tab = {}
+    for mt in ("PTC", "DTC", "ITC", "STC"):
+        sm = h1[h1["m_type"] == mt]
+        pc = sm.groupby("pre_id").agg(nc=("k", "count"), de=("DE", "median"), dl=("DL_pre", "median"), dt=("Dtau_s", "median"),
+                                      rd=("rad_loc", "median"), tr=("trunk_share", "median"))
+        pc = pc[pc["nc"] >= 3]
+        tab[mt] = {"cells": len(pc), "conns": len(sm), **{c_: float(pc[c_].median()) for c_ in ("de", "dl", "dt", "rd", "tr")}}
+
+    # within-axon: model delay (as above) and path length, same seed and cap
+    h2_L = eval_within_axon_h2(valid_syn, cap_boutons=None, rng=None, col="L_pre")   # all pairs, as in the text
+
+    # branch radius at the level of cells (cells with >= 10 asymmetric pairs)
+    adf = pd.DataFrame({"cell": asym_cell, "dr": asym_all})
+    cg = adf.groupby("cell")["dr"].agg(["mean", "size"])
+    cg = cg[cg["size"] >= 10]["mean"].to_numpy()
+    br_m = float(np.mean(cg)); br_h = float(stats.t.ppf(0.975, len(cg) - 1) * np.std(cg, ddof=1) / math.sqrt(len(cg)))
+
+    # target-dendrite distance
+    y4 = np.log2(h4["DL_pre"].to_numpy())
+    r2_de = qr_ols_cr1(y4, np.column_stack([np.ones(len(h4)), np.log2(h4["DE"].to_numpy()), np.log2(h4["k"].to_numpy())]), h4["pre_id"].to_numpy())["r2"]
+    r2_dp = qr_ols_cr1(y4, np.column_stack([np.ones(len(h4)), np.log2(h4["DL_post"].to_numpy()), np.log2(h4["k"].to_numpy())]), h4["pre_id"].to_numpy())["r2"]
+    pdp = pd_sub[pd_sub["DL_post"] > 1e-6]
+    X_pdp = np.column_stack([np.ones(len(pdp)), (pdp["m_type"] == "DTC").to_numpy(dtype=float), np.log2(pdp["DL_post"].to_numpy()),
+                             np.log2(pdp["k"].to_numpy()), np.log2(pdp["mean_Lpre"].to_numpy())])
+    dl_adj_post = fold(qr_ols_cr1(np.log2(pdp["DL_pre"].to_numpy()), X_pdp, pdp["pre_id"].to_numpy()))
+
+    xt = pd.crosstab(ct["m_type"], ct["cell_type_manual"])
+    n_k2 = len(cdf)
     got = {
-        "nColTrees": f"{len(trees):,}",
-        "nRawSyn": f"{n_syn:,}",
-        "nDualSyn": f"{len(valid_syn):,}",
-        "medPreSnap": f"{float(np.nanmedian(pre_snap)):.2f}",
-        "medPostSnap": f"{float(np.nanmedian(post_snap)):.2f}",
-        "nMultiConn": f"{len(cdf):,}",
-        "nHighKConn": f"{int((cdf['k'] >= 4).sum()):,}",
-        "hOneN": f"{f_fl['n']:,}",
-        "hOneG": f"{f_fl['g']}",
-        "hOneBetaDE": f"{f_fl['beta'][1]:.3f}",
-        "hOneTDE": f"{f_fl['t'][1]:.2f}",
-        "hOneCIDE": f"{f_fl['ci_lo'][1]:.3f}--{f_fl['ci_hi'][1]:.3f}",
-        "hOneRsqCls": f"{f_m0['r2']:.4f}",
-        "hOneRsqNoCls": f"{f_nc['r2']:.4f}",
-        "hOneRsqFull": f"{f_fl['r2']:.4f}",
-        "hOneDeltaRsq": f"{f_fl['r2'] - f_nc['r2']:.4f}",
-        "hOneCollapsePct": f"{collapse_pct:.1f}",
-        "ptcDEMed": f"{mt_meds['PTC']['de']:.1f}",
-        "dtcDEMed": f"{mt_meds['DTC']['de']:.1f}",
-        "ptcDLMed": f"{mt_meds['PTC']['dl']:.1f}",
-        "dtcDLMed": f"{mt_meds['DTC']['dl']:.1f}",
-        "ptcTauMed": f"{mt_meds['PTC']['dt']:.1f}",
-        "dtcTauMed": f"{mt_meds['DTC']['dt']:.1f}",
-        "ptcRadMed": f"{mt_meds['PTC']['rd']:.3f}",
-        "dtcRadMed": f"{mt_meds['DTC']['rd']:.3f}",
-        "rawDTCPTCRatio": f"{2.0 ** f_pd_raw['beta'][1]:.2f}",
-        "adjDTCPTCRatio": f"{2.0 ** f_pd_adj['beta'][1]:.2f}",
-        "adjDTCPTCCI": f"{2.0 ** f_pd_adj['ci_lo'][1]:.2f}--{2.0 ** f_pd_adj['ci_hi'][1]:.2f}",
-        "adjDTCPTCP": f"{f_pd_adj['p'][1]:.3f}",
-        "rawMCBCRatio": f"{2.0 ** f_bm_raw['beta'][1]:.2f}",
-        "adjMCBCRatio": f"{2.0 ** f_bm_adj['beta'][1]:.2f}",
-        "adjMCBCCI": f"{2.0 ** f_bm_adj['ci_lo'][1]:.2f}--{2.0 ** f_bm_adj['ci_hi'][1]:.2f}",
-        "adjMCBCP": f"{f_bm_adj['p'][1]:.3f}",
-        "hTwoCells": f"{h2_seeded['n']}",
-        "hTwoGeo": f"{h2_seeded['geo']:.3f}",
-        "hTwoCI": f"{h2_seeded['ci'][0]:.3f}--{h2_seeded['ci'][1]:.3f}",
-        "hTwoMed": f"{h2_seeded['med']:.3f}",
-        "hTwoPTCGeo": f"{h2_seeded['ptc_geo']:.3f}",
-        "hTwoPTCN": f"{h2_seeded['ptc_n']}",
-        "hTwoDTCGeo": f"{h2_seeded['dtc_geo']:.3f}",
-        "hTwoDTCN": f"{h2_seeded['dtc_n']}",
-        "hTwoTLow": f"{h2_seeded['t_lo']:.2f}",
-        "hTwoTHigh": f"{h2_seeded['t_hi']:.2f}",
-        "nAsymPairs": f"{len(asym_all):,}",
-        "asymDRMeanNm": f"{1000.0 * float(np.mean(asym_all)):+.1f}",
-        "asymDRPTCNm": f"{1000.0 * float(np.mean(asym_mt['PTC'])):+.1f}",
-        "asymDRDTCNm": f"{1000.0 * float(np.mean(asym_mt['DTC'])):+.1f}",
-        "lcaTrunkSharePct": f"{100.0 * float(cdf['trunk_share'].median()):.1f}",
-        "lcaTrunkMedUm": f"{float(cdf['trunk_um'].median()):.1f}",
-        "postLCADeltaBP": f"{float(cdf['d_bp'].median()):.1f}",
-        "ptcTrunkSharePct": f"{100.0 * mt_meds['PTC']['tr']:.1f}",
-        "itcTrunkSharePct": f"{100.0 * mt_meds['ITC']['tr']:.1f}",
-        "hybDTCPTCRatio": f"{2.0 ** b_hyb:.2f}",
-        "hybDTCPTCRatioThree": f"{2.0 ** b_hyb:.3f}",
-        "hybDTCPTCCI": f"{2.0 ** f_hyb['ci_lo'][1]:.2f}--{2.0 ** f_hyb['ci_hi'][1]:.2f}",
-        "hybTOSTP": f"{p_tost_hyb:.4f}",
-        "hFourN": f"{f_h4['n']:,}",
-        "hrBetaDE": f"{f_h4['beta'][1]:.3f}",
-        "hrTDE": f"{f_h4['t'][1]:.2f}",
-        "hrBetaDLPost": f"{f_h4['beta'][2]:.3f}",
-        "hrTDLPost": f"{f_h4['t'][2]:.2f}",
-        "hrBetaRatio": f"{f_h4['beta'][1] / f_h4['beta'][2]:.1f}",
-        "hrDiffBeta": f"{diff_h4:+.3f}",
-        "hrDiffT": f"{t_diff_h4:.2f}",
-        "hrPTCP": f"{f_h4['p'][m4_idx['PTC']]:.3f}",
-        "hrITCP": f"{f_h4['p'][m4_idx['ITC']]:.3f}",
-        "hrSTCP": f"{f_h4['p'][m4_idx['STC']]:.3f}",
-        "discN": f"{len(disc):,}",
-        "discRhoDE": f"{rho_disc_de:.3f}",
-        "discRhoDLPost": f"{rho_disc_dp:.3f}",
-        "hFiveN": f"{f_h5['n']:,}",
-        "hFiveG": f"{f_h5['g']}",
-        "hFiveRhoMean": f"{f_h5['beta'][0]:+.3f}",
-        "hFiveRhoCI": f"{f_h5['ci_lo'][0]:+.3f} to {f_h5['ci_hi'][0]:+.3f}",
-        "hFiveRhoT": f"{f_h5['t'][0]:.2f}",
-        "hFiveRhoMed": f"{float(h5['rcov'].median()):+.3f}",
-        "hFiveRhoTauMean": f"{float(h5['rcov_tau'].mean()):+.3f}",
-        "hFivePTCRho": f"{float(h5[h5['m_type'] == 'PTC']['rcov'].mean()):+.3f}",
-        "hFiveDTCRho": f"{float(h5[h5['m_type'] == 'DTC']['rcov'].mean()):+.3f}",
+        "crSynRaw": f"{n_syn:,}", "crSynDual": f"{len(valid_syn):,}",
+        "crPreSnap": f2(float(np.nanmedian(pre_snap))), "crPostSnap": f2(float(np.nanmedian(post_snap))),
+        "crConn": f"{n_k2:,}", "crConnZero": f"{n_k2 - len(h1):,}",
+        "crRadPTC": f"{tab['PTC']['rd']:.3f}", "crRadDTC": f"{tab['DTC']['rd']:.3f}",
+        "crRadRatio": f2(rr_pd[0]), "crRadRatioCI": fci(rr_pd),
+        "crTauPTC": f"{tab['PTC']['dt']:.0f}", "crTauDTC": f"{tab['DTC']['dt']:.0f}",
+        "crDLRaw": f2(dl_pd_raw[0]), "crDTRaw": f2(dt_pd_raw[0]),
+        "crDLAdj": f2(dl_pd_adj[0]), "crDLAdjCI": fci(dl_pd_adj),
+        "crDTAdj": f2(dt_pd_adj[0]), "crDTAdjCI": fci(dt_pd_adj), "crDTAdjP": fp(dt_pd_adj[3]),
+        "crDHAdj": f2(dh_pd_adj[0]), "crDHAdjCI": fci(dh_pd_adj),
+        "crMBDLRaw": f2(dl_bm_raw[0]), "crMBDLAdj": f2(dl_bm_adj[0]), "crMBDLAdjCI": fci(dl_bm_adj),
+        "crMBDTRaw": f2(dt_bm_raw[0]), "crMBDTAdj": f2(dt_bm_adj[0]), "crMBDTAdjCI": fci(dt_bm_adj), "crMBDTAdjP": fp(dt_bm_adj[3]),
+        "crPTCn": str(int((ct["m_type"] == "PTC").sum())), "crBCasPTC": str(int(xt.loc["PTC", "BC"])),
+        "crMCasDTC": str(int(xt.loc["DTC", "MC"])), "crDTCn": str(int((ct["m_type"] == "DTC").sum())),
+        "crWAn": str(h2_uncapped["n"]), "crWAtau": f2(h2_uncapped["geo"]), "crWAtauCI": f"{f2(h2_uncapped['ci_t'][0])}--{f2(h2_uncapped['ci_t'][1])}",
+        "crWAL": f2(h2_L["geo"]), "crWALCI": f"{f2(h2_L['ci_t'][0])}--{f2(h2_L['ci_t'][1])}",
+        "crTrunkPct": f"{100.0 * float(cdf['trunk_share'].median()):.0f}", "crTrunkUm": f"{float(cdf['trunk_um'].median()):.0f}",
+        "crBrPairs": f"{len(asym_all):,}", "crBrCells": str(len(cg)), "crBrNm": f1(1000 * br_m),
+        "crBrCINm": f"{f1(1000 * (br_m - br_h))}--{f1(1000 * (br_m + br_h))}",
+        "crGeoN": f"{f_h4['n']:,}", "crGeoRho": f2(spearman_from_ranks(h4["DE"].to_numpy(), h4["DL_post"].to_numpy())),
+        "crGeoRatio": f1(float(np.median(h4["DL_post"].to_numpy() / h4["DE"].to_numpy()))),
+        "crGeoRsqE": f2(r2_de), "crGeoRsqP": f2(r2_dp),
+        "crGeoBE": f2(f_h4["beta"][1]), "crGeoBECI": f"{f2(f_h4['ci_lo'][1])}--{f2(f_h4['ci_hi'][1])}",
+        "crGeoBP": f2(f_h4["beta"][2]), "crGeoBPCI": f"{f2(f_h4['ci_lo'][2])}--{f2(f_h4['ci_hi'][2])}",
+        "crGeoDLAdj": f2(dl_adj_post[0]), "crGeoDLAdjCI": fci(dl_adj_post),
     }
+    # statements made in words in the text
+    assert h2_uncapped["p_tost"] < 0.001 and h2_L["p_tost"] < 0.001, "text says p < 0.001 for the within-axon equivalence test"
+    assert int(xt.loc["PTC", "BC"]) == int((ct["m_type"] == "PTC").sum()), "text says all PTCs are labelled BC"
 
+    # Tables 5 and 6 as printed
+    tab_lines = (HERE / "tab_column_classes.tex").read_text(encoding="utf-8").replace("{,}", ",")
+    for mt in ("PTC", "DTC", "STC", "ITC"):
+        v = tab[mt]
+        row = f"{mt} & {v['cells']} & {v['conns']:,} & {f1(v['de'])} & {f1(v['dl'])} & {v['dt']:.0f} & {v['rd']:.3f} & {100 * v['tr']:.0f}"
+        got[f"Table5 row {mt}"] = row if row in tab_lines else "<row differs>"
+    t6 = (HERE / "tab_column_contrasts.tex").read_text(encoding="utf-8")
+    dh_pd_raw = fold(qr_ols_cr1(np.log2(pd_sub["Dtau_h"].to_numpy()), one_pd, cl_pd))
+    dh_bm_raw = fold(qr_ols_cr1(np.log2(bm_sub["Dtau_h"].to_numpy()), one_bm, cl_bm))
+    for lab, quad in [("path length", (dl_pd_raw, dl_pd_adj, dl_bm_raw, dl_bm_adj)), ("model delay", (dt_pd_raw, dt_pd_adj, dt_bm_raw, dt_bm_adj)),
+                      ("sensitivity model", (dh_pd_raw, dh_pd_adj, dh_bm_raw, dh_bm_adj))]:
+        row = lab + " & " + " & ".join(f"{f2(q[0])} ({fci(q)})" for q in quad)
+        got[f"Table6 row {lab}"] = row if row in t6 else "<row differs>"
+
+    # ------------------------------------------------------------------ comparison with numbers.tex
+    expected = {k: v.replace("{,}", ",") for k, v in expected_macros}
+    col_keys = [k for k in expected if k.startswith("cr")]
+    missing = [k for k in col_keys if k not in got]
+    assert not missing, f"column macros without an independent check: {missing}"
+    lines = [f"Verification of paper2_v4 (version 4). Affine frame residual {max_aff_err:.1e} um; "
+             f"uncapped within-axon geometric mean {h2_uncapped['geo']:.3f} over {h2_uncapped['n']} cells."]
+    bad = []
+    for k in col_keys:
+        ok = got[k] == expected[k]
+        lines.append(f"{'PASS' if ok else 'FAIL'} {k}: recomputed={got[k]} numbers.tex={expected[k]}")
+        if not ok:
+            bad.append(k)
+    for k in [k for k in got if k.startswith("Table")]:
+        ok = not got[k].startswith("<")
+        lines.append(f"{'PASS' if ok else 'FAIL'} {k}: {got[k]}")
+        if not ok:
+            bad.append(k)
+
+    # ------------------------------------------------------------------ comparison with the column pipeline output
+    pj = HERE.parents[1] / "pipelines" / "paper9_column_calibre_lca_v1" / "study97_column_calibre_lca_results.json"
+    if pj.exists():
+        import json
+        P = json.loads(pj.read_text(encoding="utf-8"))
+        ds = P["dataset_summary"]; H1 = P["H1_calibre_weighted_delay_and_class_collapse"]
+        H2 = P["H2_within_axon_calibre_delay_equivalence_and_branch_radius"]; H3 = P["H3_LCA_trunk_myelination_and_branch_point_controls"]
+        H4 = P["H4_extracellular_3D_vs_postsynaptic_dendritic_geodesic"]
+        mtt = {r_["m_type"]: r_ for r_ in H1["per_mtype_cell_median_table"]}
+        pipe = {
+            "crSynRaw": f"{ds['n_raw_inhibitory_synapses']:,}", "crSynDual": f"{ds['n_dual_snapped_synapses_le_5um']:,}",
+            "crPreSnap": f2(ds["median_pre_snap_um"]), "crPostSnap": f2(ds["median_post_snap_um"]), "crConn": f"{ds['n_multisynapse_connections_k_ge_2']:,}",
+            "crRadPTC": f"{mtt['PTC']['cell_median_terminal_radius_um']:.3f}", "crRadDTC": f"{mtt['DTC']['cell_median_terminal_radius_um']:.3f}",
+            "crTauPTC": f"{mtt['PTC']['cell_median_D_tau_sqrt_us']:.0f}", "crTauDTC": f"{mtt['DTC']['cell_median_D_tau_sqrt_us']:.0f}",
+            "crDTRaw": f2(H1["PTC_vs_DTC_calibre_delay"]["unadjusted_DTC_over_PTC_fold"]),
+            "crDTAdj": f2(H1["PTC_vs_DTC_calibre_delay"]["DE_adjusted_DTC_over_PTC_fold"]),
+            "crDTAdjCI": "--".join(f2(x) for x in H1["PTC_vs_DTC_calibre_delay"]["DE_adjusted_ci95_fold"]),
+            "crDTAdjP": fp(H1["PTC_vs_DTC_calibre_delay"]["DE_adjusted_p"]),
+            "crMBDTRaw": f2(H1["manual_BC_vs_MC_calibre_delay"]["unadjusted_MC_over_BC_fold"]),
+            "crMBDTAdj": f2(H1["manual_BC_vs_MC_calibre_delay"]["DE_adjusted_MC_over_BC_fold"]),
+            "crMBDTAdjCI": "--".join(f2(x) for x in H1["manual_BC_vs_MC_calibre_delay"]["DE_adjusted_ci95_fold"]),
+            "crMBDTAdjP": fp(H1["manual_BC_vs_MC_calibre_delay"]["DE_adjusted_p"]),
+            "crDHAdj": f2(H3["hybrid_4x_myelin_plus_30us_bp_DTC_vs_PTC_CR1"]["adjusted_DTC_over_PTC_fold"]),
+            "crDHAdjCI": "--".join(f2(x) for x in H3["hybrid_4x_myelin_plus_30us_bp_DTC_vs_PTC_CR1"]["adjusted_ci95_fold"]),
+            "crWAn": str(H2["n_interneurons_evaluated"]), "crWAtau": f2(H2["geomean_sibling_over_nonsibling_delay_ratio"]),
+            "crTrunkPct": f"{100 * H3['overall_median_LCA_trunk_share']:.0f}", "crTrunkUm": f"{H3['overall_median_LCA_trunk_um']:.0f}",
+            "crBrPairs": f"{H2['asymmetric_post_LCA_branch_calibre_audit']['n_asymmetric_sibling_pairs_dL_ge_10um']:,}",
+            "crGeoN": f"{H4['horse_race_cr1']['n_obs']:,}",
+            "crGeoBE": f2(H4["horse_race_cr1"]["terms"]["log2_DE"]["beta"]),
+            "crGeoBECI": "--".join(f2(x) for x in H4["horse_race_cr1"]["terms"]["log2_DE"]["ci95"]),
+            "crGeoBP": f2(H4["horse_race_cr1"]["terms"]["log2_DL_post_tree"]["beta"]),
+            "crGeoBPCI": "--".join(f2(x) for x in H4["horse_race_cr1"]["terms"]["log2_DL_post_tree"]["ci95"]),
+        }
+        for k, v in pipe.items():
+            ok = v == expected[k]
+            lines.append(f"{'PASS' if ok else 'FAIL'} pipeline {k}: pipeline={v} numbers.tex={expected[k]}")
+            if not ok:
+                bad.append("pipeline " + k)
+
+    # ------------------------------------------------------------------ headline volume-wide macros (version 3 outputs)
     z_vol = np.load(HERE.parents[1] / "pipelines" / "paper2_controls_v3" / "arrays.npz")
     ptc_dl = z_vol["cell_PTC_D_L"]; dtc_dl = z_vol["cell_DTC_D_L"]
     ptc_de = z_vol["cell_PTC_D_E"]; dtc_de = z_vol["cell_DTC_D_E"]
-    got.update({
-        "mainDLA": f"{float(np.median(ptc_dl)):.1f}",
-        "mainDLB": f"{float(np.median(dtc_dl)):.1f}",
-        "mainDLR": f"{float(np.median(dtc_dl) / np.median(ptc_dl)):.2f}",
-        "mainDLNA": str(len(ptc_dl)),
-        "mainDLNB": str(len(dtc_dl)),
-        "mainDEA": f"{float(np.median(ptc_de)):.1f}",
-        "mainDEB": f"{float(np.median(dtc_de)):.1f}",
+    vol = {
+        "mainDLA": f"{float(np.median(ptc_dl)):.1f}", "mainDLB": f"{float(np.median(dtc_dl)):.1f}",
+        "mainDLR": f"{float(np.median(dtc_dl) / np.median(ptc_dl)):.2f}", "mainDLNA": str(len(ptc_dl)), "mainDLNB": str(len(dtc_dl)),
+        "mainDEA": f"{float(np.median(ptc_de)):.1f}", "mainDEB": f"{float(np.median(dtc_de)):.1f}",
         "mainDER": f"{float(np.median(dtc_de) / np.median(ptc_de)):.2f}",
-    })
-    expected_macros = [(k, v) for (k, v) in expected_macros if k in got]
-    assert len(expected_macros) == 87, f"Expected 87 macros, got {len(expected_macros)}"
-    lines = [
-        f"Paper 2 v4 independent COI=0 HLD+QR verification: max_affine_err_um = {max_aff_err:.3e}, uncapped_all_pairs_H2_geomean = {h2_uncapped['geo']:.3f} (N={h2_uncapped['n']}, TOST t_low={h2_uncapped['t_lo']:.2f})"
-    ]
-    mismatches = []
-    for k, exp_v in expected_macros:
-        got_v = got.get(k, "<MISSING>")
-        if got_v == exp_v:
-            lines.append(f"PASS {k}: independent={got_v} == numbers.tex={exp_v}")
-        else:
-            mismatches.append(f"FAIL {k}: independent={got_v} != numbers.tex={exp_v}")
-            lines.append(mismatches[-1])
+    }
+    for k, v in vol.items():
+        ok = v == expected[k]
+        lines.append(f"{'PASS' if ok else 'FAIL'} volume {k}: recomputed={v} numbers.tex={expected[k]}")
+        if not ok:
+            bad.append("volume " + k)
+    # version-3 macros must be unchanged
+    v3 = HERE.parents[0] / "paper2_v3" / "numbers.tex"
+    if v3.exists():
+        v3m = dict(parse_numbers_tex(v3))
+        changed = [k for k, v in v3m.items() if dict(expected_macros).get(k) != v]
+        lines.append(f"{'PASS' if not changed else 'FAIL'} version-3 macros unchanged: {len(v3m) - len(changed)}/{len(v3m)}")
+        if changed:
+            bad.append("v3 macros changed: " + ",".join(changed[:10]))
 
-    if mismatches:
-        raise AssertionError("Discrepancies detected: " + "; ".join(mismatches))
-
-    lines.append(f"ALL {len(expected_macros)}/{len(expected_macros)} PAPER 2 V4 INDEPENDENT MACRO CHECKS PASSED (0 DISCREPANCIES).")
-    out_txt = chr(10).join(lines) + chr(10)
-    assert chr(36) not in out_txt
-    (HERE / "verification.txt").write_text(out_txt, encoding="utf-8")
-    print(lines[0])
-    print(lines[-1])
+    n_checks = sum(1 for l_ in lines if l_.startswith(("PASS", "FAIL")))
+    lines.append(f"{n_checks - len(bad)}/{n_checks} checks passed." + ("" if not bad else " FAILED: " + "; ".join(bad)))
+    (HERE / "verification.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(l_ for l_ in lines if not l_.startswith("PASS")))
+    if bad:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

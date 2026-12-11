@@ -3,15 +3,15 @@
     "upload_type": "publication",
     "publication_type": "preprint",
     "publication_date": "2026-12-11",
-    "title": "Descending cholinergic pathways reach ascending neurons through disproportionately GABAergic somatodendritic relays: a controlled analysis of two whole-CNS Drosophila connectomes",
+    "title": "Descending cholinergic pathways reach ascending neurons through disproportionately GABAergic interneurons: a controlled analysis of two whole-CNS Drosophila connectomes",
     "creators": [
       {
         "name": "Albayrak, Alp",
-        "affiliation": "Independent Researcher, Istanbul, Turkiye",
+        "affiliation": "Independent researcher, Istanbul, Türkiye",
         "orcid": "0009-0008-9737-4477"
       }
     ],
-    "description": "Version 3 of DOI 10.5281/zenodo.24954412, merging the unsplit whole-CNS target-baseline, source-class and column-shuffled effective-rank controls (MaleCNS v0.9 and BANC v888) with postsynaptic compartment splits (91.6% and 91.4% dendritic targeting onto ANs with +8.76% and +7.09% pure axo-dendritic excess, contrasted against 98.4%-99.5% constitutive axo-axonic inhibition onto proprioceptors), experimentally verified ground-truth neurotransmitter relays (+8.40% and +6.90%), independent neuroblast hemilineage clades (+6.60% across 29 clades and +5.67% across 28 clades), 398 male-female homologous AN cell types (Spearman rho = 0.729), and three-hop GABA-to-GABA disinhibitory cancellation (+7.94% to -1.24% and +6.12% to -0.88%).",
+    "description": "Version 3 of a preprint analysing two whole-CNS Drosophila connectomes (MaleCNS v0.9, male; BANC v888, female). Two-synapse pathways from cholinergic descending neurons (DNs) reach ascending neurons (ANs) through more GABAergic VNC interneurons than pathways onto motor neurons (MNs). Most of this difference is a property of the targets; after subtracting each target's own baseline, a DN-specific excess of about 6-8 percentage points remains. It is robust in MaleCNS and weaker in BANC, where at a stricter synapse threshold it is not significantly larger than the MN excess. Version 3 adds analyses by postsynaptic compartment (about 91% of labelled GABAergic interneuron synapses onto ANs are dendritic, and the excess is found in this dendritic input), relays restricted to lineage-assigned transmitters, glutamate sign sensitivity, aggregation over AN hemilineages, a comparison of 398 matched AN cell types (Spearman rho = 0.66 for the excess), three-synapse paths (where the excess largely disappears), and a repeat of the BANC compartment analyses on the v2 synapse set. These are anatomical results; functional effects are untested. Not peer reviewed.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -21,11 +21,11 @@
       "descending neurons",
       "ascending neurons",
       "ventral nerve cord",
-      "corollary discharge",
+      "GABAergic interneurons",
       "MaleCNS",
       "BANC"
     ],
-    "version": "3.0.0",
+    "version": "3.0",
     "language": "eng",
     "related_identifiers": [
       {
@@ -39,8 +39,14 @@
         "relation": "isSupplementedBy",
         "resource_type": "software",
         "scheme": "url"
+      },
+      {
+        "identifier": "10.7910/DVN/7WTH1N",
+        "relation": "references",
+        "resource_type": "dataset",
+        "scheme": "doi"
       }
     ],
-    "notes": "Preprint checked by zero-shared-code independent second-implementation verifiers and automated unit tests; not yet peer-reviewed by external human journal referees. Competing interests: none declared. AI disclosure: Alp Albayrak initiated and directed the study, mandated control re-analyses, decided which results to release, and takes full responsibility for the content; AI systems (Claude, Gemini, Codex) contributed substantially to analysis, implementation, independent verification, and text."
+    "notes": "Not peer reviewed. Competing interests: none declared. Use of AI systems: the author initiated and directed the project and is responsible for the content; AI systems (Claude, Gemini) contributed substantially to the analyses, the programs and the text (see the manuscript). Upstream data: MaleCNS v0.9 (Janelia FlyEM, CC BY) and BANC v888 (Harvard Dataverse doi:10.7910/DVN/7WTH1N, CC BY 4.0); raw tables are not redistributed. Code in this record: MIT licence."
   }
 }

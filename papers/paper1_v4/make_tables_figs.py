@@ -1,24 +1,36 @@
-"""Build every table, figure and in-text number of Paper 1 v4 from verified pipeline outputs.
+"""Build every table, figure and in-text number of the paper (version 4) from analysis outputs.
 
-Unifies pipelines/paper1_controls_v3/{results.json,arrays.npz} and
-pipelines/paper6_eb_3d_overlap_v1/study71_eb_3d_overlap_results.json with zero hand-typed numbers
-and zero ASCII-36 characters (using \\(...\\) math delimiters).
+Inputs (no number is typed by hand):
+  pipelines/paper1_controls_v3/{results.json,arrays.npz}        four-connectome synapse counts (as in v3)
+  pipelines/paper6_eb_3d_overlap_v1/study71_eb_3d_overlap_results.json
+                                                                synapse-position (PSD) kernel models
+  papers/paper1_v4/review/r1_membrane_contact.json              hemibrain membrane contact (re-derived)
+  papers/paper1_v4/review/r2_cable_overlap.json                 FlyWire skeleton cable overlap (re-derived)
+  papers/paper1_v4/review/r3_psd_kernel_from_log.json           hemibrain exact-kernel check (re-derived)
+Figures 1, 2 and 4 are the version-3 figures (same data); Figure 3 is drawn here.
 """
 import json
 import math
 import os
 import shutil
 import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from scipy import stats
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 C1 = os.path.join(REPO, 'pipelines', 'paper1_controls_v3')
 C6 = os.path.join(REPO, 'pipelines', 'paper6_eb_3d_overlap_v1')
-P6_DIR = os.path.join(REPO, 'papers', 'paper6_v1')
+REV = os.path.join(HERE, 'review')
 
 R = json.load(open(os.path.join(C1, 'results.json'), encoding='utf-8'))
 Z = np.load(os.path.join(C1, 'arrays.npz'))
 R6 = json.load(open(os.path.join(C6, 'study71_eb_3d_overlap_results.json'), encoding='utf-8'))
+M1 = json.load(open(os.path.join(REV, 'r1_membrane_contact.json'), encoding='utf-8'))
+K2 = json.load(open(os.path.join(REV, 'r2_cable_overlap.json'), encoding='utf-8'))
+K3 = json.load(open(os.path.join(REV, 'r3_psd_kernel_from_log.json'), encoding='utf-8'))
 
 D = R['datasets']
 DS = [('hemibrain', 'hb', 'Hemibrain v1.2', 'F'), ('flywire', 'fw', 'FlyWire v783', 'F'), ('malecns', 'mc', 'MaleCNS v0.9', 'M'), ('banc', 'ba', 'BANC v888', 'F')]
@@ -127,73 +139,89 @@ row('\\quad second set of type labels', lambda r: f1(r['alt_labels']['share_rati
 L += ['\\bottomrule', '\\end{tabular}']
 w('tab_budget.tex', L)
 
-# ---------------------------------------------------------------- tables (3D radial-shell & cable overlap)
-h1 = R6['H1_hemibrain_em_membrane_contact_area']
+# ---------------------------------------------------------------- finer-scale geometric controls
 h2 = R6['H2_hemibrain_3d_synapse_position_opportunity']
 h3 = R6['H3_flywire_3d_connector_position_opportunity']
-h4 = R6['H4_flywire_3d_axon_dendrite_cable_overlap']
 h5 = R6['H5_cross_brain_11_ring_classes_3d_residual_replication']
+KB = K2['bounding_box']
+KM = K2['occupancy_mask']
+PSD_SCALES = [('inf', 'whole EB'), ('8.0', '8'), ('4.0', '4'), ('2.0', '2'), ('vox4', '4 (voxels)')]
+CAB_SCALES = ['8um', '4um', '2um', '1um']
 
-m_all = h1['all_membrane_apposition_share']
-m_pre = h1['directed_presyn_partner_membrane_share']
-vps = h1['contact_voxels_per_synapse']
-vps_ratio = vps['median_ER5_to_EL_vox_per_syn'] / max(vps['median_ER5_to_EPG_vox_per_syn'], 1.0)
-hb4 = h2['scales']['4.0']
-fw4 = h3['scales']['4.0']
-c4 = h4['4um_primary']
-c2 = h4['2um_sensitivity']
-r_tbl = {r['ring_class']: r for r in h5['per_ring_class_4um_table']}
-no_er6_hb = [math.log2(r['hemibrain_R_residual_4um']) for r in h5['per_ring_class_4um_table'] if r['ring_class'] != 'ER6']
-no_er6_fw = [math.log2(r['flywire_R_residual_4um']) for r in h5['per_ring_class_4um_table'] if r['ring_class'] != 'ER6']
-r_ten = float(np.corrcoef(no_er6_hb, no_er6_fw)[0, 1])
 
-t1 = [
-    '\\begin{tabular}{lrrrrrr}',
-    '\\toprule',
-    ' & \\multicolumn{3}{c}{Hemibrain v1.2 (EB synapses)} & \\multicolumn{3}{c}{FlyWire v783 (EB connectors)} \\\\',
-    '\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}',
-    'Spatial model / scale & \\(R_\\mathrm{obs}\\) & \\(R_\\mathrm{spatial}\\) & \\(R_\\mathrm{residual}\\) & \\(R_\\mathrm{obs}\\) & \\(R_\\mathrm{spatial}\\) & \\(R_\\mathrm{residual}\\) \\\\',
-    '\\midrule',
-]
-scale_labels = [
-    ('inf', 'Whole-EB single compartment (\\(\\sigma = \\infty\\))'),
-    ('8.0', '3D Gaussian synapse field (\\(\\sigma = 8\\)\\um)'),
-    ('4.0', '3D Gaussian synapse field (\\(\\sigma = 4\\)\\um)'),
-    ('2.0', '3D Gaussian synapse field (\\(\\sigma = 2\\)\\um, PSD self-incl.)'),
-]
-for sk, lbl in scale_labels:
-    sh = h2['scales'][sk]
-    sf = h3['scales'][sk]
-    t1.append(
-        f"{lbl} & {sh['pooled_R_observed_EB']:.2f} & {sh['pooled_R_spatial_opportunity']:.2f} & {sh['pooled_R_residual_specificity']:.2f} & "
-        f"{sf['pooled_R_observed_EB']:.2f} & {sf['pooled_R_spatial_opportunity']:.2f} & {sf['pooled_R_residual_specificity']:.2f} \\\\"
-    )
-t1.append('\\midrule')
-for k_v, lbl_v in [('8um_sensitivity', '3D axon--dendrite cable overlap (8\\um voxels)'), ('4um_primary', '3D axon--dendrite cable overlap (4\\um voxels)'), ('2um_sensitivity', '3D axon--dendrite cable overlap (2\\um voxels)')]:
-    cv = h4[k_v]
-    t1.append(
-        f"{lbl_v} & --- & --- & --- & {fw4['pooled_R_observed_EB']:.2f} & {cv['cable_exposure_ratio_EL_over_EPG']:.2f} & {cv['pooled_syn_per_overlap_ratio_EL_over_EPG']:.2f} \\\\"
-    )
-t1.extend(['\\bottomrule', '\\end{tabular}'])
-w('tab_multiscale.tex', t1)
+def gfrac(r_geom, r_obs):
+    return math.log(r_geom) / math.log(r_obs)
 
-t2 = [
-    '\\begin{tabular}{lrrrrrr}',
-    '\\toprule',
-    ' & \\multicolumn{3}{c}{Hemibrain v1.2 (\\(\\sigma = 4\\)\\um)} & \\multicolumn{3}{c}{FlyWire v783 (\\(\\sigma = 4\\)\\um)} \\\\',
-    '\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}',
-    'Ring class & \\(R_\\mathrm{obs}\\) & \\(R_\\mathrm{spatial}\\) & \\(R_\\mathrm{residual}\\) & \\(R_\\mathrm{obs}\\) & \\(R_\\mathrm{spatial}\\) & \\(R_\\mathrm{residual}\\) \\\\',
-    '\\midrule',
-]
-for r in h5['per_ring_class_4um_table']:
-    rc = r['ring_class']
-    lbl = f'\\textbf{{{rc}}}' if rc == 'ER5' else rc
-    t2.append(
-        f"{lbl} & {r['hemibrain_R_obs_EB']:.2f} & {r['hemibrain_R_spatial_4um']:.2f} & {r['hemibrain_R_residual_4um']:.2f} & "
-        f"{r['flywire_R_obs_EB']:.2f} & {r['flywire_R_spatial_4um']:.2f} & {r['flywire_R_residual_4um']:.2f} \\\\"
-    )
-t2.extend(['\\bottomrule', '\\end{tabular}'])
-w('tab_ring_classes.tex', t2)
+
+def psd_row(h, sk):
+    sc = h['scales'][sk]
+    ro, rs = sc['pooled_R_observed_EB'], sc['pooled_R_spatial_opportunity']
+    return ro, rs, ro / rs, gfrac(rs, ro)
+
+
+T = ['\\begin{tabular}{llrrrr}', '\\toprule',
+     'Control (dataset) & Scale & Predicted & Observed & Unexplained & Geometric share\\\\',
+     ' & (\\textmu m) & ratio & ratio & factor & of log ratio\\\\', '\\midrule',
+     '\\multicolumn{6}{l}{\\emph{Synapse-position model, kernel width \\(\\sigma\\) (target synapses included; see text)}}\\\\']
+for h, lab in ((h2, 'hemibrain'), (h3, 'FlyWire')):
+    for sk, sl in PSD_SCALES:
+        ro, rs, res, gf = psd_row(h, sk)
+        T.append(f"\\quad {lab if sk == 'inf' else ''} & {sl} & {rs:.2f} & {ro:.2f} & {res:.2f} & {gf:.2f}\\\\")
+T.append('\\multicolumn{6}{l}{\\emph{Skeleton cable overlap, voxel edge (FlyWire)}}\\\\')
+for src in ('ER5', 'ER3a', 'ER3m'):
+    d = KB[src]
+    for i, vs in enumerate(CAB_SCALES):
+        e = d[vs]
+        gf = f"{e['geometric_fraction_of_log_R_obs']:.2f}" if src != 'ER3m' else '--'
+        lab = (src + ' (control)' if src == 'ER3m' else src) if i == 0 else ''
+        dg = 3 if src == 'ER3m' else 2
+        T.append(f"\\quad {lab} & {vs[:-2]} & {e['R_geom_overlap_predicted']:.2f} & {d['R_obs_pooled_share']:.{dg}f} & {e['residual_pooled']:.{dg}f} & {gf}\\\\")
+mc = M1['contact_share']
+T.append('\\multicolumn{6}{l}{\\emph{Membrane contact (hemibrain, whole neurons)}}\\\\')
+T.append(f"\\quad ER5 & contact & {mc['ratio_of_means']:.2f} & {M1['synapse_share_same_cells']['ratio_of_means']:.2f} & "
+         f"{M1['synapse_share_same_cells']['ratio_of_means'] / mc['ratio_of_means']:.2f} & "
+         f"{gfrac(mc['ratio_of_means'], M1['synapse_share_same_cells']['ratio_of_means']):.2f}\\\\")
+T += ['\\bottomrule', '\\end{tabular}']
+w('tab_scale.tex', T)
+
+# ---------------------------------------------------------------- Figure 3 (drawn here)
+plt.rcParams.update({'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False})
+fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.6), gridspec_kw={'width_ratios': [0.8, 1, 1]})
+a0 = ax[0]
+rng = np.random.default_rng(1)
+for i, (key, col, lab) in enumerate((('per_cell_contact_share_EL', COL_EL, 'EL'), ('per_cell_contact_share_EPG', COL_EPG, 'EPG'))):
+    v = 100 * np.array(M1[key])
+    a0.scatter(i + rng.uniform(-0.15, 0.15, v.size), v, s=9, color=col, alpha=0.85, lw=0)
+    a0.plot([i - 0.25, i + 0.25], [np.median(v)] * 2, color='k', lw=1.2)
+a0.set_xticks([0, 1]); a0.set_xticklabels([f"EL\n(n={M1['n_EL']})", f"EPG\n(n={M1['n_EPG']})"])
+a0.set_xlim(-0.6, 1.6); a0.set_ylim(0, None)
+a0.set_ylabel('ER5 share of membrane contact (%)')
+a0.set_title('A  Membrane contact (hemibrain)', loc='left', fontsize=8)
+a1 = ax[1]
+xs = np.arange(len(PSD_SCALES))
+for h, lab, col, mk in ((h2, 'hemibrain', '#0072B2', 'o'), (h3, 'FlyWire', '#D55E00', 's')):
+    rows = [psd_row(h, sk) for sk, _ in PSD_SCALES]
+    a1.plot(xs, [r[1] for r in rows], ls='--', color=col, marker=mk, ms=3.5, lw=1, label=f'{lab}: predicted')
+    a1.plot(xs, [r[2] for r in rows], ls='-', color=col, marker=mk, ms=3.5, lw=1, label=f'{lab}: unexplained')
+a1.axhline(1, color='0.5', lw=0.7, ls=':')
+a1.set_yscale('log'); a1.set_yticks([1, 2, 4, 8]); a1.set_yticklabels(['1', '2', '4', '8'])
+a1.set_xticks(xs); a1.set_xticklabels(['whole\nEB', '8', '4', '2', '4\n(vox)'])
+a1.set_xlabel('kernel width σ (µm)'); a1.set_ylabel('EL/EPG factor')
+a1.set_title('B  Synapse-position model (ER5)', loc='left', fontsize=8)
+a1.set_ylim(0.8, 40); a1.legend(fontsize=5.5, frameon=False, loc='upper center', ncol=2, columnspacing=0.8, handlelength=2.4, handletextpad=0.5)
+a2 = ax[2]
+xs2 = np.arange(len(CAB_SCALES))
+for src, col, mk in (('ER5', '#000000', 'o'), ('ER3a', '#009E73', '^'), ('ER3m', '#CC79A7', 'v')):
+    a2.plot(xs2, [KB[src][vs]['residual_pooled'] for vs in CAB_SCALES], color=col, marker=mk, ms=3.5, lw=1, label=src)
+a2.axhline(1, color='0.5', lw=0.7, ls=':')
+a2.set_yscale('log'); a2.set_yticks([0.05, 0.1, 0.25, 0.5, 1, 2, 4]); a2.set_yticklabels(['0.05', '0.1', '0.25', '0.5', '1', '2', '4'])
+a2.set_xticks(xs2); a2.set_xticklabels([v[:-2] for v in CAB_SCALES])
+a2.set_xlabel('voxel edge (µm)'); a2.set_ylabel('unexplained factor (EL/EPG)')
+a2.set_title('C  Cable overlap (FlyWire)', loc='left', fontsize=8)
+a2.legend(fontsize=6, frameon=False, loc='center right')
+fig.tight_layout()
+fig.savefig(os.path.join(HERE, 'fig3_scale.pdf'))
+plt.close(fig)
 
 # ---------------------------------------------------------------- numbers.tex (unified)
 N = {}
@@ -262,62 +290,65 @@ nr = [D[x]['main']['thr1']['n_EPG'] / D[x]['main']['thr1']['n_EL'] for x, *_ in 
 N['x.nratiomin'] = f'{min(nr):.1f}'; N['x.nratiomax'] = f'{max(nr):.1f}'
 N['x.nboot'] = f"{R['settings']['n_bootstrap']:,}".replace(',', '{,}')
 
-macros_3d = [
-    ('hbELN', str(h1['n_EL'])),
-    ('hbEPGN', str(h1['n_EPG'])),
-    ('memELPct', f"{100.0 * m_all['mean_EL']:.2f}"),
-    ('memEPGPct', f"{100.0 * m_all['mean_EPG']:.2f}"),
-    ('memRatio', f"{m_all['ratio_of_means']:.2f}"),
-    ('memRatioCI', f"{m_all['ratio_ci95'][0]:.2f}--{m_all['ratio_ci95'][1]:.2f}"),
-    ('memPreRatio', f"{m_pre['ratio_of_means']:.2f}"),
-    ('vpsEL', fmt_int(round(vps['median_ER5_to_EL_vox_per_syn']))),
-    ('vpsEPG', fmt_int(round(vps['median_ER5_to_EPG_vox_per_syn']))),
-    ('vpsFold', f'{vps_ratio:.2f}'),
-    ('hbEBPts', fmt_int(h2['n_eb_traced_synapse_points'])),
-    ('fwEBLinks', fmt_int(h3['n_eb_S_directed_connector_links'])),
-    ('hbObsR', f"{hb4['pooled_R_observed_EB']:.2f}"),
-    ('hbSpaFour', f"{hb4['pooled_R_spatial_opportunity']:.2f}"),
-    ('hbResFour', f"{hb4['pooled_R_residual_specificity']:.2f}"),
-    ('hbCellFour', f"{hb4['cell_enrichment_test']['ratio_of_means']:.2f}"),
-    ('hbCellFourCI', f"{hb4['cell_enrichment_test']['ratio_ci95'][0]:.2f}--{hb4['cell_enrichment_test']['ratio_ci95'][1]:.2f}"),
-    ('fwObsR', f"{fw4['pooled_R_observed_EB']:.2f}"),
-    ('fwSpaFour', f"{fw4['pooled_R_spatial_opportunity']:.2f}"),
-    ('fwResFour', f"{fw4['pooled_R_residual_specificity']:.2f}"),
-    ('fwCellFour', f"{fw4['cell_enrichment_test']['ratio_of_means']:.2f}"),
-    ('fwCellFourCI', f"{fw4['cell_enrichment_test']['ratio_ci95'][0]:.2f}--{fw4['cell_enrichment_test']['ratio_ci95'][1]:.2f}"),
-    ('cabERFiveTot', fmt_int(round(c4['total_ER5_EB_cable_um']))),
-    ('cabExpEL', f"{c4['mean_ER5_cable_exposure_EL_um']:.2f}"),
-    ('cabExpEPG', f"{c4['mean_ER5_cable_exposure_EPG_um']:.2f}"),
-    ('cabExpRatioFour', f"{c4['cable_exposure_ratio_EL_over_EPG']:.2f}"),
-    ('cabExpRatioTwo', f"{c2['cable_exposure_ratio_EL_over_EPG']:.2f}"),
-    ('cabSynPoolFour', f"{c4['pooled_syn_per_overlap_ratio_EL_over_EPG']:.2f}"),
-    ('cabSynCellFour', f"{c4['synapses_per_overlap_test']['ratio_of_means']:.2f}"),
-    ('cabSynCellFourCI', f"{c4['synapses_per_overlap_test']['ratio_ci95'][0]:.2f}--{c4['synapses_per_overlap_test']['ratio_ci95'][1]:.2f}"),
-    ('cabSynPoolTwo', f"{c2['pooled_syn_per_overlap_ratio_EL_over_EPG']:.2f}"),
-    ('ringRho', f"{h5['spearman_rho_log2_residual']:.3f}"),
-    ('ringRTen', f'{r_ten:.3f}'),
-    ('erThreeMSpaHB', f"{r_tbl['ER3m']['hemibrain_R_spatial_4um']:.2f}"),
-    ('erThreeMResHB', f"{r_tbl['ER3m']['hemibrain_R_residual_4um']:.2f}"),
-    ('erThreeMSpaFW', f"{r_tbl['ER3m']['flywire_R_spatial_4um']:.2f}"),
-    ('erThreeMResFW', f"{r_tbl['ER3m']['flywire_R_residual_4um']:.2f}"),
-    ('erThreeAResHB', f"{r_tbl['ER3a']['hemibrain_R_residual_4um']:.2f}"),
-    ('erThreeAResFW', f"{r_tbl['ER3a']['flywire_R_residual_4um']:.2f}"),
-]
+# macros for the finer-scale controls (used as \num{g.key})
+cd = M1['contact_voxels_per_synapse_directed_ER5_to_target']
+cb = M1['contact_voxels_per_synapse_both_directions']
+fmtk = lambda x: f"{x:,.0f}".replace(',', '{,}')
+lr = lambda h, k: [math.log2(r[f'{h}_{k}']) for r in h5['per_ring_class_4um_table']]
+N.update({
+    'g.csrows': f"{M1['raw_rows_read'] / 1e6:.1f}",
+    'g.memEL': f"{mc['mean_EL_pct']:.1f}", 'g.memEPG': f"{mc['mean_EPG_pct']:.2f}",
+    'g.memratio': f"{mc['ratio_of_means']:.1f}", 'g.memlo': f"{mc['ratio_ci95_boot'][0]:.1f}", 'g.memhi': f"{mc['ratio_ci95_boot'][1]:.1f}",
+    'g.memminEL': f"{mc['min_EL_pct']:.1f}", 'g.memmaxEPG': f"{mc['max_EPG_pct']:.1f}",
+    'g.memsyn': f"{M1['synapse_share_same_cells']['ratio_of_means']:.1f}",
+    'g.vpsEL': fmtk(cd['median_EL']), 'g.vpsEPG': fmtk(cd['median_EPG']), 'g.vpsmed': f"{cd['median_ratio_EL_over_EPG']:.1f}",
+    'g.vpspool': f"{cd['pooled_ratio_EL_over_EPG']:.1f}", 'g.vpsboth': f"{cb['pooled_ratio_EL_over_EPG']:.1f}",
+    'g.spc': f"{cd['pooled_synapses_per_contact_ratio_EL_over_EPG']:.2f}",
+    'g.npairEL': cd['n_pairs_EL'], 'g.npairEPG': cd['n_pairs_EPG'],
+    'g.hbpts': fmtk(h2['n_eb_traced_synapse_points']), 'g.fwlinks': fmtk(h3['n_eb_S_directed_connector_links']),
+    'g.cabERfive': fmtk(KB['ER5_cable_um']),
+})
+for h, a_ in ((h2, 'hb'), (h3, 'fw')):
+    for sk, tag in (('inf', 'inf'), ('8.0', 'eight'), ('4.0', 'four'), ('2.0', 'two'), ('vox4', 'vox')):
+        ro, rs, res, gf = psd_row(h, sk)
+        N[f'g.{a_}obs'] = f'{ro:.1f}'
+        N[f'g.{a_}sp{tag}'] = f'{rs:.2f}'; N[f'g.{a_}res{tag}'] = f'{res:.2f}'; N[f'g.{a_}gf{tag}'] = f'{gf:.2f}'
+for src, a_ in (('ER5', 'five'), ('ER3a', 'threea'), ('ER3m', 'threem')):
+    d = KB[src]
+    N[f'g.cab{a_}obs'] = f"{d['R_obs_pooled_share']:.2f}" if src == 'ER3m' else f"{d['R_obs_pooled_share']:.1f}"
+    for vs in CAB_SCALES:
+        e = d[vs]; t_ = vs[:-2]
+        N[f'g.cab{a_}geom{t_}'] = f"{e['R_geom_overlap_predicted']:.2f}"
+        N[f'g.cab{a_}res{t_}'] = f"{e['residual_pooled']:.3f}" if src == 'ER3m' else f"{e['residual_pooled']:.2f}"
+        N[f'g.cab{a_}gf{t_}'] = f"{e['geometric_fraction_of_log_R_obs']:.2f}"
+        N[f'g.cab{a_}cm{t_}'] = f"{e['syn_per_overlap_cellmean_ratio']:.2f}"
+        N[f'g.cab{a_}exp{t_}'] = f"{e['exposure_ratio_cellmean']:.2f}"
+# sensitivity ranges over EB definition and grid offsets (ER5)
+for vs in CAB_SCALES:
+    t_ = vs[:-2]
+    lo_ = min(KB['ER5'][vs]['geomfrac_range_over_grid_offsets'] + KM['ER5'][vs]['geomfrac_range_over_grid_offsets'])
+    hi_ = max(KB['ER5'][vs]['geomfrac_range_over_grid_offsets'] + KM['ER5'][vs]['geomfrac_range_over_grid_offsets'])
+    N[f'g.cabfivegf{t_}lo'] = f'{lo_:.2f}'; N[f'g.cabfivegf{t_}hi'] = f'{hi_:.2f}'
+m3 = [KB['ER3m'][vs]['residual_pooled'] for vs in CAB_SCALES]
+N['g.threemresmin'] = f'{min(m3):.2f}'; N['g.threemresmax'] = f'{max(m3):.2f}'
+N['g.threemfoldmin'] = f'{1 / max(m3):.0f}'; N['g.threemfoldmax'] = f'{1 / min(m3):.0f}'
+g3 = [KB['ER3m'][vs]['R_geom_overlap_predicted'] for vs in CAB_SCALES]
+N['g.threemgeommin'] = f'{min(g3):.1f}'; N['g.threemgeommax'] = f'{max(g3):.1f}'
+N['g.threemsynEL'] = KB['ER3m']['syn_EL']; N['g.threemsynEPG'] = f"{KB['ER3m']['syn_EPG']:,}".replace(',', '{,}')
+N['g.rhores'] = f"{stats.spearmanr(lr('hemibrain', 'R_residual_4um'), lr('flywire', 'R_residual_4um')).statistic:.2f}"
+N['g.rhoobs'] = f"{stats.spearmanr(lr('hemibrain', 'R_obs_EB'), lr('flywire', 'R_obs_EB')).statistic:.2f}"
+N['g.nring'] = len(h5['per_ring_class_4um_table'])
+e3 = K3['ER5']
+N['g.hbspone'] = f"{e3['sigma1']['R_spatial']:.2f}"; N['g.hbresone'] = f"{e3['sigma1']['residual']:.2f}"
+N['g.exclmax'] = f"{100 * max(abs(e3[f'sigma{k}_exclude_within_1um']['R_spatial'] / e3[f'sigma{k}']['R_spatial'] - 1) for k in (4, 2, 1)):.1f}"
 
 num_lines = ['\\newcommand{\\num}[1]{\\csname n@#1\\endcsname}']
 num_lines += [f'\\expandafter\\def\\csname n@{k}\\endcsname{{{v}}}' for k, v in sorted(N.items())]
-num_lines += [f'\\newcommand{{\\{k}}}{{{v}}}' for k, v in macros_3d]
 w('numbers.tex', num_lines)
 
-# Copy verified vector PDF figures from paper1_v3 and paper6_v1
-for src_dir, src_fn, dst_fn in [
-    (os.path.join(REPO, 'papers', 'paper1_v3'), 'fig1_cells.pdf', 'fig1_cells.pdf'),
-    (os.path.join(REPO, 'papers', 'paper1_v3'), 'fig2_matrix.pdf', 'fig3_matrix.pdf'),
-    (os.path.join(REPO, 'papers', 'paper1_v3'), 'fig3_budget_threshold.pdf', 'fig6_budget_threshold.pdf'),
-    (P6_DIR, 'fig1_membrane_and_multiscale.pdf', 'fig2_membrane_and_multiscale.pdf'),
-    (P6_DIR, 'fig2_cable_overlap_and_radial_shells.pdf', 'fig4_cable_overlap_and_radial_shells.pdf'),
-    (P6_DIR, 'fig3_eleven_ring_classes_cross_brain.pdf', 'fig5_eleven_ring_classes_cross_brain.pdf'),
-]:
-    shutil.copyfile(os.path.join(src_dir, src_fn), os.path.join(HERE, dst_fn))
+# Figures 1, 2 and 4 are the version-3 figures (identical data); copied under new numbers
+for src_fn, dst_fn in [('fig1_cells.pdf', 'fig1_cells.pdf'), ('fig2_matrix.pdf', 'fig2_matrix.pdf'),
+                       ('fig3_budget_threshold.pdf', 'fig4_budget_threshold.pdf')]:
+    shutil.copyfile(os.path.join(REPO, 'papers', 'paper1_v3', src_fn), os.path.join(HERE, dst_fn))
 
-print('paper1_v4 tables, figures, and numbers.tex built:', len(N) + len(macros_3d), 'macros')
+print('paper1_v4 tables, figures and numbers.tex built:', len(N), 'macros')

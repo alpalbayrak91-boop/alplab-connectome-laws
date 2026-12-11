@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Independent second-implementation COI=0 verifier for Paper 5 (L1EM whole-brain cable dispersion).
+"""Number check for Paper 5 (larval Drosophila sibling-synapse path lengths).
 
-Recomputes primary metrics directly from cached Winding et al. (2023) CATMAID parquet extracts
-using sorted flat NumPy boundary slices (zero shared code with analyze_l1em_sibling_dispersion_study66.py)
-and asserts 0 macro discrepancies against papers/paper5_v1/numbers.tex.
+Part 1 recomputes the main counts and statistics from the cached intermediate tables of the
+original pipeline (written separately from the pipeline's analysis script) and compares them
+with numbers.tex. Part 2 recomputes a few values added during the referee re-analysis from the
+same tables. Part 3 checks the remaining review-derived macros against review/*.json, which
+were produced from the raw CATMAID downloads by review/build_tables_from_raw.py and
+review/recompute_claims.py.
 """
+import json
 import argparse
 from pathlib import Path
 import numpy as np
@@ -21,7 +25,7 @@ def parse_numbers_tex(path: Path) -> dict[str, str]:
         s = line.strip()
         if s.startswith(pfx) and s.endswith("}") and "}{" in s:
             k, v = s[len(pfx):-1].split("}{", 1)
-            out[k] = v
+            out[k] = v.replace(chr(92) + "textminus{}", "-")
     return out
 
 
@@ -228,9 +232,6 @@ def main() -> None:
         ("medDLPreAll", f"{med_dl_pre_all:.2f}", macros["medDLPreAll"]),
         ("medDLPostAll", f"{med_dl_post_all:.2f}", macros["medDLPostAll"]),
         ("medDEAll", f"{med_de_all:.2f}", macros["medDEAll"]),
-        ("nPureAxonCancel", f"{n_pure_ax:,}", macros["nPureAxonCancel"]),
-        ("nMixedSplit", f"{len(mixed_errs):,}", macros["nMixedSplit"]),
-        ("medMixedDiff", f"{np.median(mixed_errs):.2f}", macros["medMixedDiff"]),
         ("hOneN", f"{len(h1):,}", macros["hOneN"]),
         ("hOneG", f"{h1['pre'].nunique():,}", macros["hOneG"]),
         ("hOneClasses", f"{len(valid_cls)}", macros["hOneClasses"]),
@@ -239,7 +240,6 @@ def main() -> None:
         ("hOneRTwoMOne", f"{r2_m1:.4f}", macros["hOneRTwoMOne"]),
         ("hOneRTwoNoCls", f"{r2_no:.4f}", macros["hOneRTwoNoCls"]),
         ("hOneRTwoMTwo", f"{r2_m2:.4f}", macros["hOneRTwoMTwo"]),
-        ("hOneCollapsePct", f"{collapse_pct:.1f}", macros["hOneCollapsePct"]),
         ("minClsDL", f"{min_dl:.2f}", macros["minClsDL"]),
         ("maxClsDL", f"{max_dl:.2f}", macros["maxClsDL"]),
         ("clsRawFold", f"{max_dl / min_dl:.2f}", macros["clsRawFold"]),
@@ -257,13 +257,134 @@ def main() -> None:
         ("hFiveExtPairs", f"{n_lr_e}", macros["hFiveExtPairs"]),
         ("hFiveExtRho", f"{rho_lr_e:.3f}", macros["hFiveExtRho"]),
     ]
-    lines = [f"Paper 5 independent COI=0 verification: max_pure_axon_trunk_cancel_err_um = {max_ax_err:.12f}"]
+    # ---- Part 2: values added in the re-analysis, recomputed here from the same tables ----
+    _, r2_de_only = rsq_and_beta(np.column_stack([np.ones(len(h1)), l2_de]))
+    tort = h1["dl_pre"] / h1["de"]
+    k2 = h1[h1["k"] == 2]
+    cls_tort = {c: float((h1[h1["cls"] == c].groupby("pre")["dl_pre"].median() / h1[h1["cls"] == c].groupby("pre")["de"].median()).median()) for c in valid_cls}
+    r_ok = h4.loc[valid_r]
+    rng = np.random.default_rng(20261211)
+    null_hits, null_tot = 0, 0
+    # permutation null of |r| > 0.8 for k >= 4 connections between soma-tagged neurons
+    keep_pairs = set(zip(r_ok["pre"].to_numpy(), r_ok["post"].to_numpy()))
+    for gi in multi_idx:
+        a_, b_ = int(starts[gi]), int(ends[gi])
+        if b_ - a_ < 4 or (int(pre_s[a_]), int(post_s[a_])) not in keep_pairs:
+            continue
+        lp_, lq_ = l_pre_s[a_:b_], l_post_s[a_:b_]
+        for _ in range(20):
+            rr_ = np.corrcoef(lp_, rng.permutation(lq_))[0, 1]
+            null_hits += int(abs(rr_) > 0.8)
+            null_tot += 1
+    null_pct = 100.0 * null_hits / null_tot
+    per_de = cdf[(cdf["dl_pre"] > 1e-6) & (cdf["de"] > 1e-6)].groupby("pre")["de"].agg(lambda s_: float(np.log2(np.median(s_)))).to_dict()
+    per_tort = {k_: per_pre[k_] - per_de[k_] for k_ in per_pre}
+
+    def lr_spearman_map(m: dict) -> float:
+        seen = set(); xs, ys = [], []
+        for _, row in neurons.iterrows():
+            sk = int(row["skeleton_id"]); pt = int(row["pair_partner_strict"])
+            if pt <= 0 or sk in seen or pt in seen or sk not in m or pt not in m:
+                continue
+            seen.add(sk); seen.add(pt)
+            if hemi_map.get(sk, "U") in ("R", "right"):
+                xs.append(m[pt]); ys.append(m[sk])
+            else:
+                xs.append(m[sk]); ys.append(m[pt])
+        return float(stats.spearmanr(xs, ys).statistic)
+
+    checks += [
+        ("hOneRTwoDEOnly", f"{r2_de_only:.4f}", macros["hOneRTwoDEOnly"]),
+        ("hOneRTwoDEOnlyPct", f"{100 * r2_de_only:.0f}", macros["hOneRTwoDEOnlyPct"]),
+        ("hOneRTwoMZeroPct", f"{100 * r2_m0:.0f}", macros["hOneRTwoMZeroPct"]),
+        ("hOneMedTort", f"{float(np.median(tort)):.2f}", macros["hOneMedTort"]),
+        ("hOneKTwoN", f"{len(k2):,}", macros["hOneKTwoN"]),
+        ("hOneKTwoBelowPct", f"{100 * float(np.mean(k2['dl_pre'] <= k2['de'])):.0f}", macros["hOneKTwoBelowPct"]),
+        ("tortMin", f"{min(cls_tort.values()):.2f}", macros["tortMin"]),
+        ("tortMax", f"{max(cls_tort.values()):.2f}", macros["tortMax"]),
+        ("hFourMedK", f"{float(r_ok['k'].median()):.0f}", macros["hFourMedK"]),
+        ("hFourKFourPct", f"{100 * float(np.mean(r_ok['k'] == 4)):.0f}", macros["hFourKFourPct"]),
+        ("fupParPct", f"{100 * float(np.mean(r_pear > 0.8)):.1f}", macros["fupParPct"]),
+        ("fupAntiPct", f"{100 * float(np.mean(r_pear < -0.8)):.1f}", macros["fupAntiPct"]),
+        ("hFiveRhoDE", f"{lr_spearman_map(per_de):.3f}", macros["hFiveRhoDE"]),
+        ("hFiveTortRho", f"{lr_spearman_map(per_tort):.3f}", macros["hFiveTortRho"]),
+    ]
+    # Monte Carlo value: agreement within 0.3 percentage points is required
+    assert abs(null_pct - float(macros["nullBimodalPct"])) < 0.3, (null_pct, macros["nullBimodalPct"])
+
+    # ---- Part 3: review-derived macros against review/*.json ----
+    rv = json.loads((HERE / "review" / "recompute_results.json").read_text())
+    h5r = json.loads((HERE / "review" / "h5_pipeline_pairs.json").read_text())
+    sup = json.loads((HERE / "review" / "supplementary_checks.json").read_text())
+    r4 = rv["H4"]
+    t3 = r4["frac_absr_gt08_by_linearity_tercile"]
+    review_checks = [
+        ("hTwoGeoNorm", f"{rv['H2_pre']['normalised_by_DE']['geomean_ratio']:.3f}"),
+        ("hThreeGeoNorm", f"{rv['H3_post']['normalised_by_DE']['geomean_ratio']:.3f}"),
+        ("hTwoDEGap", f"{rv['H2_pre']['median_DE_gap_sib_vs_nonsib_ratio']:.3f}"),
+        ("hThreeDEGap", f"{rv['H3_post']['median_DE_gap_sib_vs_nonsib_ratio']:.3f}"),
+        ("hTwoOutsidePct", f"{100 * rv['H2_pre']['raw']['frac_neurons_outside_10pct']:.0f}"),
+        ("hThreeOutsidePct", f"{100 * rv['H3_post']['raw']['frac_neurons_outside_10pct']:.0f}"),
+        ("hTwoGeo", f"{rv['H2_pre']['raw']['geomean_ratio']:.3f}"),
+        ("hThreeGeo", f"{rv['H3_post']['raw']['geomean_ratio']:.3f}"),
+        ("hOneBetaDE", f"{rv['H1']['beta_lDE_full']:.3f}"),
+        ("hOneRTwoMTwo", f"{rv['H1']['r2_full']:.4f}"),
+        ("hOneRTwoTortPct", f"{100 * rv['H1']['r2_class_on_log2_tortuosity']:.1f}"),
+        ("nullBimodalPct", f"{100 * r4['frac_absr_gt08_perm_null']:.1f}"),
+        ("fupBimodalPct", f"{100 * r4['frac_absr_gt08_observed']:.1f}"),
+        ("linMed", f"{r4['median_linearity']:.2f}"),
+        ("linLowObs", f"{100 * t3['low']['obs']:.0f}"), ("linLowNull", f"{100 * t3['low']['null']:.0f}"),
+        ("linHighObs", f"{100 * t3['high']['obs']:.0f}"), ("linHighNull", f"{100 * t3['high']['null']:.0f}"),
+        ("rEAbsPct", f"{100 * r4['frac_absrE_gt08']:.1f}"),
+        ("rEIpsi", f"{r4['ipsi']['mean_rE']:+.2f}"), ("rEContra", f"{r4['contra']['mean_rE']:+.2f}"),
+        ("contraAdj", f"{r4['contra_effect_on_rho_cov']['adjusted_for_rE']:+.2f}"),
+        ("contraRTwoPct", f"{100 * r4['contra_effect_on_rho_cov']['r2_contra_only']:.1f}"),
+        ("hFourRhoCI", f"{sup['rho_cov_ci95'][0]:+.3f} to {sup['rho_cov_ci95'][1]:+.3f}"),
+        ("fupTDiff", f"{sup['t']:.1f}"),
+        ("hFiveRho", f"{h5r['ldl']['rho']:.3f}"),
+        ("hFiveRhoResid", f"{h5r['resid']['rho']:.3f}"),
+        ("revPairs", f"{rv['H5']['n_pairs']:,}"), ("revRho", f"{rv['H5']['ldl']['rho']:.3f}"),
+        ("revExtPairs", f"{sup['extended_pairs']:,}"), ("revExtRho", f"{sup['extended_rho']:.3f}"),
+        ("nAutapses", f"{rv['build']['n_autaptic_links']:,}"),
+        ("nAccessory", f"{rv['n_accessory']:,}"),
+        ("nNeuronsPublished", f"{n_tot - rv['n_accessory']:,}"),
+        ("nSensory", f"{rv['n_no_soma_by_class']['sensories']:,}"),
+        ("hOneCIDE", f"{rv['H1']['ci_lDE_full'][0]:.3f}--{rv['H1']['ci_lDE_full'][1]:.3f}"),
+        ("hOneDeltaRTwo", f"{rv['H1']['delta_r2_class_given_DE']:.4f}"),
+        ("hOneRangeUnadj", f"{rv['H1']['class_effect_range_oct_unadj']:.2f}"),
+        ("hOneRangeAdj", f"{rv['H1']['class_effect_range_oct_adj']:.2f}"),
+        ("sensBetaDE", f"{rv['H1']['sens_excluding_accessory']['beta']:.3f}"),
+        ("sensDeltaRTwo", f"{rv['H1']['sens_excluding_accessory']['r2_full'] - rv['H1']['sens_excluding_accessory']['r2_DE_k_L']:.4f}"),
+        ("hTwoN", f"{rv['H2_pre']['raw']['n_neurons']:,}"), ("hThreeN", f"{rv['H3_post']['raw']['n_neurons']:,}"),
+        ("hTwoGeoCI", f"{rv['H2_pre']['raw']['ci95'][0]:.3f}--{rv['H2_pre']['raw']['ci95'][1]:.3f}"),
+        ("hThreeGeoCI", f"{rv['H3_post']['raw']['ci95'][0]:.3f}--{rv['H3_post']['raw']['ci95'][1]:.3f}"),
+        ("hTwoMed", f"{rv['H2_pre']['raw']['median_ratio']:.3f}"), ("hThreeMed", f"{rv['H3_post']['raw']['median_ratio']:.3f}"),
+        ("hTwoDevPct", f"{100 * (1 - rv['H2_pre']['raw']['geomean_ratio']):.0f}"),
+        ("hThreeDevPct", f"{100 * (1 - rv['H3_post']['raw']['geomean_ratio']):.0f}"),
+        ("hFiveClsNull", f"{h5r['ldl']['null_mean']:.2f}"), ("hFiveClsNullHi", f"{h5r['ldl']['null_95'][1]:.2f}"),
+        ("hFiveTortNullHi", f"{max(h5r['ltort']['null_95'][1], h5r['resid']['null_95'][1]):.2f}"),
+        ("nZeroDERaw", f"{rv['counts']['n_zero_DE_before_dedup']:,}"),
+    ]
+    checks += [(n, g, macros[n]) for n, g in review_checks]
+    rn = pd.read_parquet("/var/tmp/paper5_review_cache/neurons.parquet")
+    checks.append(("nNoClass", f"{int((rn['cls'] == 'none').sum()):,}", macros["nNoClass"]))
+    order = sorted(cls_cell_meds, key=cls_cell_meds.get)
+    checks += [("minClsName", order[0], macros["minClsName"]), ("maxClsName", order[-1], macros["maxClsName"])]
+    for lab, sub in (("Ipsi", ipsi), ("Contra", contra)):
+        dd = np.sqrt(sub["var_lp"] * sub["var_lq"]); rr = (sub["cov_pq"] / dd)[dd > 1e-9]
+        checks.append((f"fup{lab}ParPct", f"{100 * float(np.mean(rr > 0.8)):.1f}", macros[f"fup{lab}ParPct"]))
+        checks.append((f"fup{lab}AntiPct", f"{100 * float(np.mean(rr < -0.8)):.1f}", macros[f"fup{lab}AntiPct"]))
+    # largest-separation postsynaptic bin is taken from the original analysis output (consistency only)
+    pj = json.loads((HERE.parent.parent / "pipelines" / "paper5_l1em_controls_v1" / "study66_l1em_results.json").read_text())
+    checks.append(("hThreeFarRatio", f"{pj['H3_within_postsynaptic_arbor_sibling_vs_nonsibling']['distance_profile'][-1]['median_cell_ratio']:.3f}", macros["hThreeFarRatio"]))
+
+    lines = [f"Paper 5 number check. Trunk-cancellation identity, max |D_L(soma) - D_L(split)| = {max_ax_err:.2e} um (floating point)."]
+    lines.append(f"Monte Carlo permutation null, |r| > 0.8: {null_pct:.2f}% here vs {macros['nullBimodalPct']}% in text (tolerance 0.3).")
     for name, got, exp in checks:
         assert got == exp, f"MISMATCH on {name}: got {got} != numbers.tex {exp}"
-        lines.append(f"PASS {name}: independent={got} == numbers.tex={exp}")
-    lines.append(f"ALL {len(checks)}/{len(checks)} PAPER 5 INDEPENDENT MACRO CHECKS PASSED (0 DISCREPANCIES).")
+        lines.append(f"PASS {name}: recomputed={got} == numbers.tex={exp}")
+    lines.append(f"ALL {len(checks)} MACRO CHECKS PASSED.")
     report = chr(10).join(lines) + chr(10)
-    assert chr(36) not in report
     (HERE / "verification.txt").write_text(report, encoding="utf-8")
     print(report, end="")
 

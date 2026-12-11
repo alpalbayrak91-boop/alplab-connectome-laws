@@ -1,0 +1,20 @@
+{
+ "MaleCNS": {
+  "int_with_hl": 13145,
+  "int_with_hl_and_label": 10208,
+  "hemilineages": 37,
+  "frac_hl_with_all_or_none_labelled": 0.24324324324324326,
+  "median_within_hl_coverage": 0.9646017699115044,
+  "frac_labelled_int_matching_hl_majority": 1.0,
+  "frac_hl_pure": 1.0
+ },
+ "BANC": {
+  "int_with_hl": 11818,
+  "int_with_hl_and_label": 9974,
+  "hemilineages": 40,
+  "frac_hl_with_all_or_none_labelled": 0.35,
+  "median_within_hl_coverage": 0.9336664508820197,
+  "frac_labelled_int_matching_hl_majority": 0.9998997393222379,
+  "frac_hl_pure": 0.9642857142857143
+ }
+}

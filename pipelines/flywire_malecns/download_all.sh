@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd /var/tmp/dimorphic_aday2
-UA='Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)'
+UA='alplab-connectome-laws research script (curl)'
 
 dl() {
   local out="$1"

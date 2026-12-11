@@ -1,0 +1,389 @@
+{
+ "build": {
+  "n_skeletons": 3066,
+  "n_soma": 2632,
+  "n_split": 2971,
+  "n_connected": 3066,
+  "n_multi_soma_tag": 30,
+  "n_pre_link_rows": 171201,
+  "n_post_link_rows": 431771,
+  "n_duplicate_pre_links_same_connector": 0,
+  "n_autaptic_links": 786,
+  "n_directed_links": 354596,
+  "n_unique_contacts": 334472,
+  "n_twig_duplicates_collapsed": 20124,
+  "n_raw_multilink_pairs": 59054
+ },
+ "n_no_soma_by_class": {
+  "sensories": 434
+ },
+ "n_accessory": 50,
+ "counts": {
+  "n_multi": 58116,
+  "n_k_ge_4": 26343,
+  "n_zero_DE_after_dedup": 0,
+  "n_DLpre_below_1e-6": 1,
+  "median_DLpre_pre_soma": 3.5841291404396287,
+  "median_DLpost_post_soma": 3.3736487050641557,
+  "median_DE_pre_soma": 3.373721782121234,
+  "n_zero_DE_before_dedup": 938
+ },
+ "trunk_identity": {
+  "n": 51607,
+  "max_abs_diff_um": 1.0516032489249483e-12
+ },
+ "H1": {
+  "n_conn": 54837,
+  "n_neurons": 2447,
+  "n_classes": 16,
+  "r2_class": 0.04331885162234006,
+  "r2_class_k_L": 0.09349323328040449,
+  "r2_DE_k_L": 0.7430361689699398,
+  "r2_full": 0.7440850116631179,
+  "r2_DE_only": 0.7422316078870173,
+  "delta_r2_class_given_DE": 0.0010488426931780648,
+  "collapse_pct": 97.57878463094538,
+  "beta_lDE_full": 1.0204568494090256,
+  "ci_lDE_full": [
+   1.013313224749231,
+   1.0276004740688203
+  ],
+  "beta_lDE_no_class": 1.025923320071276,
+  "ci_lDE_no_class": [
+   1.0187364741497364,
+   1.0331101659928157
+  ],
+  "beta_lDE_only": 1.0323161758470478,
+  "r2_class_on_log2_tortuosity": 0.004706204182515439,
+  "median_log2_tortuosity_all": 0.25982269106507355,
+  "frac_DL_gt_DE": 0.6667031383919616,
+  "class_table": [
+   {
+    "cls": "CNs",
+    "neurons": 100,
+    "med_dl": 3.77,
+    "med_de": 3.366,
+    "med_tort": 1.081,
+    "connections": 2094
+   },
+   {
+    "cls": "DN-SEZs",
+    "neurons": 152,
+    "med_dl": 4.377,
+    "med_de": 4.14,
+    "med_tort": 1.14,
+    "connections": 1217
+   },
+   {
+    "cls": "DN-VNCs",
+    "neurons": 151,
+    "med_dl": 7.808,
+    "med_de": 6.071,
+    "med_tort": 1.235,
+    "connections": 699
+   },
+   {
+    "cls": "KCs",
+    "neurons": 172,
+    "med_dl": 5.866,
+    "med_de": 4.571,
+    "med_tort": 1.216,
+    "connections": 7986
+   },
+   {
+    "cls": "LHNs",
+    "neurons": 202,
+    "med_dl": 3.404,
+    "med_de": 3.315,
+    "med_tort": 1.079,
+    "connections": 4775
+   },
+   {
+    "cls": "LNs",
+    "neurons": 110,
+    "med_dl": 3.575,
+    "med_de": 3.435,
+    "med_tort": 1.105,
+    "connections": 3397
+   },
+   {
+    "cls": "MB-FBNs",
+    "neurons": 108,
+    "med_dl": 3.55,
+    "med_de": 3.353,
+    "med_tort": 1.016,
+    "connections": 3659
+   },
+   {
+    "cls": "MB-FFNs",
+    "neurons": 54,
+    "med_dl": 3.532,
+    "med_de": 3.561,
+    "med_tort": 1.076,
+    "connections": 1403
+   },
+   {
+    "cls": "MBINs",
+    "neurons": 30,
+    "med_dl": 3.046,
+    "med_de": 2.948,
+    "med_tort": 0.996,
+    "connections": 1447
+   },
+   {
+    "cls": "MBONs",
+    "neurons": 48,
+    "med_dl": 3.352,
+    "med_de": 3.254,
+    "med_tort": 1.091,
+    "connections": 1856
+   },
+   {
+    "cls": "PNs",
+    "neurons": 206,
+    "med_dl": 2.942,
+    "med_de": 2.767,
+    "med_tort": 1.129,
+    "connections": 6382
+   },
+   {
+    "cls": "PNs-somato",
+    "neurons": 152,
+    "med_dl": 3.481,
+    "med_de": 3.407,
+    "med_tort": 1.167,
+    "connections": 3164
+   },
+   {
+    "cls": "ascendings",
+    "neurons": 46,
+    "med_dl": 3.878,
+    "med_de": 3.522,
+    "med_tort": 1.186,
+    "connections": 673
+   },
+   {
+    "cls": "other",
+    "neurons": 337,
+    "med_dl": 3.242,
+    "med_de": 3.206,
+    "med_tort": 1.06,
+    "connections": 4921
+   },
+   {
+    "cls": "pre-DN-SEZs",
+    "neurons": 102,
+    "med_dl": 3.613,
+    "med_de": 3.246,
+    "med_tort": 1.089,
+    "connections": 2111
+   },
+   {
+    "cls": "pre-DN-VNCs",
+    "neurons": 477,
+    "med_dl": 3.458,
+    "med_de": 3.277,
+    "med_tort": 1.075,
+    "connections": 9053
+   }
+  ],
+  "class_effect_range_oct_unadj": 1.2964830900296995,
+  "class_effect_range_oct_adj": 0.1919810270032944,
+  "k2_subset": {
+   "n": 19563,
+   "frac_DL_le_DE": 0.3503552624853039
+  },
+  "sens_excluding_accessory": {
+   "n": 52651,
+   "beta": 1.0225869492648079,
+   "r2_class": 0.04431593426650693,
+   "r2_DE_k_L": 0.7434314887444593,
+   "r2_full": 0.7445922568484244
+  }
+ },
+ "H2_pre": {
+  "raw": {
+   "n_neurons": 2244,
+   "geomean_ratio": 0.9779087908463878,
+   "ci95": [
+    0.9718281482769991,
+    0.9840833729634201
+   ],
+   "median_ratio": 0.988616591851691,
+   "t_tost_lower": 26.589979702722,
+   "t_tost_upper": 40.89926583053679,
+   "p_tost": 6.028491236736424e-136,
+   "t_vs_1": -7.154643063907394,
+   "frac_neurons_outside_10pct": 0.33689839572192515
+  },
+  "normalised_by_DE": {
+   "n_neurons": 2244,
+   "geomean_ratio": 0.9806528205659589,
+   "ci95": [
+    0.9746922340219808,
+    0.9864649612063702
+   ],
+   "median_ratio": 0.9917070527241509,
+   "t_tost_lower": 27.485702286383987,
+   "t_tost_upper": 39.99931068413406,
+   "p_tost": 6.874277929597197e-144,
+   "t_vs_1": -6.256804198875037,
+   "frac_neurons_outside_10pct": 0.34269162210338683
+  },
+  "median_DE_gap_sib_vs_nonsib_ratio": 0.9960588320244144
+ },
+ "H3_post": {
+  "raw": {
+   "n_neurons": 2397,
+   "geomean_ratio": 0.956532321824208,
+   "ci95": [
+    0.9493170103564408,
+    0.9641618215150983
+   ],
+   "median_ratio": 0.9741643097356172,
+   "t_tost_lower": 14.82903799885642,
+   "t_tost_upper": 36.46445477879033,
+   "p_tost": 5.779284120463655e-48,
+   "t_vs_1": -10.817708389966956,
+   "frac_neurons_outside_10pct": 0.49645390070921985
+  },
+  "normalised_by_DE": {
+   "n_neurons": 2397,
+   "geomean_ratio": 0.961011547392624,
+   "ci95": [
+    0.9530925662979767,
+    0.9689297685777801
+   ],
+   "median_ratio": 0.9788495817641064,
+   "t_tost_lower": 16.013287064654417,
+   "t_tost_upper": 35.431306396841585,
+   "p_tost": 3.292070584981896e-55,
+   "t_vs_1": -9.709009666093586,
+   "frac_neurons_outside_10pct": 0.4956195244055069
+  },
+  "median_DE_gap_sib_vs_nonsib_ratio": 0.9927715492970159
+ },
+ "H4": {
+  "n_conn": 24392,
+  "n_pre_neurons": 2309,
+  "mean_rho_cov": 0.04326626315826921,
+  "frac_k4": 0.26635782223679894,
+  "frac_k_le_6": 0.577156444735979,
+  "median_k": 6.0,
+  "frac_absr_gt08_observed": 0.5163168251885865,
+  "frac_absr_gt08_perm_null": 0.09709412922269597,
+  "frac_absr_gt08_analytic_null": 0.0842930492818549,
+  "frac_r_gt08": 0.2794358806165956,
+  "frac_r_lt_m08": 0.23688094457199083,
+  "frac_absrE_gt08": 0.5874877008855363,
+  "sign_agreement_rL_rE": 0.5867087569694982,
+  "corr_rL_rE": 0.23125725370510844,
+  "median_linearity": 0.9035196645075069,
+  "frac_absr_gt08_by_linearity_tercile": {
+   "low": {
+    "obs": 0.32431435247817,
+    "null": 0.06614192596236625
+   },
+   "mid": {
+    "obs": 0.5019680196801968,
+    "null": 0.08711931119311195
+   },
+   "high": {
+    "obs": 0.7226663387037264,
+    "null": 0.1380199237486164
+   }
+  },
+  "hist_rL": [
+   5778,
+   2685,
+   3107,
+   3193,
+   2813,
+   6816
+  ],
+  "hist_perm_null_expected_absgt08_by_k": {
+   "4": 0.22427581960905035,
+   "5": 0.11804460464068484,
+   "6": 0.0694080203691916,
+   "7": 0.03989100817438692,
+   "8": 0.02378778531770512,
+   "9": 0.016516605166051662
+  },
+  "obs_absgt08_by_k": {
+   "4": 0.6506079729105742,
+   "5": 0.5649921153412931,
+   "6": 0.5225970719287079,
+   "7": 0.4909173478655767,
+   "8": 0.4281307834669957,
+   "9": 0.44797047970479703
+  },
+  "ipsi": {
+   "n": 16595,
+   "mean_rho_cov": 0.12900623005708198,
+   "mean_rL": 0.13835887293518775,
+   "mean_rE": 0.2064991071573243,
+   "frac_soma_same_side_of_axis": 0.588611027417897,
+   "mean_cos_soma": 0.21373220443851143
+  },
+  "contra": {
+   "n": 7753,
+   "mean_rho_cov": -0.140457054326274,
+   "mean_rL": -0.1515747071783034,
+   "mean_rE": -0.19717370692834185,
+   "frac_soma_same_side_of_axis": 0.41184057784083583,
+   "mean_cos_soma": -0.17113402510855458
+  },
+  "contra_effect_on_rho_cov": {
+   "unadjusted": -0.26946328438335604,
+   "t_unadj": -20.135093532901955,
+   "adjusted_for_rE": -0.19634300526935178,
+   "t_adj_rE": -15.487412208660396,
+   "coef_rE": 0.18113748700076415,
+   "r2_rE_model": 0.07443581851821746,
+   "r2_contra_only": 0.033276124544608154,
+   "adjusted_for_axis_sign": -0.23028223122535857,
+   "t_adj_axis": -17.750245906841737,
+   "coef_axis_sign": 0.11082466908847446
+  }
+ },
+ "H5": {
+  "n_pairs": 508,
+  "n_pairs_same_class": 493,
+  "ldl": {
+   "rho": 0.5232903666537387,
+   "within_class_null_mean": 0.06525422314474208,
+   "within_class_null_95": [
+    -0.01689307555095272,
+    0.1474476750641461
+   ],
+   "p_one_sided": 0.0001999600079984003
+  },
+  "lde": {
+   "rho": 0.5580702825999181,
+   "within_class_null_mean": 0.08184308479150898,
+   "within_class_null_95": [
+    0.0033596836407004463,
+    0.16268537063875707
+   ],
+   "p_one_sided": 0.0001999600079984003
+  },
+  "ltort": {
+   "rho": 0.2927023771067805,
+   "within_class_null_mean": 0.044615862121930125,
+   "within_class_null_95": [
+    -0.04037234498772365,
+    0.12620392227973629
+   ],
+   "p_one_sided": 0.0001999600079984003
+  },
+  "resid": {
+   "rho": 0.2889006136296878,
+   "within_class_null_mean": 0.04234016306400919,
+   "within_class_null_95": [
+    -0.03828877118176691,
+    0.1257877425462945
+   ],
+   "p_one_sided": 0.0001999600079984003
+  }
+ }
+}

@@ -10,7 +10,7 @@ pa.set_io_thread_count(1)
 CACHE_DIR = "/var/tmp/paper1_3d_overlap_cache"
 NODES_FW = "/home/alp/workspace/alplab-connectome-laws/pipelines/paper1_controls_v3/extracts/nodes_flywire.parquet"
 BASE = "https://fafb-flywire.catmaid.org"
-UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+UA = "alplab-connectome-laws research script (python-requests)"
 COL = ["EL", "EPG", "EPGt", "PEG", "PEN_a", "PEN_b"]
 
 def in_S(c):

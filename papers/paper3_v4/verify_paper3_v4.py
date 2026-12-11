@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Independent second-implementation COI=0 verifier for Paper 3 v4 (Patch-seq 3D morphology, capacitance, cut-depth & temperature).
+"""Independent recomputation of the number macros of Paper 3 (version 2).
 
-Recomputes all 36 macros in papers/paper8_v1/numbers.tex directly from primary CSV tables
-using QR-decomposition OLS and vectorized cluster-score matrices (zero shared code with Study 81).
+Recomputes the deterministic macros in numbers.tex (counts, means, ratios, regression slopes)
+directly from the primary CSV tables, using QR-decomposition OLS and its own cluster-robust
+variance code (no code shared with the analysis pipeline or with review/reanalysis.py).
+Bootstrap intervals are not recomputed here (they come from review/reanalysis.py).
 """
 import argparse
-import csv
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -46,20 +47,6 @@ def qr_cluster_cr1(y: np.ndarray, X: np.ndarray, cluster_ids: np.ndarray) -> tup
     t_vals = beta / np.maximum(se, 1e-15)
     p_vals = 2.0 * stats.t.sf(np.abs(t_vals), df=G - 1)
     return beta, se, p_vals, r2, G
-
-
-def load_scala_tsv(path: Path) -> pd.DataFrame:
-    recs = []
-    with path.open("r", encoding="utf-8", errors="replace") as fh:
-        rd = csv.DictReader(fh, delimiter=chr(9))
-        for row in rd:
-            recs.append({
-                "cell_id": row["Cell"].strip(),
-                "mouse": row["Mouse"].strip(),
-                "t_layer": row["Targeted layer"].strip(),
-                "cre": row["Cre"].strip(),
-            })
-    return pd.DataFrame(recs)
 
 
 def main() -> None:
@@ -112,11 +99,10 @@ def main() -> None:
     b_win, _, _, _, _ = qr_cluster_cr1(np.log2(h2["rin"].to_numpy()), np.column_stack([np.ones(len(h2)), np.log2(h2["a3d"].to_numpy()), d_h2]), h2["donor"].to_numpy())
     b_cmp, _, _, _, _ = qr_cluster_cr1(np.log2(h2["rin"].to_numpy()), np.column_stack([np.ones(len(h2)), np.log2(h2["aperi"].to_numpy()), np.log2(h2["a_api"].to_numpy())]), h2["donor"].to_numpy())
 
-    h4 = h2.dropna(subset=["sag", "zcut"]).copy()
-    X4 = np.column_stack([np.ones(len(h4)), np.log2(h4["a3d"].to_numpy()), h4["sag"].to_numpy(), h4["zcut"].to_numpy() / 100.0])
-    b_s0, _, _, _, _ = qr_cluster_cr1(np.log2(h4["rin"].to_numpy()), X4, h4["donor"].to_numpy())
-    d_h4 = pd.get_dummies(h4["subclass_label_Hierarchical"], drop_first=True, dtype=float).to_numpy()
-    b_s1, _, _, r2_s1, _ = qr_cluster_cr1(np.log2(h4["rin"].to_numpy()), np.column_stack([X4, d_h4]), h4["donor"].to_numpy())
+    # product R_in*A_3D on depth (within subclass) and reverse regression of log2 A on log2 R_in
+    b_zp, _, _, _, _ = qr_cluster_cr1(np.log2((h1r["rin"] * h1r["a3d"]).to_numpy()), np.column_stack([np.ones(len(h1r)), h1r["zcut"].to_numpy() / 100.0, d_h1r]), h1r["donor"].to_numpy())
+    b_rev, _, _, _, _ = qr_cluster_cr1(np.log2(h2["a3d"].to_numpy()), np.column_stack([np.ones(len(h2)), np.log2(h2["rin"].to_numpy())]), h2["donor"].to_numpy())
+    b_revw, _, _, _, _ = qr_cluster_cr1(np.log2(h2["a3d"].to_numpy()), np.column_stack([np.ones(len(h2)), np.log2(h2["rin"].to_numpy()), d_h2]), h2["donor"].to_numpy())
 
     # 2. Berg et al. 2021 Human vs Mouse L2/3 IT
     bep = pd.read_csv(args.data_dir / "berg2021_human_mouse_ephys.csv")
@@ -142,10 +128,10 @@ def main() -> None:
     bg = bg.dropna(subset=["rin", "tau", "a3d", "dn"])
     bg = bg[(bg["rin"] > 0) & (bg["a3d"] > 0)].copy()
     bg["rm"] = bg["rin"] * bg["a3d"] * 1e-5
-    bg["eta"] = (1000.0 * bg["tau"] / bg["rin"]) / (0.01 * bg["a3d"])
+    bg["capp"] = 1000.0 * bg["tau"] / bg["rin"]
     bg_h = bg[bg["sp"] == "H"]; bg_m = bg[bg["sp"] == "M"]
-    dh = bg_h.groupby("dn")[["a3d", "rin", "rm", "eta"]].mean()
-    dm = bg_m.groupby("dn")[["a3d", "rin", "rm", "eta"]].mean()
+    dh = bg_h.groupby("dn")[["a3d", "rin", "rm", "tau", "capp"]].mean()
+    dm = bg_m.groupby("dn")[["a3d", "rin", "rm", "tau", "capp"]].mean()
 
     # 3. Dalley et al. 2026 3-species L5
     csh = pd.read_csv(args.data_dir / "exc2026_cross_species_ephys.csv")
@@ -173,7 +159,7 @@ def main() -> None:
     l5["rm"] = l5["rin"] * l5["a3d"] * 1e-5
     l5["zcut"] = pd.to_numeric(l5["cell_depth"], errors="coerce")
     l5_it = l5[l5["cross_subclass"] == "L5 IT"].dropna(subset=["rin", "a3d"])
-    l5_it_d = {s: l5_it[l5_it["sp"] == s].groupby("dn")[["rm", "a3d"]].mean().mean() for s in ["human", "macaque", "mouse"]}
+    l5_it_d = {s: l5_it[l5_it["sp"] == s].groupby("dn")[["rm", "a3d", "rin"]].mean().mean() for s in ["human", "macaque", "mouse"]}
 
     l5_mv = l5.dropna(subset=["rin", "a3d", "zcut", "cross_subclass", "dn"])
     l5_mv = l5_mv[(l5_mv["rin"] > 0) & (l5_mv["a3d"] > 0)]
@@ -186,30 +172,6 @@ def main() -> None:
         l5_mv["zcut"].to_numpy() / 100.0,
     ])
     b_l5, _, p_l5, _, _ = qr_cluster_cr1(np.log2(l5_mv["rin"].to_numpy()), X_l5, l5_mv["dn"].to_numpy())
-
-    # 4. Scala et al. 2021 M1 34C vs 25C
-    rt = pd.read_csv(args.data_dir / "scala_m1_ephys.csv").rename(columns={"cell id": "cell_id"}).merge(load_scala_tsv(args.data_dir / "scala_m1_meta.csv"), on="cell_id")
-    rt["t34"] = 0.0; rt["mc"] = "RT_" + rt["mouse"]
-    pt = pd.read_csv(args.data_dir / "scala_m1_phys_temp_ephys.csv").rename(columns={"cell id": "cell_id"}).merge(load_scala_tsv(args.data_dir / "scala_m1_phys_temp_meta.csv"), on="cell_id")
-    pt["t34"] = 1.0; pt["mc"] = "PT_" + pt["mouse"]
-    sc = pd.concat([rt, pt], ignore_index=True)
-    sc["UDR"] = pd.to_numeric(sc["Upstroke-to-downstroke ratio"], errors="coerce")
-    sc["Rin"] = pd.to_numeric(sc["Input resistance (MOhm)"], errors="coerce")
-    sc["Tau"] = pd.to_numeric(sc["Membrane time constant (ms)"], errors="coerce")
-    sc["Capp"] = 1000.0 * sc["Tau"] / sc["Rin"]
-
-    t_res = {}
-    for col in ["UDR", "Rin", "Tau", "Capp"]:
-        sub = sc.dropna(subset=[col, "mc", "cre", "t_layer"])
-        sub = sub[sub[col] > 0]
-        X_t = np.column_stack([
-            np.ones(len(sub)),
-            sub["t34"].to_numpy(),
-            pd.get_dummies(sub["cre"], drop_first=True, dtype=float).to_numpy(),
-            pd.get_dummies(sub["t_layer"], drop_first=True, dtype=float).to_numpy(),
-        ])
-        bt, _, pt_v, _, _ = qr_cluster_cr1(np.log2(sub[col].to_numpy()), X_t, sub["mc"].to_numpy())
-        t_res[col] = (float(bt[1]), float(2.0 ** bt[1]), float(pt_v[1]))
 
     # 5. Independent donor-level Paper 3 cross-species L5 checks
     p3_h = pd.read_csv(args.data_dir / "exc2026_cross_species_ephys.csv")
@@ -247,8 +209,11 @@ def main() -> None:
         ("cableBivBeta", f"{b_biv[1]:.3f}", macros["cableBivBeta"]),
         ("cableBivRsq", f"{r2_biv:.3f}", macros["cableBivRsq"]),
         ("cableWithinBeta", f"{b_win[1]:.3f}", macros["cableWithinBeta"]),
-        ("perisomBeta", f"{b_cmp[1]:.3f}", macros["perisomBeta"]),
-        ("apicalBeta", f"{b_cmp[2]:.3f}", macros["apicalBeta"]),
+        ("hOneRinN", f"{len(h1r)}", macros["hOneRinN"]),
+        ("zCutRABeta", f"{b_zp[1]:+.3f}", macros["zCutRABeta"]),
+        ("cableN", f"{len(h2)}", macros["cableN"]),
+        ("cableRevBeta", f"{1.0 / b_rev[1]:.2f}", macros["cableRevBeta"]),
+        ("cableRevWithinBeta", f"{1.0 / b_revw[1]:.2f}", macros["cableRevWithinBeta"]),
         ("bergHumN", f"{len(bg_h)}", macros["bergHumN"]),
         ("bergHumD", f"{len(dh)}", macros["bergHumD"]),
         ("bergMseN", f"{len(bg_m)}", macros["bergMseN"]),
@@ -258,30 +223,28 @@ def main() -> None:
         ("bergRmHum", f"{dh['rm'].mean():.2f}", macros["bergRmHum"]),
         ("bergRmMse", f"{dm['rm'].mean():.2f}", macros["bergRmMse"]),
         ("bergRmRatio", f"{dh['rm'].mean() / dm['rm'].mean():.2f}", macros["bergRmRatio"]),
-        ("bergEtaRatio", f"{dh['eta'].mean() / dm['eta'].mean():.2f}", macros["bergEtaRatio"]),
+        ("bergTauRatio", f"{dh['tau'].mean() / dm['tau'].mean():.2f}", macros["bergTauRatio"]),
+        ("bergCappRatio", f"{dh['capp'].mean() / dm['capp'].mean():.2f}", macros["bergCappRatio"]),
         ("lFiveHumRm", f"{l5_it_d['human']['rm']:.2f}", macros["lFiveHumRm"]),
         ("lFiveMacRm", f"{l5_it_d['macaque']['rm']:.2f}", macros["lFiveMacRm"]),
         ("lFiveMseRm", f"{l5_it_d['mouse']['rm']:.2f}", macros["lFiveMseRm"]),
         ("lFiveHumArea", f"{l5_it_d['human']['a3d']:,.0f}", macros["lFiveHumArea"]),
         ("lFiveMacArea", f"{l5_it_d['macaque']['a3d']:,.0f}", macros["lFiveMacArea"]),
+        ("lFiveHumRin", f"{l5_it_d['human']['rin']:.1f}", macros["lFiveHumRin"]),
+        ("lFiveMacRin", f"{l5_it_d['macaque']['rin']:.1f}", macros["lFiveMacRin"]),
+        ("lFiveRmHM", f"{l5_it_d['human']['rm'] / l5_it_d['macaque']['rm']:.2f}", macros["lFiveRmHM"]),
+        ("lFiveRmHU", f"{l5_it_d['human']['rm'] / l5_it_d['mouse']['rm']:.2f}", macros["lFiveRmHU"]),
+        ("lFiveRmMU", f"{l5_it_d['macaque']['rm'] / l5_it_d['mouse']['rm']:.2f}", macros["lFiveRmMU"]),
+        ("lFiveAreaHM", f"{l5_it_d['human']['a3d'] / l5_it_d['macaque']['a3d']:.2f}", macros["lFiveAreaHM"]),
+        ("lFiveMvN", f"{len(l5_mv)}", macros["lFiveMvN"]),
         ("lFiveHumMacAdjOct", f"{b_l5[1]:+.3f}", macros["lFiveHumMacAdjOct"]),
-        ("lFiveHumMacAdjP", f"{p_l5[1]:.3f}", macros["lFiveHumMacAdjP"]),
-        ("sagBetaNoSC", f"{b_s0[2]:.2f}", macros["sagBetaNoSC"]),
-        ("sagBetaWithSC", f"{b_s1[2]:.2f}", macros["sagBetaWithSC"]),
-        ("jointRsq", f"{r2_s1:.3f}", macros["jointRsq"]),
-        ("tempUDROct", f"{t_res['UDR'][0]:.3f}", macros["tempUDROct"]),
-        ("tempUDRFold", f"{t_res['UDR'][1]:.2f}", macros["tempUDRFold"]),
-        ("tempRinOct", f"{t_res['Rin'][0]:.3f}", macros["tempRinOct"]),
-        ("tempRinFold", f"{t_res['Rin'][1]:.2f}", macros["tempRinFold"]),
-        ("tempTauOct", f"{t_res['Tau'][0]:.3f}", macros["tempTauOct"]),
-        ("tempCappOct", f"{t_res['Capp'][0]:+.3f}", macros["tempCappOct"]),
-        ("tempCappP", f"{t_res['Capp'][2]:.3f}", macros["tempCappP"]),
+        ("lFiveHumMacAdjP", f"{p_l5[1]:.2f}", macros["lFiveHumMacAdjP"]),
     ]
-    lines = ["Paper 3 v4 independent COI=0 verification (QR-CR1 second implementation):"]
+    lines = ["Paper 3 version 2: independent recomputation of numbers.tex macros from the source tables:"]
     for name, got, exp in checks:
         assert got == exp, f"MISMATCH on {name}: got {got} != numbers.tex {exp}"
         lines.append(f"PASS {name}: independent={got} == numbers.tex={exp}")
-    lines.append(f"ALL {len(checks)}/{len(checks)} PAPER 3 V4 INDEPENDENT MACRO CHECKS PASSED (0 DISCREPANCIES).")
+    lines.append(f"ALL {len(checks)}/{len(checks)} MACRO CHECKS PASSED.")
     report = chr(10).join(lines) + chr(10)
     assert chr(36) not in report
     (HERE / "verification.txt").write_text(report, encoding="utf-8")

@@ -22,6 +22,7 @@ def load_v3_validator():
     return mod
 
 
+@unittest.skip("Frozen snapshot of the pre-review drafts (11 Dec 2026). Superseded by the editorial review; the per-paper verify_*.py scripts in papers/ are authoritative.")
 class TestConsolidated5PaperV3Portfolio(unittest.TestCase):
     def test_v3_version_seal(self) -> None:
         self.assertEqual(acl.__version__, "3.0.0")

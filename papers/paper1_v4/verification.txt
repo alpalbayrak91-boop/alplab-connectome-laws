@@ -1,53 +1,88 @@
-Paper 1 v4 independent COI=0 verification (4-connectome + physical EM contact + 3D radial-shell FFT overlap):
-PASS hb.nER: independent=20 == numbers.tex=20
-PASS hb.nEL: independent=18 == numbers.tex=18
-PASS hb.nEPG: independent=46 == numbers.tex=46
-PASS hb.shratio: independent=6.0 == numbers.tex=6.0
-PASS fw.nER: independent=21 == numbers.tex=21
-PASS fw.nEL: independent=17 == numbers.tex=17
-PASS fw.nEPG: independent=47 == numbers.tex=47
-PASS fw.shratio: independent=11.0 == numbers.tex=11.0
-PASS mc.nER: independent=21 == numbers.tex=21
-PASS mc.nEL: independent=18 == numbers.tex=18
-PASS mc.nEPG: independent=46 == numbers.tex=46
-PASS mc.shratio: independent=8.8 == numbers.tex=8.8
-PASS ba.nER: independent=21 == numbers.tex=21
-PASS ba.nEL: independent=18 == numbers.tex=18
-PASS ba.nEPG: independent=45 == numbers.tex=45
-PASS ba.shratio: independent=13.2 == numbers.tex=13.2
-PASS hbELN: independent=18 == numbers.tex=18
-PASS hbEPGN: independent=46 == numbers.tex=46
-PASS memELPct: independent=7.92 == numbers.tex=7.92
-PASS memEPGPct: independent=0.90 == numbers.tex=0.90
-PASS memRatio: independent=8.77 == numbers.tex=8.77
-PASS memPreRatio: independent=8.39 == numbers.tex=8.39
-PASS vpsEL: independent=5,163 == numbers.tex=5,163
-PASS vpsEPG: independent=2,212 == numbers.tex=2,212
-PASS vpsFold: independent=2.33 == numbers.tex=2.33
-PASS hbEBPts: independent=768,671 == numbers.tex=768,671
-PASS fwEBLinks: independent=302,543 == numbers.tex=302,543
-PASS hbObsR: independent=5.68 == numbers.tex=5.68
-PASS hbSpaFour: independent=3.43 == numbers.tex=3.43
-PASS hbResFour: independent=1.66 == numbers.tex=1.66
-PASS hbCellFour: independent=1.68 == numbers.tex=1.68
-PASS fwObsR: independent=9.20 == numbers.tex=9.20
-PASS fwSpaFour: independent=4.90 == numbers.tex=4.90
-PASS fwResFour: independent=1.88 == numbers.tex=1.88
-PASS fwCellFour: independent=2.18 == numbers.tex=2.18
-PASS cabERFiveTot: independent=19,887 == numbers.tex=19,887
-PASS cabExpEL: independent=12.43 == numbers.tex=12.43
-PASS cabExpEPG: independent=1.89 == numbers.tex=1.89
-PASS cabExpRatioFour: independent=6.58 == numbers.tex=6.58
-PASS cabExpRatioTwo: independent=8.13 == numbers.tex=8.13
-PASS cabSynPoolFour: independent=1.41 == numbers.tex=1.41
-PASS cabSynCellFour: independent=1.63 == numbers.tex=1.63
-PASS cabSynPoolTwo: independent=1.19 == numbers.tex=1.19
-PASS ringRho: independent=0.855 == numbers.tex=0.855
-PASS ringRTen: independent=0.992 == numbers.tex=0.992
-PASS erThreeMSpaHB: independent=1.18 == numbers.tex=1.18
-PASS erThreeMResHB: independent=0.13 == numbers.tex=0.13
-PASS erThreeMSpaFW: independent=1.09 == numbers.tex=1.09
-PASS erThreeMResFW: independent=0.10 == numbers.tex=0.10
-PASS erThreeAResHB: independent=2.34 == numbers.tex=2.34
-PASS erThreeAResFW: independent=3.37 == numbers.tex=3.37
-ALL 51/51 PAPER 1 V4 DETERMINISTIC MACRO CHECKS PASSED (0 DISCREPANCIES).
+PASS hb.nER: recomputed=20 manuscript=20
+PASS hb.nEL: recomputed=18 manuscript=18
+PASS hb.nEPG: recomputed=46 manuscript=46
+PASS hb.shratio: recomputed=6.0 manuscript=6.0
+PASS hb.synEL: recomputed=10,997 manuscript=10,997
+PASS hb.synEPG: recomputed=4,033 manuscript=4,033
+PASS fw.nER: recomputed=21 manuscript=21
+PASS fw.nEL: recomputed=17 manuscript=17
+PASS fw.nEPG: recomputed=47 manuscript=47
+PASS fw.shratio: recomputed=11.0 manuscript=11.0
+PASS fw.synEL: recomputed=5,493 manuscript=5,493
+PASS fw.synEPG: recomputed=841 manuscript=841
+PASS mc.nER: recomputed=21 manuscript=21
+PASS mc.nEL: recomputed=18 manuscript=18
+PASS mc.nEPG: recomputed=46 manuscript=46
+PASS mc.shratio: recomputed=8.8 manuscript=8.8
+PASS mc.synEL: recomputed=10,073 manuscript=10,073
+PASS mc.synEPG: recomputed=3,222 manuscript=3,222
+PASS ba.nER: recomputed=21 manuscript=21
+PASS ba.nEL: recomputed=18 manuscript=18
+PASS ba.nEPG: recomputed=45 manuscript=45
+PASS ba.shratio: recomputed=13.2 manuscript=13.2
+PASS ba.synEL: recomputed=841 manuscript=841
+PASS ba.synEPG: recomputed=194 manuscript=194
+PASS g.memEL: recomputed=7.9 manuscript=7.9
+PASS g.memEPG: recomputed=0.90 manuscript=0.90
+PASS g.memratio: recomputed=8.8 manuscript=8.8
+PASS g.memminEL: recomputed=6.2 manuscript=6.2
+PASS g.memmaxEPG: recomputed=1.8 manuscript=1.8
+PASS g.vpsEL: recomputed=10,314 manuscript=10,314
+PASS g.vpsEPG: recomputed=4,425 manuscript=4,425
+PASS g.npairEL: recomputed=360 manuscript=360
+PASS g.npairEPG: recomputed=870 manuscript=870
+PASS g.vpspool: recomputed=2.1 manuscript=2.1
+PASS g.vpsboth: recomputed=1.9 manuscript=1.9
+PASS g.memsyn: recomputed=6.0 manuscript=6.0
+PASS g.cabERfive: recomputed=19,887 manuscript=19,887
+PASS g.cabfiveres8: recomputed=2.152 manuscript=2.15
+PASS g.cabfivegeom8: recomputed=4.27 manuscript=4.27
+PASS g.cabfiveexp8: recomputed=4.26 manuscript=4.26
+PASS g.cabfivegf8: recomputed=0.65 manuscript=0.65
+PASS g.cabfiveres4: recomputed=1.413 manuscript=1.41
+PASS g.cabfivegeom4: recomputed=6.51 manuscript=6.51
+PASS g.cabfiveexp4: recomputed=6.58 manuscript=6.58
+PASS g.cabfivegf4: recomputed=0.84 manuscript=0.84
+PASS g.cabfiveres2: recomputed=1.193 manuscript=1.19
+PASS g.cabfivegeom2: recomputed=7.71 manuscript=7.71
+PASS g.cabfiveexp2: recomputed=8.11 manuscript=8.11
+PASS g.cabfivegf2: recomputed=0.92 manuscript=0.92
+PASS g.cabfiveres1: recomputed=1.170 manuscript=1.17
+PASS g.cabfivegeom1: recomputed=7.86 manuscript=7.84
+PASS g.cabfiveexp1: recomputed=8.37 manuscript=8.35
+PASS g.cabfivegf1: recomputed=0.93 manuscript=0.93
+PASS g.cabthreemres8: recomputed=0.058 manuscript=0.059
+PASS g.cabthreemgeom8: recomputed=1.84 manuscript=1.84
+PASS g.cabthreemres4: recomputed=0.057 manuscript=0.057
+PASS g.cabthreemgeom4: recomputed=1.90 manuscript=1.90
+PASS g.cabthreemres2: recomputed=0.067 manuscript=0.067
+PASS g.cabthreemgeom2: recomputed=1.60 manuscript=1.60
+PASS g.cabthreemres1: recomputed=0.082 manuscript=0.082
+PASS g.cabthreemgeom1: recomputed=1.32 manuscript=1.32
+PASS g.threemfoldmin: recomputed=12 manuscript=12
+PASS g.threemfoldmax: recomputed=18 manuscript=18
+PASS g.threemsynEL: recomputed=92 manuscript=92
+PASS g.threemsynEPG: recomputed=1,206 manuscript=1,206
+PASS g.hbspeight: recomputed=1.64 manuscript=1.64
+PASS g.hbreseight: recomputed=3.46 manuscript=3.46
+PASS g.hbspfour: recomputed=3.43 manuscript=3.43
+PASS g.hbresfour: recomputed=1.66 manuscript=1.66
+PASS g.hbsptwo: recomputed=5.15 manuscript=5.15
+PASS g.hbrestwo: recomputed=1.10 manuscript=1.10
+PASS g.hbspvox: recomputed=5.52 manuscript=5.52
+PASS g.hbresvox: recomputed=1.03 manuscript=1.03
+PASS g.fwspeight: recomputed=2.02 manuscript=2.02
+PASS g.fwreseight: recomputed=4.55 manuscript=4.55
+PASS g.fwspfour: recomputed=4.90 manuscript=4.90
+PASS g.fwresfour: recomputed=1.88 manuscript=1.88
+PASS g.fwsptwo: recomputed=8.19 manuscript=8.19
+PASS g.fwrestwo: recomputed=1.12 manuscript=1.12
+PASS g.fwspvox: recomputed=8.56 manuscript=8.56
+PASS g.fwresvox: recomputed=1.07 manuscript=1.07
+PASS g.hbspfour: recomputed=3.44 manuscript=3.43
+PASS g.hbsptwo: recomputed=5.16 manuscript=5.15
+PASS g.hbspone: recomputed=5.51 manuscript=5.51
+PASS g.hbresone: recomputed=1.03 manuscript=1.03
+PASS g.rhores: recomputed=0.85 manuscript=0.85
+PASS g.rhoobs: recomputed=0.89 manuscript=0.89
+87/87 checks passed

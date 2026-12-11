@@ -1,89 +1,101 @@
-Paper 2 v4 independent COI=0 HLD+QR verification: max_affine_err_um = 9.095e-13, uncapped_all_pairs_H2_geomean = 0.971 (N=144, TOST t_low=4.63)
-PASS mainDLA: independent=22.3 == numbers.tex=22.3
-PASS mainDLB: independent=44.4 == numbers.tex=44.4
-PASS mainDLR: independent=1.99 == numbers.tex=1.99
-PASS mainDLNA: independent=83 == numbers.tex=83
-PASS mainDLNB: independent=62 == numbers.tex=62
-PASS mainDEA: independent=27.4 == numbers.tex=27.4
-PASS mainDEB: independent=63.6 == numbers.tex=63.6
-PASS mainDER: independent=2.32 == numbers.tex=2.32
-PASS nColTrees: independent=1,350 == numbers.tex=1,350
-PASS nRawSyn: independent=80,114 == numbers.tex=80,114
-PASS nDualSyn: independent=75,909 == numbers.tex=75,909
-PASS medPreSnap: independent=0.41 == numbers.tex=0.41
-PASS medPostSnap: independent=0.52 == numbers.tex=0.52
-PASS nMultiConn: independent=15,207 == numbers.tex=15,207
-PASS nHighKConn: independent=6,304 == numbers.tex=6,304
-PASS hOneN: independent=15,114 == numbers.tex=15,114
-PASS hOneG: independent=162 == numbers.tex=162
-PASS hOneBetaDE: independent=0.767 == numbers.tex=0.767
-PASS hOneTDE: independent=72.07 == numbers.tex=72.07
-PASS hOneCIDE: independent=0.746--0.788 == numbers.tex=0.746--0.788
-PASS hOneRsqCls: independent=0.1061 == numbers.tex=0.1061
-PASS hOneRsqNoCls: independent=0.5483 == numbers.tex=0.5483
-PASS hOneRsqFull: independent=0.5504 == numbers.tex=0.5504
-PASS hOneDeltaRsq: independent=0.0020 == numbers.tex=0.0020
-PASS hOneCollapsePct: independent=98.1 == numbers.tex=98.1
-PASS ptcDEMed: independent=33.8 == numbers.tex=33.8
-PASS dtcDEMed: independent=73.0 == numbers.tex=73.0
-PASS ptcDLMed: independent=24.4 == numbers.tex=24.4
-PASS dtcDLMed: independent=43.8 == numbers.tex=43.8
-PASS ptcTauMed: independent=46.4 == numbers.tex=46.4
-PASS dtcTauMed: independent=90.4 == numbers.tex=90.4
-PASS ptcRadMed: independent=0.218 == numbers.tex=0.218
-PASS dtcRadMed: independent=0.171 == numbers.tex=0.171
-PASS rawDTCPTCRatio: independent=2.23 == numbers.tex=2.23
-PASS adjDTCPTCRatio: independent=1.07 == numbers.tex=1.07
-PASS adjDTCPTCCI: independent=1.01--1.13 == numbers.tex=1.01--1.13
-PASS adjDTCPTCP: independent=0.020 == numbers.tex=0.020
-PASS rawMCBCRatio: independent=2.27 == numbers.tex=2.27
-PASS adjMCBCRatio: independent=1.06 == numbers.tex=1.06
-PASS adjMCBCCI: independent=1.00--1.12 == numbers.tex=1.00--1.12
-PASS adjMCBCP: independent=0.050 == numbers.tex=0.050
-PASS hTwoCells: independent=144 == numbers.tex=144
-PASS hTwoGeo: independent=0.972 == numbers.tex=0.972
-PASS hTwoCI: independent=0.941--1.004 == numbers.tex=0.941--1.004
-PASS hTwoMed: independent=0.998 == numbers.tex=0.998
-PASS hTwoPTCGeo: independent=0.990 == numbers.tex=0.990
-PASS hTwoPTCN: independent=57 == numbers.tex=57
-PASS hTwoDTCGeo: independent=0.980 == numbers.tex=0.980
-PASS hTwoDTCN: independent=51 == numbers.tex=51
-PASS hTwoTLow: independent=4.68 == numbers.tex=4.68
-PASS hTwoTHigh: independent=8.10 == numbers.tex=8.10
-PASS nAsymPairs: independent=111,772 == numbers.tex=111,772
-PASS asymDRMeanNm: independent=+5.2 == numbers.tex=+5.2
-PASS asymDRPTCNm: independent=+1.3 == numbers.tex=+1.3
-PASS asymDRDTCNm: independent=+8.1 == numbers.tex=+8.1
-PASS lcaTrunkSharePct: independent=41.5 == numbers.tex=41.5
-PASS lcaTrunkMedUm: independent=84.9 == numbers.tex=84.9
-PASS postLCADeltaBP: independent=1.5 == numbers.tex=1.5
-PASS ptcTrunkSharePct: independent=42.9 == numbers.tex=42.9
-PASS itcTrunkSharePct: independent=57.0 == numbers.tex=57.0
-PASS hybDTCPTCRatio: independent=1.09 == numbers.tex=1.09
-PASS hybDTCPTCRatioThree: independent=1.087 == numbers.tex=1.087
-PASS hybDTCPTCCI: independent=1.02--1.16 == numbers.tex=1.02--1.16
-PASS hybTOSTP: independent=0.0385 == numbers.tex=0.0385
-PASS hFourN: independent=14,925 == numbers.tex=14,925
-PASS hrBetaDE: independent=0.679 == numbers.tex=0.679
-PASS hrTDE: independent=21.94 == numbers.tex=21.94
-PASS hrBetaDLPost: independent=0.112 == numbers.tex=0.112
-PASS hrTDLPost: independent=4.78 == numbers.tex=4.78
-PASS hrBetaRatio: independent=6.1 == numbers.tex=6.1
-PASS hrDiffBeta: independent=+0.567 == numbers.tex=+0.567
-PASS hrDiffT: independent=10.62 == numbers.tex=10.62
-PASS hrPTCP: independent=0.976 == numbers.tex=0.976
-PASS hrITCP: independent=0.531 == numbers.tex=0.531
-PASS hrSTCP: independent=0.817 == numbers.tex=0.817
-PASS discN: independent=3,009 == numbers.tex=3,009
-PASS discRhoDE: independent=0.489 == numbers.tex=0.489
-PASS discRhoDLPost: independent=0.442 == numbers.tex=0.442
-PASS hFiveN: independent=6,304 == numbers.tex=6,304
-PASS hFiveG: independent=146 == numbers.tex=146
-PASS hFiveRhoMean: independent=+0.140 == numbers.tex=+0.140
-PASS hFiveRhoCI: independent=+0.105 to +0.175 == numbers.tex=+0.105 to +0.175
-PASS hFiveRhoT: independent=7.95 == numbers.tex=7.95
-PASS hFiveRhoMed: independent=+0.190 == numbers.tex=+0.190
-PASS hFiveRhoTauMean: independent=+0.137 == numbers.tex=+0.137
-PASS hFivePTCRho: independent=+0.062 == numbers.tex=+0.062
-PASS hFiveDTCRho: independent=+0.217 == numbers.tex=+0.217
-ALL 87/87 PAPER 2 V4 INDEPENDENT MACRO CHECKS PASSED (0 DISCREPANCIES).
+Verification of paper2_v4 (version 4). Affine frame residual 9.1e-13 um; uncapped within-axon geometric mean 0.971 over 144 cells.
+PASS crSynRaw: recomputed=80,114 numbers.tex=80,114
+PASS crSynDual: recomputed=75,909 numbers.tex=75,909
+PASS crPreSnap: recomputed=0.41 numbers.tex=0.41
+PASS crPostSnap: recomputed=0.52 numbers.tex=0.52
+PASS crConn: recomputed=15,207 numbers.tex=15,207
+PASS crConnZero: recomputed=93 numbers.tex=93
+PASS crRadPTC: recomputed=0.218 numbers.tex=0.218
+PASS crRadDTC: recomputed=0.171 numbers.tex=0.171
+PASS crRadRatio: recomputed=0.85 numbers.tex=0.85
+PASS crRadRatioCI: recomputed=0.82--0.88 numbers.tex=0.82--0.88
+PASS crTauPTC: recomputed=46 numbers.tex=46
+PASS crTauDTC: recomputed=90 numbers.tex=90
+PASS crDLRaw: recomputed=2.08 numbers.tex=2.08
+PASS crDTRaw: recomputed=2.23 numbers.tex=2.23
+PASS crDLAdj: recomputed=0.98 numbers.tex=0.98
+PASS crDLAdjCI: recomputed=0.92--1.03 numbers.tex=0.92--1.03
+PASS crDTAdj: recomputed=1.07 numbers.tex=1.07
+PASS crDTAdjCI: recomputed=1.01--1.13 numbers.tex=1.01--1.13
+PASS crDTAdjP: recomputed=0.02 numbers.tex=0.02
+PASS crDHAdj: recomputed=1.09 numbers.tex=1.09
+PASS crDHAdjCI: recomputed=1.02--1.16 numbers.tex=1.02--1.16
+PASS crMBDLRaw: recomputed=2.12 numbers.tex=2.12
+PASS crMBDLAdj: recomputed=0.97 numbers.tex=0.97
+PASS crMBDLAdjCI: recomputed=0.91--1.02 numbers.tex=0.91--1.02
+PASS crMBDTRaw: recomputed=2.27 numbers.tex=2.27
+PASS crMBDTAdj: recomputed=1.06 numbers.tex=1.06
+PASS crMBDTAdjCI: recomputed=1.00--1.12 numbers.tex=1.00--1.12
+PASS crMBDTAdjP: recomputed=0.05 numbers.tex=0.05
+PASS crPTCn: recomputed=58 numbers.tex=58
+PASS crBCasPTC: recomputed=58 numbers.tex=58
+PASS crMCasDTC: recomputed=41 numbers.tex=41
+PASS crDTCn: recomputed=54 numbers.tex=54
+PASS crWAn: recomputed=144 numbers.tex=144
+PASS crWAtau: recomputed=0.97 numbers.tex=0.97
+PASS crWAtauCI: recomputed=0.94--1.00 numbers.tex=0.94--1.00
+PASS crWAL: recomputed=0.97 numbers.tex=0.97
+PASS crWALCI: recomputed=0.94--1.01 numbers.tex=0.94--1.01
+PASS crTrunkPct: recomputed=42 numbers.tex=42
+PASS crTrunkUm: recomputed=85 numbers.tex=85
+PASS crBrPairs: recomputed=111,772 numbers.tex=111,772
+PASS crBrCells: recomputed=144 numbers.tex=144
+PASS crBrNm: recomputed=3.1 numbers.tex=3.1
+PASS crBrCINm: recomputed=1.3--4.9 numbers.tex=1.3--4.9
+PASS crGeoN: recomputed=14,925 numbers.tex=14,925
+PASS crGeoRho: recomputed=0.90 numbers.tex=0.90
+PASS crGeoRatio: recomputed=1.5 numbers.tex=1.5
+PASS crGeoRsqE: recomputed=0.51 numbers.tex=0.51
+PASS crGeoRsqP: recomputed=0.47 numbers.tex=0.47
+PASS crGeoBE: recomputed=0.68 numbers.tex=0.68
+PASS crGeoBECI: recomputed=0.62--0.74 numbers.tex=0.62--0.74
+PASS crGeoBP: recomputed=0.11 numbers.tex=0.11
+PASS crGeoBPCI: recomputed=0.07--0.16 numbers.tex=0.07--0.16
+PASS crGeoDLAdj: recomputed=0.95 numbers.tex=0.95
+PASS crGeoDLAdjCI: recomputed=0.90--1.01 numbers.tex=0.90--1.01
+PASS Table5 row PTC: PTC & 58 & 7,354 & 33.8 & 24.4 & 46 & 0.218 & 43
+PASS Table5 row DTC: DTC & 54 & 7,106 & 73.0 & 43.8 & 90 & 0.171 & 42
+PASS Table5 row STC: STC & 16 & 264 & 50.9 & 40.5 & 89 & 0.172 & 43
+PASS Table5 row ITC: ITC & 29 & 390 & 55.5 & 33.2 & 79 & 0.158 & 57
+PASS Table6 row path length: path length & 2.08 (1.88--2.31) & 0.98 (0.92--1.03) & 2.12 (1.91--2.36) & 0.97 (0.91--1.02)
+PASS Table6 row model delay: model delay & 2.23 (2.03--2.46) & 1.07 (1.01--1.13) & 2.27 (2.06--2.50) & 1.06 (1.00--1.12)
+PASS Table6 row sensitivity model: sensitivity model & 2.32 (2.14--2.51) & 1.09 (1.02--1.16) & 2.37 (2.19--2.56) & 1.09 (1.02--1.16)
+PASS pipeline crSynRaw: pipeline=80,114 numbers.tex=80,114
+PASS pipeline crSynDual: pipeline=75,909 numbers.tex=75,909
+PASS pipeline crPreSnap: pipeline=0.41 numbers.tex=0.41
+PASS pipeline crPostSnap: pipeline=0.52 numbers.tex=0.52
+PASS pipeline crConn: pipeline=15,207 numbers.tex=15,207
+PASS pipeline crRadPTC: pipeline=0.218 numbers.tex=0.218
+PASS pipeline crRadDTC: pipeline=0.171 numbers.tex=0.171
+PASS pipeline crTauPTC: pipeline=46 numbers.tex=46
+PASS pipeline crTauDTC: pipeline=90 numbers.tex=90
+PASS pipeline crDTRaw: pipeline=2.23 numbers.tex=2.23
+PASS pipeline crDTAdj: pipeline=1.07 numbers.tex=1.07
+PASS pipeline crDTAdjCI: pipeline=1.01--1.13 numbers.tex=1.01--1.13
+PASS pipeline crDTAdjP: pipeline=0.02 numbers.tex=0.02
+PASS pipeline crMBDTRaw: pipeline=2.27 numbers.tex=2.27
+PASS pipeline crMBDTAdj: pipeline=1.06 numbers.tex=1.06
+PASS pipeline crMBDTAdjCI: pipeline=1.00--1.12 numbers.tex=1.00--1.12
+PASS pipeline crMBDTAdjP: pipeline=0.05 numbers.tex=0.05
+PASS pipeline crDHAdj: pipeline=1.09 numbers.tex=1.09
+PASS pipeline crDHAdjCI: pipeline=1.02--1.16 numbers.tex=1.02--1.16
+PASS pipeline crWAn: pipeline=144 numbers.tex=144
+PASS pipeline crWAtau: pipeline=0.97 numbers.tex=0.97
+PASS pipeline crTrunkPct: pipeline=42 numbers.tex=42
+PASS pipeline crTrunkUm: pipeline=85 numbers.tex=85
+PASS pipeline crBrPairs: pipeline=111,772 numbers.tex=111,772
+PASS pipeline crGeoN: pipeline=14,925 numbers.tex=14,925
+PASS pipeline crGeoBE: pipeline=0.68 numbers.tex=0.68
+PASS pipeline crGeoBECI: pipeline=0.62--0.74 numbers.tex=0.62--0.74
+PASS pipeline crGeoBP: pipeline=0.11 numbers.tex=0.11
+PASS pipeline crGeoBPCI: pipeline=0.07--0.16 numbers.tex=0.07--0.16
+PASS volume mainDLA: recomputed=22.3 numbers.tex=22.3
+PASS volume mainDLB: recomputed=44.4 numbers.tex=44.4
+PASS volume mainDLR: recomputed=1.99 numbers.tex=1.99
+PASS volume mainDLNA: recomputed=83 numbers.tex=83
+PASS volume mainDLNB: recomputed=62 numbers.tex=62
+PASS volume mainDEA: recomputed=27.4 numbers.tex=27.4
+PASS volume mainDEB: recomputed=63.6 numbers.tex=63.6
+PASS volume mainDER: recomputed=2.32 numbers.tex=2.32
+PASS version-3 macros unchanged: 467/467
+99/99 checks passed.

@@ -3,30 +3,31 @@
     "upload_type": "publication",
     "publication_type": "preprint",
     "publication_date": "2026-12-11",
-    "title": "ER5 ring neurons contact EL neurons far more strongly than EPG compass neurons: four-connectome comparison, physical membrane contact and 3D radial-shell overlap",
+    "title": "ER5 ring neurons contact EL neurons far more strongly than EPG compass neurons: a controlled comparison across four Drosophila connectomes",
     "creators": [
       {
         "name": "Albayrak, Alp",
-        "affiliation": "Independent Researcher, Istanbul, Turkiye",
+        "affiliation": "Independent researcher, Istanbul, Türkiye",
         "orcid": "0009-0008-9737-4477"
       }
     ],
-    "description": "Version 4 of DOI 10.5281/zenodo.25047107, merging the four-connectome unthresholded ER5-to-EL versus EPG comparison (Hemibrain v1.2, FlyWire v783, MaleCNS v0.9, BANC v888; 6.0x-13.2x share ratio across 82/83 ER5 cells) with physical electron-microscopy membrane apposition (8.77x in Hemibrain, AUC = 1.00, 2.33x contact voxels per synapse) and 3D radial-shell synapse-position and axon-dendrite skeleton cable-overlap controls (6.58x 3D cable exposure at 4 um voxels [8.13x at 2 um] times 1.63x cell-mean [1.41x pooled] local synaptic conversion per um^2 of overlap, conserved across 11 canonical ring classes at Spearman rho = 0.855, with ER3m strongly avoiding EL despite shared radial occupancy).",
+    "description": "<p>Version 4 (version 3: doi:10.5281/zenodo.25047107). In four public adult Drosophila connectomes (hemibrain v1.2, FlyWire v783, MaleCNS v0.9, BANC v888), without a synapse threshold, ER5 ring neurons supply 6–14% of the synaptic input of EL neurons and 0.4–2.4% of that of EPG compass neurons (ratio 6.0–13.2; 82 of 83 ER5 cells prefer EL). The connection was described qualitatively by Hulse et al. (2021); this work quantifies it. Among other ring types only ER3a shows a similar preference.</p><p>Version 4 adds finer-scale opportunity controls. In the hemibrain, ER5 accounts for 7.9% of the membrane contact of EL neurons and 0.90% of that of EPG neurons. In FlyWire, skeleton overlap explains a growing part of the preference as the spatial scale shrinks (unexplained factor 2.2 at 8 µm, about 1.2 at 1–2 µm), so the split between arbor overlap and the remainder depends on scale. ER3m, by contrast, synapses onto EL far less than its overlap predicts. The analysis is anatomical only; not peer reviewed.</p>",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
       "connectomics",
       "Drosophila",
+      "central complex",
       "ellipsoid body",
-      "ER5 ring neurons",
+      "ring neurons",
+      "ER5",
       "EL neurons",
-      "EPG compass neurons",
-      "Peters rule",
-      "membrane contact area",
-      "Hemibrain",
+      "EPG neurons",
+      "Peters' rule",
+      "hemibrain",
       "FlyWire"
     ],
-    "version": "4.0.0",
+    "version": "4.0",
     "language": "eng",
     "related_identifiers": [
       {
@@ -40,8 +41,14 @@
         "relation": "isSupplementedBy",
         "resource_type": "software",
         "scheme": "url"
+      },
+      {
+        "identifier": "10.7554/eLife.66039",
+        "relation": "references",
+        "resource_type": "publication-article",
+        "scheme": "doi"
       }
     ],
-    "notes": "Preprint checked by zero-shared-code independent second-implementation verifiers and automated unit tests; not yet peer-reviewed by external human journal referees. Competing interests: none declared. AI disclosure: Alp Albayrak initiated and directed the study, mandated control re-analyses, decided which results to release, and takes full responsibility for the content; AI systems (Claude, Gemini, Codex) contributed substantially to analysis, implementation, independent verification, and text."
+    "notes": "Data sources: hemibrain v1.2 (Scheffer et al. 2020), FlyWire v783 (Dorkenwald et al. 2024; Schlegel et al. 2024; skeletons and synaptic links from the public FlyWire CATMAID server), MaleCNS v0.9 (Berg et al. 2025), BANC v888 (Bates et al. 2025); raw tables are not redistributed. Code: MIT licence. The author directed the work; AI systems (Claude, Gemini) contributed substantially to the analyses, programs and text. Checks were made by an AI-assisted workflow and automated tests; no human peer review. Competing interests: none."
   }
 }

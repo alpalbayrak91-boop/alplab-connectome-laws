@@ -1,0 +1,37 @@
+{
+  "note": "Files used in addition to papers/paper3_v3/data_sources.json for the version-2 analyses of reconstructed cells. Local file name -> upstream URL and SHA-256 of the copy analysed.",
+  "files": {
+    "exc2026_human_dendrite.csv": {
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/human/morphology/dendrite/20260712/RawFeatureWide.csv",
+      "sha256": "943842b2cdb71e691697d556e0b397d2b18af3adfb51fbd4733dbaffa58614ff"
+    },
+    "exc2026_macaque_dendrite.csv": {
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/macaque/morphology/dendrite/20260722/RawFeatureWide.csv",
+      "sha256": "5421bb671eceda15357fb2060df31585ed13014382ea8f8c34d227c540cbc773"
+    },
+    "exc2026_mouse_dendrite.csv": {
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/mouse/morphology/dendrite/20260826/RawFeatureWide.csv",
+      "sha256": "65b6c0920e1e9f5ba6cb2575655a48ac616b3b1285ba5b9bd2bff560e9e6dbdb"
+    },
+    "cut_depth_human.csv": {
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/human/slice_surface_depth/20260921/cell_depth_from_cut_surface.csv",
+      "sha256": "d2bf86f7150c314be1cc4b4b3c0fb60f8c6c4b814a87419ff5a79704f80a02a2"
+    },
+    "cut_depth_macaque.csv": {
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/macaque/slice_surface_depth/20260921/cell_depth_from_cut_surface.csv",
+      "sha256": "ca6d07c013fa1cddabc3dd2e3ebb1a4c22fbd3c7ea63c582e202996f496f0dde"
+    },
+    "cut_depth_mouse.csv": {
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/mouse/slice_surface_depth/20260921/cell_depth_from_cut_surface.csv",
+      "sha256": "d2ffe06907374280262d6a491d458ba7876f981b9a2cb1507f9543cce3a5f5f0"
+    },
+    "berg2021_human_L23_raw.csv": {
+      "url": "https://raw.githubusercontent.com/AllenInstitute/patchseq_human_L23/master/data/All_L23_Lockdown_all_raw_features.csv",
+      "sha256": "d3f69855740236dac78832bdadaa259e29ab32d8a7b3d7dcc1680f9ef66e6ae3"
+    },
+    "berg2021_mouse_L23_raw.csv": {
+      "url": "https://raw.githubusercontent.com/AllenInstitute/patchseq_human_L23/master/data/All_Mouse_Cells_Lockdown_All_raw_features.csv",
+      "sha256": "1241b2e679315a9e047011480b5b8a5d4b379a0b87cd2faa8bf2eb477e8f4cb4"
+    }
+  }
+}
