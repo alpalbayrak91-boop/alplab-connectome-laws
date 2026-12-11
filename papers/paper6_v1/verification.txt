@@ -1,0 +1,37 @@
+Paper 6 independent COI=0 verification (Fourier-domain separable 1D FFT Gaussian second implementation):
+PASS hbELN: independent=18 == numbers.tex=18
+PASS hbEPGN: independent=46 == numbers.tex=46
+PASS memELPct: independent=7.92 == numbers.tex=7.92
+PASS memEPGPct: independent=0.90 == numbers.tex=0.90
+PASS memRatio: independent=8.77 == numbers.tex=8.77
+PASS memPreRatio: independent=8.39 == numbers.tex=8.39
+PASS vpsEL: independent=5,163 == numbers.tex=5,163
+PASS vpsEPG: independent=2,212 == numbers.tex=2,212
+PASS vpsFold: independent=2.33 == numbers.tex=2.33
+PASS hbEBPts: independent=768,671 == numbers.tex=768,671
+PASS fwEBLinks: independent=302,543 == numbers.tex=302,543
+PASS hbObsR: independent=5.68 == numbers.tex=5.68
+PASS hbSpaFour: independent=3.43 == numbers.tex=3.43
+PASS hbResFour: independent=1.66 == numbers.tex=1.66
+PASS hbCellFour: independent=1.68 == numbers.tex=1.68
+PASS fwObsR: independent=9.20 == numbers.tex=9.20
+PASS fwSpaFour: independent=4.90 == numbers.tex=4.90
+PASS fwResFour: independent=1.88 == numbers.tex=1.88
+PASS fwCellFour: independent=2.18 == numbers.tex=2.18
+PASS cabERFiveTot: independent=19,887 == numbers.tex=19,887
+PASS cabExpEL: independent=12.43 == numbers.tex=12.43
+PASS cabExpEPG: independent=1.89 == numbers.tex=1.89
+PASS cabExpRatioFour: independent=6.58 == numbers.tex=6.58
+PASS cabExpRatioTwo: independent=8.13 == numbers.tex=8.13
+PASS cabSynPoolFour: independent=1.41 == numbers.tex=1.41
+PASS cabSynCellFour: independent=1.63 == numbers.tex=1.63
+PASS cabSynPoolTwo: independent=1.19 == numbers.tex=1.19
+PASS ringRho: independent=0.855 == numbers.tex=0.855
+PASS ringRTen: independent=0.992 == numbers.tex=0.992
+PASS erThreeMSpaHB: independent=1.18 == numbers.tex=1.18
+PASS erThreeMResHB: independent=0.13 == numbers.tex=0.13
+PASS erThreeMSpaFW: independent=1.09 == numbers.tex=1.09
+PASS erThreeMResFW: independent=0.10 == numbers.tex=0.10
+PASS erThreeAResHB: independent=2.34 == numbers.tex=2.34
+PASS erThreeAResFW: independent=3.37 == numbers.tex=3.37
+ALL 35/35 PAPER 6 DETERMINISTIC MACRO CHECKS PASSED (0 DISCREPANCIES).

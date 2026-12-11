@@ -21,12 +21,13 @@ jobs:
           cache: "pip"
       - name: Run zero-dependency core registries, provenance audit, and CLI falsification guard
         run: |
-          PYTHONPATH=src python -W error::DeprecationWarning -m unittest tests/test_alplab_connectome_laws.py tests/test_provenance_audit.py tests/test_wave11_expanded_empirical.py tests/test_v2_controlled_preprints.py -v
+          PYTHONPATH=src python -W error::DeprecationWarning -m unittest tests/test_alplab_connectome_laws.py tests/test_provenance_audit.py tests/test_wave11_expanded_empirical.py tests/test_v2_controlled_preprints.py tests/test_zenodo_published_suite.py -v
           PYTHONPATH=src python -m alplab_connectome_laws.cli --verify-all
+          PYTHONPATH=src python -W error::DeprecationWarning pipelines/validate_zenodo_companion_deposits.py --dry-run
       - name: Install scientific runtime for deterministic subsample recomputation tests
         run: |
           python -m pip install --upgrade pip
-          python -m pip install "numpy>=1.24" "scipy>=1.10" "pandas>=2.0"
+          python -m pip install "numpy>=1.24" "scipy>=1.10" "pandas>=2.0" "pyarrow>=14.0" "statsmodels>=0.14"
       - name: Run full unittest suite including end-to-end fixed-seed subsample recomputations
         run: |
           OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src python -W error::DeprecationWarning -m unittest discover -s tests -v
@@ -41,3 +42,5 @@ jobs:
           ~/.elan/bin/lean --trust=0 -DwarningAsError=true formal/BilinearConnectomeGateSoundness.lean
           ~/.elan/bin/lean --trust=0 -DwarningAsError=true formal/MicronsDelayClampAndCalciumFilterSoundness.lean
           ~/.elan/bin/lean --trust=0 -DwarningAsError=true formal/InductiveAllometricResonanceAndBottleneckSoundness.lean
+          ~/.elan/bin/lean --trust=0 -DwarningAsError=true formal/CompanionQuartetAlgebraicSoundness.lean
+          ~/.elan/bin/lean --trust=0 -DwarningAsError=true formal/Paper9LcaTrunkAndGeodesicSoundness.lean

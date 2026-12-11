@@ -139,6 +139,53 @@ class TestEndToEndSubsampleRecomputation(unittest.TestCase):
             w5["twohop_DN_ACh_VNC_GABA_over_AChGABA_to_MOTOR"],
         )
 
+    def test_paper1_v3_four_connectome_extracts_e2e(self) -> None:
+        import importlib.util, shutil, subprocess, sys, tempfile
+        py_exe = sys.executable
+        if importlib.util.find_spec("pyarrow") is None:
+            alt = Path("/var/tmp/microns_2p_lab/.venv/bin/python")
+            if alt.exists():
+                py_exe = str(alt)
+            else:
+                self.skipTest("pyarrow not installed in current interpreter")
+        extracts = REPO_ROOT / "pipelines/paper1_controls_v3/extracts"
+        committed = json.loads((REPO_ROOT / "pipelines/paper1_controls_v3/results.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            shutil.copy2(REPO_ROOT / "pipelines/paper1_controls_v3/analyze.py", td_p / "analyze.py")
+            subprocess.run([py_exe, "-I", str(td_p / "analyze.py"), str(extracts)], check=True, stdout=subprocess.DEVNULL)
+            fresh = json.loads((td_p / "results.json").read_text(encoding="utf-8"))
+        for ds in ("hemibrain", "flywire", "malecns", "banc"):
+            r_fresh = fresh["datasets"][ds]["main"]["thr1"]["share_ratio_of_means"]["ratio"]
+            r_comm = committed["datasets"][ds]["main"]["thr1"]["share_ratio_of_means"]["ratio"]
+            self.assertAlmostEqual(r_fresh, r_comm, places=9)
+
+    def test_paper2_v3_microns_spatial_spread_controls_e2e(self) -> None:
+        import importlib.util, shutil, subprocess, sys, tempfile
+        py_exe = sys.executable
+        if importlib.util.find_spec("pyarrow") is None or importlib.util.find_spec("statsmodels") is None:
+            alt = Path("/var/tmp/microns_2p_lab/.venv/bin/python")
+            if alt.exists():
+                py_exe = str(alt)
+            else:
+                self.skipTest("pyarrow/statsmodels not installed in current interpreter")
+        fix_dir = FIXTURES_DIR / "paper2_v3_microns_subsample"
+        self.assertTrue((fix_dir / "synapses_3d_all.parquet").exists())
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            shutil.copy2(REPO_ROOT / "pipelines/paper2_controls_v3/controls.py", td_p / "controls.py")
+            subprocess.run([py_exe, "-I", str(td_p / "controls.py"), str(fix_dir)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            fresh = json.loads((td_p / "controls.json").read_text(encoding="utf-8"))
+        pc = fresh["main"]["per_class"]
+        rg = fresh["regression"]
+        self.assertEqual(pc["PTC"]["n_cells"], 12)
+        self.assertEqual(pc["DTC"]["n_cells"], 12)
+        self.assertAlmostEqual(pc["PTC"]["D_L_median"], 23.233, delta=0.05)
+        self.assertAlmostEqual(pc["DTC"]["D_L_median"], 43.332, delta=0.05)
+        self.assertGreater(rg["unadjusted"]["fold_DTC_over_PTC"], 1.8)
+        self.assertAlmostEqual(rg["plus_spread"]["fold_DTC_over_PTC"], 0.986, delta=0.05)
+        self.assertGreater(rg["plus_spread"]["DTC"]["p"], 0.50)
+
 
 if __name__ == "__main__":
     unittest.main()

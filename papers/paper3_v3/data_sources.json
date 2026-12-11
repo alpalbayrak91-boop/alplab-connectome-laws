@@ -1,0 +1,42 @@
+{
+  "exc2026_cross_species_ephys.csv": {
+    "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/human/electrophysiology/features_cross_species/20260908/ephys_features.csv",
+    "sha256": "85aaa945fb2f4476a40f01c8b0f6fd6516acddc4d2e040e166e0f516d5eb278d"
+  },
+  "exc2026_human_ephys.csv": {
+    "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/human/electrophysiology/features/20260807/ephys_features.csv",
+    "sha256": "3ee136f465c0567034b7d6e11e6db414c7e056ed7713b2f2e8a9b720d37c4290"
+  },
+  "exc2026_human_meta.csv": {
+    "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/human/metadata/20260807/human_metadata.csv",
+    "sha256": "fdfa04b34b33cc405624e95d2e8d9ecf01f48e872008bcb9f9a983b201ccaae8"
+  },
+  "exc2026_macaque_ephys.csv": {
+    "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/macaque/electrophysiology/20260908/ephys_features.csv",
+    "sha256": "2bcfb0316e24e23ef0e3f54e9f3e6ed195489f41a662a2609103e678886406fb"
+  },
+  "exc2026_macaque_meta.csv": {
+    "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/macaque/metadata/20260722/macaque_metadata.csv",
+    "sha256": "b45c31ec10c63aef45c75af0e377628fbb732cb6c626e2a99ebe2b195db7cbdd"
+  },
+  "exc2026_mouse_ephys.csv": {
+    "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/mouse/electrophysiology/20260908/ephys_features.csv",
+    "sha256": "61692648fca5d5cd67d22e5c23700b23fb3d743995ca76560f5e061db9d2f493"
+  },
+  "kalmbach2021_human_l5_ephys.xls": {
+    "url": "https://cdn.prod.website-files.com/689cfbd308fa7373b604d290/68d61df485f42953720171cd_aibs_ephys_from_human_l5-pyr_patch-seq.xls",
+    "sha256": "d9196486bf17775ee9dbcbe5b99a1a61181a3026704f327556e647d55affcb75"
+  },
+  "berg2021_human_mouse_ephys.csv": {
+    "url": "https://raw.githubusercontent.com/AllenInstitute/patchseq_human_L23/3daf9f0803ea0c220a040ea523f23af5f93c56ac/data/human_mouse_ephys_all_0127.csv",
+    "sha256": "67755e52219ddc8918cd6074dac99a515e1e13ca92dc7a74808ee86295dccde5"
+  },
+  "patchseq_meta_human_berg2021.csv": {
+    "url": "https://cdn.prod.website-files.com/689cfbd308fa7373b604d290/68d0a087da52fbe0aa1b9378_20200625_patchseq_metadata_human.csv",
+    "sha256": "bce08c17d9489cc14f2d04a9611b894da95620a632dfc7eb2bd5e227272a7730"
+  },
+  "patchseq_meta_mouse_gouwens2020.csv": {
+    "url": "https://cdn.prod.website-files.com/689cfbd308fa7373b604d290/68d61b068b5cfcfd77c92050_20200711_patchseq_metadata_mouse.csv",
+    "sha256": "2eb2a02ee1dd275b457055d6d4d57f2942d8c6d3cf329e820002010c7943c142"
+  }
+}

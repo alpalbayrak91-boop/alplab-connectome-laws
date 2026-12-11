@@ -1,22 +1,53 @@
 cff-version: 1.2.0
 message: "If you use alplab-connectome-laws in scientific research, please cite it below."
-title: "alplab-connectome-laws: Reproducible Multi-Phylum Connectome, Cortical Delay, Patch-seq Allometry, and Neck-Bottleneck Verification Suite"
+title: "alplab-connectome-laws: Reproducible Multi-Phylum Connectome, Cortical Delay, Patch-seq Biophysical, and Neck-Gating Verification Suite"
 type: software
 repository-code: "https://github.com/alpalbayrak91-boop/alplab-connectome-laws"
 authors:
   - family-names: "Albayrak"
     given-names: "Alp"
+    affiliation: "Independent Researcher, Istanbul, Turkiye"
     orcid: "https://orcid.org/0009-0008-9737-4477"
 license: "MIT"
-version: "1.3.0"
-date-released: "2026-12-07"
+version: "3.0.0"
+date-released: "2026-12-11"
 keywords:
   - connectomics
   - neuroscience
   - flywire
+  - hemibrain
   - malecns
   - banc
+  - l1em
   - allen-microns
-  - neuropixels
   - patch-seq
   - lean4
+references:
+  - type: article
+    title: "ER5 ring neurons contact EL neurons far more strongly than EPG compass neurons: a controlled comparison across four Drosophila connectomes"
+    authors:
+      - family-names: "Albayrak"
+        given-names: "Alp"
+    doi: "10.5281/zenodo.25047107"
+    year: 2026
+  - type: article
+    title: "Axonal path-length dispersion among sibling synapses of cortical interneurons follows their spatial spread, not the presynaptic cell class: a controlled analysis of the MICrONS volume"
+    authors:
+      - family-names: "Albayrak"
+        given-names: "Alp"
+    doi: "10.5281/zenodo.25047234"
+    year: 2026
+  - type: article
+    title: "Subclass composition and within-subclass differences in layer-5 input resistance across human, macaque and mouse cortex"
+    authors:
+      - family-names: "Albayrak"
+        given-names: "Alp"
+    doi: "10.5281/zenodo.24984722"
+    year: 2026
+  - type: article
+    title: "Descending cholinergic pathways reach ascending neurons through disproportionately GABAergic interneurons: a controlled analysis of two whole-CNS Drosophila connectomes"
+    authors:
+      - family-names: "Albayrak"
+        given-names: "Alp"
+    doi: "10.5281/zenodo.24954412"
+    year: 2026

@@ -1,0 +1,37 @@
+verified donor identity mapping human, macaque linked/total 241 18 80 macaque linked regions {'STG': 11, 'ITG': 6, 'Temporal': 1}
+coverage human pooled 241 97 {'combined_input_resistance_SS': [175, 73], 'combined_sag': [175, 73], 'combined_peak_freq_chirp': [80, 45], 'combined_tau': [170, 72], 'combined_updown_ratio': [171, 72]}
+coverage macaque pooled 80 34 {'combined_input_resistance_SS': [75, 32], 'combined_sag': [75, 32], 'combined_peak_freq_chirp': [78, 32], 'combined_tau': [74, 32], 'combined_updown_ratio': [76, 31]}
+coverage mouse pooled 35 27 {'combined_input_resistance_SS': [34, 26], 'combined_sag': [34, 26], 'combined_peak_freq_chirp': [6, 3], 'combined_tau': [34, 26], 'combined_updown_ratio': [34, 26]}
+contrast pooled human macaque {"n": [73, 32], "means": [167.6357, 103.2452], "delta": 64.3905, "bootstrap_95": [29.7796, 94.8187], "p": 4.5587767098187585e-06}
+contrast pooled human mouse {"n": [73, 26], "means": [167.6357, 138.7875], "delta": 28.8483, "bootstrap_95": [7.0492, 50.8988], "p": 0.030865708292517606}
+contrast pooled macaque mouse {"n": [32, 26], "means": [103.2452, 138.7875], "delta": -35.5423, "bootstrap_95": [-65.0646, -2.1693], "p": 0.00031346617065524805}
+coverage human L5 IT 224 92 {'combined_input_resistance_SS': [162, 68], 'combined_sag': [162, 68], 'combined_peak_freq_chirp': [68, 38], 'combined_tau': [162, 68], 'combined_updown_ratio': [162, 68]}
+coverage macaque L5 IT 39 24 {'combined_input_resistance_SS': [37, 24], 'combined_sag': [37, 24], 'combined_peak_freq_chirp': [39, 24], 'combined_tau': [36, 24], 'combined_updown_ratio': [37, 22]}
+coverage mouse L5 IT 27 23 {'combined_input_resistance_SS': [26, 22], 'combined_sag': [26, 22], 'combined_peak_freq_chirp': [2, 2], 'combined_tau': [26, 22], 'combined_updown_ratio': [26, 22]}
+contrast L5 IT human macaque {"n": [68, 24], "means": [181.4246, 141.5183], "delta": 39.9063, "bootstrap_95": [3.2619, 72.7419], "p": 0.0011186870360009825}
+contrast L5 IT human mouse {"n": [68, 22], "means": [181.4246, 147.739], "delta": 33.6856, "bootstrap_95": [12.6883, 54.0413], "p": 0.011096803198373695}
+contrast L5 IT macaque mouse {"n": [24, 22], "means": [141.5183, 147.739], "delta": -6.2207, "bootstrap_95": [-38.6024, 30.5053], "p": 0.13772317109801846}
+coverage human L5 ET 17 13 {'combined_input_resistance_SS': [13, 10], 'combined_sag': [13, 10], 'combined_peak_freq_chirp': [12, 9], 'combined_tau': [8, 7], 'combined_updown_ratio': [9, 7]}
+coverage macaque L5 ET 41 24 {'combined_input_resistance_SS': [38, 22], 'combined_sag': [38, 22], 'combined_peak_freq_chirp': [39, 22], 'combined_tau': [38, 22], 'combined_updown_ratio': [39, 22]}
+coverage mouse L5 ET 8 6 {'combined_input_resistance_SS': [8, 6], 'combined_sag': [8, 6], 'combined_peak_freq_chirp': [4, 2], 'combined_tau': [8, 6], 'combined_updown_ratio': [8, 6]}
+contrast L5 ET human macaque {"n": [10, 22], "means": [35.724, 49.0191], "delta": -13.2951, "bootstrap_95": [-30.8276, 2.6165], "p": 0.07042269074635461}
+contrast L5 ET human mouse {"n": [10, 6], "means": [35.724, 108.2551], "delta": -72.5311, "bootstrap_95": [-101.9131, -44.8015], "p": 0.000999000999000999}
+contrast L5 ET macaque mouse {"n": [22, 6], "means": [49.0191, 108.2551], "delta": -59.236, "bootstrap_95": [-89.1681, -30.135], "p": 0.0003397568614959919}
+human labels {'MTG': 132, 'TemL': 69, 'STG': 23, 'ITG': 10, 'TP': 6, 'PLP': 1}
+region MTG {"n": [39, 24], "means": [173.6828, 141.5183], "delta": 32.1645, "bootstrap_95": [-6.5196, 66.8441], "p": 0.006168355390535576}
+region TemL {"n": [16, 24], "means": [216.7891, 141.5183], "delta": 75.2708, "bootstrap_95": [31.637, 116.5991], "p": 0.0009698089490143557}
+region STG {"n": [7, 24], "means": [152.2027, 141.5183], "delta": 10.6844, "bootstrap_95": [-39.2328, 55.7607], "p": 0.2341617942062881}
+ET combined_peak_freq_chirp {"n": [9, 22], "means": [3.8905, 3.2561], "delta": 0.6344, "bootstrap_95": [-0.3739, 1.6999], "p": 0.3723136168972013} TOST {"estimate": 0.2766922606145419, "ci90": [-0.11263491778943918, 0.666019439018523], "margin": 0.25, "p": 0.5468252704104225}
+ET combined_sag {"n": [10, 22], "means": [0.2534, 0.2999], "delta": -0.0466, "bootstrap_95": [-0.1262, 0.0358], "p": 0.2998652374243521} TOST {"estimate": -0.3080271247402231, "ci90": [-0.7700300389891119, 0.1539757895086658], "margin": 0.25, "p": 0.5861510969737991}
+overlapping donor and cell names 18 20
+L5 IT excluding overlapping human donors {"n": [53, 24], "means": [177.7475, 141.5183], "delta": 36.2292, "bootstrap_95": [-1.5465, 70.1313], "p": 0.0032623631635453963}
+IT UDR TOST {"estimate": -0.032980019752187006, "ci90": [-0.15930034365445606, 0.09334030415008204], "margin": 0.25, "p": 0.0033245399620607996}
+cross-release IT feature agreement {'combined_input_resistance_SS': [162, 162, 0], 'combined_tau': [162, 162, 0]}
+diagnosis epilepsy 136 {"n": [53, 24], "means": [180.0303, 139.2499], "delta": 40.7804, "bootstrap_95": [3.5005, 73.6335], "p": 0.0009884448767982605}
+diagnosis tumor 26 {"n": [15, 24], "means": [173.9119, 139.2499], "delta": 34.6619, "bootstrap_95": [-17.6056, 89.0728], "p": 0.09693818842839912}
+human donor association depth_from_pia_norm 65 -0.16896853146853147 0.17845321074149983
+human donor association age(yrs) 68 0.012032777991730154 0.9224177088745477
+labels among available Rin {'L2/3 IT': 64, 'L5 IT': 36, 'L4 IT': 35, 'L6 IT': 9, 'L5/6 NP': 8, 'L6 CT': 6, 'L5 ET': 3, nan: 1}
+L5 IT under both labels {"n": [26, 24], "means": [176.857, 139.2499], "delta": 37.607, "bootstrap_95": [-2.9183, 74.4731], "p": 0.015623683896884668}
+passive proxy combined_tau {"n": [68, 24], "means": [28.3459, 30.8971], "delta": -2.5512, "bootstrap_95": [-6.3611, 1.1551], "p": 0.22147296419573048}
+passive proxy apparent_capacitance_pF {"n": [68, 24], "means": [182.6269, 272.693], "delta": -90.0661, "bootstrap_95": [-135.6766, -46.0166], "p": 0.00014397427168008446}

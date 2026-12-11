@@ -1,0 +1,7 @@
+# License and Upstream Attribution (L1EM Subsample Fixture)
+
+The derived parquet subsample files in this folder (`neurons_winding2023.parquet` and `unique_tbar_contacts_winding2023.parquet`, deterministic `SEED = 20261211`) are extracted from the public first-instar *Drosophila melanogaster* whole-brain electron microscopy connectome (`L1EM`) hosted by Virtual Fly Brain (`https://l1em.catmaid.virtualflybrain.org/`, Project `1`, canonical annotation `22372397: Winding, Pedigo et al. 2023`).
+
+- **License:** Creative Commons Attribution-ShareAlike 4.0 International (`CC BY-SA 4.0`, `https://creativecommons.org/licenses/by-sa/4.0/`).
+- **Primary Dataset Citation:** Winding, M., Pedigo, B. D., Barnes, C. L., Patsolic, H. G., Park, Y., Kazimiers, T., Fushiki, A., Andrade, I. V., Khandelwal, A., Valdes-Aleman, J., Li, F., Randel, N., Barsotti, E., Correia, A., Fetter, R. D., Hartenstein, V., Priebe, C. E., Vogelstein, J. T., Cardona, A., & Zlatic, M. (2023). The connectome of an insect brain. *Science*, 379(6636), eadd9330. `https://doi.org/10.1126/science.add9330`
+- **Platform & Hosting Citations:** Saalfeld, S., Cardona, A., Hartenstein, V., & Tomancak, P. (2009). CATMAID: collaborative annotation toolkit for massive amounts of image data. *Bioinformatics*, 25(15), 1984-1986 (`https://doi.org/10.1093/bioinformatics/btp266`); Court, R. et al. (2023). Virtual Fly Brain (`https://virtualflybrain.org`).

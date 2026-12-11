@@ -1,0 +1,358 @@
+{
+  "study": "KONU-16-NOROBILIM-VERI Study 71 \u2014 3D Synapse-Position, Axon-Dendrite Cable Overlap & EM Membrane Contact-Area Controls for ER5 -> EL vs EPG",
+  "resolves_zenodo_paper1_doi": "10.5281/zenodo.25047107",
+  "seed": 20261211,
+  "permutations_B": 10000,
+  "H1_hemibrain_em_membrane_contact_area": {
+    "n_EL": 18,
+    "n_EPG": 46,
+    "all_membrane_apposition_share": {
+      "mean_EL": 0.079241,
+      "mean_EPG": 0.009038,
+      "median_EL": 0.080451,
+      "median_EPG": 0.008571,
+      "ratio_of_means": 8.768,
+      "ratio_ci95": [
+        7.7611,
+        9.9601
+      ],
+      "auc_EL_gt_EPG": 1.0,
+      "p_perm_two_sided": 9.999000099990002e-05,
+      "p_holm5": 0.0005
+    },
+    "directed_presyn_partner_membrane_share": {
+      "mean_EL": 0.086289,
+      "mean_EPG": 0.010287,
+      "median_EL": 0.087478,
+      "median_EPG": 0.009687,
+      "ratio_of_means": 8.3883,
+      "ratio_ci95": [
+        7.3726,
+        9.5663
+      ],
+      "auc_EL_gt_EPG": 1.0,
+      "p_perm_two_sided": 9.999000099990002e-05
+    },
+    "contact_voxels_per_synapse": {
+      "n_ER5_to_EL_pairs": 360,
+      "median_ER5_to_EL_vox_per_syn": 5163.21,
+      "n_ER5_to_EPG_pairs": 870,
+      "median_ER5_to_EPG_vox_per_syn": 2212.42
+    }
+  },
+  "H2_hemibrain_3d_synapse_position_opportunity": {
+    "n_eb_traced_synapse_points": 768671,
+    "scales": {
+      "inf": {
+        "sum_obs_EL": 10995.0,
+        "sum_exp_EL": 4305.36,
+        "sum_obs_EPG": 4031.0,
+        "sum_exp_EPG": 8931.22,
+        "pooled_R_observed_EB": 5.6796,
+        "pooled_R_spatial_opportunity": 1.0038,
+        "pooled_R_residual_specificity": 5.6575
+      },
+      "8.0": {
+        "sum_obs_EL": 10995.0,
+        "sum_exp_EL": 4770.28,
+        "sum_obs_EPG": 4031.0,
+        "sum_exp_EPG": 6049.96,
+        "pooled_R_observed_EB": 5.6796,
+        "pooled_R_spatial_opportunity": 1.6418,
+        "pooled_R_residual_specificity": 3.459
+      },
+      "4.0": {
+        "sum_obs_EL": 10995.0,
+        "sum_exp_EL": 6522.35,
+        "sum_obs_EPG": 4031.0,
+        "sum_exp_EPG": 3958.4,
+        "pooled_R_observed_EB": 5.6796,
+        "pooled_R_spatial_opportunity": 3.431,
+        "pooled_R_residual_specificity": 1.6553,
+        "cell_enrichment_test": {
+          "mean_EL": 1.692368,
+          "mean_EPG": 1.006754,
+          "median_EL": 1.635894,
+          "median_EPG": 1.010588,
+          "ratio_of_means": 1.681,
+          "ratio_ci95": [
+            1.5912,
+            1.7794
+          ],
+          "auc_EL_gt_EPG": 1.0,
+          "p_perm_two_sided": 9.999000099990002e-05
+        }
+      },
+      "2.0": {
+        "sum_obs_EL": 10995.0,
+        "sum_exp_EL": 8576.22,
+        "sum_obs_EPG": 4031.0,
+        "sum_exp_EPG": 3466.32,
+        "pooled_R_observed_EB": 5.6796,
+        "pooled_R_spatial_opportunity": 5.1519,
+        "pooled_R_residual_specificity": 1.1024
+      },
+      "vox4": {
+        "sum_obs_EL": 10995.0,
+        "sum_exp_EL": 9019.62,
+        "sum_obs_EPG": 4031.0,
+        "sum_exp_EPG": 3402.92,
+        "pooled_R_observed_EB": 5.6796,
+        "pooled_R_spatial_opportunity": 5.5192,
+        "pooled_R_residual_specificity": 1.0291
+      }
+    },
+    "p_holm5_primary_4um": 0.0005
+  },
+  "H3_flywire_3d_connector_position_opportunity": {
+    "n_eb_S_directed_connector_links": 302543,
+    "scales": {
+      "inf": {
+        "sum_obs_EL": 5493.0,
+        "sum_exp_EL": 2431.77,
+        "sum_obs_EPG": 841.0,
+        "sum_exp_EPG": 3425.02,
+        "pooled_R_observed_EB": 9.1993,
+        "pooled_R_spatial_opportunity": 1.0,
+        "pooled_R_residual_specificity": 9.1941
+      },
+      "8.0": {
+        "sum_obs_EL": 5493.0,
+        "sum_exp_EL": 2772.98,
+        "sum_obs_EPG": 841.0,
+        "sum_exp_EPG": 1932.94,
+        "pooled_R_observed_EB": 9.1993,
+        "pooled_R_spatial_opportunity": 2.0206,
+        "pooled_R_residual_specificity": 4.5509
+      },
+      "4.0": {
+        "sum_obs_EL": 5493.0,
+        "sum_exp_EL": 3748.55,
+        "sum_obs_EPG": 841.0,
+        "sum_exp_EPG": 1077.69,
+        "pooled_R_observed_EB": 9.1993,
+        "pooled_R_spatial_opportunity": 4.899,
+        "pooled_R_residual_specificity": 1.8774,
+        "cell_enrichment_test": {
+          "mean_EL": 1.52115,
+          "mean_EPG": 0.69923,
+          "median_EL": 1.456962,
+          "median_EPG": 0.728905,
+          "ratio_of_means": 2.1755,
+          "ratio_ci95": [
+            1.8942,
+            2.5357
+          ],
+          "auc_EL_gt_EPG": 0.9925,
+          "p_perm_two_sided": 9.999000099990002e-05
+        }
+      },
+      "2.0": {
+        "sum_obs_EL": 5493.0,
+        "sum_exp_EL": 4911.66,
+        "sum_obs_EPG": 841.0,
+        "sum_exp_EPG": 844.98,
+        "pooled_R_observed_EB": 9.1993,
+        "pooled_R_spatial_opportunity": 8.1869,
+        "pooled_R_residual_specificity": 1.1236
+      },
+      "vox4": {
+        "sum_obs_EL": 5493.0,
+        "sum_exp_EL": 5184.05,
+        "sum_obs_EPG": 841.0,
+        "sum_exp_EPG": 852.72,
+        "pooled_R_observed_EB": 9.1993,
+        "pooled_R_spatial_opportunity": 8.5626,
+        "pooled_R_residual_specificity": 1.0743
+      }
+    },
+    "p_holm5_primary_4um": 0.0005
+  },
+  "H4_flywire_3d_axon_dendrite_cable_overlap": {
+    "4um_primary": {
+      "voxel_size_um": 4.0,
+      "total_ER5_EB_cable_um": 19886.9,
+      "mean_EL_EB_cable_um": 3806.59,
+      "mean_EPG_EB_cable_um": 1893.64,
+      "mean_ER5_cable_exposure_EL_um": 12.433,
+      "mean_ER5_cable_exposure_EPG_um": 1.89,
+      "cable_exposure_ratio_EL_over_EPG": 6.5787,
+      "pooled_syn_per_overlap_ratio_EL_over_EPG": 1.4139,
+      "synapses_per_overlap_test": {
+        "mean_EL": 0.006758,
+        "mean_EPG": 0.004156,
+        "median_EL": 0.006854,
+        "median_EPG": 0.004782,
+        "ratio_of_means": 1.6259,
+        "ratio_ci95": [
+          1.3652,
+          1.9784
+        ],
+        "auc_EL_gt_EPG": 0.8411,
+        "p_perm_two_sided": 9.999000099990002e-05
+      }
+    },
+    "2um_sensitivity": {
+      "voxel_size_um": 2.0,
+      "total_ER5_EB_cable_um": 19886.9,
+      "mean_EL_EB_cable_um": 3806.59,
+      "mean_EPG_EB_cable_um": 1893.64,
+      "mean_ER5_cable_exposure_EL_um": 1.842,
+      "mean_ER5_cable_exposure_EPG_um": 0.227,
+      "cable_exposure_ratio_EL_over_EPG": 8.1269,
+      "pooled_syn_per_overlap_ratio_EL_over_EPG": 1.1905
+    },
+    "8um_sensitivity": {
+      "voxel_size_um": 8.0,
+      "total_ER5_EB_cable_um": 19886.9,
+      "mean_EL_EB_cable_um": 3806.59,
+      "mean_EPG_EB_cable_um": 1893.64,
+      "mean_ER5_cable_exposure_EL_um": 66.929,
+      "mean_ER5_cable_exposure_EPG_um": 15.698,
+      "cable_exposure_ratio_EL_over_EPG": 4.2635,
+      "pooled_syn_per_overlap_ratio_EL_over_EPG": 2.1516
+    },
+    "p_holm5_primary_4um": 0.0005
+  },
+  "H5_cross_brain_11_ring_classes_3d_residual_replication": {
+    "n_ring_classes": 11,
+    "spearman_rho_log2_residual": 0.85455,
+    "pearson_r_log2_residual": 0.66938,
+    "p_perm_one_sided_pos": 0.0007999200079992001,
+    "p_holm5": 0.0008,
+    "per_ring_class_4um_table": [
+      {
+        "ring_class": "ER1",
+        "hemibrain_R_obs_EB": 0.8502,
+        "hemibrain_R_spatial_4um": 0.8613,
+        "hemibrain_R_residual_4um": 0.9871,
+        "flywire_R_obs_EB": 0.7504,
+        "flywire_R_spatial_4um": 0.8534,
+        "flywire_R_residual_4um": 0.8794
+      },
+      {
+        "ring_class": "ER2",
+        "hemibrain_R_obs_EB": 0.6513,
+        "hemibrain_R_spatial_4um": 0.7922,
+        "hemibrain_R_residual_4um": 0.8222,
+        "flywire_R_obs_EB": 0.5947,
+        "flywire_R_spatial_4um": 0.7824,
+        "flywire_R_residual_4um": 0.7602
+      },
+      {
+        "ring_class": "ER3a",
+        "hemibrain_R_obs_EB": 5.5932,
+        "hemibrain_R_spatial_4um": 2.3856,
+        "hemibrain_R_residual_4um": 2.344,
+        "flywire_R_obs_EB": 12.6027,
+        "flywire_R_spatial_4um": 3.7367,
+        "flywire_R_residual_4um": 3.3662
+      },
+      {
+        "ring_class": "ER3d",
+        "hemibrain_R_obs_EB": 0.4289,
+        "hemibrain_R_spatial_4um": 0.9442,
+        "hemibrain_R_residual_4um": 0.4544,
+        "flywire_R_obs_EB": 0.5307,
+        "flywire_R_spatial_4um": 1.0651,
+        "flywire_R_residual_4um": 0.4984
+      },
+      {
+        "ring_class": "ER3m",
+        "hemibrain_R_obs_EB": 0.1552,
+        "hemibrain_R_spatial_4um": 1.1825,
+        "hemibrain_R_residual_4um": 0.1315,
+        "flywire_R_obs_EB": 0.1074,
+        "flywire_R_spatial_4um": 1.095,
+        "flywire_R_residual_4um": 0.0986
+      },
+      {
+        "ring_class": "ER3p",
+        "hemibrain_R_obs_EB": 0.3554,
+        "hemibrain_R_spatial_4um": 0.5634,
+        "hemibrain_R_residual_4um": 0.6309,
+        "flywire_R_obs_EB": 0.3313,
+        "flywire_R_spatial_4um": 0.5639,
+        "flywire_R_residual_4um": 0.5877
+      },
+      {
+        "ring_class": "ER3w",
+        "hemibrain_R_obs_EB": 0.17,
+        "hemibrain_R_spatial_4um": 0.558,
+        "hemibrain_R_residual_4um": 0.3047,
+        "flywire_R_obs_EB": 0.1582,
+        "flywire_R_spatial_4um": 0.5512,
+        "flywire_R_residual_4um": 0.2872
+      },
+      {
+        "ring_class": "ER4d",
+        "hemibrain_R_obs_EB": 1.0214,
+        "hemibrain_R_spatial_4um": 0.9769,
+        "hemibrain_R_residual_4um": 1.0455,
+        "flywire_R_obs_EB": 0.8323,
+        "flywire_R_spatial_4um": 0.8762,
+        "flywire_R_residual_4um": 0.9499
+      },
+      {
+        "ring_class": "ER4m",
+        "hemibrain_R_obs_EB": 0.5126,
+        "hemibrain_R_spatial_4um": 0.7935,
+        "hemibrain_R_residual_4um": 0.646,
+        "flywire_R_obs_EB": 0.461,
+        "flywire_R_spatial_4um": 0.8025,
+        "flywire_R_residual_4um": 0.5745
+      },
+      {
+        "ring_class": "ER5",
+        "hemibrain_R_obs_EB": 5.6796,
+        "hemibrain_R_spatial_4um": 3.431,
+        "hemibrain_R_residual_4um": 1.6553,
+        "flywire_R_obs_EB": 9.1993,
+        "flywire_R_spatial_4um": 4.899,
+        "flywire_R_residual_4um": 1.8774
+      },
+      {
+        "ring_class": "ER6",
+        "hemibrain_R_obs_EB": 15.8253,
+        "hemibrain_R_spatial_4um": 1.1018,
+        "hemibrain_R_residual_4um": 14.3015,
+        "flywire_R_obs_EB": 0.6078,
+        "flywire_R_spatial_4um": 0.8255,
+        "flywire_R_residual_4um": 0.7365
+      }
+    ]
+  },
+  "holm_bonferroni_m5_summary": [
+    {
+      "id": "H1_membrane_contact_area",
+      "raw_p": 9.999000099990002e-05,
+      "p_holm5": 0.0005,
+      "significant_fwer05": true
+    },
+    {
+      "id": "H2_hemibrain_3d_synapse_4um",
+      "raw_p": 9.999000099990002e-05,
+      "p_holm5": 0.0005,
+      "significant_fwer05": true
+    },
+    {
+      "id": "H3_flywire_3d_connector_4um",
+      "raw_p": 9.999000099990002e-05,
+      "p_holm5": 0.0005,
+      "significant_fwer05": true
+    },
+    {
+      "id": "H4_flywire_3d_cable_overlap_4um",
+      "raw_p": 9.999000099990002e-05,
+      "p_holm5": 0.0005,
+      "significant_fwer05": true
+    },
+    {
+      "id": "H5_cross_brain_11_ring_classes",
+      "raw_p": 0.0007999200079992001,
+      "p_holm5": 0.0008,
+      "significant_fwer05": true
+    }
+  ],
+  "elapsed_sec": 178.61
+}

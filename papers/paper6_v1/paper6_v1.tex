@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{placeins}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\parskip}{4pt}
+\newcommand{\um}{\,\textmu m}
+\input{numbers.tex}
+
+\title{\textbf{Two-stage 3D resolution of ER5\(\to\)EL versus EPG connectivity in the \emph{Drosophila} ellipsoid body: radial-shell overlap, local synaptic conversion and EM membrane contact area}}
+\author{Alp Albayrak\\[2pt]
+\small Independent Researcher, Istanbul, T\"urkiye\\
+\small ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Across four adult \emph{Drosophila melanogaster} connectomes, sleep-linked ER5 ring neurons supply roughly six to thirteen times more of the synaptic input of EL columnar neurons than of EPG compass neurons~\cite{albayrak2026p1}. That comparison left two anatomical ambiguities unresolved: synapse counts are not physical membrane contact areas, and treating the ellipsoid body (EB) as a single well-mixed compartment ignores concentric radial-shell stratification of ring axons and columnar dendrites~\cite{hulse2021}. Here we resolve both questions across two independent adult reconstructions---Hemibrain v1.2 (\hbEBPts{} traced 3D EB synapse points and physical electron-microscopy membrane-apposition tables~\cite{scheffer2020}) and FlyWire m783 (3D neurite skeletons and \fwEBLinks{} 3D EB connector links across all 434 ring and columnar EB neurons~\cite{dorkenwald2024,schlegel2024}). First, independent of synapse detection, ER5 accounts for \memELPct\% of the total physical neuron-to-neuron membrane contact area of EL neurons versus \memEPGPct\% of EPG neurons (\memRatio-fold, 95\% CI \memRatioCI, \(\mathrm{AUC}=1.00\), \(p_{\mathrm{Holm5}}=0.00050\)), with \vpsFold-fold larger membrane apposition per synapse (\vpsEL{} vs \vpsEPG{} contact voxels). Second, multi-scale 3D spatial opportunity models reveal a two-stage wiring mechanism. Unlike the single-compartment EB baseline (\(R_{\mathrm{spatial}}=1.00\)), 3D axon--dendrite cable co-localization in \(4\times 4\times 4\)\um{} voxels exposes EL dendrites to \cabExpRatioFour-fold more local ER5 cable per micrometre of target arbor than EPG dendrites (\cabExpEL{} vs \cabExpEPG\um; \cabExpRatioTwo-fold in 2\um{} voxels), and \(\sigma=4\)\um{} 3D synapse-density fields account for \hbSpaFour-fold (Hemibrain) and \fwSpaFour-fold (FlyWire) enrichment. Yet significant local partner specificity persists per unit 3D overlap: at 4\um{} scale, ER5 exceeds 3D synapse-opportunity expectations onto EL over EPG by \hbCellFour-fold in Hemibrain (CI \hbCellFourCI, \(\mathrm{AUC}=1.00\)) and \fwCellFour-fold in FlyWire (CI \fwCellFourCI, \(\mathrm{AUC}=0.9925\)), and forms \cabSynCellFour-fold more synapses per \(\text{\textmu m}^2\) of 3D cable overlap (CI \cabSynCellFourCI). Across all 11 canonical ring classes (ER1--ER6), 3D-adjusted EL/EPG specificity replicates across brains at Spearman \(\rho=\ringRho\) (\(p_{\mathrm{Holm5}}=0.00080\); \(r=\ringRTen\) across ER1--ER5), with ER3m strongly avoiding EL (\(R_{\mathrm{residual}}=\erThreeMResHB\) and \(\erThreeMResFW\)) despite occupying EL-rich 3D space (\(R_{\mathrm{spatial}}=\erThreeMSpaHB\) and \(\erThreeMSpaFW\)).
+\end{abstract}
+
+\section{Introduction}
+In a companion four-connectome study~\cite{albayrak2026p1}, ER5 ring neurons---whose activity tracks homeostatic sleep need~\cite{liu2016}---were found to provide 5.9--14.2\% of the total synaptic input of EL neurons compared with 0.45--2.37\% of EPG head-direction compass neurons (6.0--13.2-fold preference across 82 of 83 ER5 cells). While Hulse et al.~\cite{hulse2021} first noted strong ER5\(\to\)EL connectivity qualitatively in the Hemibrain, two methodological limitations prevented a mechanistic anatomical interpretation of the four-connectome ratio~\cite{albayrak2026p1}.
+
+First, automatic synapse counts do not measure physical membrane apposition or contact area, and weak connections such as ER5\(\to\)EPG are most sensitive to detector thresholds (Limitation~3 of~\cite{albayrak2026p1}; cf.~\cite{barnes2022}). Second, and more fundamentally, the opportunity control in~\cite{albayrak2026p1} treated the whole ellipsoid body (EB) as a single homogeneous compartment. Anatomically, the EB torus is partitioned into concentric radial and axial domains innervated by distinct ER1--ER6 ring-neuron classes~\cite{hulse2021,wolff2025}. Under Peters' rule~\cite{braitenberg1998,rees2017}, if ER5 axons and EL dendrites co-stratify within the same radial shell while EPG dendrites concentrate elsewhere in the EB cross-section, a large EL/EPG ratio could arise purely from micron-scale 3D neurite co-localization without local molecular partner preference (Limitation~5 of~\cite{albayrak2026p1}). Here we test both physical membrane contact area and micron-scale 3D synapse-position and axon--dendrite cable-overlap controls across Hemibrain v1.2~\cite{scheffer2020} and FlyWire m783~\cite{dorkenwald2024,schlegel2024}.
+
+\section{Related work and what is new}
+\begin{enumerate}
+\item \emph{Central-complex radial architecture.} Hulse et al.~\cite{hulse2021} mapped the radial/axial ring domains of ER1--ER6 and ExR1--ExR8 neurons in Hemibrain v1.2, and Wolff et al.~\cite{wolff2025} characterized driver lines, transmitter phenotypes and sleep effects across EB cell types, including EL and ER5. Neither decomposed ER5\(\to\)EL versus EPG connectivity into quantitative 3D cable overlap versus local per-overlap synaptic conversion.
+\item \emph{Peters' rule and membrane contact area in Drosophila.} Rees, Moradi and Ascoli~\cite{rees2017} reviewed geometric overlap (Peters' rule~\cite{braitenberg1998}) across spatial scales, and Barnes, Bonn\'ery and Cardona~\cite{barnes2022} showed that synapse counts track synaptic contact area in larval circuits. Here we evaluate total neuron-to-neuron physical membrane apposition voxels in adult Hemibrain EM independently of synapse detection, alongside explicit 3D neurite cable-product overlap in FlyWire.
+\item \emph{Four-connectome ER5\(\to\)EL baseline.} Albayrak~\cite{albayrak2026p1} established unthresholded ER5\(\to\)EL/EPG ratios across four adult flies using whole-EB opportunity controls, explicitly identifying 3D synapse-position and axon--dendrite overlap controls as the decisive unresolved test.
+\end{enumerate}
+
+\section{Data and methods}
+\paragraph{Pre-analysis registration and data sources.} Five primary hypotheses (Holm--Bonferroni \(m=5\), \(\alpha=0.05\), seed \(20261211\), \(B=10{,}000\) exact permutations with floor \(p=(k+1)/(B+1)=0.00010\)) were locked prior to downloading 3D coordinates. From the public Hemibrain v1.2 release~\cite{scheffer2020} (CC BY 4.0) we extracted all \hbEBPts{} traced 3D \texttt{PreSyn} and \texttt{PostSyn} points inside \texttt{roi == "EB"} (8\,nm voxels converted to micrometres) and all 44,345 physical membrane-apposition records touching EL (\hbELN{} cells) or EPG (\hbEPGN{} cells) in \texttt{traced-uncropped-contact-sizes.csv.gz}. From the FlyWire m783 CATMAID server (\url{https://fafb-flywire.catmaid.org/}, CC BY 4.0)~\cite{saalfeld2009,dorkenwald2024,schlegel2024} we matched 434 of 434 EB ring and columnar neurons (\texttt{ER1--ER6}, \texttt{ExR1--ExR8}, \texttt{EL}, \texttt{EPG}, \texttt{EPGt}, \texttt{PEG}, \texttt{PEN\_a}, \texttt{PEN\_b}) by exact 64-bit \texttt{root\_id}, retrieving 3,605,646 3D skeleton segments and 969,241 connector relations (\fwEBLinks{} deduplicated directed links inside the 3D EB bounding box anchored by \texttt{ER1--ER6}\(\to\)columnar connectors).
+
+\paragraph{3D Gaussian synapse-opportunity fields (H2 and H3).} For any ring class \(u\) with EB presynaptic sites \(\{x_t\}\) (each weighted by observed EB fan-out \(f_t\) so total EB output is exactly conserved) and all EB postsynaptic sites \(\{y_q\}\), expected synapses onto target \(v\) under an isotropic 3D Gaussian kernel \(K_\sigma(d)=\exp[-d^2/(2\sigma^2)]\) are \(w_{\mathrm{exp},\sigma}(u\to v)=\sum_{t\in T(u)} f_t [\sum_{p\in \mathrm{PSD}(v)} K_\sigma(\|x_t-y_p\|)] / [\sum_{q\in \mathrm{PSD}(\mathrm{all})} K_\sigma(\|x_t-y_q\|)]\). Evaluated on a 0.5\um{} 3D grid via adjoint separable Gaussian filtering, \(\sigma\to\infty\) recovers the single-compartment whole-EB null of~\cite{albayrak2026p1}, while \(\sigma=4\)\um{} was pre-registered as the primary radial-zone scale (with \(\sigma=8\)\um{}, \(\sigma=2\)\um{} and discrete 4\um{} voxels as sensitivity analyses). Target-cell enrichment \((w_{\mathrm{obs}}+0.5)/(w_{\mathrm{exp},4}+0.5)\) was compared between EL and EPG by two-sample exact permutation.
+
+\paragraph{Direct 3D axon--dendrite cable-length overlap (H4).} Because postsynaptic PSD points exist only where synapses actually formed (introducing self-inclusion when \(\sigma \le 2\)\um), we independently discretized all 3D neurite skeleton segments of ER5 (21 cells), EL (17 cells) and EPG (47 cells) in FlyWire m783 at \(\le 0.4\)\um{} sub-steps into \(4\times 4\times 4\)\um{} EB voxels (with 2\um{} and 8\um{} voxel sensitivity checks). For each target \(v\), we computed Peters'-rule cable-length product overlap \(O_{\mathrm{cable}}(\mathrm{ER5},v)=\sum_{\mathrm{vox}} L_{\mathrm{ER5}}(\mathrm{vox})\,L_v(\mathrm{vox})\) (\(\text{\textmu m}^2\)), mean local ER5 cable exposure \(O_{\mathrm{cable}}(\mathrm{ER5},v)/L_{\mathrm{EB}}(v)\) (\textmu m), and synaptic conversion per unit overlap \(w_{\mathrm{obs}}(\mathrm{ER5}\to v)/O_{\mathrm{cable}}(\mathrm{ER5},v)\).
+
+\section{Results}
+\subsection{Physical EM membrane apposition confirms and sharpens ER5 preference (H1)}
+Without using any automatic synapse detector, ER5 neurons contribute a mean of \memELPct\% of the total physical neuron-to-neuron membrane apposition voxels of EL neurons in Hemibrain v1.2, versus \memEPGPct\% of EPG neurons---an \memRatio-fold ratio (bootstrap 95\% CI \memRatioCI, \(\mathrm{AUC}=1.00\), \(p_{\mathrm{Holm5}}=0.00050\); \memPreRatio-fold when restricted to synaptically connected presynaptic partners; Figure~\ref{fig:memscale}A). Every one of the \hbELN{} EL cells exceeds every one of the \hbEPGN{} EPG cells. The membrane-area ratio (\memRatio-fold) exceeds the whole-brain synapse-count share ratio (6.0-fold~\cite{albayrak2026p1}) because individual connected ER5\(\to\)EL pairs exhibit \vpsFold-fold more physical membrane contact voxels per detected synapse than ER5\(\to\)EPG pairs (median \vpsEL{} vs \vpsEPG{} contact voxels across 360 vs 870 connected pairs).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{fig1_membrane_and_multiscale.pdf}
+\caption{\textbf{A.} ER5 share of total physical EM neuron-to-neuron membrane apposition across \hbELN{} EL and \hbEPGN{} EPG neurons in Hemibrain v1.2 (horizontal bars: group means; \(\mathrm{AUC}=1.00\)). \textbf{B.} Multi-scale 3D synapse-opportunity decomposition from a single whole-EB compartment (\(\sigma=\infty\)) down to 2\um{} Gaussian kernels in Hemibrain v1.2 (blue) and FlyWire m783 (red), separating spatial co-localization \(R_{\mathrm{spatial}}\) (dashed) from residual partner specificity \(R_{\mathrm{residual}}\) (solid).}
+\label{fig:memscale}
+\end{figure}
+
+\subsection{Multi-scale 3D synapse-opportunity decomposition across two brains (H2 and H3)}
+Table~\ref{tab:multiscale} and Figure~\ref{fig:memscale}B show why the whole-EB control in~\cite{albayrak2026p1} was incomplete. When the EB is treated as one homogeneous pool (\(\sigma=\infty\)), spatial opportunity predicts \(R_{\mathrm{spatial}}=1.00\) in both datasets, attributing 100\% of the observed EB preference (\hbObsR-fold in Hemibrain; \fwObsR-fold in FlyWire) to partner specificity. Introducing true 3D synapse coordinates reveals strong radial-shell co-localization (Figure~\ref{fig:cable}B): at the pre-registered \(\sigma=4\)\um{} scale, 3D spatial opportunity alone predicts \(R_{\mathrm{spatial}}=\hbSpaFour\) in Hemibrain and \(\fwSpaFour\) in FlyWire. Nevertheless, observed ER5\(\to\)EL connectivity significantly exceeds this local 3D baseline in both brains: pooled \(R_{\mathrm{residual}}=\hbResFour\) in Hemibrain (cell-level enrichment ratio \hbCellFour, 95\% CI \hbCellFourCI, \(\mathrm{AUC}=1.00\), \(p_{\mathrm{Holm5}}=0.00050\)) and \(\fwResFour\) in FlyWire (cell-level ratio \fwCellFour, CI \fwCellFourCI, \(\mathrm{AUC}=0.9925\), \(p_{\mathrm{Holm5}}=0.00050\)).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_multiscale.tex}}
+\caption{Multi-scale multiplicative decomposition \(R_{\mathrm{obs}} \approx R_{\mathrm{spatial}} \times R_{\mathrm{residual}}\) of ER5\(\to\)EL versus EPG enrichment inside the ellipsoid body across 3D Gaussian synapse-opportunity kernels (top) and direct 3D axon--dendrite skeleton cable-overlap voxels in FlyWire m783 (bottom).}
+\label{tab:multiscale}
+\end{table}
+
+\subsection{Direct 3D axon--dendrite cable-length overlap avoids PSD self-inclusion (H4)}
+At \(\sigma=2\)\um{}, PSD-based \(R_{\mathrm{spatial}}\) approaches \(R_{\mathrm{obs}}\) (residual 1.10--1.12; Table~\ref{tab:multiscale}) partly because postsynaptic PSD coordinates exist only at actual synapses---including the PSDs induced by ER5 itself within \(<0.2\)\um{} of its T-bars. Direct 3D neurite cable-length overlap in FlyWire m783 (\cabERFiveTot\um{} of ER5 cable inside the EB; Figure~\ref{fig:cable}A) eliminates this circularity. In \(4\times 4\times 4\)\um{} voxels, each micrometre of EL arbor is exposed to \cabExpEL\um{} of local ER5 cable versus \cabExpEPG\um{} for EPG---a \cabExpRatioFour-fold 3D geometric co-stratification ratio (\cabExpRatioTwo-fold in \(2\times 2\times 2\)\um{} voxels). Even per unit \(\text{\textmu m}^2\) of 3D cable overlap, however, ER5 forms \cabSynCellFour-fold more synapses onto EL than onto EPG (cell-mean ratio, 95\% CI \cabSynCellFourCI, pooled \cabSynPoolFour-fold, \(\mathrm{AUC}=0.8411\), \(p_{\mathrm{Holm5}}=0.00050\); pooled \cabSynPoolTwo-fold at 2\um{} voxels). Roughly three-quarters of the logarithmic preference thus reflects 3D radial-shell arbor co-stratification and one-quarter reflects elevated local synaptic conversion.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{fig2_cable_overlap_and_radial_shells.pdf}
+\caption{\textbf{A.} Direct 3D neurite cable exposure ratio (blue) versus observed synapses per \(\text{\textmu m}^2\) of 3D cable overlap (orange) between ER5 and EL/EPG across 8, 4 and 2\um{} EB voxels in FlyWire m783. \textbf{B.} Normalized 3D radial distance distributions from the EB centroid in Hemibrain v1.2, illustrating co-stratification of ER5 T-bars and EL PSDs relative to broader EPG dendrites, and shared radial occupancy by ER3m T-bars.}
+\label{fig:cable}
+\end{figure}
+
+\subsection{Cross-brain replication and opposite-sign specificity across 11 ring classes (H5)}
+Comparing all 11 shared canonical ring classes (ER1--ER6) at \(\sigma=4\)\um{} provides an internal test of sub-shell partner choice (Table~\ref{tab:rings}, Figure~\ref{fig:rings}). Across classes, 3D-adjusted \(\log_2 R_{\mathrm{residual}}\) replicates tightly between Hemibrain v1.2 and FlyWire m783 (Spearman \(\rho=\ringRho\), \(p_{\mathrm{Holm5}}=0.00080\); Pearson \(r=\ringRTen\) across the ten major classes ER1--ER5, with only the 4-cell class ER6 diverging between datasets). Crucially, ER3m occupies an EL-enriched 3D zone (\(R_{\mathrm{spatial}}=\erThreeMSpaHB\) in Hemibrain and \(\erThreeMSpaFW\) in FlyWire; Figure~\ref{fig:cable}B) yet strongly \emph{avoids} EL in favour of EPG by 7.6--10.1-fold (\(R_{\mathrm{residual}}=\erThreeMResHB\) and \(\erThreeMResFW\)), whereas ER3a (\(R_{\mathrm{residual}}=\erThreeAResHB\) and \(\erThreeAResFW\)) and ER5 (\(\hbResFour\) and \(\fwResFour\)) selectively enrich onto EL beyond their 3D overlap.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\input{tab_ring_classes.tex}
+\caption{Observed EB preference \(R_{\mathrm{obs}}\), 4\um{} 3D spatial opportunity \(R_{\mathrm{spatial}}\), and residual specificity \(R_{\mathrm{residual}}\) (EL versus EPG) across all 11 shared canonical ring-neuron classes in Hemibrain v1.2 and FlyWire m783.}
+\label{tab:rings}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{fig3_eleven_ring_classes_cross_brain.pdf}
+\caption{Cross-brain replication of 3D-opportunity-adjusted EL/EPG specificity (\(\log_2 R_{\mathrm{residual}}\) at \(\sigma=4\)\um) across all 11 canonical ring classes between Hemibrain v1.2 and FlyWire m783 (Spearman \(\rho=\ringRho\)). Red: EL-preferring ER5 and ER3a; green: EPG-preferring ER3m despite \(R_{\mathrm{spatial}}>1.1\).}
+\label{fig:rings}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion and limitations}
+Resolving the two anatomical caveats of~\cite{albayrak2026p1} sharpens the biological picture of ER5\(\to\)EL connectivity. First, physical EM membrane contact area confirms an \memRatio-fold preference onto EL over EPG with zero reliance on automated synapse detection. Second, the strong ER5\(\to\)EL ratio is neither an unspecific whole-EB phenomenon nor a purely passive Peters'-rule byproduct alone: it is a two-stage architecture in which concentric radial-shell co-stratification supplies a 6.6--8.1-fold 3D neurite overlap advantage, amplified by a reproducible 1.4--2.2-fold local synaptic conversion preference---while neighbouring ER3m axons in overlapping 3D space selectively wire in the opposite direction onto EPG compass dendrites.
+
+\paragraph{Limitations.} (1) Both 3D reconstructions come from adult female brains (Hemibrain and FlyWire); 3D point clouds from the male CNS~\cite{albayrak2026p1} were not analysed here. (2) In FlyWire CATMAID, the 3D EB connector pool was restricted to the 434-neuron ring-and-columnar subnetwork rather than all untyped background twigs. (3) Below 2\um{}, PSD-point opportunity models suffer from target-PSD self-inclusion, making skeleton cable overlap (H4) the appropriate sub-4\um{} structural baseline. (4) Membrane apposition and synapse density remain static ultrastructural measures; physiological sign and sleep-state plasticity~\cite{liu2016,wolff2025} require live recordings.
+
+\section*{Data and code availability}
+Code, pre-registered analysis plan, JSON outputs, CC BY 4.0 subsample fixtures and manuscript build scripts are in \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws} under \path{pipelines/paper6_eb_3d_overlap_v1/}, \path{papers/paper6_v1/} and \path{tests/fixtures/paper6_v1_eb_3d_subsample/}. Upstream 3D data are openly available from Janelia FlyEM Hemibrain v1.2~\cite{scheffer2020} and FlyWire m783~\cite{dorkenwald2024,schlegel2024} under CC BY 4.0.
+
+\section*{Use of AI systems}
+The author initiated and directed this project, set its goals and priorities, supervised the AI-assisted research and verification workflow (Google Gemini and Anthropic Claude), decided which results to release, and takes responsibility for the content. Automated unit tests and independent scripts verified every calculation.
+
+\begin{thebibliography}{99}\small
+\bibitem{albayrak2026p1} A.~Albayrak, ER5 ring neurons contact EL neurons far more strongly than EPG compass neurons: a controlled comparison across four \emph{Drosophila} connectomes, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25047107}{doi:10.5281/zenodo.25047107}.
+\bibitem{hulse2021} B.~K.~Hulse, H.~Haberkern, R.~Franconville, D.~B.~Turner-Evans et al., A connectome of the \emph{Drosophila} central complex reveals network motifs suitable for flexible navigation and context-dependent action selection, \emph{eLife} 10 (2021), e66039, \href{https://doi.org/10.7554/eLife.66039}{doi:10.7554/eLife.66039}.
+\bibitem{scheffer2020} L.~K.~Scheffer et al., A connectome and analysis of the adult \emph{Drosophila} central brain, \emph{eLife} 9 (2020), e57443, \href{https://doi.org/10.7554/eLife.57443}{doi:10.7554/eLife.57443}.
+\bibitem{dorkenwald2024} S.~Dorkenwald et al., Neuronal wiring diagram of an adult brain, \emph{Nature} 634 (2024), 124--138, \href{https://doi.org/10.1038/s41586-024-07558-y}{doi:10.1038/s41586-024-07558-y}.
+\bibitem{schlegel2024} P.~Schlegel et al., Whole-brain annotation and multi-connectome cell typing of \emph{Drosophila}, \emph{Nature} 634 (2024), 139--152, \href{https://doi.org/10.1038/s41586-024-07686-5}{doi:10.1038/s41586-024-07686-5}.
+\bibitem{liu2016} S.~Liu, Q.~Liu, M.~Tabuchi and M.~N.~Wu, Sleep drive is encoded by neural plastic changes in a dedicated circuit, \emph{Cell} 165 (2016), 1347--1360, \href{https://doi.org/10.1016/j.cell.2016.04.013}{doi:10.1016/j.cell.2016.04.013}.
+\bibitem{wolff2025} T.~Wolff et al., Cell type-specific driver lines targeting the \emph{Drosophila} central complex and their use to investigate neuropeptide expression and sleep regulation, \emph{eLife} 14 (2025), RP104764, \href{https://doi.org/10.7554/eLife.104764}{doi:10.7554/eLife.104764}.
+\bibitem{braitenberg1998} V.~Braitenberg and A.~Sch\"uz, \emph{Cortex: Statistics and Geometry of Neuronal Connectivity}, 2nd ed., Springer, Berlin (1998), \href{https://doi.org/10.1007/978-3-662-03733-1}{doi:10.1007/978-3-662-03733-1}.
+\bibitem{rees2017} C.~L.~Rees, K.~Moradi and G.~A.~Ascoli, Weighing the evidence in Peters' rule: does neuronal morphology predict connectivity?, \emph{Trends Neurosci.} 40(2) (2017), 63--71, \href{https://doi.org/10.1016/j.tins.2016.11.007}{doi:10.1016/j.tins.2016.11.007}.
+\bibitem{barnes2022} C.~L.~Barnes, D.~Bonn\'ery and A.~Cardona, Synaptic counts approximate synaptic contact area in \emph{Drosophila}, \emph{PLOS ONE} 17(4) (2022), e0266064, \href{https://doi.org/10.1371/journal.pone.0266064}{doi:10.1371/journal.pone.0266064}.
+\bibitem{saalfeld2009} S.~Saalfeld, A.~Cardona, V.~Hartenstein and P.~Toman\v{c}\'ak, CATMAID: collaborative annotation toolkit for massive amounts of image data, \emph{Bioinformatics} 25(15) (2009), 1984--1986, \href{https://doi.org/10.1093/bioinformatics/btp266}{doi:10.1093/bioinformatics/btp266}.
+\end{thebibliography}
+\end{document}

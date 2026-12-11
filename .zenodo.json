@@ -1,15 +1,42 @@
 {
-  "title": "alplab-connectome-laws v1.3.0: Reproducible Multi-Phylum Connectome, Cortical Delay, Patch-seq Allometry, and Neck-Bottleneck Pipelines",
+  "title": "alplab-connectome-laws v3.0.0: Consolidated 5-Paper Connectome, Cortical Delay, Patch-seq Biophysical & Neck-Gating Suite (4 Zenodo Major Version Upgrades + 1 Cross-Phylum Whole-Brain Preprint)",
   "upload_type": "software",
-  "publication_date": "2026-12-07",
-  "description": "Reproducible C++17/Python empirical verification pipelines across C. elegans, four Drosophila whole-brain/CNS connectomes (FlyWire v783, MaleCNS v0.9, Hemibrain, BANC v888), Allen MICrONS 3D EM, 30 kHz Neuropixels, and three-species Patch-seq, with deterministic fixed-seed subsample end-to-end tests, a 37-row claim-to-script provenance audit, a 10-item falsification ledger (FALS-01..FALS-10), and supporting integer algebraic lemmas checked in Lean 4 (--trust=0).",
+  "publication_date": "2026-12-11",
+  "description": "Consolidated 5-manuscript reproducible computational neuroscience suite (eliminating artificial split companion papers by merging same-circuit follow-up analyses directly into major version upgrades paper1_v4, paper2_v4, paper3_v4, and paper4_v3 of live Zenodo preprints 10.5281/zenodo.25047107, 25047234, 24984722, and 24954412, plus standalone cross-phylum larval Drosophila whole-brain L1EM preprint paper5_v2 under CC BY-SA 4.0). Verified by zero-shared-code independent verifiers (270/270 checks across 5 final manuscripts, 0 discrepancies), offline deterministic Zenodo deposit validator (97/97 files), negative-knowledge falsification ledger (FALS-01..FALS-10), and 5 Pure-Init Lean 4 (--trust=0 -DwarningAsError=true) proofs.",
   "creators": [
     {
       "name": "Albayrak, Alp",
+      "affiliation": "Independent Researcher, Istanbul, Turkiye",
       "orcid": "0009-0008-9737-4477"
     }
   ],
   "license": "MIT",
-  "version": "1.3.0",
-  "access_right": "open"
+  "version": "3.0.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25047107",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25047234",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24984722",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24954412",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    }
+  ]
 }

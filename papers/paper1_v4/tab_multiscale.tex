@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Hemibrain v1.2 (EB synapses)} & \multicolumn{3}{c}{FlyWire v783 (EB connectors)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Spatial model / scale & \(R_\mathrm{obs}\) & \(R_\mathrm{spatial}\) & \(R_\mathrm{residual}\) & \(R_\mathrm{obs}\) & \(R_\mathrm{spatial}\) & \(R_\mathrm{residual}\) \\
+\midrule
+Whole-EB single compartment (\(\sigma = \infty\)) & 5.68 & 1.00 & 5.66 & 9.20 & 1.00 & 9.19 \\
+3D Gaussian synapse field (\(\sigma = 8\)\um) & 5.68 & 1.64 & 3.46 & 9.20 & 2.02 & 4.55 \\
+3D Gaussian synapse field (\(\sigma = 4\)\um) & 5.68 & 3.43 & 1.66 & 9.20 & 4.90 & 1.88 \\
+3D Gaussian synapse field (\(\sigma = 2\)\um, PSD self-incl.) & 5.68 & 5.15 & 1.10 & 9.20 & 8.19 & 1.12 \\
+\midrule
+3D axon--dendrite cable overlap (8\um voxels) & --- & --- & --- & 9.20 & 4.26 & 2.15 \\
+3D axon--dendrite cable overlap (4\um voxels) & --- & --- & --- & 9.20 & 6.58 & 1.41 \\
+3D axon--dendrite cable overlap (2\um voxels) & --- & --- & --- & 9.20 & 8.13 & 1.19 \\
+\bottomrule
+\end{tabular}

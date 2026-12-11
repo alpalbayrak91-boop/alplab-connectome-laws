@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-11",
+    "title": "Sibling-synapse cable-length dispersion follows 3D spatial spread across a whole insect brain, with commissural polarity inversion of pre-plus-post neurite paths",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent Researcher, Istanbul, Turkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "description": "Pre-registered whole-brain test (Holm-Bonferroni m = 5, SEED = 20261211) across 3,066 larval Drosophila neurons and 334,472 unique polyadic T-bars (Winding et al. 2023, Science 379:eadd9330), extending DOI 10.5281/zenodo.25047234 across phyla. Shows isometric 3D spatial-spread scaling (slope 1.020, 97.6% collapse of 16-class variance), +-10% TOST equivalence of sibling and non-sibling contacts within both presynaptic and postsynaptic arbors, commissural polarity inversion of pre+post path covariance (ipsilateral +0.129 vs contralateral -0.140, t = -20.14), and bilateral left-right homolog stereotypy (Spearman rho = 0.523 across 507 pairs).",
+    "access_right": "open",
+    "license": "cc-by-sa-4.0",
+    "keywords": [
+      "connectomics",
+      "Drosophila larva",
+      "L1EM",
+      "sibling synapses",
+      "axonal path-length dispersion",
+      "commissural fasciculation",
+      "bilateral stereotypy"
+    ],
+    "version": "2.0.0",
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25047234",
+        "relation": "continues",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/alpalbayrak91-boop/alplab-connectome-laws",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Preprint checked by zero-shared-code independent second-implementation verifiers and automated unit tests; not yet peer-reviewed by external human journal referees. Competing interests: none declared. AI disclosure: Alp Albayrak initiated and directed the study, mandated pre-registered control re-analyses, decided which results to release, and takes full responsibility for the content; AI systems (Claude, Gemini, Codex) contributed substantially to analysis, implementation, independent verification, and text. Upstream L1EM CATMAID reconstructions (Winding et al. 2023, Virtual Fly Brain) are licensed under CC BY-SA 4.0; manuscript and derived figures are released under CC BY-SA 4.0 and code under MIT."
+  }
+}

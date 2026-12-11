@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-11",
+    "title": "Two-stage 3D resolution of ER5 to EL versus EPG connectivity in the Drosophila ellipsoid body: radial-shell overlap, local synaptic conversion and EM membrane contact area",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent Researcher, Istanbul, Turkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "description": "Pre-registered two-brain 3D geometric and physical membrane resolution (Holm-Bonferroni m = 5, SEED = 20261211) of Limitations 3 and 5 of DOI 10.5281/zenodo.25047107 across Hemibrain v1.2 (768,671 3D EB points + physical EM membrane contact sizes) and FlyWire m783 (302,543 3D EB links, 3.61M neurite segments). Demonstrates an 8.77x physical EM membrane contact preference (AUC = 1.00, 2.33x contact voxels/synapse) and a two-stage factorization into 6.58x radial-shell 3D cable exposure times 1.63x higher local synaptic conversion per unit 3D cable overlap, conserved across 11 ring classes (Spearman rho = 0.855).",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "connectomics",
+      "Drosophila",
+      "ellipsoid body",
+      "ER5 ring neurons",
+      "Peters rule",
+      "membrane contact area",
+      "Hemibrain",
+      "FlyWire"
+    ],
+    "version": "1.0.0",
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25047107",
+        "relation": "continues",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/alpalbayrak91-boop/alplab-connectome-laws",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Preprint checked by zero-shared-code independent second-implementation verifiers and automated unit tests; not yet peer-reviewed by external human journal referees. Competing interests: none declared. AI disclosure: Alp Albayrak initiated and directed the study, mandated pre-registered control re-analyses, decided which results to release, and takes full responsibility for the content; AI systems (Claude, Gemini, Codex) contributed substantially to analysis, implementation, independent verification, and text."
+  }
+}

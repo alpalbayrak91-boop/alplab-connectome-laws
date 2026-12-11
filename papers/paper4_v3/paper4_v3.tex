@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{placeins}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\parskip}{4pt}
+\input{numbers.tex}
+
+\title{\textbf{Descending cholinergic pathways reach ascending neurons through disproportionately GABAergic somatodendritic relays: a controlled analysis of two whole-CNS \emph{Drosophila} connectomes}}
+\author{Alp Albayrak\\[2pt]
+\small Independent Researcher, Istanbul, T\"urkiye\\
+\small ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{11 December 2026 (version 3)}
+
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.88}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The neck connective of \emph{Drosophila melanogaster} carries roughly 1{,}300 descending neurons (DNs) from the brain to the ventral nerve cord (VNC) and roughly 1{,}850 ascending neurons (ANs) back to the brain. Across the male (MaleCNS v0.9) and female (BANC v888) whole-CNS connectomes, two-synapse pathways from cholinergic DNs (\(\mathrm{DN}_{\mathrm{ACh}}\)) reach ANs through a more GABAergic pool of VNC intrinsic interneurons than pathways onto VNC motor neurons (MNs; pooled shares \pFourMcShareAN{} versus \pFourMcShareMN{} in MaleCNS, and \pFourBcShareAN{} versus \pFourBcShareMN{} in BANC), while the \(\mathrm{DN}\to\mathrm{MN}\) connectivity operator is strongly compressed relative to a column-shuffled null (\pFourMcRankMN\% and \pFourBcRankMN\% of null effective rank, versus \pFourMcRankAN\% and \pFourBcRankAN\% for \(\mathrm{DN}\to\mathrm{AN}\)). Most of the raw AN--MN GABAergic gap is a baseline property of the targets, present for sensory inputs as well. Subtracting each target's own one-hop interneuron baseline leaves a smaller source-specific excess for \(\mathrm{DN}_{\mathrm{ACh}}\to\mathrm{VNC\_INT}\to\mathrm{AN}\) (per-neuron mean \(+0.081\) and \(+0.057\); cell-type mean \mcTwoHopEx\% and \bcTwoHopEx\%) that is absent onto MNs and absent for local VNC sensory sources. Five structural and lineage controls resolve the circuit locus and robustness of this excess. First, partitioning synapses by postsynaptic compartment shows that \mcANDendPolPct\% (MaleCNS) and \bcANDendPolPct\% (BANC) of polarized \(\mathrm{VNC\_INT}_{\mathrm{GABA}}\to\mathrm{AN}\) contacts land on AN dendrites rather than AN axons; on pure axo-dendritic connections, cell-type \(\mathrm{DN}_{\mathrm{ACh}}\) excess reaches \mcDendEx\% (95\% CI \mcDendCI) and \bcDendEx\% (CI \bcDendCI), exceeding axo-axonic excess by 2.7--3.1-fold within dual-innervated AN types, whereas VNC proprioceptor axons receive \bcVSensBase--\mcVSensBase\% constitutive axo-axonic GABAergic input with zero descending excess. Second, restricting relays exclusively to experimentally verified ground-truth neurotransmitter interneurons preserves the excess (\mcGTEx\% and \bcGTEx\%), invariant to inhibitory (GluCl\(\alpha\)) versus excitatory glutamate classification. Third, collapsing ANs into independent neuroblast hemilineage clades (\mcHLN{} and \bcHLN{} clades) confirms positive clade-level excess (\mcHLEx\% and \bcHLEx\%) across all leave-one-hemilineage-out relay ablations. Fourth, across \homologN{} one-to-one male--female homologous AN cell types, two-hop GABAergic routing replicates across sexes at Spearman \(\rho=\homologShareRho\) (excess \(\rho=\homologExRho\)). Fifth, at three hops, \(\mathrm{GABA}\to\mathrm{GABA}\) disinhibition accounts for \mcDisinhPct\% and \bcDisinhPct\% of pathway flux, cancelling net-inhibitory (odd-GABA) descending excess (\mcThreeHopEx\% and \bcThreeHopEx\%) and confining descending inhibitory routing to disynaptic somatodendritic relays.
+\end{abstract}
+
+\section{Introduction}
+
+In insects the neck connective forms a physical bottleneck through which a few thousand descending neurons (DNs) transmit motor and state commands from the brain to the ventral nerve cord (VNC) and a few thousand ascending neurons (ANs) return processed body-state signals to the brain~\cite{sturner2025,cheong2024,cheong2026}. Because direct monosynaptic DN\(\to\)AN contacts are sparse in the VNC~\cite{sturner2025}, descending modulation of ascending feedback---the circuit problem associated with corollary discharge and efference copy---must act largely through intrinsic VNC interneurons. Specific experimental examples exist: Dallmann et al.~\cite{dallmann2025} showed that descending commands recruit GABAergic 9A VNC interneurons to presynaptically inhibit leg proprioceptor terminals during walking and grooming, while Cheong et al.~\cite{cheong2024} characterized ascending histaminergic flight-state neurons.
+
+Two whole-CNS reconstructions spanning both brain and VNC---the male MaleCNS v0.9~\cite{berg2025} and the female BANC v888~\cite{bates2025}---permit a population-level test across both sexes. A naive comparison of the two-hop GABAergic share \(\mathrm{DN}_{\mathrm{ACh}}\to\mathrm{VNC\_INT}\to\mathrm{Target}\) shows a 15--21 percentage-point gap between ANs and motor neurons (MNs), but most of that raw gap reflects target baseline: ANs receive a more GABAergic direct interneuron input than MNs from every upstream source. Subtracting each target neuron's own direct interneuron baseline isolates routing specific to descending pathways, alongside a separate comparison of the effective dimensionality~\cite{roy2007} of the \(\mathrm{DN}\to\mathrm{MN}\) and \(\mathrm{DN}\to\mathrm{AN}\) operators against column-shuffled nulls.
+
+Even after target baseline and source controls are applied, five anatomical and statistical questions must be answered before interpreting the surviving descending excess: (i) whether GABAergic relays target AN axons via axo-axonic presynaptic inhibition---as onto proprioceptor afferents~\cite{dallmann2025}---or gate somatodendritic integration on AN dendrites~\cite{schneidermizell2016}; (ii) whether machine-predicted neurotransmitter labels~\cite{eckstein2024} or the dual inhibitory/excitatory sign of glutamate in \emph{Drosophila} (GluCl\(\alpha\) versus iGluRs) drive the result; (iii) whether developmental non-independence among cell types born from the same postembryonic neuroblast hemilineage~\cite{lacin2019,marin2024} inflates cell-type tests; (iv) whether ontology differences mask one-to-one male--female conservation across homologous AN types~\cite{sturner2025}; and (v) whether three-hop VNC chains reinforce or cancel disynaptic inhibition. Here we test all five questions directly on compartment-split whole-CNS edgelists.
+
+\section{Data and methods}
+
+\paragraph{Whole-CNS datasets and compartment-split edgelists.} We analysed two public CC~BY~4.0 whole-CNS releases without redistributing raw tables: MaleCNS v0.9~\cite{berg2025} (211,743 neurons; unsplit body-to-body table plus \path{malecns_09_split_edgelist.feather}, \path{mcns_v09_annot.feather} and \path{mcns_v09_nt.feather}) and BANC v888~\cite{bates2025} (188,508 neurons; Harvard Dataverse \href{https://doi.org/10.7910/DVN/7WTH1N}{doi:10.7910/DVN/7WTH1N}, unsplit edgelist plus \path{banc_888_edgelist_split_v3.feather} and \path{banc_888_meta.feather}). Table~\ref{tab:counts} gives class sizes across descending neurons (DN), ascending neurons (AN), VNC motor neurons (MN, excluding visceral/efferent classes), primary sensory ascending neurons (SA), local VNC sensory neurons (VSENS) and VNC intrinsic interneurons (INT). Split tables label each directed contact by morphological compartment (\texttt{axon}, \texttt{dendrite}, \texttt{primary\_dendrite}, \texttt{primary\_neurite}, \texttt{soma}, \texttt{unknown}). Self-connections were excluded.
+
+\begin{table}[!htb]
+\centering\small
+\input{tab_counts.tex}
+\caption{Whole-CNS neuron classes and kept edges (\(\ge 5\) synapses among relevant classes).}
+\label{tab:counts}
+\end{table}
+
+\paragraph{Input-fraction matrices, target baselines and effective rank.} For each target neuron \(j\) with unthresholded connectome-wide input \(s_j\), unsplit edges satisfying \(w_{ij}\ge\theta\) (\(\theta=5\) primary; \(\theta=10\) sensitivity) define input-fraction weights \(A_{ij}=w_{ij}/s_j\). For compartment-specific matrices \(A^{(\mathrm{ax}\to\mathrm{dend})}\) and \(A^{(\mathrm{ax}\to\mathrm{ax})}\), contacts from presynaptic \texttt{axon} onto postsynaptic dendritic (\texttt{dendrite} plus \texttt{primary\_dendrite}; strict \texttt{dendrite}-only checked separately) or postsynaptic \texttt{axon} arbors with compartment count \(\ge\theta\) are normalized by the target neuron's total connectome-wide input onto that specific compartment. For any source set \(S\) and GABAergic (\(I_G\)) or cholinergic (\(I_C\)) VNC intrinsic relays, two-hop fluxes onto target \(t\) are \(G_S(t)=\sum_{s\in S,i\in I_G}A^{(1)}_{si}A^{(2)}_{it}\) and \(C_S(t)=\sum_{s\in S,j\in I_C}A^{(1)}_{sj}A^{(2)}_{jt}\), giving two-hop GABAergic share \(g_S(t)=G_S(t)/[G_S(t)+C_S(t)]\), one-hop target baseline \(b(t)=\sum_{i\in I_G}A^{(2)}_{it}/\sum_{i\in I_G\cup I_C}A^{(2)}_{it}\), and source-specific excess \(e_S(t)=g_S(t)-b(t)\).
+
+For the direct-plus-disynaptic operator \(J=A_{\mathrm{DN},T}+A_{\mathrm{DN},\mathrm{INT}}A_{\mathrm{INT},T}\), effective rank is \(\exp(-\sum_k p_k\ln p_k)\) with \(p_k=\sigma_k^2/\sum_l\sigma_l^2\)~\cite{roy2007}, evaluated over ten random draws of 700 target columns (matching AN and MN dimension) and divided by the effective rank of a column-shuffled null that permutes each target column independently across DN rows.
+
+\paragraph{Three-hop signed motif decomposition and statistical tests.} At three hops (\(\mathrm{DN}_{\mathrm{ACh}}\to\mathrm{INT}_1\to\mathrm{INT}_2\to t\)), fast VNC relay chains partition into four motifs over \(I_C\cup I_G\): \(F_{CC}\), \(F_{CG}\), \(F_{GC}\) and \(F_{GG}\). Under multiplicative synaptic sign (\(+1\) ACh, \(-1\) GABA), \(F_{CC}\) and serial \(\mathrm{GABA}\to\mathrm{GABA}\) disinhibition \(F_{GG}\) (\((-1)(-1)=+1\)) are net-positive, whereas odd-GABA chains \(F_{CG}+F_{GC}\) are net-inhibitory, yielding three-hop net-inhibitory share \(s_3^{\mathrm{net}}(t)=[F_{CG}(t)+F_{GC}(t)]/F_{\mathrm{tot}}(t)\) and excess \(e_3^{\mathrm{net}}(t)=s_3^{\mathrm{net}}(t)-b_3^{\mathrm{net}}(t)\) relative to uniform two-hop intrinsic drive.
+
+Because neurons within an annotated cell type or developmental neuroblast hemilineage are not independent, we report both two-sample Mann--Whitney tests comparing AN against MN cell-type averages (Tables~\ref{tab:main}--\ref{tab:robust}) and two-sided one-sample Wilcoxon, hemilineage-clade (clades with \(\ge 3\) measured targets), and Liang--Zeger CR1 hemilineage-clustered tests against zero excess (Tables~\ref{tab:comp}--\ref{tab:threehop}; Holm--Bonferroni \(m=5\) across the five compartment/lineage/homolog/three-hop tests).
+
+\section{Results}
+
+\subsection{Most of the raw AN--MN difference is target baseline, leaving a smaller descending-specific excess and compressed motor output}
+
+In the naive two-hop comparison for cholinergic DNs (Table~\ref{tab:main}, Figure~\ref{fig:shares}), the pooled GABAergic relay share is \pFourMcShareAN{} onto ANs versus \pFourMcShareMN{} onto MNs in MaleCNS, and \pFourBcShareAN{} versus \pFourBcShareMN{} in BANC (cell-type \(p\approx 10^{-19}\) and \(10^{-15}\)). Most of that gap is already present in each target's direct interneuron baseline (56.3\% versus 38.9\% in MaleCNS; 64.7\% versus 52.1\% in BANC) and appears equally for pathways starting at VNC sensory neurons.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig1_shares.pdf}
+\caption{Pooled GABAergic share of direct VNC interneuron input (baseline \(b\)) and two-hop interneuron-relayed pathways from four source classes onto ascending (AN) and motor (MN) neurons (synapse threshold 5).}
+\label{fig:shares}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_main.tex}}
+\caption{Unsplit two-hop GABAergic share (pooled), mean per-neuron excess over target baseline, and one-sided cell-type Mann--Whitney tests comparing AN against MN.}
+\label{tab:main}
+\end{table}
+
+Subtracting each target's own baseline isolates source-specific routing (Figure~\ref{fig:excess}). For \(\mathrm{DN}_{\mathrm{ACh}}\to\mathrm{VNC\_INT}\to\mathrm{AN}\), the per-neuron mean excess is \(+0.081\) in MaleCNS and \(+0.057\) in BANC (cell-type means \mcTwoHopEx\% and \bcTwoHopEx\%, Wilcoxon \(p<10^{-11}\) in both; larger than MN cell-type excess at \(p\approx 10^{-7}\) and \(7\times 10^{-6}\)), whereas MN excess is near zero (\(-0.004\) and \(-0.019\)) and local VNC sensory pathways show zero AN excess (\(-0.001\) and \(+0.013\), AN\(>\)MN \(p\ge 0.90\)). Sensory ascending neurons, which also traverse the neck, show positive AN excess in both datasets (\(+0.086\) and \(+0.132\)), exceeding MNs only in MaleCNS.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.96\linewidth]{fig2_excess.pdf}
+\caption{Cell-type-averaged excess of two-hop GABAergic share over each target's direct interneuron baseline for ANs (blue) and MNs (orange).}
+\label{fig:excess}
+\end{figure}
+
+Separately, across ten 700-target draws, the \(\mathrm{DN}\to\mathrm{MN}\) operator has effective rank 29.4 in MaleCNS and 42.3 in BANC---only \pFourMcRankMN\% and \pFourBcRankMN\% of its column-shuffled null---whereas \(\mathrm{DN}\to\mathrm{AN}\) sits at 84.7 and 63.5 (\pFourMcRankAN\% and \pFourBcRankAN\% of null; Figure~\ref{fig:effrank}), reflecting strong premotor convergence onto MNs~\cite{cheong2026}. On unsplit edges at a stricter \(\theta=10\) threshold (Table~\ref{tab:robust}), MaleCNS AN\(>\)MN excess remains stable (\(+0.074,p\approx 6\times 10^{-7}\)), whereas in BANC---which detects nearly an order of magnitude fewer total synapses than MaleCNS (35.7 versus 311.8 million)---the unsplit two-sample AN\(>\)MN test weakens to \(+0.032\) (\(p=0.145\)).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.52\linewidth]{fig3_effrank.pdf}
+\caption{Effective rank of \(\mathrm{DN}\to\mathrm{AN}\) and \(\mathrm{DN}\to\mathrm{MN}\) operators (coloured) versus column-shuffled nulls (grey; 700-target subsamples).}
+\label{fig:effrank}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_robust.tex}}
+\caption{Unsplit threshold and inhibitory-glutamate robustness for \(\mathrm{DN}_{\mathrm{ACh}}\) pathways (``excess \(p\)'': two-sample cell-type Mann--Whitney test AN\(>\)MN).}
+\label{tab:robust}
+\end{table}
+
+\subsection{Somatodendritic gating of ascending neurons contrasts with constitutive axo-axonic inhibition of sensory afferents}
+
+Splitting \(\mathrm{VNC\_INT}_{\mathrm{GABA}}(\text{axon})\to T\) contacts by postsynaptic compartment reveals a clear anatomical contrast between ascending neurons and primary proprioceptor afferents (Table~\ref{tab:comp}, Figure~\ref{fig:comp}). Onto VNC sensory neurons, 100.0\% (129,752/129,752 in BANC) of polarized GABAergic contacts are axo-axonic, and their one-hop GABAergic share sits at a constitutive ceiling (\bcVSensBase\% in BANC, \mcVSensBase\% in MaleCNS) with zero descending-specific excess (\(-0.02\%\) and \(+0.07\%\), \(p\ge 0.57\)). Presynaptic inhibition of sensory central terminals~\cite{dallmann2025} is therefore universally GABA-dominated regardless of upstream source.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig4_compartment_and_verified_nt.pdf}
+\caption{(A) Postsynaptic dendrite versus axon allocation of polarized \(\mathrm{VNC\_INT}_{\mathrm{GABA}}\) synapses onto AN, MN and VNC sensory targets. (B) Cell-type-mean \(\mathrm{DN}_{\mathrm{ACh}}\) two-hop GABAergic excess across compartment-split and experimentally verified ground-truth neurotransmitter controls (95\% bootstrap CIs).}
+\label{fig:comp}
+\end{figure}
+
+Onto ascending neurons, by contrast, \mcANDendPolPct\% of polarized \(\mathrm{VNC\_INT}_{\mathrm{GABA}}\) synapses in MaleCNS (369,793 dendritic versus 33,817 axonal; \mcANDendAllPct\% versus \mcANAxAllPct\% of all contacts) and \bcANDendPolPct\% in BANC (174,971 dendritic versus 16,501 axonal; \bcANDendAllPct\% versus \bcANAxAllPct\%) innervate AN dendrites. Isolating pure axo-dendritic connections sharpens the cell-type \(\mathrm{DN}_{\mathrm{ACh}}\) excess to \mcDendEx\% across 541 AN types in MaleCNS (95\% CI \mcDendCI, two-sided Wilcoxon \(p=1.36\times 10^{-24}\)) and \bcDendEx\% across 446 AN types in BANC (CI \bcDendCI, \(p=1.17\times 10^{-12}\); Stouffer \(p_{\mathrm{Holm5}}=5.60\times 10^{-34}\)), whereas axo-dendritic MN contacts sit at \(-0.02\%\) and \(-4.47\%\). Requiring both hops to be axo-dendritic (+7.89\% and +6.69\%), excluding \texttt{primary\_dendrite} (+8.74\% and +7.07\%), or raising the compartment threshold to \(\theta=10\) (+6.30\%, \(p=1.31\times 10^{-10}\) in MaleCNS; +4.07\%, one-sample Wilcoxon \(p=9.1\times 10^{-4}\) across 317 AN types and +5.29\%, \(p=0.018\) across 26 hemilineages in BANC, though pooled BANC flux at \(\theta=10\) reflects sparse edge retention) keeps the somatodendritic AN excess positive in both sexes. Across the \mcDualN{} (MaleCNS) and \bcDualN{} (BANC) AN types receiving both dendritic and axonal intrinsic input, dendritic excess exceeds axonal excess by 2.7--3.1-fold within the same cell types (\mcDualDendEx\% versus \mcDualAxEx\%, paired \(p=1.15\times 10^{-5}\); \bcDualDendEx\% versus \bcDualAxEx\%, \(p=0.0047\)).
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\input{tab_compartment_verified.tex}}
+\caption{Cell-type and hemilineage-clade two-hop \(\mathrm{DN}_{\mathrm{ACh}}\to\mathrm{VNC\_INT}\to\text{Target}\) GABA shares, one-hop baselines, source-specific excesses and two-sided one-sample Wilcoxon \(p\)-values across compartment and neurotransmitter controls.}
+\label{tab:comp}
+\end{table}
+
+\subsection{Verified ground-truth neurotransmitter relays, neuroblast hemilineages and male--female homologs}
+
+Because VNC neuroblast hemilineages acquire lineage-restricted fast neurotransmitter phenotypes validated experimentally by immunohistochemistry and split-GAL4/FISH~\cite{lacin2019,marin2024}, 77.6\% of MaleCNS and 77.5\% of BANC VNC intrinsic interneurons carry ground-truth neurotransmitter annotations. Restricting relays strictly to experimentally verified interneurons (\mcGTGabaN{} GABA and \mcGTAchN{} ACh in MaleCNS; \bcGTGabaN{} and \bcGTAchN{} in BANC) preserves the AN excess at \mcGTEx\% (\(p=7.59\times 10^{-28}\)) and \bcGTEx\% (\(p=1.35\times 10^{-12}\); \(p_{\mathrm{Holm5}}=1.63\times 10^{-36}\)), with MNs indistinguishable from zero (\(-0.92\%\) and \(+0.72\%\); Table~\ref{tab:comp}). Scoring glutamatergic relays either as inhibitory via GluCl\(\alpha\) (+6.74\% and +5.55\%) or as excitatory (+8.04\% and +6.54\%) leaves all conclusions intact.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig5_hemilineage_and_cross_sex.pdf}
+\caption{(A) Distribution of clade-mean \(\mathrm{DN}_{\mathrm{ACh}}\) GABAergic excess across independent AN neuroblast hemilineages in MaleCNS and BANC. (B) Male--female conservation of two-hop \(\mathrm{DN}_{\mathrm{ACh}}\to\mathrm{VNC\_INT}\to\mathrm{AN}\) GABA share across \homologN{} one-to-one homologous AN cell types (Spearman \(\rho=\homologShareRho\)).}
+\label{fig:hl}
+\end{figure}
+
+Aggregating ANs into independent developmental neuroblast hemilineage clades (\(\ge 3\) cells per clade: \mcHLN{} clades in MaleCNS, \bcHLN{} in BANC; Figure~\ref{fig:hl}A) eliminates within-lineage pseudoreplication and confirms positive clade-level excess of \mcHLEx\% (95\% CI +3.79 to +9.33\%, \(p=1.95\times 10^{-4}\); CR1 \(t_{30}=+4.53\)) and \bcHLEx\% (CI +2.63 to +8.76\%, \(p=0.0022\); CR1 \(t_{41}=+2.91\); combined \(p_{\mathrm{Holm5}}=3.15\times 10^{-6}\)), surviving every single leave-one-hemilineage-out relay ablation across all 34 and 32 interneuron lineages. Harmonizing MaleCNS onto BANC's superclass ontology gives +8.19\% excess across 546 AN types, and across \homologN{} one-to-one male--female homologous AN cell types matched via \texttt{malecns\_cell\_type} (Figure~\ref{fig:hl}B), two-hop GABAergic share correlates across sexes at Spearman \(\rho=\homologShareRho\) (95\% CI 0.673--0.776, \(p_{\mathrm{Holm5}}=1.0\times 10^{-4}\)) and source-specific excess at \(\rho=\homologExRho\) (CI 0.582--0.723; \mancHomologN{} canonical MANC homologs \(\rho=\mancShareRho\) and \(0.636\)).
+
+\subsection{Three-hop disinhibitory cancellation confines descending gating to disynaptic relays}
+
+Propagating pathways to three hops (\(\mathrm{DN}_{\mathrm{ACh}}\to\mathrm{INT}_1\to\mathrm{INT}_2\to\text{Target}\); Table~\ref{tab:threehop}, Figure~\ref{fig:hop3}) shows why descending inhibitory specificity does not persist across deeper recurrent VNC chains. Serial \(\mathrm{GABA}\to\mathrm{GABA}\) disinhibition constitutes \mcDisinhPct\% of three-hop flux onto ANs in MaleCNS and \bcDisinhPct\% in BANC (versus 16.2\% and 22.0\% onto MNs). When pathways are scored properly by net synaptic sign (odd-GABA chains \(\mathrm{ACh}\to\mathrm{GABA}\) plus \(\mathrm{GABA}\to\mathrm{ACh}\)), descending-specific net-inhibitory excess onto ANs collapses from \mcTwoHopEx\% at two hops to \mcThreeHopEx\% at three hops in MaleCNS (attenuation \(\Delta=\mcAttenDelta\%\), paired \(p=1.23\times 10^{-23}\)) and from \bcTwoHopEx\% to \bcThreeHopEx\% in BANC (\(\Delta=\bcAttenDelta\%\), \(p=8.34\times 10^{-9}\); combined \(p_{\mathrm{Holm5}}=1.92\times 10^{-28}\)).
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_threehop_homolog.tex}}
+\caption{Three-hop signed motif shares (\(\mathrm{DN}_{\mathrm{ACh}}\to\mathrm{INT}_1\to\mathrm{INT}_2\to\text{Target}\)) and paired comparison between two-hop disynaptic excess and three-hop net-inhibitory (odd-GABA) excess.}
+\label{tab:threehop}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig6_three_hop_disinhibition.pdf}
+\caption{(A) Pooled shares of the four signed three-hop VNC relay motifs onto AN and MN targets, showing prominent \(\mathrm{GABA}\to\mathrm{GABA}\) disinhibition onto ANs. (B) Cancellation of source-specific net-inhibitory excess from two-hop disynaptic paths to three-hop odd-GABA paths across AN cell types.}
+\label{fig:hop3}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion}
+
+Across both male and female whole-CNS \emph{Drosophila} connectomes, descending connectivity exhibits two complementary structural features: strong low-dimensional premotor compression onto VNC motor neurons, and a sex-conserved (\(\rho=\homologShareRho\)), lineage-independent (+5.7\% to +6.6\% across neuroblast hemilineages) routing bias in which cholinergic descending pathways recruit disproportionately GABAergic VNC interneurons onto ascending neurons. Compartment-resolved edges show that this descending bias acts overwhelmingly (\(\approx 91.5\%\)) on AN dendrites rather than AN axons---contrasting sharply with the near-100\% constitutive axo-axonic GABAergic dominance onto proprioceptor afferents~\cite{dallmann2025}---and cancels by the third hop through dense \(\mathrm{GABA}\to\mathrm{GABA}\) mutual disinhibition.
+
+\paragraph{Limitations.} (1) Linear input-fraction products do not model dendritic shunting nonlinearities, metabotropic \(\mathrm{GABA}_B\) receptors, or spike thresholds, and connectome anatomy alone does not prove time-locked cancellation of self-generated signals during behaviour. (2) Automated axon/dendrite polarity flow splits~\cite{schneidermizell2016,bates2025} leave 1.4--3.9\% of AN GABAergic contacts unpolarized. (3) Because BANC has roughly nine-fold fewer detected synapses than MaleCNS, unsplit two-sample AN\(>\)MN comparisons in BANC weaken at \(\theta=10\) even though axo-dendritic AN type and hemilineage excesses remain positive. (4) Sensory ascending neurons also show positive AN excess in MaleCNS, suggesting that disynaptic somatodendritic inhibition in the VNC may gate neck-traversing pathways more broadly than descending commands alone.
+
+\section*{Changes from version 2}
+Version~2 (\href{https://doi.org/10.5281/zenodo.24954412}{doi:10.5281/zenodo.24954412}) replaced version~1's uncontrolled share comparison with target-baseline, source-class, cell-type and column-shuffled effective-rank controls, while listing five open caveats: predicted neurotransmitters and glutamate sign, restriction to two-hop paths, axo-axonic versus somatodendritic synapse locus, cross-dataset ontology differences, and developmental non-independence of cell types. Rather than publishing those five follow-up analyses as a separate companion preprint, version~3 integrates the compartment-split MaleCNS and BANC analyses, experimentally verified lineage neurotransmitter controls, neuroblast hemilineage aggregation, 398-type cross-sex homology comparison, and three-hop signed disinhibition analysis directly into this paper.
+
+\section*{Data and code availability}
+Analysis scripts, JSON/NPZ outputs, subsample fixtures and build/verification code are archived at \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws} under \path{pipelines/neck_controls_claude/}, \path{pipelines/paper7_neck_compartment_v1/} and \path{papers/paper4_v3/}. Upstream CC~BY~4.0 whole-CNS tables are publicly hosted by Janelia FlyEM (\url{https://male-cns.janelia.org/download/})~\cite{berg2025} and Harvard Dataverse (\href{https://doi.org/10.7910/DVN/7WTH1N}{doi:10.7910/DVN/7WTH1N})~\cite{bates2025}; raw tables are not redistributed.
+
+\section*{Use of AI systems}
+The author initiated and directed this project, formulated its questions and control analyses, supervised the AI-assisted computational and verification workflow (Anthropic Claude and Google Gemini), decided which results to release, and takes full responsibility for the content. Every calculation was verified by automated unit tests and zero-shared-code second implementations; this preprint has not yet undergone human peer review.
+
+\begin{thebibliography}{99}\small
+\bibitem{sturner2025} T.~St\"urner et al., Comparative connectomics of \emph{Drosophila} descending and ascending neurons, \emph{Nature} 643 (2025), 158--172, \href{https://doi.org/10.1038/s41586-025-08925-z}{doi:10.1038/s41586-025-08925-z}.
+\bibitem{cheong2024} H.~S.~J.~Cheong et al., Organization of an ascending circuit that conveys flight motor state in \emph{Drosophila}, \emph{Curr.\ Biol.} 34 (2024), 1059--1075.e5, \href{https://doi.org/10.1016/j.cub.2024.01.071}{doi:10.1016/j.cub.2024.01.071}.
+\bibitem{cheong2026} H.~S.~J.~Cheong et al., Transforming descending input into motor output: an analysis of the \emph{Drosophila} Male Adult Nerve Cord connectome, \emph{eLife} 13 (2025--2026), RP96084, \href{https://doi.org/10.7554/eLife.96084}{doi:10.7554/eLife.96084}.
+\bibitem{dallmann2025} C.~J.~Dallmann et al., Selective presynaptic inhibition of leg proprioception in behaving \emph{Drosophila}, \emph{Nature} 647 (2025), 445--453, \href{https://doi.org/10.1038/s41586-025-09554-2}{doi:10.1038/s41586-025-09554-2}.
+\bibitem{berg2025} S.~Berg et al., Sexual dimorphism in the complete connectome of the \emph{Drosophila} male central nervous system, bioRxiv preprint (2025), \href{https://doi.org/10.1101/2025.10.09.680999}{doi:10.1101/2025.10.09.680999}.
+\bibitem{bates2025} A.~S.~Bates et al., Distributed control circuits across a brain-and-cord connectome, bioRxiv preprint (2025), \href{https://doi.org/10.1101/2025.07.31.667571}{doi:10.1101/2025.07.31.667571}.
+\bibitem{eckstein2024} N.~Eckstein et al., Neurotransmitter classification from electron microscopy images at synaptic sites in \emph{Drosophila melanogaster}, \emph{Cell} 187 (2024), 2574--2594.e23, \href{https://doi.org/10.1016/j.cell.2024.03.016}{doi:10.1016/j.cell.2024.03.016}.
+\bibitem{lacin2019} H.~Lacin et al., Neurotransmitter identity is acquired in a lineage-restricted manner in the \emph{Drosophila} CNS, \emph{eLife} 8 (2019), e43701, \href{https://doi.org/10.7554/eLife.43701}{doi:10.7554/eLife.43701}.
+\bibitem{marin2024} E.~C.~Marin et al., Systematic annotation of a complete adult male \emph{Drosophila} nerve cord connectome reveals principles of functional organisation, \emph{eLife} 13 (2024), RP97766, \href{https://doi.org/10.7554/eLife.97766}{doi:10.7554/eLife.97766}.
+\bibitem{schneidermizell2016} C.~M.~Schneider-Mizell et al., Quantitative neuroanatomy for connectomics in \emph{Drosophila}, \emph{eLife} 5 (2016), e12059, \href{https://doi.org/10.7554/eLife.12059}{doi:10.7554/eLife.12059}.
+\bibitem{roy2007} O.~Roy and M.~Vetterli, The effective rank: a measure of effective dimensionality, \emph{Proc.\ EUSIPCO} (2007), 606--610.
+\end{thebibliography}
+\end{document}

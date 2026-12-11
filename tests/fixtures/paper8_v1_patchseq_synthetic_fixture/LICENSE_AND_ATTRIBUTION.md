@@ -1,0 +1,3 @@
+# Synthetic Cable-Model CI Fixture (Zero Redistributed Human/Animal Donor Records)
+
+In compliance with the upstream data-redistribution terms noted in Zenodo Paper #3 (`10.5281/zenodo.24984722`), no cell-level human, macaque, or mouse Patch-seq tables are redistributed in this repository. All CSV files in this directory are 100% synthetic passive-cable test fixtures generated deterministically (`SEED = 20261211`) solely to exercise `pipelines/paper8_patchseq_morpho_v1/analyze_patchseq_morpho_study81.py` during continuous integration. Exact SHA-256 digests of the upstream open-access archives (`Dalley et al. 2026`, `Berg et al. 2021`, `Scala et al. 2021`) are recorded in `pipelines/paper8_patchseq_morpho_v1/data_sources_paper8.json`.

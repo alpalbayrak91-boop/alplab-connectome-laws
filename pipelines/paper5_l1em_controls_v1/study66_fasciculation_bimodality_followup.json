@@ -1,0 +1,60 @@
+{
+  "note": "Exploratory physical mechanism decomposition of pre-registered H4 (ipsilateral parallel vs contralateral anti-parallel fasciculation)",
+  "n_k_ge_4_total": 24392,
+  "frac_abs_pearson_r_gt_080": 0.51632,
+  "frac_parallel_r_gt_080": 0.27944,
+  "frac_antiparallel_r_lt_neg080": 0.23688,
+  "bimodal_distribution": [
+    {
+      "interval": "[-1.0, -0.8]",
+      "frac_rho_cov": 0.17083,
+      "frac_pearson_r": 0.23688
+    },
+    {
+      "interval": "[-0.8, -0.5]",
+      "frac_rho_cov": 0.13099,
+      "frac_pearson_r": 0.11008
+    },
+    {
+      "interval": "[-0.5, +0.0]",
+      "frac_rho_cov": 0.17252,
+      "frac_pearson_r": 0.12738
+    },
+    {
+      "interval": "[+0.0, +0.5]",
+      "frac_rho_cov": 0.18117,
+      "frac_pearson_r": 0.1309
+    },
+    {
+      "interval": "[+0.5, +0.8]",
+      "frac_rho_cov": 0.13324,
+      "frac_pearson_r": 0.11532
+    },
+    {
+      "interval": "[+0.8, +1.0]",
+      "frac_rho_cov": 0.21126,
+      "frac_pearson_r": 0.27944
+    }
+  ],
+  "ipsilateral_connections": {
+    "n_connections": 16595,
+    "mean_rho_cov": 0.12901,
+    "median_rho_cov": 0.20661,
+    "frac_parallel_r_gt_080": 0.31485,
+    "frac_antiparallel_r_lt_neg080": 0.18403
+  },
+  "contralateral_connections": {
+    "n_connections": 7753,
+    "mean_rho_cov": -0.14046,
+    "median_rho_cov": -0.27237,
+    "frac_parallel_r_gt_080": 0.20353,
+    "frac_antiparallel_r_lt_neg080": 0.35032
+  },
+  "contralateral_minus_ipsilateral_rho_cov": {
+    "delta_rho_cov": -0.26946,
+    "se_cr1": 0.01338,
+    "t_cr1": -20.1351,
+    "p_cr1_two_sided": 0.0,
+    "n_presynaptic_clusters": 2307
+  }
+}

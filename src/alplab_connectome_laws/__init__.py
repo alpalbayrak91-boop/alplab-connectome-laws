@@ -32,6 +32,11 @@ from .paper3_allometric_patchseq import (
     exact_rlc_resonance_freq_hz,
     linearized_hcn_impedance_mohm,
 )
+from .paper5_l1em_cable_dispersion import PAPER5_L1EM_WHOLEBRAIN_REGISTRY
+from .paper6_eb_3d_overlap import PAPER6_EB_3D_OVERLAP_REGISTRY
+from .paper7_neck_compartment import PAPER7_NECK_COMPARTMENT_REGISTRY
+from .paper8_patchseq_morpho import PAPER8_PATCHSEQ_MORPHO_REGISTRY
+from .paper9_column_calibre_lca import PAPER9_COLUMN_CALIBRE_LCA_REGISTRY
 from .paper4_neck_bottleneck import (
     BottleneckPruningAudit,
     PAPER4_NECK_BOTTLENECK_REGISTRY,
@@ -39,7 +44,7 @@ from .paper4_neck_bottleneck import (
     compute_spectral_participation_and_effective_rank,
 )
 
-__version__ = "1.3.0"
+__version__ = "3.0.0"
 __all__ = [
     "__version__",
     "FALSIFIED_HYPOTHESES_LEDGER",
@@ -69,6 +74,11 @@ __all__ = [
     "linearized_hcn_impedance_mohm",
     "BottleneckPruningAudit",
     "PAPER4_NECK_BOTTLENECK_REGISTRY",
+    "PAPER5_L1EM_WHOLEBRAIN_REGISTRY",
+    "PAPER6_EB_3D_OVERLAP_REGISTRY",
+    "PAPER7_NECK_COMPARTMENT_REGISTRY",
+    "PAPER8_PATCHSEQ_MORPHO_REGISTRY",
+    "PAPER9_COLUMN_CALIBRE_LCA_REGISTRY",
     "audit_bottleneck_source_corollary_pruning",
     "compute_spectral_participation_and_effective_rank",
 ]

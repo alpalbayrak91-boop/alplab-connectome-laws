@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{placeins}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\parskip}{4pt}
+\newcommand{\um}{\,\text{\textmu m}}
+\input{numbers.tex}
+
+\title{\textbf{Sibling-synapse cable-length dispersion follows 3D spatial spread across a whole insect brain, with commissural polarity inversion of pre-plus-post neurite paths}}
+\author{Alp Albayrak\\[2pt]
+\small Independent Researcher, Istanbul, T\"urkiye\\
+\small ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{11 December 2026 (version 2)}
+
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.88}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In mouse visual cortex, differences in axonal path-length dispersion among sibling synapses of a multi-synapse connection collapse once three-dimensional (3D) spatial bouton spread is controlled~\cite{albayrak2026p2}. Whether this geometric relationship holds outside mammalian neocortex, on postsynaptic dendrites, or across combined pre-plus-post cable paths remained untested. Here we analyse all \nNeuronsTotal{} neurons and \nUniqueTBars{} deduplicated polyadic T-bar contacts (\nMultiConn{} multi-synapse connections) of the first-instar \emph{Drosophila melanogaster} whole-brain connectome~\cite{winding2023}, where every synaptic contact is wired directly onto its presynaptic and postsynaptic skeleton treenode without spatial snapping. Across \hOneClasses{} discrete whole-brain cell classes (\hOneN{} soma-rooted connections of \hOneG{} neurons), neuron-median presynaptic path-length dispersion varies \clsRawFold-fold (\minClsDL\um{} in \minClsName{} to \maxClsDL\um{} in \maxClsName), yet scales almost isometrically with 3D Euclidean sibling T-bar spread (slope \(\beta=\hOneBetaDE\), 95\% CI \hOneCIDE, \(R^2=\hOneRTwoNoCls\)), reducing variance uniquely attributable to all \hOneClasses{} cell classes by \hOneCollapsePct\% (\(\Delta R^2=\hOneDeltaRTwo\)). Within an arbor, sibling contacts onto or from a common partner match 3D-distance-matched non-sibling contacts within \(\pm 10\%\) equivalence both presynaptically (\hTwoN{} neurons; geometric mean ratio \hTwoGeo, cell median \hTwoMed) and postsynaptically (\hThreeN{} neurons; geometric mean \hThreeGeo, cell median \hThreeMed), with only a 1--4\% local twig-sharing tendency. Across \hFourN{} connections of at least four T-bars, within-connection correlation between presynaptic and postsynaptic path lengths is strongly bimodal (\fupBimodalPct\% with \(|r|>0.80\)): ipsilateral pairs run predominantly in parallel (\(n=\)~\fupIpsiN, mean normalized covariance \(\rho_{\mathrm{cov}}=\fupIpsiRho\)), whereas contralateral commissural pairs meet counter-directionally (\(n=\)~\fupContraN, mean \(\rho_{\mathrm{cov}}=\fupContraRho\); difference \(t=\fupTDiff\)), passively stabilizing \(L_{\mathrm{pre}}+L_{\mathrm{post}}\) along opposing fascicles. Across \hFivePairs{} reciprocal left--right homologous neuron pairs, neuron-level dispersion correlates at Spearman \(\rho=\hFiveRho\) versus \hFiveClsNull{} under within-class shuffling. All values are anatomical cable lengths in micrometres, not measured physiological delays.
+\end{abstract}
+
+\section{Introduction}
+
+Multi-synapse connections between one presynaptic neuron and one postsynaptic partner are common across both vertebrate and invertebrate nervous systems~\cite{schneidermizell2016,winding2023,schneidermizell2025}. Because sibling contacts occupy distinct sites along the presynaptic axon and postsynaptic dendrite, their geodesic cable distances from the two somata---or from an internal spike-initiation zone---differ. In mouse visual cortex~\cite{microns2025,albayrak2026p2}, perisomatic-targeting interneurons have half the axonal path-length and calibre-weighted delay dispersion of dendrite-targeting interneurons, yet that two-fold gap follows passively from 3D Euclidean bouton spread, and within individual axons sibling boutons behave like distance-matched non-sibling boutons.
+
+Three questions require a whole-brain reconstruction outside mammalian cortex. First, mammalian cortical neurons are multipolar, with axons emerging near the soma, whereas insect central neurons are predominantly unipolar: the soma sits outside the neuropil at the end of a passive cell-body fibre, and a single primary neurite bifurcates internally into dendritic and axonal arbors near the spike-initiation zone~\cite{gouwens2009,schneidermizell2016}. Testing a complete invertebrate brain separates general 3D arbor geometry from mammalian cortical organization. Second, even \(1\um\)-spaced cortical skeletons require spatial snapping of synaptic clefts to nearby vertices, whereas manually traced CATMAID reconstructions record every synaptic connector directly on its exact presynaptic and postsynaptic treenodes~\cite{saalfeld2009,winding2023}. Third, a single cortical column captures local intracolumnar arbors, whereas a bilateral whole-brain connectome allows simultaneous comparison of ipsilateral versus contralateral commissural projections and bilateral left--right homologous neuron pairs.
+
+Here we examine all \nNeuronsTotal{} neurons of the first-instar \emph{Drosophila melanogaster} whole-brain connectome (L1EM)~\cite{winding2023}, testing whether presynaptic and postsynaptic cable dispersions follow 3D Euclidean T-bar spread, how unipolar cell-body-fibre trunks cancel out of pure-axonal dispersion, how ipsilateral and commissural fascicles shape combined pre-plus-post cable variance, and how closely left and right homologous neurons match.
+
+\section{Related work and what is new}
+
+\paragraph{Quantitative larval Drosophila neuroanatomy~\cite{schneidermizell2016,gerhard2017}.} Schneider-Mizell et al.~\cite{schneidermizell2016} formalized CATMAID polyadic connector graphs, defined synapse flow centrality to locate the axon--dendrite split node, and showed in larval abdominal segments that multi-synapse connections distribute across terminal twigs; Gerhard et al.~\cite{gerhard2017} tracked twig scaling across larval instars. Neither study quantified sibling-synapse path-length dispersion \(D_L\), tested whether class differences collapse onto 3D Euclidean spread \(D_E\), or compared sibling contacts against distance-matched non-sibling contacts.
+
+\paragraph{Whole-brain larval connectome topology~\cite{winding2023,betzel2024}.} Winding et al.~\cite{winding2023} reconstructed the complete larval brain, annotated discrete functional cell classes, axon--dendrite split tags and bilateral left--right homologs, and Betzel et al.~\cite{betzel2024} analysed community structure and inter-neuronal backbone wiring cost. Neither examined within-connection sibling cable dispersion or the hemispheric polarity inversion of \(\mathrm{Cov}(L_{\mathrm{pre}},L_{\mathrm{post}})\).
+
+\paragraph{Cortical interneuron axonal dispersion~\cite{schneidermizell2025,albayrak2026p2}.} In mouse V1, Schneider-Mizell et al.~\cite{schneidermizell2025} measured 15\um{} along-axon bouton clumping, and Albayrak~\cite{albayrak2026p2} showed that axonal path-length and calibre-delay dispersion follow 3D bouton spread with within-axon sibling equivalence. The present paper tests whether the same 3D geometric rule governs an entire unipolar insect brain across \hOneClasses{} classes, postsynaptic dendrites, bilateral commissures, and \hFivePairs{} left--right homologous pairs.
+
+\section{Data and methods}
+
+\paragraph{Whole-brain CATMAID skeletons and annotations.} From the public Virtual Fly Brain L1EM CATMAID server (\url{https://l1em.catmaid.virtualflybrain.org/}, project~1, licence CC~BY-SA~4.0)~\cite{winding2023,court2023}, we retrieved all \nNeuronsTotal{} neurons annotated under \texttt{Winding, Pedigo et al.\ 2023} (annotation ID \texttt{22372397}) together with the mutually exclusive discrete cell-class annotations (\texttt{mw brain celltypes discrete}, ID \texttt{22361593}) and bilateral pair tags. Each skeleton was converted to an undirected weighted tree with 3D Euclidean treenode-to-parent edge lengths in micrometres. Every one of the \nNeuronsTotal{} skeletons formed a single connected tree; \nNeuronsSoma{} intrinsic brain neurons carry an explicit \texttt{soma} tag (the remaining 434 are sensory entry fibres without an intracranial soma), and \nNeuronsSplit{} carry a curated \texttt{mw axon split} junction tag.
+
+\paragraph{Polyadic T-bar deduplication and geodesic metrics.} Removing 786 autaptic links left \nRawLinks{} directed brain-to-brain synaptic links. Because insect T-bars are polyadic, a postsynaptic arbor occasionally touches the same physical T-bar (\texttt{connector\_id}) with two fine twigs. Collapsing duplicate postsynaptic twig touches per \((\text{pre},\text{post},\text{connector\_id})\) (averaging \(L_{\mathrm{post}}\) across twigs at that T-bar) merged \nDupTwigs{} duplicate touches and yielded \nUniqueTBars{} unique physical T-bar contacts forming \nMultiConn{} multi-synapse connections (\(k\ge 2\) distinct T-bars; \nHighKConn{} with \(k\ge 4\)). Breadth-first tree traversal from the \texttt{soma} node (and separately from the \texttt{mw axon split} node) gave exact geodesic cable lengths \(L_{\mathrm{pre}}\), \(L_{\mathrm{post}}\) and \(L_{\mathrm{split}}\). For each connection with \(k\ge 2\), we computed pairwise medians across all \(k(k-1)/2\) T-bar pairs of 3D Euclidean connector separation \(D_E\), presynaptic cable difference \(D_{L,\mathrm{pre}}=\mathrm{median}_{i<j}|L_{\mathrm{pre}}(i)-L_{\mathrm{pre}}(j)|\), and postsynaptic cable difference \(D_{L,\mathrm{post}}\).
+
+\paragraph{Statistical models.} Across soma-tagged connections in classes with \(\ge 10\) qualifying presynaptic neurons, \(\log_2 D_{L,\mathrm{pre}}\) was regressed on cell-class indicators, \(\log_2 D_E\), \(\log_2 k\) and \(\log_2\bar{L}_{\mathrm{pre}}\) with Liang--Zeger CR1 neuron-clustered standard errors and Freedman--Lane Rademacher wild-permutation \(p\)-values. Within each soma-tagged presynaptic or postsynaptic arbor, all pairs of distinct physical T-bars were binned into 20 logarithmically spaced 3D distance bins from 1 to 100\um{}; neurons with \(\ge 10\) matched sibling pairs entered two one-sided \(\pm 10\%\) equivalence tests (bounds \([0.900,1.111]\), or \(\pm 0.1520\) octaves). Across connections with \(k\ge 4\), we evaluated both \(\log_2[\mathrm{Var}(L_{\mathrm{pre}}+L_{\mathrm{post}})/(\mathrm{Var}(L_{\mathrm{pre}})+\mathrm{Var}(L_{\mathrm{post}}))]\) (benchmarked against 20 within-connection random \(L_{\mathrm{post}}\) shuffles to isolate Jensen asymmetry) and bounded normalized covariance \(\rho_{\mathrm{cov}}=2\,\mathrm{Cov}(L_{\mathrm{pre}},L_{\mathrm{post}})/[\mathrm{Var}(L_{\mathrm{pre}})+\mathrm{Var}(L_{\mathrm{post}})]\in[-1,1]\). Across strict reciprocal left--right homologous neuron pairs, Spearman \(\rho\) between left and right neuron-median \(\log_2 D_{L,\mathrm{pre}}\) was tested against 10,000 permutations stratified within discrete cell classes (step-down Holm--Bonferroni \(m=5\) across the five primary tests).
+
+\section{Results}
+
+\subsection{Polyadic deduplication and unipolar cell-body-fibre trunk cancellation}
+
+Two geometric checks validate the treenode representation. First, prior to polyadic deduplication, \nZeroDERaw{} multi-link edges had \(D_E=0\)\um{} because two twigs of one postsynaptic cell contacted the same physical T-bar; after collapsing by \((\text{pre},\text{post},\text{connector\_id})\), zero of \nMultiConn{} multi-synapse connections had \(D_E=0\)\um. Second, although insect somata sit outside the neuropil and spikes initiate near the \texttt{mw axon split} junction~\cite{gouwens2009}, every soma-to-synapse path to an axonal T-bar downstream of that split traverses the common cell-body-fibre trunk \(L_{\mathrm{soma}}(\text{split})\), which cancels identically in \(|L_{\mathrm{soma}}(i)-L_{\mathrm{soma}}(j)|\). Across all \nPureAxonCancel{} pure-axonal multi-synapse connections on split-tagged neurons, the maximum discrepancy between \(D_{L,\mathrm{pre}}\) measured from the soma and from the axon--dendrite split node is \(0.0000000000\)\um{} (whereas across the \nMixedSplit{} connections straddling both sides of the split node, the median difference is \medMixedDiff\um).
+
+\subsection{Isometric 3D scaling collapses whole-brain cell-class variance}
+
+Across all soma-tagged multi-synapse connections, overall median values are \(D_{L,\mathrm{pre}}=\medDLPreAll\)\um{}, \(D_{L,\mathrm{post}}=\medDLPostAll\)\um{} and \(D_E=\medDEAll\)\um. Across the \hOneClasses{} discrete brain classes with at least 10 qualifying presynaptic neurons (\hOneN{} connections from \hOneG{} neurons; Table~\ref{tab:classes}, Figure~\ref{fig:scaling}), neuron-median presynaptic dispersion spans a \clsRawFold-fold range, from \minClsDL\um{} in olfactory projection neurons (\minClsName) to \maxClsDL\um{} in ventral-nerve-cord descending neurons (\maxClsName), with mushroom-body Kenyon cells at 5.87\um{} as their parallel axons distribute sibling T-bars along extended lobes.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.98\linewidth]{fig1_scaling_collapse.pdf}
+\caption{(A) Log-density plot of presynaptic sibling cable-length dispersion \(D_{L,\mathrm{pre}}\) against 3D Euclidean sibling T-bar spread \(D_E\) across \hOneN{} soma-rooted multi-synapse connections, with the 1:1 isometric line and CR1 slope (\(\beta=\hOneBetaDE\)). (B) Neuron-median \(D_{L,\mathrm{pre}}\) (circles) and \(D_E\) (squares) across \hOneClasses{} whole-brain cell classes.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\input{tab_classes.tex}
+\caption{Presynaptic sibling cable dispersion \(D_{L,\mathrm{pre}}\), 3D Euclidean sibling T-bar spread \(D_E\), and cable-to-Euclidean tortuosity ratio across \hOneClasses{} discrete cell classes in the larval \emph{Drosophila} brain (medians across soma-tagged neurons).}
+\label{tab:classes}
+\end{table}
+
+This cross-class spread is almost entirely accounted for by 3D connector separation (Figure~\ref{fig:scaling}). Cell-class indicators alone explain \(R^2=\hOneRTwoMZero\) of variance in \(\log_2 D_{L,\mathrm{pre}}\) (\(\hOneRTwoMOne\) with \(\log_2 k\) and \(\log_2\bar{L}_{\mathrm{pre}}\)). By contrast, \(\log_2 D_E\), \(\log_2 k\) and \(\log_2\bar{L}_{\mathrm{pre}}\) \emph{without} any cell-class labels explain \(R^2=\hOneRTwoNoCls\), with a near-isometric slope on \(\log_2 D_E\) of \(\beta=\hOneBetaDE\) (95\% CI \hOneCIDE, \(t=\hOneTDE\), \(p_{\mathrm{Holm5}}=0.00030\)). Adding all \hOneClasses{} cell-class indicators on top of 3D spread raises \(R^2\) by only \(\Delta R^2=\hOneDeltaRTwo\) (to \hOneRTwoMTwo)---a \hOneCollapsePct\% collapse of unique class variance (shrinking the cross-class effect range by \hOneRangeCollapsePct\% and interquartile spread by \hOneIQRCollapsePct\%).
+
+\subsection{Within-arbor sibling contacts match distance-matched non-sibling contacts on both axons and dendrites}
+
+Within individual presynaptic arbors (\hTwoN{} soma-tagged neurons; Table~\ref{tab:withinarbor}, Figure~\ref{fig:fasciculation}A), the geometric-mean ratio of sibling to 3D-distance-matched non-sibling \(|\Delta L_{\mathrm{pre}}|\) is \hTwoGeo{} (95\% CI \hTwoGeoCI; cell median \hTwoMed, CI \hTwoMedCI; unweighted bin-median \hTwoUnw), well within the \(\pm 10\%\) equivalence band (TOST lower \(t=\hTwoTLow\), \(p_{\mathrm{Holm5}}<10^{-120}\)). On postsynaptic dendritic arbors (\hThreeN{} neurons), the geometric-mean ratio is \hThreeGeo{} (95\% CI \hThreeGeoCI; cell median \hThreeMed, CI \hThreeMedCI; unweighted bin-median \hThreeUnw; TOST lower \(t=\hThreeTLow\), \(p_{\mathrm{Holm5}}<10^{-46}\)). At sample sizes above 2,200 neurons, two-sided sign-flip tests also detect the small 2.2\% presynaptic and 4.3\% postsynaptic sub-unity departures (\(p=0.00010\)): sibling T-bars at a fixed 3D separation are slightly more likely than unrelated T-bars to sit on the same terminal twig rather than an adjacent twig, while 96--98\% of dispersion follows passive 3D distance.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_within_arbor.tex}}
+\caption{Within-arbor sibling versus 3D-distance-matched non-sibling cable-length difference \(|\Delta L|\) across Euclidean separation strata for presynaptic and postsynaptic arbors.}
+\label{tab:withinarbor}
+\end{table}
+
+\subsection{Bimodal fasciculation and commissural polarity inversion of pre-plus-post paths}
+
+Across \hFourN{} soma-tagged connections with \(k\ge 4\) distinct T-bars (\hFourG{} presynaptic neurons), combined pre-plus-post cable paths exhibit strong directional polarization (Figure~\ref{fig:fasciculation}B). Whole-brain mean normalized covariance \(\rho_{\mathrm{cov}}\) is slightly positive (\hFourRhoMean, 95\% CI \hFourRhoCI, median variance ratio \hFourMedVarR, \(p=0.00010\)), ruling out brain-wide active delay-line equalization, while the logarithmic variance ratio averages \(\hFourLogTwoMean\) octaves versus \(\hFourJensenNull\) octaves under within-connection random pairing (\(t=-31.2,p_{\mathrm{Holm5}}=0.00030\)).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.98\linewidth]{fig2_within_arbor_and_fasciculation.pdf}
+\caption{(A) Median per-cell ratio of sibling to distance-matched non-sibling \(|\Delta L|\) across 3D distance bins for presynaptic (blue circles) and postsynaptic (red squares) arbors (green band, \(\pm 10\%\) equivalence). (B) Bimodal distribution of within-connection Pearson \(r(L_{\mathrm{pre}},L_{\mathrm{post}})\) across \hFourN{} connections (\(k\ge 4\)), split into ipsilateral (blue, parallel co-fasciculation) and contralateral commissural (red, counter-directional anti-parallel fasciculation) pairs.}
+\label{fig:fasciculation}
+\end{figure}
+
+Rather than clustering near zero, \fupBimodalPct\% of \(k\ge 4\) connections have \(|r(L_{\mathrm{pre}},L_{\mathrm{post}})|>0.80\) (\fupParPct\% above \(+0.80\) and \fupAntiPct\% below \(-0.80\)). Separating ipsilateral from contralateral soma pairs explains why. When both somata sit in the same hemisphere (ipsilateral, \(n=\)~\fupIpsiN), neurites enter the neuropil from the same side and co-fasciculate in parallel (\(L_{\mathrm{pre}}(s)=L_0+s\), \(L_{\mathrm{post}}(s)=L_1+s\)), giving mean \(\rho_{\mathrm{cov}}=\fupIpsiRho\) (\fupIpsiParPct\% with \(r>+0.80\) versus \fupIpsiAntiPct\% with \(r<-0.80\)). When somata lie in opposite hemispheres (contralateral, \(n=\)~\fupContraN), commissural axons frequently meet contralateral dendrites head-on (\(L_{\mathrm{pre}}(s)=L_0+s\), \(L_{\mathrm{post}}(s)=L_1-s\)), inverting the sign to mean \(\rho_{\mathrm{cov}}=\fupContraRho\) (\fupContraAntiPct\% with \(r<-0.80\) versus \fupContraParPct\% with \(r>+0.80\); difference \(\Delta\rho_{\mathrm{cov}}=\fupDeltaRho\), CR1 \(t=\fupTDiff\)). Counter-directional fasciculation across commissures thus stabilizes \(L_{\mathrm{pre}}+L_{\mathrm{post}}\) passively.
+
+\subsection{Bilateral left--right homologous neuron-pair stereotypy}
+
+Across \hFivePairs{} strict reciprocal left--right homologous neuron pairs (Figure~\ref{fig:homologs}), left and right neuron-median \(\log_2 D_{L,\mathrm{pre}}\) correlate at Spearman \(\rho=\hFiveRho\) (\(p_{\mathrm{Holm5}}=0.00030\); extended \hFiveExtPairs-pair set \(\rho=\hFiveExtRho\)), and cable tortuosity \(\log_2(D_{L,\mathrm{pre}}/D_E)\) correlates at \(\rho=\hFiveTortRho\) (\(p=0.00010\)). Random pairing within the same discrete cell class yields mean \(\rho=\hFiveClsNull\) (global shuffling \(\hFiveGlobNull\)), indicating that individual neuroblast lineage geometry specifies arbor dispersion well beyond coarse class membership.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.94\linewidth]{fig3_bilateral_homologs.pdf}
+\caption{(A) Left versus right neuron-median \(\log_2 D_{L,\mathrm{pre}}\) across \hFivePairs{} strict reciprocal bilateral homologous neuron pairs (dashed line, equality). (B) Observed bilateral Spearman correlations compared against within-class random L--R pairing and global shuffles.}
+\label{fig:homologs}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion and limitations}
+
+Across an entire unipolar insect brain separated from mammals by roughly 600 million years of evolution, sibling-synapse cable dispersion follows the same 3D spatial-spread relationship observed in mouse visual cortex~\cite{albayrak2026p2}: between-class variance collapses by \hOneCollapsePct\% once 3D Euclidean T-bar spread is controlled, and within-arbor sibling contacts match distance-matched non-sibling contacts to within 2--4\% on both axons and dendrites. Whole-brain bilateral tracing further reveals a geometric commissural polarity absent from single-column cortical samples: ipsilateral neurites co-fasciculate in parallel (\(\rho_{\mathrm{cov}}=\fupIpsiRho\)), whereas contralateral commissural neurites meet head-on (\(\rho_{\mathrm{cov}}=\fupContraRho\)), passively reducing combined pre-plus-post path variance.
+
+\paragraph{Limitations.} (1) Cable lengths in micrometres are not physiological latencies: L1EM CATMAID skeletons lack calibrated branch diameters, larval \emph{Drosophila} lacks myelin, and passive dendritic electrotonic attenuation differs from active axonal conduction~\cite{gouwens2009}. (2) All observations come from one first-instar female brain (\(N=1\) animal, \hFivePairs{} internal bilateral homologous pairs); absolute arbor dimensions scale up roughly five-fold across larval instars~\cite{gerhard2017}. (3) The 2.2\% presynaptic and 4.3\% postsynaptic sub-unity ratios reflect genuine minor twig sharing inside \(\pm 10\%\) equivalence. (4) The 434 sensory entry fibres lacking intracranial somata were excluded from soma-rooted regressions, and the ipsilateral-versus-contralateral split was an exploratory mechanistic breakdown of the bimodal correlation distribution.
+
+\section*{Data and code availability}
+Extraction and statistical pipelines, aggregate JSON outputs, CC~BY-SA~4.0 subsample fixtures and build/verification scripts are archived at \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws} under \path{pipelines/paper5_l1em_controls_v1/}, \path{papers/paper5_v2/} and \path{tests/fixtures/paper5_v1_l1em_subsample/}. Source whole-brain skeletons and annotations are publicly hosted by Virtual Fly Brain at \url{https://l1em.catmaid.virtualflybrain.org/} under CC~BY-SA~4.0~\cite{winding2023,court2023}.
+
+\section*{Use of AI systems}
+The author initiated and directed this project, formulated its hypotheses and control analyses, supervised the AI-assisted computational and verification workflow (Google Gemini and Anthropic Claude), decided which results to release, and takes responsibility for the content. All calculations were verified by automated unit tests and zero-shared-code verification scripts; this preprint has not yet undergone external human peer review.
+
+\begin{thebibliography}{99}\small
+\bibitem{albayrak2026p2} A.~Albayrak, Axonal path-length and calibre-weighted delay dispersion among sibling synapses of cortical interneurons follow 3D spatial spread, not cell class: a controlled analysis of the MICrONS volume, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25047234}{doi:10.5281/zenodo.25047234}.
+\bibitem{winding2023} M.~Winding, B.~D.~Pedigo, C.~L.~Barnes et al., The connectome of an insect brain, \emph{Science} 379(6636) (2023), eadd9330, \href{https://doi.org/10.1126/science.add9330}{doi:10.1126/science.add9330}.
+\bibitem{schneidermizell2016} C.~M.~Schneider-Mizell, S.~Gerhard, M.~Longair et al., Quantitative neuroanatomy for connectomics in \emph{Drosophila}, \emph{eLife} 5 (2016), e12059, \href{https://doi.org/10.7554/eLife.12059}{doi:10.7554/eLife.12059}.
+\bibitem{gerhard2017} S.~Gerhard, I.~Andrade, R.~D.~Fetter, A.~Cardona and C.~M.~Schneider-Mizell, Conserved neural circuit structure across \emph{Drosophila} larval development revealed by comparative connectomics, \emph{eLife} 6 (2017), e29089, \href{https://doi.org/10.7554/eLife.29089}{doi:10.7554/eLife.29089}.
+\bibitem{betzel2024} R.~F.~Betzel, M.~G.~Puxeddu and C.~Seguin, Hierarchical communities in the larval \emph{Drosophila} connectome: Links to cellular annotations and network topology, \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} 121(38) (2024), e2320177121, \href{https://doi.org/10.1073/pnas.2320177121}{doi:10.1073/pnas.2320177121}.
+\bibitem{microns2025} The MICrONS Consortium, Functional connectomics spanning multiple areas of mouse visual cortex, \emph{Nature} 640 (2025), 435--447, \href{https://doi.org/10.1038/s41586-025-08790-w}{doi:10.1038/s41586-025-08790-w}.
+\bibitem{schneidermizell2025} C.~M.~Schneider-Mizell, A.~L.~Bodor, D.~Brittain et al., Inhibitory specificity from a connectomic census of mouse visual cortex, \emph{Nature} 640 (2025), 448--458, \href{https://doi.org/10.1038/s41586-024-07780-8}{doi:10.1038/s41586-024-07780-8}.
+\bibitem{gouwens2009} N.~W.~Gouwens and R.~I.~Wilson, Signal propagation in \emph{Drosophila} central neurons, \emph{J.\ Neurosci.} 29(19) (2009), 6239--6249, \href{https://doi.org/10.1523/JNEUROSCI.0764-09.2009}{doi:10.1523/JNEUROSCI.0764-09.2009}.
+\bibitem{saalfeld2009} S.~Saalfeld, A.~Cardona, V.~Hartenstein and P.~Toman\v{c}\'ak, CATMAID: collaborative annotation toolkit for massive amounts of image data, \emph{Bioinformatics} 25(15) (2009), 1984--1986, \href{https://doi.org/10.1093/bioinformatics/btp266}{doi:10.1093/bioinformatics/btp266}.
+\bibitem{court2023} R.~Court, B.~Costa, C.~Pilgrim et al., Virtual Fly Brain---An interactive atlas of the \emph{Drosophila} nervous system, \emph{Front.\ Physiol.} 14 (2023), 1076533, \href{https://doi.org/10.3389/fphys.2023.1076533}{doi:10.3389/fphys.2023.1076533}.
+\end{thebibliography}
+\end{document}

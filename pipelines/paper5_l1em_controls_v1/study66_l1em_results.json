@@ -1,0 +1,448 @@
+{
+  "study": "KONU-16-NOROBILIM-VERI Study 66 \u2014 Cross-Phylum Sibling-Synapse Cable Dispersion in Larval Drosophila Whole-Brain Connectome (Winding et al. 2023)",
+  "zenodo_extension_of": "10.5281/zenodo.25047234",
+  "seed": 20261211,
+  "permutations_B": 10000,
+  "p_perm_floor": 0.0001,
+  "dataset_summary": {
+    "n_neurons_total": 3066,
+    "n_soma_tagged_neurons": 2632,
+    "n_axon_split_neurons": 2971,
+    "n_raw_directed_links": 354596,
+    "n_unique_tbar_contacts": 334472,
+    "n_same_tbar_duplicate_twigs_collapsed": 20124,
+    "n_multisynapse_connections_k_ge_2": 58116,
+    "n_high_multiplicity_connections_k_ge_4": 26343,
+    "overall_median_D_L_pre_um": 3.5841,
+    "overall_median_D_L_post_um": 3.3736,
+    "overall_median_D_E_um": 3.3737
+  },
+  "positive_and_methodological_controls": {
+    "tree_trunk_cancellation_pure_axon_n": 36573,
+    "tree_trunk_cancellation_max_abs_diff_um": 0.0,
+    "cross_split_mixed_compartment_n": 1352,
+    "cross_split_mixed_median_abs_diff_um": 1.0767,
+    "zero_DE_connections_after_tbar_dedup": 0,
+    "zero_DE_connections_without_tbar_dedup": 938
+  },
+  "H1_spatial_spread_and_class_collapse": {
+    "n_connections": 54837,
+    "n_presynaptic_clusters": 2447,
+    "n_cell_classes": 16,
+    "beta_log2_DE": 1.02046,
+    "se_cr1_log2_DE": 0.00364,
+    "ci95_log2_DE": [
+      1.01331,
+      1.0276
+    ],
+    "t_cr1_log2_DE": 279.9781,
+    "p_perm": 9.999000099990002e-05,
+    "p_holm5": 0.0003,
+    "r2_m0_class_only": 0.04332,
+    "r2_m1_class_k_L": 0.09349,
+    "r2_de_k_L_without_class": 0.74304,
+    "r2_m2_full": 0.74409,
+    "delta_r2_class_given_DE_k_L": 0.00105,
+    "class_r2_collapse_pct": 97.58,
+    "class_effect_iqr_m0_oct": 0.1768,
+    "class_effect_iqr_m2_oct": 0.0399,
+    "class_effect_iqr_collapse_pct": 77.42,
+    "class_effect_range_m0_oct": 1.2965,
+    "class_effect_range_m2_oct": 0.192,
+    "class_effect_range_collapse_pct": 85.19,
+    "per_class_table": [
+      {
+        "cell_class": "CNs",
+        "n_presynaptic_neurons": 100,
+        "n_connections": 2094,
+        "cell_median_D_L_pre_um": 3.77,
+        "cell_median_D_E_um": 3.366,
+        "cell_median_L_pre_um": 76.644,
+        "cell_median_tortuosity_DL_over_DE": 1.081
+      },
+      {
+        "cell_class": "DN-SEZs",
+        "n_presynaptic_neurons": 152,
+        "n_connections": 1217,
+        "cell_median_D_L_pre_um": 4.377,
+        "cell_median_D_E_um": 4.14,
+        "cell_median_L_pre_um": 73.334,
+        "cell_median_tortuosity_DL_over_DE": 1.14
+      },
+      {
+        "cell_class": "DN-VNCs",
+        "n_presynaptic_neurons": 151,
+        "n_connections": 699,
+        "cell_median_D_L_pre_um": 7.808,
+        "cell_median_D_E_um": 6.071,
+        "cell_median_L_pre_um": 109.449,
+        "cell_median_tortuosity_DL_over_DE": 1.235
+      },
+      {
+        "cell_class": "KCs",
+        "n_presynaptic_neurons": 172,
+        "n_connections": 7986,
+        "cell_median_D_L_pre_um": 5.866,
+        "cell_median_D_E_um": 4.571,
+        "cell_median_L_pre_um": 70.624,
+        "cell_median_tortuosity_DL_over_DE": 1.216
+      },
+      {
+        "cell_class": "LHNs",
+        "n_presynaptic_neurons": 202,
+        "n_connections": 4775,
+        "cell_median_D_L_pre_um": 3.404,
+        "cell_median_D_E_um": 3.315,
+        "cell_median_L_pre_um": 58.888,
+        "cell_median_tortuosity_DL_over_DE": 1.079
+      },
+      {
+        "cell_class": "LNs",
+        "n_presynaptic_neurons": 110,
+        "n_connections": 3397,
+        "cell_median_D_L_pre_um": 3.575,
+        "cell_median_D_E_um": 3.435,
+        "cell_median_L_pre_um": 51.441,
+        "cell_median_tortuosity_DL_over_DE": 1.105
+      },
+      {
+        "cell_class": "MB-FBNs",
+        "n_presynaptic_neurons": 108,
+        "n_connections": 3659,
+        "cell_median_D_L_pre_um": 3.55,
+        "cell_median_D_E_um": 3.353,
+        "cell_median_L_pre_um": 82.344,
+        "cell_median_tortuosity_DL_over_DE": 1.016
+      },
+      {
+        "cell_class": "MB-FFNs",
+        "n_presynaptic_neurons": 54,
+        "n_connections": 1403,
+        "cell_median_D_L_pre_um": 3.532,
+        "cell_median_D_E_um": 3.561,
+        "cell_median_L_pre_um": 71.967,
+        "cell_median_tortuosity_DL_over_DE": 1.076
+      },
+      {
+        "cell_class": "MBINs",
+        "n_presynaptic_neurons": 30,
+        "n_connections": 1447,
+        "cell_median_D_L_pre_um": 3.046,
+        "cell_median_D_E_um": 2.948,
+        "cell_median_L_pre_um": 105.4,
+        "cell_median_tortuosity_DL_over_DE": 0.996
+      },
+      {
+        "cell_class": "MBONs",
+        "n_presynaptic_neurons": 48,
+        "n_connections": 1856,
+        "cell_median_D_L_pre_um": 3.352,
+        "cell_median_D_E_um": 3.254,
+        "cell_median_L_pre_um": 68.505,
+        "cell_median_tortuosity_DL_over_DE": 1.091
+      },
+      {
+        "cell_class": "PNs",
+        "n_presynaptic_neurons": 206,
+        "n_connections": 6382,
+        "cell_median_D_L_pre_um": 2.942,
+        "cell_median_D_E_um": 2.767,
+        "cell_median_L_pre_um": 88.812,
+        "cell_median_tortuosity_DL_over_DE": 1.129
+      },
+      {
+        "cell_class": "PNs-somato",
+        "n_presynaptic_neurons": 152,
+        "n_connections": 3164,
+        "cell_median_D_L_pre_um": 3.481,
+        "cell_median_D_E_um": 3.407,
+        "cell_median_L_pre_um": 64.346,
+        "cell_median_tortuosity_DL_over_DE": 1.167
+      },
+      {
+        "cell_class": "ascendings",
+        "n_presynaptic_neurons": 46,
+        "n_connections": 673,
+        "cell_median_D_L_pre_um": 3.878,
+        "cell_median_D_E_um": 3.522,
+        "cell_median_L_pre_um": 164.222,
+        "cell_median_tortuosity_DL_over_DE": 1.186
+      },
+      {
+        "cell_class": "other",
+        "n_presynaptic_neurons": 337,
+        "n_connections": 4921,
+        "cell_median_D_L_pre_um": 3.242,
+        "cell_median_D_E_um": 3.206,
+        "cell_median_L_pre_um": 59.138,
+        "cell_median_tortuosity_DL_over_DE": 1.06
+      },
+      {
+        "cell_class": "pre-DN-SEZs",
+        "n_presynaptic_neurons": 102,
+        "n_connections": 2111,
+        "cell_median_D_L_pre_um": 3.613,
+        "cell_median_D_E_um": 3.246,
+        "cell_median_L_pre_um": 68.218,
+        "cell_median_tortuosity_DL_over_DE": 1.089
+      },
+      {
+        "cell_class": "pre-DN-VNCs",
+        "n_presynaptic_neurons": 477,
+        "n_connections": 9053,
+        "cell_median_D_L_pre_um": 3.458,
+        "cell_median_D_E_um": 3.277,
+        "cell_median_L_pre_um": 72.952,
+        "cell_median_tortuosity_DL_over_DE": 1.075
+      }
+    ]
+  },
+  "H2_within_presynaptic_arbor_sibling_vs_nonsibling": {
+    "mode": "pre",
+    "n_neurons": 2244,
+    "mean_log2_ratio": -0.032228,
+    "se_log2_ratio": 0.004505,
+    "geomean_ratio": 0.97791,
+    "geomean_ratio_ci95": [
+      0.97198,
+      0.9839
+    ],
+    "median_ratio": 0.98862,
+    "median_ratio_ci95": [
+      0.98415,
+      0.99323
+    ],
+    "unweighted_bin_median_geomean_ratio": 0.99241,
+    "equivalence_bounds_log2": [
+      -0.152003,
+      0.152003
+    ],
+    "equivalence_bounds_ratio": [
+      0.9,
+      1.11111
+    ],
+    "t_tost_lower": 26.59,
+    "t_tost_upper": 40.8993,
+    "p_tost_10pct": 0.0,
+    "p_perm_two_sided_diff": 9.999000099990002e-05,
+    "distance_profile": [
+      {
+        "bin_um": "1-2",
+        "n_neurons": 2202,
+        "median_sibling_dL_um": 1.7256,
+        "median_nonsibling_dL_um": 1.7332,
+        "median_cell_ratio": 0.9935
+      },
+      {
+        "bin_um": "2-5",
+        "n_neurons": 2232,
+        "median_sibling_dL_um": 3.9696,
+        "median_nonsibling_dL_um": 4.0891,
+        "median_cell_ratio": 0.9731
+      },
+      {
+        "bin_um": "5-10",
+        "n_neurons": 2185,
+        "median_sibling_dL_um": 8.2617,
+        "median_nonsibling_dL_um": 8.6616,
+        "median_cell_ratio": 0.9676
+      },
+      {
+        "bin_um": "10-20",
+        "n_neurons": 1585,
+        "median_sibling_dL_um": 16.1757,
+        "median_nonsibling_dL_um": 17.2348,
+        "median_cell_ratio": 0.9586
+      },
+      {
+        "bin_um": "20-40",
+        "n_neurons": 850,
+        "median_sibling_dL_um": 39.4318,
+        "median_nonsibling_dL_um": 41.2979,
+        "median_cell_ratio": 0.9788
+      },
+      {
+        "bin_um": "40-100",
+        "n_neurons": 407,
+        "median_sibling_dL_um": 58.7025,
+        "median_nonsibling_dL_um": 59.9263,
+        "median_cell_ratio": 0.9811
+      }
+    ],
+    "p_holm5": 0.0
+  },
+  "H3_within_postsynaptic_arbor_sibling_vs_nonsibling": {
+    "mode": "post",
+    "n_neurons": 2397,
+    "mean_log2_ratio": -0.064114,
+    "se_log2_ratio": 0.005927,
+    "geomean_ratio": 0.95653,
+    "geomean_ratio_ci95": [
+      0.94882,
+      0.96425
+    ],
+    "median_ratio": 0.97416,
+    "median_ratio_ci95": [
+      0.96725,
+      0.98167
+    ],
+    "unweighted_bin_median_geomean_ratio": 0.98987,
+    "equivalence_bounds_log2": [
+      -0.152003,
+      0.152003
+    ],
+    "equivalence_bounds_ratio": [
+      0.9,
+      1.11111
+    ],
+    "t_tost_lower": 14.829,
+    "t_tost_upper": 36.4645,
+    "p_tost_10pct": 0.0,
+    "p_perm_two_sided_diff": 9.999000099990002e-05,
+    "distance_profile": [
+      {
+        "bin_um": "1-2",
+        "n_neurons": 2370,
+        "median_sibling_dL_um": 1.6768,
+        "median_nonsibling_dL_um": 1.6821,
+        "median_cell_ratio": 0.9865
+      },
+      {
+        "bin_um": "2-5",
+        "n_neurons": 2393,
+        "median_sibling_dL_um": 3.682,
+        "median_nonsibling_dL_um": 3.8633,
+        "median_cell_ratio": 0.9455
+      },
+      {
+        "bin_um": "5-10",
+        "n_neurons": 2353,
+        "median_sibling_dL_um": 7.5947,
+        "median_nonsibling_dL_um": 8.0084,
+        "median_cell_ratio": 0.9572
+      },
+      {
+        "bin_um": "10-20",
+        "n_neurons": 1997,
+        "median_sibling_dL_um": 14.4604,
+        "median_nonsibling_dL_um": 15.3718,
+        "median_cell_ratio": 0.9785
+      },
+      {
+        "bin_um": "20-40",
+        "n_neurons": 1031,
+        "median_sibling_dL_um": 37.2265,
+        "median_nonsibling_dL_um": 38.6881,
+        "median_cell_ratio": 0.9674
+      },
+      {
+        "bin_um": "40-100",
+        "n_neurons": 440,
+        "median_sibling_dL_um": 58.2792,
+        "median_nonsibling_dL_um": 68.288,
+        "median_cell_ratio": 0.8811
+      }
+    ],
+    "p_holm5": 0.0
+  },
+  "H4_pre_plus_post_cable_variance_k_ge_4": {
+    "n_connections": 24392,
+    "n_presynaptic_clusters": 2309,
+    "mean_log2_var_ratio": -0.65966,
+    "se_cr1_log2_var_ratio": 0.02114,
+    "geomean_var_ratio": 0.63303,
+    "geomean_var_ratio_ci95": [
+      0.6151,
+      0.65148
+    ],
+    "median_var_ratio": 1.07713,
+    "jensen_within_conn_shuffle_null_mean_log2": -0.17913,
+    "jensen_within_conn_shuffle_null_geomean_ratio": 0.88323,
+    "excess_log2_over_within_conn_shuffle_null": -0.48053,
+    "mean_normalized_cov_rho": 0.04327,
+    "se_cr1_normalized_cov_rho": 0.00761,
+    "ci95_normalized_cov_rho": [
+      0.02834,
+      0.05819
+    ],
+    "t_cr1_normalized_cov_rho": 5.6852,
+    "p_perm_normalized_cov_rho": 9.999000099990002e-05,
+    "median_normalized_cov_rho": 0.07713,
+    "frac_positive_cov": 0.5257,
+    "t_cr1": -31.2094,
+    "p_perm": 9.999000099990002e-05,
+    "p_holm5": 0.0003
+  },
+  "H5_bilateral_left_right_homolog_stereotypy": {
+    "strict_reciprocal_pairs": {
+      "n_pairs": 507,
+      "spearman_rho_dL": 0.523,
+      "pearson_r_dL": 0.52224,
+      "spearman_rho_tortuosity": 0.28931,
+      "p_perm_tortuosity_within_class": 9.999000099990002e-05,
+      "p_perm_within_class": 9.999000099990002e-05,
+      "within_class_shuffled_baseline_mean_rho": 0.08196,
+      "within_class_shuffled_baseline_ci95": [
+        -0.00077,
+        0.16422
+      ],
+      "global_shuffled_null_mean_rho": -0.0001,
+      "global_shuffled_null_ci95": [
+        -0.08758,
+        0.08728
+      ],
+      "p_holm5": 0.0003
+    },
+    "extended_mw_pairs_sensitivity": {
+      "n_pairs": 601,
+      "spearman_rho_dL": 0.50298,
+      "pearson_r_dL": 0.51569,
+      "spearman_rho_tortuosity": 0.29213,
+      "p_perm_tortuosity_within_class": 9.999000099990002e-05,
+      "p_perm_within_class": 9.999000099990002e-05,
+      "within_class_shuffled_baseline_mean_rho": 0.04673,
+      "within_class_shuffled_baseline_ci95": [
+        -0.02914,
+        0.12509
+      ],
+      "global_shuffled_null_mean_rho": 8e-05,
+      "global_shuffled_null_ci95": [
+        -0.07819,
+        0.0791
+      ]
+    }
+  },
+  "holm_bonferroni_m5_summary": [
+    {
+      "id": "H1",
+      "raw_p": 9.999000099990002e-05,
+      "p_holm5": 0.0003,
+      "significant_fwer05": true
+    },
+    {
+      "id": "H2_TOST_10pct",
+      "raw_p": 0.0,
+      "p_holm5": 0.0,
+      "significant_fwer05": true
+    },
+    {
+      "id": "H3_TOST_10pct",
+      "raw_p": 0.0,
+      "p_holm5": 0.0,
+      "significant_fwer05": true
+    },
+    {
+      "id": "H4",
+      "raw_p": 9.999000099990002e-05,
+      "p_holm5": 0.0003,
+      "significant_fwer05": true
+    },
+    {
+      "id": "H5",
+      "raw_p": 9.999000099990002e-05,
+      "p_holm5": 0.0003,
+      "significant_fwer05": true
+    }
+  ],
+  "elapsed_sec": 275.17
+}

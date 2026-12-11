@@ -136,6 +136,8 @@ def _load_paper3_registry() -> Dict[str, Dict[str, Any]]:
     k9 = json.loads((root / "pipelines/wave11_results/kural9_paper3_hardened.json").read_text(encoding="utf-8"))
     cb = json.loads((root / "pipelines/allometric_patchseq/results_candidate_b.json").read_text(encoding="utf-8"))
     c3v2 = json.loads((root / "pipelines/patchseq_controls_v2/controls_p3.json").read_text(encoding="utf-8"))
+    c3v3 = json.loads((root / "papers/paper3_v3/controls_p3.json").read_text(encoding="utf-8"))
+    c3v3_src = json.loads((root / "papers/paper3_v3/data_sources.json").read_text(encoding="utf-8"))
 
     cs = k9["CrossSpecies_L5_DonorClustered_and_Simpson"]
     rin = cs["combined_input_resistance_SS"]
@@ -197,6 +199,7 @@ def _load_paper3_registry() -> Dict[str, Dict[str, Any]]:
             "kalmbach2021_it_fres_hz": kalm["Fr_ET_vs_IT"]["mean_b"],
             "kalmbach2021_fres_cr1_p": kalm["Fr_ET_vs_IT"]["cr1_p"],
         },
+        "paper3_v3_zenodo_24984722": {"controls": c3v3, "data_sources": c3v3_src},
         "paper3_v2_donor_controls": c3v2,
         "multivariable_cr1_deconfounding": dict(mv),
         "single_cell_mrna_regime_switch": {

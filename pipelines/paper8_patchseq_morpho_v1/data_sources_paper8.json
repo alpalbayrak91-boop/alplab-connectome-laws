@@ -1,0 +1,22 @@
+{
+  "exc2026_human_ephys.csv": "3ee136f465c0567034b7d6e11e6db414c7e056ed7713b2f2e8a9b720d37c4290",
+  "exc2026_human_meta.csv": "fdfa04b34b33cc405624e95d2e8d9ecf01f48e872008bcb9f9a983b201ccaae8",
+  "exc2026_human_dendrite.csv": "943842b2cdb71e691697d556e0b397d2b18af3adfb51fbd4733dbaffa58614ff",
+  "exc2026_cross_species_ephys.csv": "85aaa945fb2f4476a40f01c8b0f6fd6516acddc4d2e040e166e0f516d5eb278d",
+  "exc2026_macaque_ephys.csv": "2bcfb0316e24e23ef0e3f54e9f3e6ed195489f41a662a2609103e678886406fb",
+  "exc2026_macaque_dendrite.csv": "5421bb671eceda15357fb2060df31585ed13014382ea8f8c34d227c540cbc773",
+  "exc2026_mouse_ephys.csv": "61692648fca5d5cd67d22e5c23700b23fb3d743995ca76560f5e061db9d2f493",
+  "exc2026_mouse_dendrite.csv": "65b6c0920e1e9f5ba6cb2575655a48ac616b3b1285ba5b9bd2bff560e9e6dbdb",
+  "berg2021_human_mouse_ephys.csv": "67755e52219ddc8918cd6074dac99a515e1e13ca92dc7a74808ee86295dccde5",
+  "berg2021_human_L23_raw.csv": "d3f69855740236dac78832bdadaa259e29ab32d8a7b3d7dcc1680f9ef66e6ae3",
+  "berg2021_mouse_L23_raw.csv": "1241b2e679315a9e047011480b5b8a5d4b379a0b87cd2faa8bf2eb477e8f4cb4",
+  "patchseq_meta_human_berg2021.csv": "bce08c17d9489cc14f2d04a9611b894da95620a632dfc7eb2bd5e227272a7730",
+  "patchseq_meta_mouse_gouwens2020.csv": "2eb2a02ee1dd275b457055d6d4d57f2942d8c6d3cf329e820002010c7943c142",
+  "scala_m1_ephys.csv": "32825f3837d7ce1144aa1521b23122a5df0da961a92021e12766e9cbec4998e6",
+  "scala_m1_meta.csv": "5c47ec8c5437bba95d4b75dd66896e33aa67dce294621982a466ad23abcf63d4",
+  "scala_m1_phys_temp_ephys.csv": "94521bfa0f6bc32b00fffa2f847fcc448e407ba6d537a5925c23cc6196b3f61f",
+  "scala_m1_phys_temp_meta.csv": "c351cafebe561db6e349b6805717632766849a1bfe0d038f85ccf9b11e4a8f92",
+  "cut_depth_human.csv": "d2bf86f7150c314be1cc4b4b3c0fb60f8c6c4b814a87419ff5a79704f80a02a2",
+  "cut_depth_macaque.csv": "ca6d07c013fa1cddabc3dd2e3ebb1a4c22fbd3c7ea63c582e202996f496f0dde",
+  "cut_depth_mouse.csv": "d2ffe06907374280262d6a491d458ba7876f981b9a2cb1507f9543cce3a5f5f0"
+}

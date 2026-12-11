@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{placeins}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\parskip}{4pt}
+\newcommand{\um}{\,\text{\textmu m}}
+\newcommand{\us}{\,\text{\textmu s}}
+\input{numbers.tex}
+
+\title{\textbf{Axonal path-length and calibre-weighted delay dispersion among sibling synapses of cortical interneurons follow 3D spatial spread, not cell class: a controlled analysis of the MICrONS volume}}
+\author{Alp Albayrak\\[2pt]
+\small Independent Researcher, Istanbul, T\"urkiye\\
+\small ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{11 December 2026 (version 4)}
+
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.88}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a cortical interneuron makes several synapses onto one target cell, a spike reaches these sibling synapses at slightly different times because their axonal paths from the soma differ. Across \regN{} multi-synapse connections of \regG{} interneurons onto excitatory neurons in the MICrONS mouse visual cortex volume, perisomatic-targeting cells have half the axonal path-length dispersion of distal-dendrite-targeting cells (cell medians \mainDLA{} versus \mainDLB\um; ratio \mainDLR, 95\% CI \mainDLCI). This gap does not indicate that perisomatic axons tune delays to a target: perisomatic sibling synapses also sit closer together in three-dimensional (3D) space (\mainDEA{} versus \mainDEB\um), and adjusting for 3D spatial spread removes the class difference (fold \regS, CI \regSCI). Within an axon, sibling boutons differ in path length just like non-sibling boutons onto different targets at the same 3D separation. Using the \nColTrees{} completely proofread \(1\um\)-spaced SWC skeletons of the V1 cortical column---which record electron-microscopic equivalent-cylinder radii along both axons and target dendrites (\nDualSyn{} dual-snapped inhibitory synapses, \nMultiConn{} multi-synapse connections)---we test whether branch calibre, proximal myelination, manual basket/Martinotti labels, or postsynaptic dendritic geometry alter this conclusion. Under cable conduction scaling \(v(r)\propto\sqrt{r}\), controlling for 3D bouton spread collapses unique four-class morphological variance in arrival-time dispersion by \hOneCollapsePct\% (unadjusted \rawDTCPTCRatio-fold automated \texttt{DTC/PTC} reduced to \adjDTCPTCRatio-fold; manual \texttt{MC/BC} \rawMCBCRatio-fold reduced to \adjMCBCRatio-fold, \(p=\adjMCBCP\)). Within \hTwoCells{} individual axons, sibling boutons match 3D-distance-matched non-sibling boutons in calibre-weighted delay (geometric mean \hTwoGeo, cell median \hTwoMed), and longer post-bifurcation branches show no compensatory thickening (\(\asymDRMeanNm\,\mathrm{nm}\) across \nAsymPairs{} pairs). Exact lowest-common-ancestor (LCA) decomposition shows that a median \lcaTrunkSharePct\% (\lcaTrunkMedUm\um) of soma-to-bouton cable lies on the shared trunk upstream of \(\mathrm{LCA}_{\mathrm{pre}}\) and cancels identically regardless of proximal myelination (\hybDTCPTCRatioThree-fold under \(4\times\) trunk myelination plus \(30\us\) branch delays). Finally, 3D extracellular spread governs presynaptic dispersion \hrBetaRatio{} times more strongly than postsynaptic dendritic tree geodesic distance, and combined pre-plus-post loop covariance is positive (\(\hFiveRhoMean\)), refuting somatic delay-line compensation.
+\end{abstract}
+
+\section{Introduction}
+
+Connections between neocortical neurons typically comprise multiple synaptic contacts, particularly for GABAergic interneurons: a single basket cell often places ten or more boutons on one pyramidal cell~\cite{tamas1997,kubota2015}. Because each bouton sits at its own cable distance from the soma, a presynaptic spike arrives at sibling release sites asynchronously. Perisomatic inhibition is widely associated with sub-millisecond temporal precision and fast parvalbumin-interneuron signalling~\cite{hu2014}. A natural morphological question is therefore whether perisomatic-targeting axons arrange their branches to equalize arrival times across sibling synapses onto a target, relative to interneurons that innervate distal dendrites.
+
+Dense electron-microscopy (EM) reconstructions in the MICrONS mouse visual cortex volume~\cite{microns2025,schneidermizell2025} allow a direct test, provided an obvious geometric confound is separated first. Perisomatic-targeting cells (PTCs) place their boutons on the soma and proximal dendrites---a target zone only a few tens of micrometres wide---whereas distal-targeting cells (DTCs) distribute boutons across wide dendritic arbors. Boutons close together in 3D space will ordinarily lie at similar cable distances from the soma without any timing specialization of the axon.
+
+Even after path-length geometry is controlled, four specifically mammalian biophysical questions must be tested before drawing conclusions about conduction timing. First, conduction velocity scales with axonal radius~\cite{hodgkin1954}; thicker terminal branches or compensatory thickening of longer post-bifurcation collaterals could equalize arrival times despite unequal path lengths. Second, parvalbumin basket cells carry patchy myelination concentrated on proximal axonal trunks~\cite{stedehouder2017,stedehouder2019,micheva2021}. Third, automated classifier labels (\texttt{PTC}, \texttt{DTC}, \texttt{ITC}, \texttt{STC}) differ for roughly one-fifth of cells from expert manual basket and Martinotti curations (\texttt{BC}, \texttt{MC}, \texttt{BPC}, \texttt{NGC}). Fourth, on the target side, presynaptic dispersion might track intracellular postsynaptic dendritic tree distance rather than 3D extracellular separation, or covary negatively with postsynaptic dendritic path length to equalize combined soma-to-soma loop latency. Here we evaluate both volume-wide axonal path-length dispersion and column-wide EM calibre-weighted delays, exact LCA shared-trunk cancellation, and postsynaptic dendritic geodesics.
+
+\section{Related work and what is new}
+
+\paragraph{MICrONS inhibitory census~\cite{schneidermizell2025}.} Schneider-Mizell et al.\ classified column interneurons and noted that PTCs have a higher fraction of multi-synapse boutons ``clumped'' within 15\um{} along the axon than DTCs (per-cell medians \colClumpPTC{} versus \colClumpDTC{} in their public table). Because soma-to-bouton path-length differences cannot exceed along-axon inter-bouton distances, smaller raw dispersion in PTCs is largely implied by bouton clumping, although the census did not quantify soma-to-bouton dispersion, adjust for 3D spatial spread, or compare sibling against non-sibling boutons.
+
+\paragraph{Axonal conduction, calibre and interneuron myelination~\cite{budd2010,stedehouder2017,stedehouder2019,micheva2021}.} Budd et al.~\cite{budd2010} studied whole-arbor latency spread in cat visual cortex without per-target sibling comparisons. Stedehouder et al.~\cite{stedehouder2017,stedehouder2019} and Micheva et al.~\cite{micheva2021} showed that patchy PV myelination sits predominantly on proximal axonal segments between early branch points and accelerates soma-to-target latency, while axons in specialized auditory and thalamocortical systems actively tune calibre or regional myelin for isochronicity~\cite{salami2003,seidl2010}. None of these studies decomposed cortical sibling paths at \(\mathrm{LCA}_{\mathrm{pre}}\) to test whether proximal myelination or post-bifurcation branch radii equalize within-connection arrival times.
+
+\section{Data and methods}
+
+\paragraph{Volume-wide skeleton and synapse table.} From the public MICrONS release~\cite{microns2025,reimann2025}, we assembled all \nCellsProof{} neurons with proofread axons and dendrites in release 1412 together with volume excitatory targets (\nCellsTable{} neurons, \nSynTable{} synapses, \nSynPos{} with 3D positions). Each presynaptic site was snapped to the nearest axon-labelled SWC vertex; retaining sites within 5\um{} (median \snapMed\um) yielded \nSynGood{} synapses from \nPreCells{} presynaptic neurons forming \nConn{} multi-synapse connections (\(k\ge 2\); \texttt{aibs\_metamodel\_mtypes\_v661\_v2} labels). No synapse ID or within-cell coordinate was duplicated, path length exceeded straight-line soma distance up to snap tolerance (median tortuosity \tortMed), and across \colShared{} synapses shared with the independent column archive, path lengths agreed at \(r=\colR\) (median difference \colAbsMed\um).
+
+For each multi-synapse connection \((u,v)\) in the volume analysis, path-length dispersion \(D_L\) and 3D spatial spread \(D_E\) are the mean pairwise differences across the \(k(k-1)/2\) bouton pairs:
+\[
+D_L=\frac{2}{k(k-1)}\sum_{i<j}\lvert L_i-L_j\rvert ,\qquad
+D_E=\frac{2}{k(k-1)}\sum_{i<j}\lVert\mathbf{x}_i-\mathbf{x}_j\rVert .
+\]
+Each presynaptic neuron with \(\ge 3\) connections contributes its median across connections; classes are compared by median ratios (5,000-resample cell bootstrap 95\% CIs, Mann--Whitney tests, AUC), \(D_E\) stratification, cell-clustered OLS on \(\log_2(D_L+1\um)\), target-soma distance compartments (\(<15\), 15--50, \(>50\um\)), and within-axon sibling versus distance-matched non-sibling bouton comparisons across 22 Euclidean separation bins.
+
+\paragraph{Proofread V1 column archive with EM cylinder radii and dual snapping.} For calibre-weighted delay, LCA trunk, manual cell-type and postsynaptic dendritic tests, we used the unmodified CC~BY~4.0 column archive of Schneider-Mizell et al.~\cite{schneidermizell2025,columndata} (\href{https://doi.org/10.5281/zenodo.16905603}{doi:10.5281/zenodo.16905603}): \texttt{cell\_types.csv} (automated \texttt{PTC}~\(=58\), \texttt{DTC}~\(=54\), \texttt{ITC}~\(=29\), \texttt{STC}~\(=22\); manual \texttt{BC}~\(=59\), \texttt{MC}~\(=41\), \texttt{BPC}~\(=33\), \texttt{NGC}~\(=17\); 1,188 excitatory targets), \texttt{inhibitory\_synapses\_onto\_column.csv} (\nRawSyn{} synapses), and \texttt{skeletons\_swc.zip} (\nColTrees{} SWC trees sampled at \(1\um\) spacing with EM equivalent-cylinder radius \(r\) and soma/axon/dendrite tags), cross-checked against \texttt{vortex\_manual\_myelination\_v0\_v1412.parquet}~\cite{microns2025}. An exact 3D affine map from \((4,4,40)\,\mathrm{nm}\) voxel coordinates to pia-aligned micrometre coordinates achieved maximum residual \(6.98\times 10^{-11}\um\). Snapping presynaptic terminals exclusively to axonal vertices (median \medPreSnap\um) and postsynaptic sites exclusively to somatodendritic vertices (median \medPostSnap\um) within \(\le 5.0\um\) retained \nDualSyn{} dual-snapped synapses (94.8\%) forming \nMultiConn{} multi-synapse connections (\nHighKConn{} with \(k\ge 4\)).
+
+\paragraph{Calibre-weighted cable delay, exact LCA decomposition, and dendritic geodesics.} Along each axonal edge \(e\) of length \(\Delta s_e\) and harmonic-mean cylinder radius \(r_e\) (clamped to \([0.05,2.0]\um\)), classical unmyelinated conduction scaling~\cite{hodgkin1954} gives \(v_{\mathrm{cal}}(r_e)=v_0\sqrt{r_e/r_0}\) and segment delay \(\Delta\tau_{\mathrm{cal}}(e)=\Delta s_e/v_{\mathrm{cal}}(r_e)\) anchored to cortical PV axon measurements (\(v_0=0.50\,\mathrm{m/s}\) at \(r_0=0.20\um\)~\cite{hu2014,micheva2021}; scale-free in \(\log_2\) regressions because \(v_0/\sqrt{r_0}\) enters only the intercept, with linear \(v\propto r\) checked in sensitivity). A hybrid proximal-myelination plus branch-slowing model accelerates edges within \(150\um\) of the soma and \(r_e\ge 0.25\um\) by \(4\times\)~\cite{stedehouder2019,micheva2021} and adds \(30\us\) per axonal bifurcation traversed. For any sibling pair \((i,j)\) with exact tree lowest common ancestor \(w=\mathrm{LCA}_{\mathrm{pre}}(i,j)\), shared trunk cable \(L_{\mathrm{pre}}(w)\) and shared trunk delay \(\tau_{\mathrm{soma}\to w}\) cancel identically in \(|\tau(i)-\tau(j)|=|\tau_{w\to i}-\tau_{w\to j}|\), while postsynaptic dendritic tree geodesic distance is \(d_{\mathrm{tree,post}}(i,j)=L_{\mathrm{post}}(i)+L_{\mathrm{post}}(j)-2L_{\mathrm{post}}(\mathrm{LCA}_{\mathrm{post}}(i,j))\). Pairwise connection medians \(D_E\), \(D_{L,\mathrm{pre}}\), \(D_{\tau,\mathrm{cal}}\), \(D_{\tau,\mathrm{hyb}}\) and \(D_{L,\mathrm{post}}\) were analysed with neuron-clustered Liang--Zeger CR1 regressions, two one-sided equivalence tests (TOST), and step-down Holm--Bonferroni control (\(m=5\)) across the five column tests.
+
+\section{Results}
+
+\subsection{Sibling synapses of perisomatic-targeting cells differ half as much in path length, and the difference follows 3D spatial spread}
+
+Across the full MICrONS volume (Table~\ref{tab:classes}, Figure~\ref{fig:main}), cell-median path-length dispersion is \mainDLA\um{} across \mainDLNA{} PTCs (95\% CI \mainDLciA) versus \mainDLB\um{} across \mainDLNB{} DTCs (CI \mainDLciB; ratio \mainDLR, CI \mainDLCI, Mann--Whitney \(p=\) \mainDLP, AUC \mainDLAUC; standard-deviation ratio \mainSDR), despite identical mean soma-to-bouton path lengths (\mainLmA{} and \mainLmB\um). Sibling boutons of PTCs are also more compact in 3D space (\mainDEA{} versus \mainDEB\um; ratio \mainDER, CI \mainDECI; cell-level Spearman \(\rho=\) \rhoCell).
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_classes.tex}}
+\caption{Volume-wide multi-synapse connections onto excitatory neurons by presynaptic class (medians over cells with \(\ge 3\) connections).}
+\label{tab:classes}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig1_main.pdf}
+\caption{Volume-wide path-length dispersion \(D_L\) (A), 3D spatial spread \(D_E\) (B), and their common cell-level trend (C; dotted line, equality).}
+\label{fig:main}
+\end{figure}
+
+Comparing connections at matched spatial spread removes nearly all of the class difference (Table~\ref{tab:strata}, Table~\ref{tab:regression}, Figure~\ref{fig:controls}A). Below 20\um{} spread---where \shareSmallPTC\% of PTC connections but only \shareSmallDTC\% of DTC connections reside---dispersions match; above 80\um{} (\shareLargePTC\% of PTC versus \shareLargeDTC\% of DTC connections), only a modest 1.25-fold arbor difference appears. In cell-clustered regression across \regN{} connections (\regG{} cells), the unadjusted \regU-fold DTC/PTC ratio remains \regKL{} after controlling for \(k\) and \(\bar L\), but drops to \regS{} (CI \regSCI, \(p=\) \regSP; \(R^2\) rising from \regURsq{} to \regSRsq) once \(\log_2 D_E\) is controlled (\regSQ{} with quadratic spread; \regT{} controlling for target-soma distance alone; \colRegU{} to \colRegS{} in the independent column recomputation). Fixing target-soma distance strata likewise brings PTC, DTC and excitatory dispersions close together (Table~\ref{tab:compartment}; beyond 50\um{}, DTC/PTC ratio \distDLR, CI \distDLCI; at equal spread, excitatory over PTC fold \regExc). Across \repCount{} volume subsets (Figure~\ref{fig:replication}), the raw ratio stays between \repMin{} and \repMax{} and never exceeds the spatial-spread ratio.
+
+\begin{table}[!htb]
+\centering\small
+\input{tab_strata.tex}
+\caption{Path-length dispersion \(D_L\) within strata of 3D spatial spread \(D_E\).}
+\label{tab:strata}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small
+\input{tab_regression.tex}
+\caption{Cell-clustered regression of \(\log_2(D_L+1\um)\) on presynaptic class (DTC over PTC).}
+\label{tab:regression}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_compartment.tex}}
+\caption{Connections grouped by mean straight-line distance of sibling synapses from the target soma.}
+\label{tab:compartment}
+\end{table}
+
+\subsection{Within an axon, sibling synapses match distance-matched non-sibling boutons}
+
+If an interneuron axon actively equalized path lengths to individual targets, sibling bouton pairs onto the same cell would differ less in path length than equally separated bouton pairs of the same axon onto different cells. Across 22 distance bins, they do not (Figure~\ref{fig:controls}B,C): the cell-median ratio of sibling to matched non-sibling \(|\Delta L|\) is \nullPTCratio{} across \nullPTCn{} PTCs (CI \nullPTCratioCI, mean percentile \nullPTCpct) and \nullDTCratio{} across \nullDTCn{} DTCs (CI \nullDTCratioCI, percentile \nullDTCpct; class difference \(p=\) \nullPDpctP). Moreover, the non-sibling curves themselves explain the 1.15--1.25-fold residual difference at 32--160\um{} separations (e.g., \binHundredNSB{} versus \binHundredNSA\um{} at 100--130\um{}, \(p=\) \binHundredNSP): basket-cell arbors wrap concentrically around their soma, whereas ascending Martinotti axons place distant boutons more nearly in series~\cite{budd2010}.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig2_controls.pdf}
+\caption{Spatial-spread and within-axon controls. (A) Cell-median \(D_L\) within \(D_E\) strata. (B) Median \(|\Delta L|\) versus 3D separation for sibling pairs (solid) and non-sibling pairs onto different targets (dashed) of the same axon. (C) Per-cell sibling/non-sibling ratio.}
+\label{fig:controls}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.90\linewidth]{fig3_replication.pdf}
+\caption{DTC/PTC ratio of cell medians across \repCount{} data subsets for path-length dispersion \(D_L\) (black circles) and 3D spatial spread \(D_E\) (grey squares).}
+\label{fig:replication}
+\end{figure}
+
+\subsection{EM axonal calibre and manual basket/Martinotti labels preserve the 3D spatial-spread collapse}
+
+Evaluating cable conduction scaling \(v(r)\propto\sqrt{r}\) directly on the \nColTrees{} \(1\um\)-spaced EM-radius SWC skeletons of the proofread V1 column tests whether axonal diameter alters the purely geometric conclusion (Table~\ref{tab:mtypes}, Table~\ref{tab:horserace}, Figure~\ref{fig:calibre}). Unadjusted cell-median calibre-weighted arrival-time dispersion \(D_{\tau,\mathrm{cal}}\) is \ptcTauMed\us{} in \texttt{PTC} versus \dtcTauMed\us{} in \texttt{DTC}---a \rawDTCPTCRatio-fold automated \texttt{DTC/PTC} ratio (\(p=3.05\times 10^{-32}\)) and a \rawMCBCRatio-fold ratio between manually curated Martinotti and basket cells (\texttt{MC/BC}, \(p=3.79\times 10^{-31}\)).
+
+\begin{table}[!htb]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_mtypes_calibre_lca.tex}}
+\caption{Cell-median 3D spread, presynaptic cable dispersion, calibre-weighted delay dispersion \(D_{\tau,\mathrm{cal}}\), hybrid myelin-plus-branch delay \(D_{\tau,\mathrm{hyb}}\), shared pre-LCA trunk percentage, and terminal axonal radius \(r_{\mathrm{term}}\) across the V1 column.}
+\label{tab:mtypes}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.98\linewidth]{fig4_calibre_delay_collapse.pdf}
+\caption{(A) Calibre-weighted arrival-time dispersion \(D_{\tau,\mathrm{cal}}\) against 3D bouton spread \(D_E\) across \hOneN{} column connections (\(\beta_{\log_2 D_E}=\hOneBetaDE\)). (B) Collapse of raw automated \texttt{DTC/PTC} and manual \texttt{MC/BC} ratios after adjusting for \(D_E\) under unmyelinated calibre scaling and hybrid proximal myelination plus branch delays.}
+\label{fig:calibre}
+\end{figure}
+
+Controlling for \(\log_2 D_E\) across all \hOneN{} positive-dispersion connections (\hOneG{} interneurons) collapses the variance uniquely attributable to the four morphological classes by \hOneCollapsePct\% (unique \(\Delta R^2\) dropping from \hOneRsqCls{} to \hOneDeltaRsq; \(\beta_{\log_2 D_E}=\hOneBetaDE\), 95\% CI \hOneCIDE, \(t=\hOneTDE\), \(p_{\mathrm{Holm5}}=9.68\times 10^{-124}\)). The \(D_E\)-adjusted ratio shrinks from \rawDTCPTCRatio-fold to \adjDTCPTCRatio-fold in automated \texttt{DTC/PTC} (CI \adjDTCPTCCI, \(p=\adjDTCPTCP\)) and from \rawMCBCRatio-fold to \adjMCBCRatio-fold in manual \texttt{MC/BC} (CI \adjMCBCCI, \(p=\adjMCBCP\); linear scaling \(v\propto r\) likewise collapses unique class variance by 95.3\%). Roughly 92\% of the raw two-fold timing ratio thus reflects 3D bouton placement, while the small residual 6--7\% reflects slightly thicker basket-cell terminal collaterals (median radius \ptcRadMed{} versus \dtcRadMed\um).
+
+Within individual axons (\hTwoCells{} column interneurons; Figure~\ref{fig:lca}A), sibling boutons match 3D-distance-matched non-sibling boutons in calibre-weighted delay: the geometric-mean ratio is \hTwoGeo{} (95\% CI \hTwoCI, cell median \hTwoMed; \texttt{PTC} \hTwoPTCGeo{} across \hTwoPTCN{} cells; \texttt{DTC} \hTwoDTCGeo{} across \hTwoDTCN{} cells), well within \(\pm 10\%\) equivalence (\(t_{\mathrm{low}}=\hTwoTLow\), \(t_{\mathrm{high}}=\hTwoTHigh\), \(p_{\mathrm{Holm5}}=6.57\times 10^{-6}\)). Across \nAsymPairs{} asymmetric post-LCA sibling pairs whose branch lengths differ by \(\ge 10\um\), the longer branch has virtually the same EM cylinder radius as the shorter branch (mean difference \(\asymDRMeanNm\,\mathrm{nm}\); \texttt{PTC} \(\asymDRPTCNm\,\mathrm{nm}\), \texttt{DTC} \(\asymDRDTCNm\,\mathrm{nm}\)), ruling out compensatory collateral thickening.
+
+\subsection{Shared pre-bifurcation trunks cancel proximal interneuron myelination}
+
+Decomposing every sibling pair at its exact presynaptic lowest common ancestor \(w=\mathrm{LCA}_{\mathrm{pre}}(i,j)\) explains why patchy proximal PV myelination~\cite{stedehouder2017,stedehouder2019,micheva2021} barely alters within-connection arrival-time scatter (Figure~\ref{fig:lca}B). Because both spikes traverse the same path from the soma to \(w\), any acceleration along the shared trunk cancels identically in \(|\tau(i)-\tau(j)|\). Across all \nMultiConn{} multi-synapse connections, a median \lcaTrunkSharePct\% of soma-to-bouton axonal cable (median shared trunk \lcaTrunkMedUm\um; \ptcTrunkSharePct\% in \texttt{PTC}, \itcTrunkSharePct\% in \texttt{ITC}) lies upstream of \(\mathrm{LCA}_{\mathrm{pre}}\), and sibling branches differ by a median of \postLCADeltaBP{} post-LCA bifurcations. Under the hybrid model combining \(4\times\) proximal thick-trunk myelination with \(30\us\) delay per branch point (Table~\ref{tab:horserace}), the \(D_E\)-adjusted \texttt{DTC/PTC} ratio remains \hybDTCPTCRatioThree-fold (95\% CI \hybDTCPTCCI), passing \(\pm 15\%\) equivalence (\(p_{\mathrm{Holm5}}=\hybTOSTP\)).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.98\linewidth]{fig5_within_axon_and_lca_myelin.pdf}
+\caption{(A) Geometric-mean within-axon ratio of sibling to distance-matched non-sibling calibre-weighted delay difference \(|\Delta\tau_{\mathrm{cal}}|\) across column interneurons (green band, \(\pm 10\%\) equivalence). (B) Cell-median percentage of soma-to-bouton axonal cable lying on the shared trunk upstream of \(\mathrm{LCA}_{\mathrm{pre}}\).}
+\label{fig:lca}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_controls_horserace.tex}}
+\caption{Column-wide biophysical and postsynaptic dendritic controls across \nColTrees{} EM-radius SWC skeletons.}
+\label{tab:horserace}
+\end{table}
+
+\subsection{Presynaptic dispersion tracks 3D extracellular space rather than postsynaptic dendritic cable, with positive pre-plus-post covariance}
+
+Entering 3D extracellular Euclidean spread \(\log_2 D_E\) and exact postsynaptic intracellular dendritic tree geodesic spread \(\log_2 D_{L,\mathrm{post}}\) simultaneously across \hFourN{} dual-snapped multi-synapse connections tests whether presynaptic arbors track target dendritic topology (Figure~\ref{fig:dendrite}A). Extracellular 3D separation dominates intracellular dendritic cable by \hrBetaRatio-fold: \(\beta_{\log_2 D_E}=\hrBetaDE\) (\(t=\hrTDE\), \(p=3.10\times 10^{-50}\)) versus \(\beta_{\log_2 D_{L,\mathrm{post}}}=\hrBetaDLPost\) (\(t=\hrTDLPost\), \(p=3.88\times 10^{-6}\); difference \(\hrDiffBeta\), \(t=\hrDiffT\), \(p_{\mathrm{Holm5}}=1.04\times 10^{-19}\)), leaving zero residual class effect (\texttt{PTC} \(p=\hrPTCP\), \texttt{ITC} \(p=\hrITCP\), \texttt{STC} \(p=\hrSTCP\)). Even among \discN{} cross-branch connections where sibling synapses land on separate dendritic branches (\(D_{L,\mathrm{post}}\ge 2D_E\)), presynaptic dispersion correlates more strongly with 3D Euclidean separation (\(\rho=\discRhoDE\)) than with postsynaptic dendritic tree distance (\(\rho=\discRhoDLPost\)).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.98\linewidth]{fig6_dendritic_geodesic_and_loop_cov.pdf}
+\caption{(A) Multivariable elasticity of presynaptic dispersion with respect to 3D extracellular bouton spread \(D_E\) versus exact postsynaptic dendritic tree geodesic distance \(D_{L,\mathrm{post}}\). (B) Distribution of within-connection normalized pre-plus-post cable covariance \(\rho_{\mathrm{cov}}(L_{\mathrm{pre}},L_{\mathrm{post}})\) across \hFiveN{} multi-synapse connections (\(k\ge 4\)).}
+\label{fig:dendrite}
+\end{figure}
+
+Finally, across \hFiveN{} higher-multiplicity connections (\(k\ge 4\), \hFiveG{} interneurons; Figure~\ref{fig:dendrite}B), normalized covariance \(\rho_{\mathrm{cov}}(L_{\mathrm{pre}},L_{\mathrm{post}})=2\,\mathrm{Cov}(L_{\mathrm{pre}},L_{\mathrm{post}})/[\mathrm{Var}(L_{\mathrm{pre}})+\mathrm{Var}(L_{\mathrm{post}})]\) averages \hFiveRhoMean{} (95\% CI \hFiveRhoCI, median \hFiveRhoMed, \(t=\hFiveRhoT\), \(p_{\mathrm{Holm5}}=1.46\times 10^{-12}\); \texttt{PTC} \hFivePTCRho, \texttt{DTC} \hFiveDTCRho; delay covariance \hFiveRhoTauMean). Local cortical axons and dendrites co-extend away from their somata in parallel rather than trading longer presynaptic paths against shorter postsynaptic paths.
+
+\FloatBarrier
+\section{Discussion}
+
+Across both the full MICrONS volume and its completely proofread V1 column, perisomatic-targeting interneurons exhibit roughly half the axonal path-length and calibre-weighted delay dispersion of dendrite-targeting interneurons, yet this difference is overwhelmingly geometric. Basket cells place sibling boutons within a compact perisomatic zone, dendrite-targeting interneurons spread them across wide arbors, and controlling for 3D spatial spread explains roughly 92--100\% of the class contrast---leaving only a 6--7\% calibre residual from slightly thicker basket-cell terminal branches. Within individual axons, sibling boutons onto a common target show neither shorter paths, better calibre-weighted synchrony, nor compensatory thickening of longer post-bifurcation collaterals compared with unrelated boutons at the same 3D separation. Because \lcaTrunkSharePct\% of soma-to-bouton cable lies upstream of \(\mathrm{LCA}_{\mathrm{pre}}\), proximal PV myelination accelerates absolute connection latency~\cite{micheva2021} without altering relative arrival times among sibling boutons. On the target side, presynaptic spread follows 3D extracellular proximity six times more strongly than postsynaptic dendritic cable distance, with positive pre-plus-post covariance.
+
+\paragraph{Limitations.} (1) All measurements come from a single adult mouse V1 volume (\(N=1\) animal). (2) Cable velocities \(v(r)\) and branch delays are morphological calculations from static EM cylinder radii, not direct axonal recordings from these reconstructed cells; nodal sodium-channel density, activity-dependent spike broadening, and temperature modulate physiological latencies~\cite{hu2014,micheva2021}. (3) Skeleton vertices are spaced at \(1\um\), making sub-5\um{} path differences noisy, and volume-wide axons outside the proofread column are mostly partially extended. (4) Direct manual myelin tags in \texttt{vortex\_manual\_myelination\_v0} cover only three column PTCs, so our myelination check relies primarily on morphology-wide proximal/thick-trunk myelination rules informed by array-tomography studies~\cite{stedehouder2019,micheva2021}. (5) Chandelier-cell cartridges onto axon initial segments were not analysed separately.
+
+\section*{Changes from version 3}
+Version~3 (\href{https://doi.org/10.5281/zenodo.25047234}{doi:10.5281/zenodo.25047234}) analysed axonal path length in micrometres and noted four unresolved mammalian cortical questions: axonal branch calibre, proximal PV myelination, classifier versus manual basket/Martinotti labels, and 3D straight-line spread versus postsynaptic dendritic geometry (Limitations~2, 6, 7 and~9), concluding with a proposed within-axon timing test. Rather than releasing those follow-up analyses as a separate companion preprint, version~4 incorporates the column-wide \(1\um\) EM-radius calibre-delay models, manual \texttt{BC/MC} comparisons, exact \(\mathrm{LCA}_{\mathrm{pre}}\) trunk/myelination decomposition, within-axon calibre-delay equivalence and branch-radius tests, and postsynaptic dendritic geodesic plus pre-plus-post loop covariance analyses directly into this paper.
+
+\section*{Data and code availability}
+Code, JSON/NPZ outputs and manuscript build and independent verification scripts are archived at \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws} under \path{pipelines/paper2_controls_v3/}, \path{pipelines/paper9_column_calibre_lca_v1/} and \path{papers/paper2_v4/}. Upstream CC~BY~4.0 datasets are hosted by the MICrONS Consortium (\url{https://www.microns-explorer.org})~\cite{microns2025}, Reimann~\cite{reimann2025} (\href{https://doi.org/10.5281/zenodo.16744240}{doi:10.5281/zenodo.16744240}), and Schneider-Mizell et al.~\cite{schneidermizell2025,columndata} (\href{https://doi.org/10.5281/zenodo.16905603}{doi:10.5281/zenodo.16905603}); raw tables are not redistributed.
+
+\section*{Use of AI systems}
+The author initiated and directed this project, formulated its hypotheses and control analyses, supervised the AI-assisted computational and verification workflow (Google Gemini and Anthropic Claude), decided which results to release, and is responsible for the content. All calculations were verified by automated unit tests and zero-shared-code second implementations; this preprint has not yet been reviewed by human journal referees.
+
+\begin{thebibliography}{99}\small
+\bibitem{tamas1997} G.~Tam\'as, E.~H.~Buhl and P.~Somogyi, Fast IPSPs elicited via multiple synaptic release sites by different types of GABAergic neurone in the cat visual cortex, \emph{J.\ Physiol.} 500(3) (1997), 715--738, \href{https://doi.org/10.1113/jphysiol.1997.sp022054}{doi:10.1113/jphysiol.1997.sp022054}.
+\bibitem{kubota2015} Y.~Kubota, S.~Kondo, M.~Nomura et al., Functional effects of distinct innervation styles of pyramidal cells by fast spiking cortical interneurons, \emph{eLife} 4 (2015), e07919, \href{https://doi.org/10.7554/eLife.07919}{doi:10.7554/eLife.07919}.
+\bibitem{hu2014} H.~Hu and P.~Jonas, A supercritical density of Na\(^+\) channels ensures fast signaling in GABAergic interneuron axons, \emph{Nat.\ Neurosci.} 17(5) (2014), 686--693, \href{https://doi.org/10.1038/nn.3678}{doi:10.1038/nn.3678}.
+\bibitem{microns2025} The MICrONS Consortium, Functional connectomics spanning multiple areas of mouse visual cortex, \emph{Nature} 640 (2025), 435--447, \href{https://doi.org/10.1038/s41586-025-08790-w}{doi:10.1038/s41586-025-08790-w}.
+\bibitem{schneidermizell2025} C.~M.~Schneider-Mizell, A.~L.~Bodor, D.~Brittain et al., Inhibitory specificity from a connectomic census of mouse visual cortex, \emph{Nature} 640 (2025), 448--458, \href{https://doi.org/10.1038/s41586-024-07780-8}{doi:10.1038/s41586-024-07780-8}.
+\bibitem{columndata} C.~Schneider-Mizell, A.~Bodor, D.~Brittain et al., Data for Cell-type-specific inhibitory circuitry from a connectomic census of mouse visual cortex, Zenodo (2025), \href{https://doi.org/10.5281/zenodo.16905603}{doi:10.5281/zenodo.16905603}.
+\bibitem{reimann2025} M.~W.~Reimann, Connectomics of (part of) the MICrONS mm3 dataset, version 3.0.0, Zenodo (2025), \href{https://doi.org/10.5281/zenodo.16744240}{doi:10.5281/zenodo.16744240}.
+\bibitem{hodgkin1954} A.~L.~Hodgkin, A note on conduction velocity, \emph{J.\ Physiol.} 125(1) (1954), 221--224, \href{https://doi.org/10.1113/jphysiol.1954.sp005152}{doi:10.1113/jphysiol.1954.sp005152}.
+\bibitem{budd2010} J.~M.~L.~Budd, K.~Kov\'acs, A.~S.~Ferecsk\'o, P.~Buz\'as, U.~T.~Eysel and Z.~F.~Kisv\'arday, Neocortical axon arbors trade-off material and conduction delay conservation, \emph{PLoS Comput.\ Biol.} 6(3) (2010), e1000711, \href{https://doi.org/10.1371/journal.pcbi.1000711}{doi:10.1371/journal.pcbi.1000711}.
+\bibitem{stedehouder2017} J.~Stedehouder, J.~J.~Couey, D.~Brizee et al., Fast-spiking parvalbumin interneurons are frequently myelinated in the cerebral cortex of mice and humans, \emph{Cereb.\ Cortex} 27(10) (2017), 5001--5013, \href{https://doi.org/10.1093/cercor/bhx203}{doi:10.1093/cercor/bhx203}.
+\bibitem{stedehouder2019} J.~Stedehouder, D.~Brizee, G.~Slotman et al., Local axonal myelination regulates cortical interneuron response properties and local circuit inhibition, \emph{eLife} 8 (2019), e48615, \href{https://doi.org/10.7554/eLife.48615}{doi:10.7554/eLife.48615}.
+\bibitem{micheva2021} K.~D.~Micheva, M.~Kiraly, M.~M.~Perez and D.~V.~Madison, Conduction velocity along the local axons of parvalbumin interneurons correlates with the degree of axonal myelination, \emph{Cereb.\ Cortex} 31(7) (2021), 3374--3392, \href{https://doi.org/10.1093/cercor/bhab018}{doi:10.1093/cercor/bhab018}.
+\bibitem{salami2003} M.~Salami, C.~Itami, T.~Tsumoto and F.~Kimura, Change of conduction velocity by regional myelination yields constant latency irrespective of distance between thalamus and cortex, \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} 100(10) (2003), 6174--6179, \href{https://doi.org/10.1073/pnas.0937380100}{doi:10.1073/pnas.0937380100}.
+\bibitem{seidl2010} A.~H.~Seidl, E.~W.~Rubel and D.~M.~Harris, Mechanisms for adjusting interaural time differences to achieve binaural coincidence detection, \emph{J.\ Neurosci.} 30(1) (2010), 70--80, \href{https://doi.org/10.1523/JNEUROSCI.3464-09.2010}{doi:10.1523/JNEUROSCI.3464-09.2010}.
+\end{thebibliography}
+\end{document}

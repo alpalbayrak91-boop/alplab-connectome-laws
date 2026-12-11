@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-11",
+    "title": "Calibre-weighted axonal delay, lowest-common-ancestor trunk cancellation, and postsynaptic dendritic geodesics among sibling synapses of a cortical column",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent Researcher, Istanbul, Turkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "description": "Pre-registered mammalian cortical follow-up test (Holm-Bonferroni m = 5, SEED = 20261211) across 1,350 completely proofread 1-micrometre SWC skeletons with electron-microscopic equivalent-cylinder radii and 75,909 dual-snapped inhibitory synapses (15,207 multi-synapse connections) in the MICrONS V1 cortical column (Schneider-Mizell et al. 2025, Nature 640:448-458, Zenodo 10.5281/zenodo.16905603), resolving mammalian cortical Limitations #2, #6, #7, #9 and the concluding timing test of DOI 10.5281/zenodo.25047234. Shows 98.1% collapse of four-class morphological variance in Hodgkin/Rushton calibre-weighted conduction-delay dispersion onto 3D Euclidean bouton spread (slope 0.767; automated DTC/PTC 2.23x to 1.07x; manual MC/BC 2.27x to 1.06x, p = 0.050), +-10% TOST equivalence of within-axon sibling and 3D-matched non-sibling calibre delay across 144 interneurons (geometric mean 0.972, cell median 0.998; +5.2 nm radius difference across 111,772 asymmetric post-bifurcation pairs), exact lowest-common-ancestor cancellation of 41.5% proximal axonal trunk preserving +-15% equivalence under 4x trunk myelination plus 30-microsecond bifurcation delays (1.087x), 6.1-fold dominance of 3D extracellular spread over exact postsynaptic dendritic tree geodesic distance (0.679 vs 0.112, t = 10.62), and positive pre-plus-post loop covariance (+0.140 across 6,304 k >= 4 connections).",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "connectomics",
+      "MICrONS",
+      "mouse visual cortex",
+      "cortical interneurons",
+      "axonal calibre",
+      "conduction delay",
+      "myelination",
+      "dendritic geodesic",
+      "lowest common ancestor"
+    ],
+    "version": "1.0.0",
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25047234",
+        "relation": "continues",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.16905603",
+        "relation": "isDerivedFrom",
+        "resource_type": "dataset",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/alpalbayrak91-boop/alplab-connectome-laws",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Preprint checked by zero-shared-code independent second-implementation verifiers and automated unit tests; not yet peer-reviewed by external human journal referees. Competing interests: none declared. AI disclosure: Alp Albayrak initiated and directed the study, mandated pre-registered control re-analyses, decided which results to release, and takes full responsibility for the content; AI systems (Claude, Gemini, Codex) contributed substantially to analysis, implementation, independent verification, and text."
+  }
+}

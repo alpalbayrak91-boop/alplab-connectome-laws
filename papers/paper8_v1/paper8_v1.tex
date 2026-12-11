@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{placeins}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\parskip}{4pt}
+\newcommand{\um}{\,\textmu m}
+\input{numbers.tex}
+
+\title{\textbf{Same-cell 3D morphology, electrotonic capacitance visibility, vibratome cut-depth truncation and recording-temperature calibration across mammalian cortical Patch-seq cohorts}}
+\author{Alp Albayrak\\[2pt]
+\small Independent Researcher, Istanbul, T\"urkiye\\
+\small ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a companion three-species Layer-5 (L5) Patch-seq comparison~\cite{albayrak2026p3}, pooled human--macaque differences in somatic steady-state input resistance (\(R_{\mathrm{in}}\)) were found to reflect both differential L5~IT versus L5~ET representation and a within-L5~IT human excess (+39.9~\(\mathrm{M\Omega}\)), accompanied by lower apparent somatic capacitance (\(C_{\mathrm{app}}=\tau_m/R_{\mathrm{in}}\), 183 vs 273~pF). Because \(C_{\mathrm{app}}\) in electrotonically extended trees cannot identify total membrane area~\cite{golowasch2009}, that study noted that same-cell 3D morphology, acute-slice geometry and temperature calibration were required to separate intrinsic membrane resistance from dendritic truncation and cable attenuation. Here we test five pre-registered hypotheses (Holm--Bonferroni \(m=5\)) across three open multimodal Patch-seq collections: Dalley et al.~\cite{dalley2026} (\hOneN{} human cells across 9 excitatory subclasses, plus macaque and mouse L5 cells with same-cell 3D reconstructions and vibratome cut-surface depths \(Z_{\mathrm{cut}}\)), Berg et al.~\cite{berg2021} (\bergHumN{} human and \bergMseN{} mouse L2/3~IT cells with same-cell 3D reconstructions), and Scala et al.~\cite{scala2020} (1,328 room-temperature 25\,\textdegree C vs 184 physiological-temperature 34\,\textdegree C mouse M1 recordings). First, deeper vibratome cut-surface depth \(Z_{\mathrm{cut}}\) increases reconstructed human 3D surface area \(A_{\mathrm{3D}}\) within subclasses by \zCutAreaBeta{} octaves per 100\um{} (\(p_{\mathrm{Holm5}}=0.00138\)) and lowers \(R_{\mathrm{in}}\) by \zCutRinBeta{} octaves per 100\um{}. Second, across 280 human excitatory neurons, \(\log_2 R_{\mathrm{in}}\) scales sub-isopotentially with \(\log_2 A_{\mathrm{3D}}\) at slope \(\beta=\cableBivBeta\) (\(R^2=\cableBivRsq,p_{\mathrm{Holm5}}=5.85\times 10^{-26}\); departure from the \(-1.00\) sphere law \(p=0.0063\)), weighting perisomatic area (\(\beta=\perisomBeta\)) above electrotonically distant apical area (\(\beta=\apicalBeta\)). Third, between primates and rodents, human L2/3~IT neurons have \bergAreaRatio-fold larger \(A_{\mathrm{3D}}\) yet \bergRinRatio-fold higher \(R_{\mathrm{in}}\) than mouse, yielding \bergRmRatio-fold higher area-normalized effective membrane resistance \(R_{m,\mathrm{eff}}=R_{\mathrm{in}}A_{\mathrm{3D}}\) (\bergRmHum{} vs \bergRmMse~\(\mathrm{k\Omega\,cm^2}\), \(p_{\mathrm{Holm5}}=5.76\times 10^{-11}\)) and 27\% lower somatic capacitance visibility (\(\eta_{\mathrm{vis}}=\bergEtaRatio\)-fold); in L5~IT, both human (\lFiveHumRm) and macaque (\lFiveMacRm~\(\mathrm{k\Omega\,cm^2}\)) exceed mouse (\lFiveMseRm, \(p=7.4\times 10^{-4}\)), whereas within reconstructed primates, human L5~IT cells have smaller intact in-slice \(A_{\mathrm{3D}}\) (\lFiveHumArea{} vs \lFiveMacArea\,\(\mu\mathrm{m}^2\)), leaving primate \(R_{m,\mathrm{eff}}\) (\(p=0.914\)) and \(A_{\mathrm{3D}}+Z_{\mathrm{cut}}\)-adjusted \(\log_2 R_{\mathrm{in}}\) (\lFiveHumMacAdjOct{} octaves, \(p=\lFiveHumMacAdjP\)) indistinguishable. Fourth, subthreshold HCN sag independently lowers \(\log_2 R_{\mathrm{in}}\) at fixed \(A_{\mathrm{3D}}\) and \(Z_{\mathrm{cut}}\) (\(\beta=\sagBetaNoSC,p_{\mathrm{Holm5}}=0.0056\); within-subclass \(\beta=\sagBetaWithSC,R^2=\jointRsq\)). Fifth, warming from 25\,\textdegree C to 34\,\textdegree C compresses spike upstroke/downstroke ratio by \tempUDROct{} octaves (\tempUDRFold-fold, \(p_{\mathrm{Holm5}}=2.50\times 10^{-37}\)) and \(R_{\mathrm{in}}\) by \tempRinOct{} octaves (\tempRinFold-fold), while keeping \(C_{\mathrm{app}}\) thermally invariant (\tempCappOct{} octaves, \(p=\tempCappP\)).
+\end{abstract}
+
+\section{Introduction}
+Comparative Patch-seq studies of mammalian neocortex must disentangle genuine species differences in specific membrane biophysics from transcriptomic cell-type sampling, passive dendritic cable geometry, acute brain-slice truncation, and recording protocol differences~\cite{eyal2016,beaulieu2018,berg2021,beaulieu2021,kalmbach2021,dalley2026}. In a companion re-analysis of temporal-cortex L5 Patch-seq tables~\cite{albayrak2026p3}, stratifying by transcriptomic projection subclass (L5~IT versus L5~ET) attenuated the cell-level human--macaque \(R_{\mathrm{in}}\) contrast by 59.9\%, yet a +39.9~\(\mathrm{M\Omega}\) human donor excess remained within L5~IT alongside a lower apparent somatic capacitance \(C_{\mathrm{app}}=\tau_m/R_{\mathrm{in}}\) (183 versus 273~pF).
+
+That finding posed an explicit biophysical puzzle~\cite{albayrak2026p3}. In a single isopotential compartment of specific membrane resistance \(R_m\) and specific capacitance \(c_m\approx 1.0\,\mu\mathrm{F\,cm^{-2}}=0.01\,\mathrm{pF\,\mu\mathrm{m}^{-2}}\), larger neurons have \emph{lower} \(R_{\mathrm{in}}=R_m/A\) and \emph{higher} capacitance \(C=c_m A\). In branching cables~\cite{rall1959,golowasch2009}, however, somatic current injection charges perisomatic membrane far more effectively than electrotonically remote apical tufts, and vibratome slicing (~300--350\um{} thickness) severs long dendrites of cells patched near the cut slice surface. Furthermore, subthreshold HCN (\(I_h\)) conductance~\cite{kalmbach2021,moradi2021} and bath temperature~\cite{scala2020} reduce \(R_{\mathrm{in}}\) without changing structural surface area. Here we combine same-cell 3D dendritic reconstructions, vibratome cut-surface depths \(Z_{\mathrm{cut}}\), subthreshold sag measurements and prospective 34\,\textdegree C versus 25\,\textdegree C Patch-seq recordings to test all four mechanisms.
+
+\section{Materials and methods}
+\paragraph{Cohorts and same-cell morpho-electric linkage.}
+Three public multimodal datasets were linked at the single-specimen level without redistributing raw cell tables:
+\begin{enumerate}
+\item \emph{Dalley et al. 2026 excitatory Patch-seq~\cite{dalley2026}:} \path{exc2026_{human,macaque,mouse}_{ephys,meta,dendrite}.csv} and \path{cell_depth_from_cut_surface.csv} (\url{https://github.com/AllenInstitute/human_patchseq_excitatory}, commit \texttt{a80766e}), yielding 283 triple-matched human excitatory neurons (281 with positive \(A_{\mathrm{3D}}\) and \(Z_{\mathrm{cut}}\), 280 with measured \(R_{\mathrm{in}}\) across 88 donors and 9 hierarchical subclasses), plus 18 macaque L5 (9 IT, 9 ET) and 14 mouse L5 (11 IT, 3 ET) triple-matched neurons.
+\item \emph{Berg et al. 2021 supragranular L2/3~IT Patch-seq~\cite{berg2021}:} \path{berg2021_human_mouse_ephys.csv} merged by \path{specimen_id} with 3D reconstructions (\path{berg2021_{human,mouse}_L23_raw.csv}) and donor metadata, yielding \bergHumN{} human L2/3~IT cells (\bergHumD{} donors) and \bergMseN{} mouse L2/3~IT cells (\bergMseD{} mice) with complete \(R_{\mathrm{in}},\tau_m\) and \(A_{\mathrm{3D}}\).
+\item \emph{Scala et al. 2020/2021 M1 temperature-calibration cohort~\cite{scala2020}:} mouse primary motor cortex Patch-seq recorded under matched internal/external solutions at 25\,\textdegree C (1,328 cells, 266 mice) and 34\,\textdegree C (184 cells, 8 mice).
+\end{enumerate}
+
+\paragraph{Biophysical observables and pre-registered inference.}
+For each 3D-reconstructed neuron we computed shaft+soma anatomical surface area \(A_{\mathrm{3D}}=A_{\mathrm{soma}}+A_{\mathrm{basal}}+A_{\mathrm{apical}}\) (\(\mu\mathrm{m}^2\)), reference shaft capacitance \(C_{\mathrm{anat}}=c_m A_{\mathrm{3D}}\) at \(c_m=0.01\,\mathrm{pF\,\mu\mathrm{m}^{-2}}\), apparent somatic capacitance \(C_{\mathrm{app}}=10^3\,\tau_m[\mathrm{ms}]/R_{\mathrm{in}}[\mathrm{M\Omega}]\) (pF), somatic capacitance visibility ratio \(\eta_{\mathrm{vis}}=C_{\mathrm{app}}/C_{\mathrm{anat}}\), and area-normalized effective somatic membrane resistance
+\[
+\begin{aligned}
+R_{m,\mathrm{eff}} &= R_{\mathrm{in}}[\mathrm{M\Omega}]\cdot A_{\mathrm{3D}}[\mu\mathrm{m}^2]\times 10^{-5}\;\mathrm{k\Omega\,cm^2},
+& \eta_{\mathrm{vis}} &= \frac{\tau_m}{R_{m,\mathrm{eff}}\,c_m}.
+\end{aligned}
+\]
+Note that because SWC reconstructions measure dendritic shaft cylinders without spine heads---which add roughly 1.5--2.0-fold extra membrane area~\cite{eyal2016}---\(C_{\mathrm{anat}}\) is a shaft-area denominator, so \(\eta_{\mathrm{vis}}=F_{\mathrm{spine}}\eta_{\mathrm{cable}}\) can exceed unity in compact arbors while decreasing monotonically as electrotonic attenuation worsens. All five primary hypotheses (H1--H5) were locked in \path{ON_ANALIZ_PLANI.md} (SHA-256 \texttt{368873dc...9cbfe}) prior to statistical execution, using Liang--Zeger CR1 donor/animal-clustered OLS (\(t_{G-1}\) inference), donor-mean two-sided Mann--Whitney tests, \(B=10{,}000\) donor-bootstrap intervals (seed 20261211), and step-down Holm--Bonferroni control (\(m=5\)).
+
+\section{Results}
+
+\subsection{Vibratome slice-cut depth and sub-isopotential 3D cable scaling across nine human subclasses (H1--H2)}
+Across \hOneN{} triple-matched human cortical excitatory neurons (\hOneDonors{} donors), distance from the vibratome cut slice surface \(Z_{\mathrm{cut}}\) strongly predicts intact reconstructed 3D surface area within transcriptomic subclasses: each +100\um{} of recording depth increases \(\log_2 A_{\mathrm{3D}}\) by \zCutAreaBeta{} octaves (1.63-fold; 95\% CR1 CI +0.305 to +1.097, \(t_{87}=+3.52,p=6.92\times 10^{-4},p_{\mathrm{Holm5}}=0.00138\)) and lowers somatic \(\log_2 R_{\mathrm{in}}\) by \zCutRinBeta{} octaves (CI \(-1.254\) to \(-0.299\), \(t_{87}=-3.23,p=0.00173\); Figure~\ref{fig:cable}A). Acute-slice truncation therefore measurably inflates somatic \(R_{\mathrm{in}}\) in shallowly patched human pyramidal cells.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig1_cut_depth_and_cable_scaling.pdf}
+\caption{Acute-slice cut-depth truncation and 3D cable scaling across human excitatory subclasses (Dalley et al. 2026). (A) Within-subclass donor-clustered CR1 octave shifts in reconstructed \(A_{\mathrm{3D}}\) and somatic \(R_{\mathrm{in}}\) per +100\um{} of depth below the cut slice surface \(Z_{\mathrm{cut}}\). (B) Subclass medians of \(R_{\mathrm{in}}\) versus \(A_{\mathrm{3D}}\) across all 9 human excitatory subclasses (symbol area proportional to cell count), comparing the CR1 regression slope (\(\beta=\cableBivBeta\)) against the \(-1.000\) isopotential sphere law.}
+\label{fig:cable}
+\end{figure}
+
+Across all 280 human excitatory neurons with measured \(R_{\mathrm{in}}\) and complete apical/basal 3D reconstructions (Table~\ref{tab:subclasses}, Figure~\ref{fig:cable}B), \(\log_2 R_{\mathrm{in}}\) scales strongly with \(\log_2 A_{\mathrm{3D}}\) at \(\beta=\cableBivBeta\) (CI \(-0.955\) to \(-0.737\), \(R^2=\cableBivRsq,t_{87}=-15.39,p_{\mathrm{Holm5}}=5.85\times 10^{-26}\)), yet departs significantly from the \(-1.000\) isopotential sphere slope (\(t_{87}=+2.80,p=0.00634\)). Decomposing \(A_{\mathrm{3D}}\) into perisomatic (\(A_{\mathrm{soma}}+A_{\mathrm{basal}}\)) versus apical (\(A_{\mathrm{apical}}\)) arbors confirms Rallian electrotonic attenuation~\cite{rall1959,golowasch2009}: perisomatic area exerts a steeper pull on somatic \(R_{\mathrm{in}}\) (\(\beta=\perisomBeta,t_{87}=-7.88,p=8.68\times 10^{-12}\)) than electrotonically distant apical surface area (\(\beta=\apicalBeta,t_{87}=-4.55,p=1.72\times 10^{-5}\)). Within individual transcriptomic subclasses, 3D surface area continues to govern \(R_{\mathrm{in}}\) (\(\beta=\cableWithinBeta,R^2=0.683,p=9.97\times 10^{-20}\)).
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_human_subclasses_morpho.tex}}
+\caption{Cell medians of somatic \(R_{\mathrm{in}}\), reconstructed 3D shaft+soma surface area \(A_{\mathrm{3D}}\), shaft reference capacitance \(C_{\mathrm{anat}}=0.01A_{\mathrm{3D}}\), apparent somatic capacitance \(C_{\mathrm{app}}=\tau_m/R_{\mathrm{in}}\), effective membrane resistance \(R_{m,\mathrm{eff}}=R_{\mathrm{in}}A_{\mathrm{3D}}\) and subthreshold sag across 9 human excitatory subclasses~\cite{dalley2026}.}
+\label{tab:subclasses}
+\end{table}
+
+\subsection{Primate-versus-rodent \(R_{m,\mathrm{eff}}\) jump versus within-primate L5 geometric conservation (H3)}
+Combining same-cell 3D reconstructions with somatic electrophysiology resolves both cross-species regimes (Table~\ref{tab:species}, Figure~\ref{fig:species}). In the high-power Berg et al.~\cite{berg2021} L2/3~IT comparison (\bergHumN{} human cells from \bergHumD{} donors vs \bergMseN{} mouse cells from \bergMseD{} mice), human pyramidal cells have \bergAreaRatio-fold larger 3D surface area (donor means 12,812 vs 7,620\,\(\mu\mathrm{m}^2\), \(p=3.58\times 10^{-7}\)) \emph{and simultaneously} \bergRinRatio-fold higher somatic \(R_{\mathrm{in}}\) (152.1 vs 74.1~\(\mathrm{M\Omega}\), \(p=1.76\times 10^{-7}\)) and 2.05-fold longer \(\tau_m\) (24.31 vs 11.85~ms, \(p=2.54\times 10^{-10}\)). Consequently, area-normalized effective somatic membrane resistance \(R_{m,\mathrm{eff}}=R_{\mathrm{in}}A_{\mathrm{3D}}\) is \bergRmRatio-fold higher in human than mouse (\bergRmHum{} vs \bergRmMse~\(\mathrm{k\Omega\,cm^2}\), donor Mann--Whitney \(p=1.92\times 10^{-11},p_{\mathrm{Holm5}}=5.76\times 10^{-11}\); CR1 +1.456 octaves, \(t_{67}=+14.28,p=3.76\times 10^{-22}\)). Apparent somatic capacitance \(C_{\mathrm{app}}\) increases by only 1.15-fold (\(p=0.202\)) despite the 1.68-fold larger arbor because somatic capacitance visibility \(\eta_{\mathrm{vis}}\) drops by 27.1\% in the more electrotonically extended human dendrites (1.70 vs 2.33, \(-0.546\) octaves, \(p=2.78\times 10^{-8}\)).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig2_cross_species_rm_eff_and_visibility.pdf}
+\caption{Primate-versus-rodent intrinsic jump and within-primate L5 geometric attenuation. (A) Donor-mean area-normalized effective membrane resistance \(R_{m,\mathrm{eff}}=R_{\mathrm{in}}A_{\mathrm{3D}}\) across Berg et al.~\cite{berg2021} L2/3~IT and Dalley et al.~\cite{dalley2026} L5~IT cohorts. (B) Multivariable donor-clustered CR1 coefficients on three-species L5 \(\log_2 R_{\mathrm{in}}\) (\(N=70\) cells, 49 donors, \(R^2=0.757\)), showing complete attenuation of the human--macaque contrast once \(A_{\mathrm{3D}}\) and \(Z_{\mathrm{cut}}\) are controlled.}
+\label{fig:species}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_cross_species_and_temp.tex}}
+\caption{Donor-mean same-cell 3D morpho-electric observables across human, macaque and mouse supragranular (L2/3~IT~\cite{berg2021}) and infragranular (L5~IT, L5~ET~\cite{dalley2026}) cohorts.}
+\label{tab:species}
+\end{table}
+
+The Dalley et al.~\cite{dalley2026} L5~IT 3D cohort reveals a striking distinction between the primate--rodent boundary and the human--macaque contrast. Both human (\lFiveHumRm~\(\mathrm{k\Omega\,cm^2}\), 26 donors) and macaque (\lFiveMacRm~\(\mathrm{k\Omega\,cm^2}\), 7 donors) L5~IT neurons exhibit higher \(R_{m,\mathrm{eff}}\) than mouse L5~IT (\lFiveMseRm~\(\mathrm{k\Omega\,cm^2}\), 10 mice; human vs mouse \(p=7.44\times 10^{-4}\)). Between human and macaque L5~IT, however, reconstructed human cells in the slice have smaller intact 3D surface area (\lFiveHumArea{} vs \lFiveMacArea\,\(\mu\mathrm{m}^2\)) and shallower mean cut depth (62.5 vs 68.0\um{}), which inversely mirrors their higher somatic \(R_{\mathrm{in}}\) (163.4 vs 108.1~\(\mathrm{M\Omega}\)) and lower \(C_{\mathrm{app}}\) (198.3 vs 307.2~pF). As a result, human and macaque L5~IT have virtually identical \(R_{m,\mathrm{eff}}\) (\lFiveHumRm{} vs \lFiveMacRm~\(\mathrm{k\Omega\,cm^2}\), Mann--Whitney \(p=0.914\)) and \(\eta_{\mathrm{vis}}\) (1.00 vs 1.04, \(p=0.590\)), and in multivariable three-species L5 CR1 regression (\(N=70\) cells, 49 donors, \(R^2=0.757\)) controlling for subclass, \(\log_2 A_{\mathrm{3D}}\) (\(\beta=-0.662,p=1.47\times 10^{-5}\)) and \(Z_{\mathrm{cut}}\), the human--macaque \(\log_2 R_{\mathrm{in}}\) difference vanishes to \lFiveHumMacAdjOct{} octaves (95\% CI \(-0.373\) to +0.386, \(p=\lFiveHumMacAdjP\); Figure~\ref{fig:species}B).
+
+\subsection{Subthreshold HCN sag conductance and 34\,\textdegree C versus 25\,\textdegree C temperature calibration (H4--H5)}
+In joint human CR1 regression (\(N=280\) cells, 88 donors; Figure~\ref{fig:temp}A), subthreshold voltage sag (\(I_h\)) independently lowers \(\log_2 R_{\mathrm{in}}\) at fixed 3D surface area and cut depth (\(\beta=\sagBetaNoSC\) octaves per unit sag, \(t_{87}=-2.84,p_{\mathrm{Holm5}}=0.00564\)), strengthening within subclasses to \(\beta=\sagBetaWithSC\) (\(t_{87}=-5.75,p=1.31\times 10^{-7}\); joint \(R^2=\jointRsq\)). Thus large dendritic area (56,526\,\(\mu\mathrm{m}^2\)) and high HCN sag (0.228) act additively to drive the low somatic resistance of human L5~ET neurons (~25~\(\mathrm{M\Omega}\)).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig3_sag_and_temperature_calibration.pdf}
+\caption{Joint subthreshold conductance decomposition and recording-temperature calibration. (A) Donor-clustered CR1 regression coefficients on human \(\log_2 R_{\mathrm{in}}\) (\(N=280\)) across cells and within transcriptomic subclasses. (B) Animal-clustered CR1 octave shifts between physiological (34\,\textdegree C, 184 cells) and room (25\,\textdegree C, 1,328 cells) bath temperature in mouse M1 Patch-seq~\cite{scala2020}, controlling for layer and Cre line.}
+\label{fig:temp}
+\end{figure}
+
+Finally, across 1,512 mouse M1 Patch-seq neurons recorded at 34\,\textdegree C versus 25\,\textdegree C in the same laboratory~\cite{scala2020} (Figure~\ref{fig:temp}B), physiological warming strongly accelerates active spike kinetics---compressing spike half-width by \(-0.693\) octaves (0.62-fold, \(p=1.19\times 10^{-58}\)) and upstroke/downstroke ratio (UDR) by \tempUDROct{} octaves (\tempUDRFold-fold, 2.63 to 1.60, \(p_{\mathrm{Holm5}}=2.50\times 10^{-37}\))---and lowers passive \(R_{\mathrm{in}}\) by \tempRinOct{} octaves (\tempRinFold-fold, \(p=2.68\times 10^{-9}\)) and \(\tau_m\) by \tempTauOct{} octaves (0.76-fold, \(p=1.00\times 10^{-8}\)). Because thermal conductance scaling lowers \(R_{\mathrm{in}}\) and \(\tau_m\) in parallel, apparent somatic capacitance \(C_{\mathrm{app}}=\tau_m/R_{\mathrm{in}}\) is thermally invariant (\tempCappOct{} octaves, 1.10-fold, \(p=\tempCappP\)).
+
+\FloatBarrier
+\section{Discussion and limitations}
+Same-cell 3D morphology and protocol controls resolve the biophysical questions left open in~\cite{albayrak2026p3}. First, across the primate--rodent divide (both L2/3~IT and L5~IT), primates exhibit a robust 1.4--3.0-fold elevation in area-normalized effective somatic membrane resistance \(R_{m,\mathrm{eff}}\) alongside reduced somatic capacitance visibility in extended dendritic arbors, explaining why somatic \(C_{\mathrm{app}}\) understates physical membrane expansion~\cite{golowasch2009,eyal2016}. Second, within the 3D-reconstructed primate L5~IT subset, the apparent human--macaque divergence in somatic \(R_{\mathrm{in}}\) and \(C_{\mathrm{app}}\) tracks intact in-slice 3D dendritic surface area and vibratome cut depth rather than an intrinsic human--macaque divergence in \(R_{m,\mathrm{eff}}\)---consistent with conserved primate membrane resistivity~\cite{beaulieu2021}. Third, subthreshold HCN sag and bath temperature shift \(R_{\mathrm{in}}\) by 0.5--2.4 octaves independently of surface area, whereas \(C_{\mathrm{app}}\) is invariant to bath temperature.
+
+\paragraph{Limitations.} (1) Only 9 macaque L5~IT cells (7 donors) and 4 human L5~ET cells (4 donors) have complete 3D reconstructions in~\cite{dalley2026}, so the null human--macaque \(R_{m,\mathrm{eff}}\) contrast has wide confidence bounds (\(-0.37\) to +0.39 octaves) and requires larger 3D-reconstructed primate cohorts to test equivalence. (2) SWC surface areas omit dendritic spine heads; explicit spine-density counts per branch would refine \(C_{\mathrm{anat}}\). (3) Direct nucleated-patch or dual-site somatodendritic voltage-clamp recordings~\cite{beaulieu2018,beaulieu2021} remain necessary to separate true specific membrane resistivity \(R_m\) from axial cytoplasmic resistance \(R_i\).
+
+\section*{Data and code availability}
+Pre-registered analysis plan, scripts, upstream SHA-256 manifest, aggregate JSON outputs, synthetic CI cable fixtures and manuscript build scripts are in \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws} under \path{pipelines/paper8_patchseq_morpho_v1/}, \path{papers/paper8_v1/} and \path{tests/fixtures/paper8_v1_patchseq_synthetic_fixture/}. No cell-level human or animal source tables are redistributed; primary tables remain at \url{https://github.com/AllenInstitute/human_patchseq_excitatory}, \url{https://github.com/AllenInstitute/patchseq_human_L23} and the Scala et al.~\cite{scala2020} repository.
+
+\section*{Use of AI systems}
+The author initiated and directed this project, defined its questions, supervised the AI-assisted computational and verification workflow (Google Gemini and Anthropic Claude), decided which results to release, and is responsible for the content. Automated unit tests verified every calculation.
+
+\begin{thebibliography}{99}\small
+\bibitem{albayrak2026p3} A.~Albayrak, Subclass composition and within-subclass differences in layer-5 input resistance across human, macaque and mouse cortex, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24984722}{doi:10.5281/zenodo.24984722}.
+\bibitem{dalley2026} R.~Dalley et al., Human neocortical glutamatergic neurons revealed through multimodal profiling, \emph{Cell Rep.} 45 (2026), 118269, \href{https://doi.org/10.1016/j.celrep.2026.118269}{doi:10.1016/j.celrep.2026.118269}.
+\bibitem{berg2021} J.~Berg et al., Human neocortical expansion involves glutamatergic neuron diversification, \emph{Nature} 598 (2021), 151--158, \href{https://doi.org/10.1038/s41586-021-03813-8}{doi:10.1038/s41586-021-03813-8}.
+\bibitem{scala2020} F.~Scala et al., Phenotypic variation of transcriptomic cell types in mouse motor cortex, \emph{Nature} 598 (2021), 144--150, \href{https://doi.org/10.1038/s41586-020-2907-3}{doi:10.1038/s41586-020-2907-3}.
+\bibitem{golowasch2009} J.~Golowasch, G.~Thomas, A.~L.~Taylor, A.~Patel, A.~Pineda, C.~Khalil and F.~Nadim, Membrane capacitance measurements revisited: dependence of capacitance value on measurement method in nonisopotential neurons, \emph{J.\ Neurophysiol.} 102 (2009), 2161--2175, \href{https://doi.org/10.1152/jn.00160.2009}{doi:10.1152/jn.00160.2009}.
+\bibitem{beaulieu2021} L.~Beaulieu-Laroche et al., Allometric rules for mammalian cortical layer~5 neuron biophysics, \emph{Nature} 600 (2021), 274--278, \href{https://doi.org/10.1038/s41586-021-04072-3}{doi:10.1038/s41586-021-04072-3}.
+\bibitem{beaulieu2018} L.~Beaulieu-Laroche et al., Enhanced dendritic compartmentalization in human cortical neurons, \emph{Cell} 175 (2018), 643--651.e14, \href{https://doi.org/10.1016/j.cell.2018.08.045}{doi:10.1016/j.cell.2018.08.045}.
+\bibitem{kalmbach2021} B.~E.~Kalmbach et al., Signature morpho-electric, transcriptomic, and dendritic properties of human layer~5 neocortical pyramidal neurons, \emph{Neuron} 109 (2021), 2914--2927.e5, \href{https://doi.org/10.1016/j.neuron.2021.08.030}{doi:10.1016/j.neuron.2021.08.030}.
+\bibitem{moradi2021} H.~Moradi~Chameh et al., Diversity amongst human cortical pyramidal neurons revealed via their sag currents and frequency preferences, \emph{Nat.\ Commun.} 12 (2021), 2497, \href{https://doi.org/10.1038/s41467-021-22741-9}{doi:10.1038/s41467-021-22741-9}.
+\bibitem{eyal2016} G.~Eyal et al., Unique membrane properties and enhanced signal processing in human neocortical neurons, \emph{eLife} 5 (2016), e16553, \href{https://doi.org/10.7554/eLife.16553}{doi:10.7554/eLife.16553}.
+\bibitem{rall1959} W.~Rall, Branching dendritic trees and motoneuron membrane resistivity, \emph{Exp.\ Neurol.} 1 (1959), 491--527, \href{https://doi.org/10.1016/0014-4886(59)90046-9}{doi:10.1016/0014-4886(59)90046-9}.
+\end{thebibliography}
+\end{document}

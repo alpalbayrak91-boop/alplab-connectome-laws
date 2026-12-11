@@ -96,6 +96,7 @@ def _load_paper4_registry() -> Dict[str, Dict[str, Any]]:
     bc10 = bc["thresholds"]["w_ge_10"]
 
     return {
+        "paper4_v2_zenodo_24954412": p4v2,
         "paper4_v2_target_baseline_controls": p4v2,
         "malecns_v09_syn5": {
             "source_url": "https://male-cns.janelia.org/download/",

@@ -1,0 +1,2414 @@
+{
+  "allen2026_temporal_L5_counts": {
+    "human": {
+      "n_total": 241,
+      "n_donors": 97,
+      "n_L5_IT": 224,
+      "n_L5_ET": 17,
+      "pct_L5_IT": 92.95
+    },
+    "macaque": {
+      "n_total": 80,
+      "n_donors": 34,
+      "n_L5_IT": 39,
+      "n_L5_ET": 41,
+      "pct_L5_IT": 48.75
+    },
+    "mouse": {
+      "n_total": 35,
+      "n_donors": 27,
+      "n_L5_IT": 27,
+      "n_L5_ET": 8,
+      "pct_L5_IT": 77.14
+    }
+  },
+  "allen2026_strata": {
+    "R_in_MOhm": {
+      "pooled_L5": {
+        "species": {
+          "human": {
+            "n_cells": 175,
+            "n_donors": 73,
+            "cell_mean": 172.4837,
+            "cell_median": 166.1049,
+            "donor_mean": 167.6357,
+            "donor_sd": 71.611,
+            "donor_median": 172.1568,
+            "donor_iqr": [
+              118.0162,
+              206.4387
+            ]
+          },
+          "macaque": {
+            "n_cells": 75,
+            "n_donors": 32,
+            "cell_mean": 91.8711,
+            "cell_median": 71.0102,
+            "donor_mean": 103.2452,
+            "donor_sd": 81.8587,
+            "donor_median": 79.9042,
+            "donor_iqr": [
+              53.1606,
+              115.9477
+            ]
+          },
+          "mouse": {
+            "n_cells": 34,
+            "n_donors": 26,
+            "cell_mean": 141.6424,
+            "cell_median": 136.7668,
+            "donor_mean": 138.7875,
+            "donor_sd": 39.0059,
+            "donor_median": 134.5814,
+            "donor_iqr": [
+              113.896,
+              160.3944
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 4.5587767098187585e-06,
+            "tost_25oct": {
+              "ci90_octaves": [
+                0.5310081375970739,
+                1.1582634632262885
+              ],
+              "diff_octaves": 0.8446,
+              "welch_se_oct": 0.1873,
+              "bound_oct": 0.25,
+              "p_tost": 0.9987397019511054
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                0.5310081375970739,
+                1.1582634632262885
+              ],
+              "diff_octaves": 0.8446,
+              "welch_se_oct": 0.1873,
+              "bound_oct": 0.5,
+              "p_tost": 0.9642785779723553
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.030865708292517606,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.04779144735824625,
+                0.3655803423523626
+              ],
+              "diff_octaves": 0.1589,
+              "welch_se_oct": 0.1242,
+              "bound_oct": 0.25,
+              "p_tost": 0.23271674692375785
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.04779144735824625,
+                0.3655803423523626
+              ],
+              "diff_octaves": 0.1589,
+              "welch_se_oct": 0.1242,
+              "bound_oct": 0.5,
+              "p_tost": 0.0037127620062697595
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.00031346617065524805,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.9929673172419898,
+                -0.3785153885872562
+              ],
+              "diff_octaves": -0.6857,
+              "welch_se_oct": 0.183,
+              "bound_oct": 0.25,
+              "p_tost": 0.9892541788177859
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.9929673172419898,
+                -0.3785153885872562
+              ],
+              "diff_octaves": -0.6857,
+              "welch_se_oct": 0.183,
+              "bound_oct": 0.5,
+              "p_tost": 0.8422916865499799
+            }
+          }
+        }
+      },
+      "L5_IT": {
+        "species": {
+          "human": {
+            "n_cells": 162,
+            "n_donors": 68,
+            "cell_mean": 183.3965,
+            "cell_median": 172.9624,
+            "donor_mean": 181.4246,
+            "donor_sd": 62.8211,
+            "donor_median": 179.681,
+            "donor_iqr": [
+              140.6615,
+              215.1834
+            ]
+          },
+          "macaque": {
+            "n_cells": 37,
+            "n_donors": 24,
+            "cell_mean": 137.0344,
+            "cell_median": 117.1779,
+            "donor_mean": 141.5183,
+            "donor_sd": 80.5456,
+            "donor_median": 124.1342,
+            "donor_iqr": [
+              89.7806,
+              161.0866
+            ]
+          },
+          "mouse": {
+            "n_cells": 26,
+            "n_donors": 22,
+            "cell_mean": 147.6819,
+            "cell_median": 141.0937,
+            "donor_mean": 147.739,
+            "donor_sd": 35.4077,
+            "donor_median": 141.0937,
+            "donor_iqr": [
+              120.9592,
+              170.5549
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.0011186870360009825,
+            "tost_25oct": {
+              "ci90_octaves": [
+                0.17409658465496197,
+                0.7253721025697921
+              ],
+              "diff_octaves": 0.4497,
+              "welch_se_oct": 0.1628,
+              "bound_oct": 0.25,
+              "p_tost": 0.8856515045744477
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                0.17409658465496197,
+                0.7253721025697921
+              ],
+              "diff_octaves": 0.4497,
+              "welch_se_oct": 0.1628,
+              "bound_oct": 0.5,
+              "p_tost": 0.3797448827576116
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.011096803198373695,
+            "tost_25oct": {
+              "ci90_octaves": [
+                0.07725859272487132,
+                0.4051023947264315
+              ],
+              "diff_octaves": 0.2412,
+              "welch_se_oct": 0.0981,
+              "bound_oct": 0.25,
+              "p_tost": 0.464325868925611
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                0.07725859272487132,
+                0.4051023947264315
+              ],
+              "diff_octaves": 0.2412,
+              "welch_se_oct": 0.0981,
+              "bound_oct": 0.5,
+              "p_tost": 0.005324831613774481
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.13772317109801846,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.48839492436264814,
+                0.07128722458919684
+              ],
+              "diff_octaves": -0.2086,
+              "welch_se_oct": 0.1654,
+              "bound_oct": 0.25,
+              "p_tost": 0.4018278517595354
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.48839492436264814,
+                0.07128722458919684
+              ],
+              "diff_octaves": -0.2086,
+              "welch_se_oct": 0.1654,
+              "bound_oct": 0.5,
+              "p_tost": 0.04361814220726541
+            }
+          }
+        }
+      },
+      "L5_ET": {
+        "species": {
+          "human": {
+            "n_cells": 13,
+            "n_donors": 10,
+            "cell_mean": 36.4931,
+            "cell_median": 28.9301,
+            "donor_mean": 35.724,
+            "donor_sd": 17.7914,
+            "donor_median": 30.4389,
+            "donor_iqr": [
+              24.8002,
+              38.3917
+            ]
+          },
+          "macaque": {
+            "n_cells": 38,
+            "n_donors": 22,
+            "cell_mean": 47.8962,
+            "cell_median": 42.1083,
+            "donor_mean": 49.0191,
+            "donor_sd": 31.8322,
+            "donor_median": 44.014,
+            "donor_iqr": [
+              29.0698,
+              54.5428
+            ]
+          },
+          "mouse": {
+            "n_cells": 8,
+            "n_donors": 6,
+            "cell_mean": 122.0138,
+            "cell_median": 123.673,
+            "donor_mean": 108.2551,
+            "donor_sd": 36.6205,
+            "donor_median": 103.9859,
+            "donor_iqr": [
+              83.4847,
+              129.2396
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.07042269074635461,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.8554241501793931,
+                0.0020632813313112286
+              ],
+              "diff_octaves": -0.4267,
+              "welch_se_oct": 0.2468,
+              "bound_oct": 0.25,
+              "p_tost": 0.7582354694183334
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.8554241501793931,
+                0.0020632813313112286
+              ],
+              "diff_octaves": -0.4267,
+              "welch_se_oct": 0.2468,
+              "bound_oct": 0.5,
+              "p_tost": 0.38495279159514495
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.000999000999000999,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -2.1798890614732174,
+                -1.1582698573767902
+              ],
+              "diff_octaves": -1.6691,
+              "welch_se_oct": 0.2883,
+              "bound_oct": 0.25,
+              "p_tost": 0.9998584608971691
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -2.1798890614732174,
+                -1.1582698573767902
+              ],
+              "diff_octaves": -1.6691,
+              "welch_se_oct": 0.2883,
+              "bound_oct": 0.5,
+              "p_tost": 0.9993113118312601
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.0003397568614959919,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -1.6856655597077512,
+                -0.7991324902941745
+              ],
+              "diff_octaves": -1.2424,
+              "welch_se_oct": 0.2449,
+              "bound_oct": 0.25,
+              "p_tost": 0.9988738473926657
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -1.6856655597077512,
+                -0.7991324902941745
+              ],
+              "diff_octaves": -1.2424,
+              "welch_se_oct": 0.2449,
+              "bound_oct": 0.5,
+              "p_tost": 0.9937690124930572
+            }
+          }
+        }
+      }
+    },
+    "sag": {
+      "pooled_L5": {
+        "species": {
+          "human": {
+            "n_cells": 175,
+            "n_donors": 73,
+            "cell_mean": 0.1546,
+            "cell_median": 0.1409,
+            "donor_mean": 0.1666,
+            "donor_sd": 0.0857,
+            "donor_median": 0.1478,
+            "donor_iqr": [
+              0.1127,
+              0.1883
+            ]
+          },
+          "macaque": {
+            "n_cells": 75,
+            "n_donors": 32,
+            "cell_mean": 0.2689,
+            "cell_median": 0.2577,
+            "donor_mean": 0.2777,
+            "donor_sd": 0.0923,
+            "donor_median": 0.2705,
+            "donor_iqr": [
+              0.1964,
+              0.3277
+            ]
+          },
+          "mouse": {
+            "n_cells": 34,
+            "n_donors": 26,
+            "cell_mean": 0.0818,
+            "cell_median": 0.07,
+            "donor_mean": 0.0861,
+            "donor_sd": 0.0531,
+            "donor_median": 0.0703,
+            "donor_iqr": [
+              0.0575,
+              0.1105
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 1.7473959662983846e-08,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -1.028828599628754,
+                -0.635553720465011
+              ],
+              "diff_octaves": -0.8322,
+              "welch_se_oct": 0.1183,
+              "bound_oct": 0.25,
+              "p_tost": 0.9999979785632584
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -1.028828599628754,
+                -0.635553720465011
+              ],
+              "diff_octaves": -0.8322,
+              "welch_se_oct": 0.1183,
+              "bound_oct": 0.5,
+              "p_tost": 0.9969272913589472
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 6.572481452601023e-07,
+            "tost_25oct": {
+              "ci90_octaves": [
+                0.6922320036246075,
+                1.5395365466491673
+              ],
+              "diff_octaves": 1.1159,
+              "welch_se_oct": 0.25,
+              "bound_oct": 0.25,
+              "p_tost": 0.9992215388035633
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                0.6922320036246075,
+                1.5395365466491673
+              ],
+              "diff_octaves": 1.1159,
+              "welch_se_oct": 0.25,
+              "bound_oct": 0.5,
+              "p_tost": 0.9902967903124923
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 5.132954253893396e-10,
+            "tost_25oct": {
+              "ci90_octaves": [
+                1.5242577233582357,
+                2.3718931470093043
+              ],
+              "diff_octaves": 1.9481,
+              "welch_se_oct": 0.25,
+              "bound_oct": 0.25,
+              "p_tost": 0.9999999372108684
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                1.5242577233582357,
+                2.3718931470093043
+              ],
+              "diff_octaves": 1.9481,
+              "welch_se_oct": 0.25,
+              "bound_oct": 0.5,
+              "p_tost": 0.9999989261515237
+            }
+          }
+        }
+      },
+      "L5_IT": {
+        "species": {
+          "human": {
+            "n_cells": 162,
+            "n_donors": 68,
+            "cell_mean": 0.1472,
+            "cell_median": 0.1364,
+            "donor_mean": 0.1562,
+            "donor_sd": 0.0794,
+            "donor_median": 0.1409,
+            "donor_iqr": [
+              0.1043,
+              0.1758
+            ]
+          },
+          "macaque": {
+            "n_cells": 37,
+            "n_donors": 24,
+            "cell_mean": 0.248,
+            "cell_median": 0.256,
+            "donor_mean": 0.2554,
+            "donor_sd": 0.0841,
+            "donor_median": 0.2457,
+            "donor_iqr": [
+              0.1921,
+              0.3131
+            ]
+          },
+          "mouse": {
+            "n_cells": 26,
+            "n_donors": 22,
+            "cell_mean": 0.0776,
+            "cell_median": 0.0662,
+            "donor_mean": 0.0788,
+            "donor_sd": 0.0552,
+            "donor_median": 0.0681,
+            "donor_iqr": [
+              0.0527,
+              0.0998
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 1.3470284443096226e-06,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -1.0167690019946458,
+                -0.5789625146909958
+              ],
+              "diff_octaves": -0.7979,
+              "welch_se_oct": 0.131,
+              "bound_oct": 0.25,
+              "p_tost": 0.9999508475203646
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -1.0167690019946458,
+                -0.5789625146909958
+              ],
+              "diff_octaves": -0.7979,
+              "welch_se_oct": 0.131,
+              "bound_oct": 0.5,
+              "p_tost": 0.986675710543848
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 1.8047742708347934e-06,
+            "tost_25oct": {
+              "ci90_octaves": [
+                0.7330837782925704,
+                1.7542422875976138
+              ],
+              "diff_octaves": 1.2437,
+              "welch_se_oct": 0.2988,
+              "bound_oct": 0.25,
+              "p_tost": 0.9986257198620534
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                0.7330837782925704,
+                1.7542422875976138
+              ],
+              "diff_octaves": 1.2437,
+              "welch_se_oct": 0.2988,
+              "bound_oct": 0.5,
+              "p_tost": 0.9900494886987674
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 4.6419048052769374e-08,
+            "tost_25oct": {
+              "ci90_octaves": [
+                1.5242217707041852,
+                2.5588358118716408
+              ],
+              "diff_octaves": 2.0415,
+              "welch_se_oct": 0.3033,
+              "bound_oct": 0.25,
+              "p_tost": 0.9999984424802725
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                1.5242217707041852,
+                2.5588358118716408
+              ],
+              "diff_octaves": 2.0415,
+              "welch_se_oct": 0.3033,
+              "bound_oct": 0.5,
+              "p_tost": 0.9999865334284211
+            }
+          }
+        }
+      },
+      "L5_ET": {
+        "species": {
+          "human": {
+            "n_cells": 13,
+            "n_donors": 10,
+            "cell_mean": 0.2461,
+            "cell_median": 0.2673,
+            "donor_mean": 0.2534,
+            "donor_sd": 0.1165,
+            "donor_median": 0.2436,
+            "donor_iqr": [
+              0.1708,
+              0.3024
+            ]
+          },
+          "macaque": {
+            "n_cells": 38,
+            "n_donors": 22,
+            "cell_mean": 0.2893,
+            "cell_median": 0.262,
+            "donor_mean": 0.2999,
+            "donor_sd": 0.1067,
+            "donor_median": 0.2847,
+            "donor_iqr": [
+              0.2158,
+              0.3745
+            ]
+          },
+          "mouse": {
+            "n_cells": 8,
+            "n_donors": 6,
+            "cell_mean": 0.0957,
+            "cell_median": 0.0922,
+            "donor_mean": 0.1078,
+            "donor_sd": 0.0436,
+            "donor_median": 0.1202,
+            "donor_iqr": [
+              0.0725,
+              0.1349
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.2998652374243521,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.7700300389891119,
+                0.1539757895086658
+              ],
+              "diff_octaves": -0.308,
+              "welch_se_oct": 0.2614,
+              "bound_oct": 0.25,
+              "p_tost": 0.5861510969737989
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.7700300389891119,
+                0.1539757895086658
+              ],
+              "diff_octaves": -0.308,
+              "welch_se_oct": 0.2614,
+              "bound_oct": 0.5,
+              "p_tost": 0.23771745584631707
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.002997002997002997,
+            "tost_25oct": {
+              "ci90_octaves": [
+                0.5454204277351915,
+                1.8506025146572103
+              ],
+              "diff_octaves": 1.198,
+              "welch_se_oct": 0.3647,
+              "bound_oct": 0.25,
+              "p_tost": 0.9879910068760427
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                0.5454204277351915,
+                1.8506025146572103
+              ],
+              "diff_octaves": 1.198,
+              "welch_se_oct": 0.3647,
+              "bound_oct": 0.5,
+              "p_tost": 0.9595310903370439
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 2.1234803843499495e-05,
+            "tost_25oct": {
+              "ci90_octaves": [
+                0.9331210194742547,
+                2.078956172398593
+              ],
+              "diff_octaves": 1.506,
+              "welch_se_oct": 0.3008,
+              "bound_oct": 0.25,
+              "p_tost": 0.9977529126149199
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                0.9331210194742547,
+                2.078956172398593
+              ],
+              "diff_octaves": 1.506,
+              "welch_se_oct": 0.3008,
+              "bound_oct": 0.5,
+              "p_tost": 0.9935019024928305
+            }
+          }
+        }
+      }
+    },
+    "f_res_Hz": {
+      "pooled_L5": {
+        "species": {
+          "human": {
+            "n_cells": 80,
+            "n_donors": 45,
+            "cell_mean": 1.6593,
+            "cell_median": 1.2253,
+            "donor_mean": 1.7572,
+            "donor_sd": 1.3111,
+            "donor_median": 1.3174,
+            "donor_iqr": [
+              0.9003,
+              2.3755
+            ]
+          },
+          "macaque": {
+            "n_cells": 78,
+            "n_donors": 32,
+            "cell_mean": 2.5062,
+            "cell_median": 2.2862,
+            "donor_mean": 2.4488,
+            "donor_sd": 1.1386,
+            "donor_median": 2.2758,
+            "donor_iqr": [
+              1.5996,
+              3.1506
+            ]
+          },
+          "mouse": {
+            "n_cells": 6,
+            "n_donors": 3,
+            "cell_mean": 6.6313,
+            "cell_median": 1.2753,
+            "donor_mean": 9.4102,
+            "donor_sd": 11.9967,
+            "donor_median": 3.8524,
+            "donor_iqr": [
+              2.5263,
+              13.5151
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.0016753395735767545,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -1.0205799362055918,
+                -0.3723732031818124
+              ],
+              "diff_octaves": -0.6965,
+              "welch_se_oct": 0.1946,
+              "bound_oct": 0.25,
+              "p_tost": 0.9877040582624688
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -1.0205799362055918,
+                -0.3723732031818124
+              ],
+              "diff_octaves": -0.6965,
+              "welch_se_oct": 0.1946,
+              "bound_oct": 0.5,
+              "p_tost": 0.8420541306478099
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.10546303308546755
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.3928387908016485
+          }
+        }
+      },
+      "L5_IT": {
+        "species": {
+          "human": {
+            "n_cells": 68,
+            "n_donors": 38,
+            "cell_mean": 1.2637,
+            "cell_median": 1.1753,
+            "donor_mean": 1.2991,
+            "donor_sd": 0.7437,
+            "donor_median": 1.1107,
+            "donor_iqr": [
+              0.9003,
+              1.5879
+            ]
+          },
+          "macaque": {
+            "n_cells": 39,
+            "n_donors": 24,
+            "cell_mean": 1.7972,
+            "cell_median": 1.3969,
+            "donor_mean": 1.8094,
+            "donor_sd": 0.8801,
+            "donor_median": 1.4219,
+            "donor_iqr": [
+              1.2486,
+              2.2604
+            ]
+          },
+          "mouse": {
+            "n_cells": 2,
+            "n_donors": 2,
+            "cell_mean": 12.2641,
+            "cell_median": 12.2641,
+            "donor_mean": 12.2641,
+            "donor_sd": 15.4344,
+            "donor_median": 12.2641,
+            "donor_iqr": [
+              6.8072,
+              17.721
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.006724337104089341,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.8860361866966147,
+                -0.27745774211171764
+              ],
+              "diff_octaves": -0.5817,
+              "welch_se_oct": 0.1821,
+              "bound_oct": 0.25,
+              "p_tost": 0.9632314178780427
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.8860361866966147,
+                -0.27745774211171764
+              ],
+              "diff_octaves": -0.5817,
+              "welch_se_oct": 0.1821,
+              "bound_oct": 0.5,
+              "p_tost": 0.6724244045763846
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.16243116782589773
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.3604801176161707
+          }
+        }
+      },
+      "L5_ET": {
+        "species": {
+          "human": {
+            "n_cells": 12,
+            "n_donors": 9,
+            "cell_mean": 3.9008,
+            "cell_median": 3.7966,
+            "donor_mean": 3.8905,
+            "donor_sd": 1.465,
+            "donor_median": 3.8182,
+            "donor_iqr": [
+              2.7939,
+              4.8014
+            ]
+          },
+          "macaque": {
+            "n_cells": 39,
+            "n_donors": 22,
+            "cell_mean": 3.2152,
+            "cell_median": 3.2388,
+            "donor_mean": 3.2561,
+            "donor_sd": 1.229,
+            "donor_median": 3.1747,
+            "donor_iqr": [
+              2.546,
+              4.0603
+            ]
+          },
+          "mouse": {
+            "n_cells": 4,
+            "n_donors": 2,
+            "cell_mean": 3.8149,
+            "cell_median": 0.8002,
+            "donor_mean": 2.9433,
+            "donor_sd": 2.465,
+            "donor_median": 2.9433,
+            "donor_iqr": [
+              2.0718,
+              3.8149
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.3723136168972013,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.11263491778943918,
+                0.666019439018523
+              ],
+              "diff_octaves": 0.2767,
+              "welch_se_oct": 0.2234,
+              "bound_oct": 0.25,
+              "p_tost": 0.5468252704104223
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.11263491778943918,
+                0.666019439018523
+              ],
+              "diff_octaves": 0.2767,
+              "welch_se_oct": 0.2234,
+              "bound_oct": 0.5,
+              "p_tost": 0.16599865804021247
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.5818181818181818
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.8768115942028984
+          }
+        }
+      }
+    },
+    "tau_ms": {
+      "pooled_L5": {
+        "species": {
+          "human": {
+            "n_cells": 170,
+            "n_donors": 72,
+            "cell_mean": 28.4802,
+            "cell_median": 27.4425,
+            "donor_mean": 27.8772,
+            "donor_sd": 6.4779,
+            "donor_median": 27.4922,
+            "donor_iqr": [
+              23.1911,
+              30.9852
+            ]
+          },
+          "macaque": {
+            "n_cells": 74,
+            "n_donors": 32,
+            "cell_mean": 25.3092,
+            "cell_median": 23.7302,
+            "donor_mean": 26.4744,
+            "donor_sd": 9.2528,
+            "donor_median": 24.6,
+            "donor_iqr": [
+              20.8795,
+              30.6485
+            ]
+          },
+          "mouse": {
+            "n_cells": 34,
+            "n_donors": 26,
+            "cell_mean": 25.8663,
+            "cell_median": 26.5318,
+            "donor_mean": 26.0927,
+            "donor_sd": 5.852,
+            "donor_median": 26.8597,
+            "donor_iqr": [
+              21.3433,
+              29.8939
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.16210526077733645,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.04706528453659781,
+                0.30520921072463475
+              ],
+              "diff_octaves": 0.1291,
+              "welch_se_oct": 0.1047,
+              "bound_oct": 0.25,
+              "p_tost": 0.12733696065722638
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.04706528453659781,
+                0.30520921072463475
+              ],
+              "diff_octaves": 0.1291,
+              "welch_se_oct": 0.1047,
+              "bound_oct": 0.5,
+              "p_tost": 0.0004967611971179725
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.32823300591452953,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.035542603918425675,
+                0.22524146338480988
+              ],
+              "diff_octaves": 0.0948,
+              "welch_se_oct": 0.0776,
+              "bound_oct": 0.25,
+              "p_tost": 0.02589820691701732
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.035542603918425675,
+                0.22524146338480988
+              ],
+              "diff_octaves": 0.0948,
+              "welch_se_oct": 0.0776,
+              "bound_oct": 0.5,
+              "p_tost": 2.3760905323363296e-06
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.784379972621515,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.2315170451859836,
+                0.16307197846433086
+              ],
+              "diff_octaves": -0.0342,
+              "welch_se_oct": 0.1178,
+              "bound_oct": 0.25,
+              "p_tost": 0.03636794514135623
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.2315170451859836,
+                0.16307197846433086
+              ],
+              "diff_octaves": -0.0342,
+              "welch_se_oct": 0.1178,
+              "bound_oct": 0.5,
+              "p_tost": 0.00011572676083537282
+            }
+          }
+        }
+      },
+      "L5_IT": {
+        "species": {
+          "human": {
+            "n_cells": 162,
+            "n_donors": 68,
+            "cell_mean": 29.0365,
+            "cell_median": 27.7843,
+            "donor_mean": 28.5591,
+            "donor_sd": 6.1684,
+            "donor_median": 27.9382,
+            "donor_iqr": [
+              24.1307,
+              31.4349
+            ]
+          },
+          "macaque": {
+            "n_cells": 36,
+            "n_donors": 24,
+            "cell_mean": 30.5712,
+            "cell_median": 28.2072,
+            "donor_mean": 30.7906,
+            "donor_sd": 8.6309,
+            "donor_median": 29.7346,
+            "donor_iqr": [
+              24.9335,
+              37.5281
+            ]
+          },
+          "mouse": {
+            "n_cells": 26,
+            "n_donors": 22,
+            "cell_mean": 27.0866,
+            "cell_median": 27.2913,
+            "donor_mean": 27.4421,
+            "donor_sd": 5.0768,
+            "donor_median": 27.7524,
+            "donor_iqr": [
+              23.1642,
+              31.0567
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.27214521797104474,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.24192250765229964,
+                0.07458412159346053
+              ],
+              "diff_octaves": -0.0837,
+              "welch_se_oct": 0.0934,
+              "bound_oct": 0.25,
+              "p_tost": 0.04225877226128401
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.24192250765229964,
+                0.07458412159346053
+              ],
+              "diff_octaves": -0.0837,
+              "welch_se_oct": 0.0934,
+              "bound_oct": 0.5,
+              "p_tost": 4.796242537463652e-05
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.6023171366922876,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.06590359320554474,
+                0.16521034075098218
+              ],
+              "diff_octaves": 0.0497,
+              "welch_se_oct": 0.0686,
+              "bound_oct": 0.25,
+              "p_tost": 0.0028745991999106547
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.06590359320554474,
+                0.16521034075098218
+              ],
+              "diff_octaves": 0.0497,
+              "welch_se_oct": 0.0686,
+              "bound_oct": 0.5,
+              "p_tost": 3.9859551040115626e-08
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.1833886620402888,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.04090880923357315,
+                0.3075539428378497
+              ],
+              "diff_octaves": 0.1333,
+              "welch_se_oct": 0.1035,
+              "bound_oct": 0.25,
+              "p_tost": 0.13307995488138313
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.04090880923357315,
+                0.3075539428378497
+              ],
+              "diff_octaves": 0.1333,
+              "welch_se_oct": 0.1035,
+              "bound_oct": 0.5,
+              "p_tost": 0.0005129101844336916
+            }
+          }
+        }
+      },
+      "L5_ET": {
+        "species": {
+          "human": {
+            "n_cells": 8,
+            "n_donors": 7,
+            "cell_mean": 17.2137,
+            "cell_median": 16.4167,
+            "donor_mean": 17.9818,
+            "donor_sd": 5.5734,
+            "donor_median": 17.0077,
+            "donor_iqr": [
+              13.9323,
+              20.8356
+            ]
+          },
+          "macaque": {
+            "n_cells": 38,
+            "n_donors": 22,
+            "cell_mean": 20.324,
+            "cell_median": 20.0361,
+            "donor_mean": 19.747,
+            "donor_sd": 5.0791,
+            "donor_median": 19.7356,
+            "donor_iqr": [
+              17.2252,
+              23.2278
+            ]
+          },
+          "mouse": {
+            "n_cells": 8,
+            "n_donors": 6,
+            "cell_mean": 21.9004,
+            "cell_median": 19.8835,
+            "donor_mean": 20.2124,
+            "donor_sd": 4.5852,
+            "donor_median": 19.8835,
+            "donor_iqr": [
+              17.1414,
+              22.8094
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.35397685772498366,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.4866623240047284,
+                0.20886787130989914
+              ],
+              "diff_octaves": -0.1389,
+              "welch_se_oct": 0.1917,
+              "bound_oct": 0.25,
+              "p_tost": 0.2875994424782792
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.4866623240047284,
+                0.20886787130989914
+              ],
+              "diff_octaves": -0.1389,
+              "welch_se_oct": 0.1917,
+              "bound_oct": 0.5,
+              "p_tost": 0.04462180579436237
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.5337995337995338,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.583091587695389,
+                0.19053995831626497
+              ],
+              "diff_octaves": -0.1963,
+              "welch_se_oct": 0.2151,
+              "bound_oct": 0.25,
+              "p_tost": 0.4037070773779321
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.583091587695389,
+                0.19053995831626497
+              ],
+              "diff_octaves": -0.1963,
+              "welch_se_oct": 0.2151,
+              "bound_oct": 0.5,
+              "p_tost": 0.09299068906258381
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.9782449434623349,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.35208703009769665,
+                0.2373298534134019
+              ],
+              "diff_octaves": -0.0574,
+              "welch_se_oct": 0.1631,
+              "bound_oct": 0.25,
+              "p_tost": 0.1320658051104341
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.35208703009769665,
+                0.2373298534134019
+              ],
+              "diff_octaves": -0.0574,
+              "welch_se_oct": 0.1631,
+              "bound_oct": 0.5,
+              "p_tost": 0.010619490775959108
+            }
+          }
+        }
+      }
+    },
+    "width_ms": {
+      "pooled_L5": {
+        "species": {
+          "human": {
+            "n_cells": 175,
+            "n_donors": 73,
+            "cell_mean": 1.053,
+            "cell_median": 1.04,
+            "donor_mean": 1.0398,
+            "donor_sd": 0.1888,
+            "donor_median": 1.0093,
+            "donor_iqr": [
+              0.92,
+              1.15
+            ]
+          },
+          "macaque": {
+            "n_cells": 76,
+            "n_donors": 31,
+            "cell_mean": 0.9695,
+            "cell_median": 0.9,
+            "donor_mean": 0.9578,
+            "donor_sd": 0.2899,
+            "donor_median": 0.9,
+            "donor_iqr": [
+              0.8325,
+              1.02
+            ]
+          },
+          "mouse": {
+            "n_cells": 34,
+            "n_donors": 26,
+            "cell_mean": 1.1403,
+            "cell_median": 1.12,
+            "donor_mean": 1.1365,
+            "donor_sd": 0.2394,
+            "donor_median": 1.0767,
+            "donor_iqr": [
+              0.98,
+              1.2638
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.006555587780027973,
+            "tost_25oct": {
+              "ci90_octaves": [
+                0.02415604715767325,
+                0.26903868072078474
+              ],
+              "diff_octaves": 0.1466,
+              "welch_se_oct": 0.0728,
+              "bound_oct": 0.25,
+              "p_tost": 0.08144200063950507
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                0.02415604715767325,
+                0.26903868072078474
+              ],
+              "diff_octaves": 0.1466,
+              "welch_se_oct": 0.0728,
+              "bound_oct": 0.5,
+              "p_tost": 8.395798255061002e-06
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.049947264297709,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.23204181778668673,
+                -0.008107064022785965
+              ],
+              "diff_octaves": -0.1201,
+              "welch_se_oct": 0.0664,
+              "bound_oct": 0.25,
+              "p_tost": 0.02889815132473528
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.23204181778668673,
+                -0.008107064022785965
+              ],
+              "diff_octaves": -0.1201,
+              "welch_se_oct": 0.0664,
+              "bound_oct": 0.5,
+              "p_tost": 6.80657311834712e-07
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.0007859588826154458,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.415918648664916,
+                -0.1174249610230147
+              ],
+              "diff_octaves": -0.2667,
+              "welch_se_oct": 0.0892,
+              "bound_oct": 0.25,
+              "p_tost": 0.5737824700089731
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.415918648664916,
+                -0.1174249610230147
+              ],
+              "diff_octaves": -0.2667,
+              "welch_se_oct": 0.0892,
+              "bound_oct": 0.5,
+              "p_tost": 0.005737725060197501
+            }
+          }
+        }
+      },
+      "L5_IT": {
+        "species": {
+          "human": {
+            "n_cells": 162,
+            "n_donors": 68,
+            "cell_mean": 1.0628,
+            "cell_median": 1.04,
+            "donor_mean": 1.0525,
+            "donor_sd": 0.1709,
+            "donor_median": 1.0333,
+            "donor_iqr": [
+              0.94,
+              1.1512
+            ]
+          },
+          "macaque": {
+            "n_cells": 37,
+            "n_donors": 22,
+            "cell_mean": 1.1623,
+            "cell_median": 1.08,
+            "donor_mean": 1.1196,
+            "donor_sd": 0.3637,
+            "donor_median": 1.045,
+            "donor_iqr": [
+              0.905,
+              1.2175
+            ]
+          },
+          "mouse": {
+            "n_cells": 26,
+            "n_donors": 22,
+            "cell_mean": 1.2012,
+            "cell_median": 1.1725,
+            "donor_mean": 1.2007,
+            "donor_sd": 0.2128,
+            "donor_median": 1.19,
+            "donor_iqr": [
+              1.0425,
+              1.3213
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.8694669833815909,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.20002375793626698,
+                0.09594337978217655
+              ],
+              "diff_octaves": -0.052,
+              "welch_se_oct": 0.0868,
+              "bound_oct": 0.25,
+              "p_tost": 0.015473606807323516
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.20002375793626698,
+                0.09594337978217655
+              ],
+              "diff_octaves": -0.052,
+              "welch_se_oct": 0.0868,
+              "bound_oct": 0.5,
+              "p_tost": 1.0985740542552767e-05
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.0030472514573060667,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.2886769969769589,
+                -0.08593266529420499
+              ],
+              "diff_octaves": -0.1873,
+              "welch_se_oct": 0.0599,
+              "bound_oct": 0.25,
+              "p_tost": 0.15145189095036501
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.2886769969769589,
+                -0.08593266529420499
+              ],
+              "diff_octaves": -0.1873,
+              "welch_se_oct": 0.0599,
+              "bound_oct": 0.5,
+              "p_tost": 4.739626975004045e-06
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.052598852379980014,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.3005036926125423,
+                0.029974408495468813
+              ],
+              "diff_octaves": -0.1353,
+              "welch_se_oct": 0.0979,
+              "bound_oct": 0.25,
+              "p_tost": 0.12438630355856464
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.3005036926125423,
+                0.029974408495468813
+              ],
+              "diff_octaves": -0.1353,
+              "welch_se_oct": 0.0979,
+              "bound_oct": 0.5,
+              "p_tost": 0.00033243179642583745
+            }
+          }
+        }
+      },
+      "L5_ET": {
+        "species": {
+          "human": {
+            "n_cells": 13,
+            "n_donors": 10,
+            "cell_mean": 0.9313,
+            "cell_median": 0.7777,
+            "donor_mean": 0.9133,
+            "donor_sd": 0.302,
+            "donor_median": 0.7889,
+            "donor_iqr": [
+              0.7498,
+              0.935
+            ]
+          },
+          "macaque": {
+            "n_cells": 39,
+            "n_donors": 22,
+            "cell_mean": 0.7867,
+            "cell_median": 0.78,
+            "donor_mean": 0.7962,
+            "donor_sd": 0.1282,
+            "donor_median": 0.81,
+            "donor_iqr": [
+              0.7075,
+              0.875
+            ]
+          },
+          "mouse": {
+            "n_cells": 8,
+            "n_donors": 6,
+            "cell_mean": 0.9425,
+            "cell_median": 0.92,
+            "donor_mean": 0.89,
+            "donor_sd": 0.1384,
+            "donor_median": 0.9,
+            "donor_iqr": [
+              0.84,
+              0.93
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.625515620512304,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.09535472567961417,
+                0.41032553054603454
+              ],
+              "diff_octaves": 0.1575,
+              "welch_se_oct": 0.1417,
+              "bound_oct": 0.25,
+              "p_tost": 0.2631551821410275
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.09535472567961417,
+                0.41032553054603454
+              ],
+              "diff_octaves": 0.1575,
+              "welch_se_oct": 0.1417,
+              "bound_oct": 0.5,
+              "p_tost": 0.016368677625793818
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.6247186689492681,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.29214692166710843,
+                0.2781652237526323
+              ],
+              "diff_octaves": -0.007,
+              "welch_se_oct": 0.1619,
+              "bound_oct": 0.25,
+              "p_tost": 0.07778121151359836
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.29214692166710843,
+                0.2781652237526323
+              ],
+              "diff_octaves": -0.007,
+              "welch_se_oct": 0.1619,
+              "bound_oct": 0.5,
+              "p_tost": 0.004371600891031059
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.1530331104789398,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.3624621228473107,
+                0.0335096200664142
+              ],
+              "diff_octaves": -0.1645,
+              "welch_se_oct": 0.107,
+              "bound_oct": 0.25,
+              "p_tost": 0.2231435720794386
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.3624621228473107,
+                0.0335096200664142
+              ],
+              "diff_octaves": -0.1645,
+              "welch_se_oct": 0.107,
+              "bound_oct": 0.5,
+              "p_tost": 0.006622434602833176
+            }
+          }
+        }
+      }
+    },
+    "UDR": {
+      "pooled_L5": {
+        "species": {
+          "human": {
+            "n_cells": 171,
+            "n_donors": 72,
+            "cell_mean": 3.4522,
+            "cell_median": 3.3872,
+            "donor_mean": 3.4786,
+            "donor_sd": 0.6676,
+            "donor_median": 3.4368,
+            "donor_iqr": [
+              3.0376,
+              3.9015
+            ]
+          },
+          "macaque": {
+            "n_cells": 76,
+            "n_donors": 31,
+            "cell_mean": 3.3964,
+            "cell_median": 3.3299,
+            "donor_mean": 3.3335,
+            "donor_sd": 0.7145,
+            "donor_median": 3.3027,
+            "donor_iqr": [
+              2.9036,
+              3.6337
+            ]
+          },
+          "mouse": {
+            "n_cells": 34,
+            "n_donors": 26,
+            "cell_mean": 4.7233,
+            "cell_median": 4.8412,
+            "donor_mean": 4.7136,
+            "donor_sd": 0.671,
+            "donor_median": 4.8797,
+            "donor_iqr": [
+              4.4291,
+              5.1263
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.28565134440114803,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.04087496602447163,
+                0.17648778366762666
+              ],
+              "diff_octaves": 0.0678,
+              "welch_se_oct": 0.0649,
+              "bound_oct": 0.25,
+              "p_tost": 0.0035188365042802573
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.04087496602447163,
+                0.17648778366762666
+              ],
+              "diff_octaves": 0.0678,
+              "welch_se_oct": 0.0649,
+              "bound_oct": 0.5,
+              "p_tost": 9.286091784092183e-09
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 3.5849981052029397e-09,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.5409927064439283,
+                -0.3547226332362158
+              ],
+              "diff_octaves": -0.4479,
+              "welch_se_oct": 0.0556,
+              "bound_oct": 0.25,
+              "p_tost": 0.9995981170929209
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.5409927064439283,
+                -0.3547226332362158
+              ],
+              "diff_octaves": -0.4479,
+              "welch_se_oct": 0.0556,
+              "bound_oct": 0.5,
+              "p_tost": 0.17642084761261262
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 2.822027207395285e-07,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.636250994340208,
+                -0.39507716298309103
+              ],
+              "diff_octaves": -0.5157,
+              "welch_se_oct": 0.0721,
+              "bound_oct": 0.25,
+              "p_tost": 0.9997365983846112
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.636250994340208,
+                -0.39507716298309103
+              ],
+              "diff_octaves": -0.5157,
+              "welch_se_oct": 0.0721,
+              "bound_oct": 0.5,
+              "p_tost": 0.5856364016603446
+            }
+          }
+        }
+      },
+      "L5_IT": {
+        "species": {
+          "human": {
+            "n_cells": 162,
+            "n_donors": 68,
+            "cell_mean": 3.432,
+            "cell_median": 3.3875,
+            "donor_mean": 3.4566,
+            "donor_sd": 0.5865,
+            "donor_median": 3.4486,
+            "donor_iqr": [
+              3.0376,
+              3.9015
+            ]
+          },
+          "macaque": {
+            "n_cells": 37,
+            "n_donors": 22,
+            "cell_mean": 3.5741,
+            "cell_median": 3.53,
+            "donor_mean": 3.5691,
+            "donor_sd": 0.8269,
+            "donor_median": 3.4251,
+            "donor_iqr": [
+              2.9962,
+              3.869
+            ]
+          },
+          "mouse": {
+            "n_cells": 26,
+            "n_donors": 22,
+            "cell_mean": 4.8814,
+            "cell_median": 4.9448,
+            "donor_mean": 4.8597,
+            "donor_sd": 0.5756,
+            "donor_median": 4.9115,
+            "donor_iqr": [
+              4.665,
+              5.1546
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.9513382136821652,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.15930034365445606,
+                0.09334030415008204
+              ],
+              "diff_octaves": -0.033,
+              "welch_se_oct": 0.0744,
+              "bound_oct": 0.25,
+              "p_tost": 0.0033245399620611214
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.15930034365445606,
+                0.09334030415008204
+              ],
+              "diff_octaves": -0.033,
+              "welch_se_oct": 0.0744,
+              "bound_oct": 0.5,
+              "p_tost": 3.225556090405776e-07
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 3.9107390717684944e-10,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.5879689838172303,
+                -0.4145701674636798
+              ],
+              "diff_octaves": -0.5013,
+              "welch_se_oct": 0.0516,
+              "bound_oct": 0.25,
+              "p_tost": 0.9999930333867257
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.5879689838172303,
+                -0.4145701674636798
+              ],
+              "diff_octaves": -0.5013,
+              "welch_se_oct": 0.0516,
+              "bound_oct": 0.5,
+              "p_tost": 0.5097532436950177
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 3.429137590880923e-05,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.6027463599231206,
+                -0.33383275185341543
+              ],
+              "diff_octaves": -0.4683,
+              "welch_se_oct": 0.0796,
+              "bound_oct": 0.25,
+              "p_tost": 0.9952287867153768
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.6027463599231206,
+                -0.33383275185341543
+              ],
+              "diff_octaves": -0.4683,
+              "welch_se_oct": 0.0796,
+              "bound_oct": 0.5,
+              "p_tost": 0.34633842811553234
+            }
+          }
+        }
+      },
+      "L5_ET": {
+        "species": {
+          "human": {
+            "n_cells": 9,
+            "n_donors": 7,
+            "cell_mean": 3.8161,
+            "cell_median": 3.3105,
+            "donor_mean": 3.7045,
+            "donor_sd": 1.2273,
+            "donor_median": 3.3105,
+            "donor_iqr": [
+              3.0061,
+              4.3046
+            ]
+          },
+          "macaque": {
+            "n_cells": 39,
+            "n_donors": 22,
+            "cell_mean": 3.2279,
+            "cell_median": 3.133,
+            "donor_mean": 3.1934,
+            "donor_sd": 0.6088,
+            "donor_median": 3.2104,
+            "donor_iqr": [
+              2.9121,
+              3.4621
+            ]
+          },
+          "mouse": {
+            "n_cells": 8,
+            "n_donors": 6,
+            "cell_mean": 4.2096,
+            "cell_median": 4.2134,
+            "donor_mean": 4.1668,
+            "donor_sd": 0.6579,
+            "donor_median": 4.176,
+            "donor_iqr": [
+              3.9798,
+              4.6301
+            ]
+          }
+        },
+        "donor_tests": {
+          "human_vs_macaque": {
+            "donor_mannwhitney_p_two_sided": 0.4686848883250682,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.1670129085616031,
+                0.5224649687155575
+              ],
+              "diff_octaves": 0.1777,
+              "welch_se_oct": 0.1844,
+              "bound_oct": 0.25,
+              "p_tost": 0.35285858232882206
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.1670129085616031,
+                0.5224649687155575
+              ],
+              "diff_octaves": 0.1777,
+              "welch_se_oct": 0.1844,
+              "bound_oct": 0.5,
+              "p_tost": 0.06009621925898363
+            }
+          },
+          "human_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.4452214452214452,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.5815456561470227,
+                0.14684980773035683
+              ],
+              "diff_octaves": -0.2173,
+              "welch_se_oct": 0.1996,
+              "bound_oct": 0.25,
+              "p_tost": 0.4367601081179159
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.5815456561470227,
+                0.14684980773035683
+              ],
+              "diff_octaves": -0.2173,
+              "welch_se_oct": 0.1996,
+              "bound_oct": 0.5,
+              "p_tost": 0.09453588655285448
+            }
+          },
+          "macaque_vs_mouse": {
+            "donor_mannwhitney_p_two_sided": 0.005287466157031374,
+            "tost_25oct": {
+              "ci90_octaves": [
+                -0.6096268430256053,
+                -0.18052106554501496
+              ],
+              "diff_octaves": -0.3951,
+              "welch_se_oct": 0.1178,
+              "bound_oct": 0.25,
+              "p_tost": 0.8762082609566341
+            },
+            "tost_50oct": {
+              "ci90_octaves": [
+                -0.6096268430256053,
+                -0.18052106554501496
+              ],
+              "diff_octaves": -0.3951,
+              "welch_se_oct": 0.1178,
+              "bound_oct": 0.5,
+              "p_tost": 0.1974709008143462
+            }
+          }
+        }
+      }
+    }
+  },
+  "mouse_chirp_raw_audit": {
+    "n_total_mouse_L5_cells": 35,
+    "n_mouse_cells_with_chirp": 6,
+    "L5_ET_values_Hz": [
+      1.2003,
+      0.4001,
+      13.259,
+      0.4001
+    ],
+    "L5_ET_donor_count": 2,
+    "L5_IT_values_Hz": [
+      1.3503,
+      23.1779
+    ],
+    "L5_IT_donor_count": 2
+  },
+  "primate_multivariable_cr1": {
+    "R_in_MOhm": {
+      "unadjusted_y_on_human": {
+        "n_cells": 250,
+        "n_donors": 105,
+        "beta": [
+          91.87105,
+          80.61266
+        ],
+        "cr1_se": [
+          8.00484,
+          11.02098
+        ],
+        "p_t_df_G_minus_1": [
+          3.4409299706596476e-20,
+          5.573471994059723e-11
+        ]
+      },
+      "adjusted_y_on_human_plus_IT": {
+        "n_cells": 250,
+        "n_donors": 105,
+        "beta": [
+          36.75465,
+          32.30601,
+          111.72243
+        ],
+        "cr1_se": [
+          4.89228,
+          11.48505,
+          11.12948
+        ],
+        "p_t_df_G_minus_1": [
+          2.095043347055428e-11,
+          0.005871311492639363,
+          5.522161607245382e-17
+        ]
+      },
+      "interaction_y_on_human_x_IT": {
+        "n_cells": 250,
+        "n_donors": 105,
+        "beta": [
+          47.8962,
+          -11.40313,
+          89.13822,
+          57.76526
+        ],
+        "cr1_se": [
+          4.42272,
+          7.4575,
+          14.48648,
+          17.342
+        ],
+        "p_t_df_G_minus_1": [
+          9.449875414942515e-19,
+          0.12928005383807786,
+          1.4365121075682624e-08,
+          0.0011987909040656413
+        ]
+      }
+    },
+    "log2_R_in": {
+      "unadjusted_y_on_human": {
+        "n_cells": 250,
+        "n_donors": 105,
+        "beta": [
+          6.14762,
+          1.06443
+        ],
+        "cr1_se": [
+          0.09939,
+          0.12701
+        ],
+        "p_t_df_G_minus_1": [
+          7.513925260134843e-84,
+          2.6908499204007435e-13
+        ]
+      },
+      "adjusted_y_on_human_plus_IT": {
+        "n_cells": 250,
+        "n_donors": 105,
+        "beta": [
+          5.25964,
+          0.28617,
+          1.79995
+        ],
+        "cr1_se": [
+          0.10203,
+          0.12756,
+          0.16507
+        ],
+        "p_t_df_G_minus_1": [
+          7.065377614386107e-76,
+          0.026996082772377014,
+          6.447047469954053e-19
+        ]
+      },
+      "interaction_y_on_human_x_IT": {
+        "n_cells": 250,
+        "n_donors": 105,
+        "beta": [
+          5.43069,
+          -0.38487,
+          1.45323,
+          0.88683
+        ],
+        "cr1_se": [
+          0.10443,
+          0.23517,
+          0.1912,
+          0.29171
+        ],
+        "p_t_df_G_minus_1": [
+          2.9258861315848383e-76,
+          0.10474503330146916,
+          1.3565549746144483e-11,
+          0.0029919364309077792
+        ]
+      }
+    },
+    "f_res_Hz": {
+      "unadjusted_y_on_human": {
+        "n_cells": 158,
+        "n_donors": 77,
+        "beta": [
+          2.5062,
+          -0.84692
+        ],
+        "cr1_se": [
+          0.1371,
+          0.22977
+        ],
+        "p_t_df_G_minus_1": [
+          1.5221666468685276e-29,
+          0.000424921830996059
+        ]
+      },
+      "adjusted_y_on_human_plus_IT": {
+        "n_cells": 158,
+        "n_donors": 77,
+        "beta": [
+          3.42455,
+          -0.20408,
+          -1.83669
+        ],
+        "cr1_se": [
+          0.20029,
+          0.21274,
+          0.25367
+        ],
+        "p_t_df_G_minus_1": [
+          9.155823992378106e-28,
+          0.34044912206780925,
+          3.085306265678744e-10
+        ]
+      },
+      "interaction_y_on_human_x_IT": {
+        "n_cells": 158,
+        "n_donors": 77,
+        "beta": [
+          3.21521,
+          0.68559,
+          -1.41802,
+          -1.21907
+        ],
+        "cr1_se": [
+          0.20109,
+          0.52542,
+          0.24104,
+          0.55024
+        ],
+        "p_t_df_G_minus_1": [
+          5.018433052670972e-26,
+          0.1958816576686489,
+          1.0185437357351407e-07,
+          0.02971813613617179
+        ]
+      }
+    },
+    "sag": {
+      "unadjusted_y_on_human": {
+        "n_cells": 250,
+        "n_donors": 105,
+        "beta": [
+          0.26893,
+          -0.11436
+        ],
+        "cr1_se": [
+          0.01542,
+          0.0174
+        ],
+        "p_t_df_G_minus_1": [
+          1.2088750996363313e-32,
+          2.024834743232042e-09
+        ]
+      },
+      "adjusted_y_on_human_plus_IT": {
+        "n_cells": 250,
+        "n_donors": 105,
+        "beta": [
+          0.30039,
+          -0.08679,
+          -0.06378
+        ],
+        "cr1_se": [
+          0.02083,
+          0.01881,
+          0.02154
+        ],
+        "p_t_df_G_minus_1": [
+          1.4649294733573376e-26,
+          1.126827737980202e-05,
+          0.0038076219316078913
+        ]
+      },
+      "interaction_y_on_human_x_IT": {
+        "n_cells": 250,
+        "n_donors": 105,
+        "beta": [
+          0.28927,
+          -0.04318,
+          -0.04125,
+          -0.05763
+        ],
+        "cr1_se": [
+          0.02229,
+          0.04299,
+          0.02476,
+          0.04533
+        ],
+        "p_t_df_G_minus_1": [
+          1.7747810930660572e-23,
+          0.3175570875190402,
+          0.09873715057667512,
+          0.206432917896608
+        ]
+      }
+    }
+  },
+  "kalmbach2021_human_L5_34C": {
+    "n_total": 113,
+    "n_donors": 22,
+    "n_L5_IT": 108,
+    "n_L5_ET": 5,
+    "pct_L5_IT": 95.58,
+    "R_in_MOhm": {
+      "ET_cells": 5,
+      "ET_donors": 4,
+      "ET_donor_mean": 35.046,
+      "ET_donor_median": 33.289,
+      "IT_cells": 108,
+      "IT_donors": 22,
+      "IT_donor_mean": 119.078,
+      "IT_donor_median": 117.935,
+      "paired_donors": 4,
+      "paired_ET_minus_IT": [
+        -119.44299999999998,
+        -59.457,
+        -87.91381666666666,
+        -144.1024
+      ],
+      "paired_wilcoxon_p": 0.125
+    },
+    "f_res_Hz": {
+      "ET_cells": 5,
+      "ET_donors": 4,
+      "ET_donor_mean": 3.564,
+      "ET_donor_median": 3.582,
+      "IT_cells": 108,
+      "IT_donors": 22,
+      "IT_donor_mean": 1.689,
+      "IT_donor_median": 1.629,
+      "paired_donors": 4,
+      "paired_ET_minus_IT": [
+        1.4560562,
+        1.05682,
+        1.7272699999999999,
+        2.93562
+      ],
+      "paired_wilcoxon_p": 0.125
+    },
+    "sag_ratio": {
+      "ET_cells": 5,
+      "ET_donors": 4,
+      "ET_donor_mean": 1.314,
+      "ET_donor_median": 1.337,
+      "IT_cells": 108,
+      "IT_donors": 22,
+      "IT_donor_mean": 1.167,
+      "IT_donor_median": 1.148,
+      "paired_donors": 4,
+      "paired_ET_minus_IT": [
+        0.14878002359999987,
+        0.008650816333333422,
+        0.22345500000000018,
+        0.10880999999999985
+      ],
+      "paired_wilcoxon_p": 0.125
+    }
+  },
+  "berg2021_human_mouse_L23": {
+    "tau_ms": {
+      "human_cells": 283,
+      "human_donors": 54,
+      "human_donor_mean": 23.4891,
+      "human_donor_median": 21.2359,
+      "mouse_cells": 120,
+      "mouse_donors": 72,
+      "mouse_donor_mean": 11.8988,
+      "mouse_donor_median": 10.7459,
+      "donor_mannwhitney_p": 2.985231222414463e-17,
+      "tost_25oct": {
+        "ci90_octaves": [
+          0.8701979843848633,
+          1.1298629681519012
+        ],
+        "diff_octaves": 1.0,
+        "welch_se_oct": 0.0783,
+        "bound_oct": 0.25,
+        "p_tost": 0.9999999999999999
+      }
+    },
+    "width_ms": {
+      "human_cells": 283,
+      "human_donors": 54,
+      "human_donor_mean": 1.0167,
+      "human_donor_median": 1.005,
+      "mouse_cells": 120,
+      "mouse_donors": 72,
+      "mouse_donor_mean": 0.9724,
+      "mouse_donor_median": 0.9308,
+      "donor_mannwhitney_p": 0.029136551708545344,
+      "tost_25oct": {
+        "ci90_octaves": [
+          0.006411636529010473,
+          0.13335973481229854
+        ],
+        "diff_octaves": 0.0699,
+        "welch_se_oct": 0.0383,
+        "bound_oct": 0.25,
+        "p_tost": 3.402121697181629e-06
+      }
+    },
+    "R_in_MOhm": {
+      "human_cells": 283,
+      "human_donors": 54,
+      "human_donor_mean": 133.9785,
+      "human_donor_median": 121.3248,
+      "mouse_cells": 120,
+      "mouse_donors": 72,
+      "mouse_donor_mean": 73.0252,
+      "mouse_donor_median": 73.5117,
+      "donor_mannwhitney_p": 3.5652454743851013e-12,
+      "tost_25oct": {
+        "ci90_octaves": [
+          0.596038692966832,
+          0.9148957610628501
+        ],
+        "diff_octaves": 0.7555,
+        "welch_se_oct": 0.096,
+        "bound_oct": 0.25,
+        "p_tost": 0.9999995603993403
+      }
+    },
+    "sag": {
+      "human_cells": 283,
+      "human_donors": 54,
+      "human_donor_mean": 0.0721,
+      "human_donor_median": 0.0631,
+      "mouse_cells": 120,
+      "mouse_donors": 72,
+      "mouse_donor_mean": 0.0235,
+      "mouse_donor_median": 0.0174,
+      "donor_mannwhitney_p": 3.742484013981232e-14,
+      "tost_25oct": {
+        "ci90_octaves": [
+          1.4789935562135232,
+          2.0615019978352054
+        ],
+        "diff_octaves": 1.7702,
+        "welch_se_oct": 0.1757,
+        "bound_oct": 0.25,
+        "p_tost": 0.9999999999999883
+      }
+    },
+    "UDR": {
+      "human_cells": 283,
+      "human_donors": 54,
+      "human_donor_mean": 3.5215,
+      "human_donor_median": 3.5261,
+      "mouse_cells": 120,
+      "mouse_donors": 72,
+      "mouse_donor_mean": 4.408,
+      "mouse_donor_median": 4.3237,
+      "donor_mannwhitney_p": 7.381064215688064e-14,
+      "tost_25oct": {
+        "ci90_octaves": [
+          -0.39162294162459255,
+          -0.2698660741558333
+        ],
+        "diff_octaves": -0.3307,
+        "welch_se_oct": 0.0367,
+        "bound_oct": 0.25,
+        "p_tost": 0.9850026811573507
+      }
+    },
+    "within_human_UDR_per_100um_depth": {
+      "n_cells": 258,
+      "n_donors": 49,
+      "beta": [
+        2.62786,
+        0.13371
+      ],
+      "cr1_se": [
+        0.09194,
+        0.0136
+      ],
+      "p_t_df_G_minus_1": [
+        8.580704743425926e-32,
+        4.3972783786934715e-13
+      ]
+    },
+    "within_human_UDR_depth_spearman": {
+      "rho": 0.5792,
+      "p": 1.6439583248376342e-24
+    }
+  },
+  "elapsed_s": 0.96
+}

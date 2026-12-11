@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-11",
+    "title": "Somatodendritic locus, ground-truth neurotransmitter verification, developmental hemilineage independence and three-hop disinhibitory cancellation of descending-to-ascending gating across the Drosophila neck connective",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent Researcher, Istanbul, Turkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "description": "Pre-registered resolution (Holm-Bonferroni m = 5, SEED = 20261211) of all five explicit limitations of DOI 10.5281/zenodo.24954412 across compartment-split MaleCNS v0.9 (211,743 nodes) and female BANC v888 (188,508 nodes). Establishes somatodendritic AN gating (91.6% and 91.4% dendritic, +8.76% and +7.09% pure axo-dendritic excess, surviving TH = 10 in both sexes) distinct from constitutive 98.4-99.5% sensory axo-axonic presynaptic inhibition, confirms verified ground-truth NT relays (+8.40% and +6.90%), neuroblast hemilineage independence (29 and 28 clades, +6.60% and +5.67%), cross-sex conservation across 398 homologous AN types (Spearman rho = 0.729), and 3-hop GABA -> GABA disinhibitory cancellation (28.1% and 32.4% of flux, collapsing net-inhibitory excess to -1.24% and -0.88%).",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "connectomics",
+      "Drosophila",
+      "neck connective",
+      "descending neurons",
+      "ascending neurons",
+      "efference copy",
+      "neuroblast hemilineages",
+      "MaleCNS",
+      "BANC"
+    ],
+    "version": "1.0.0",
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24954412",
+        "relation": "continues",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/alpalbayrak91-boop/alplab-connectome-laws",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Preprint checked by zero-shared-code independent second-implementation verifiers and automated unit tests; not yet peer-reviewed by external human journal referees. Competing interests: none declared. AI disclosure: Alp Albayrak initiated and directed the study, mandated pre-registered control re-analyses, decided which results to release, and takes full responsibility for the content; AI systems (Claude, Gemini, Codex) contributed substantially to analysis, implementation, independent verification, and text."
+  }
+}

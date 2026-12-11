@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-11",
+    "title": "Same-cell 3D morphology, electrotonic capacitance visibility, vibratome cut-depth truncation and recording-temperature calibration across mammalian cortical Patch-seq cohorts",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent Researcher, Istanbul, Turkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "description": "Pre-registered biophysical and protocol resolution (Holm-Bonferroni m = 5, SEED = 20261211) of the open questions of DOI 10.5281/zenodo.24984722 across Dalley et al. (2026, 281 triple-matched human excitatory neurons across 88 donors + macaque and mouse L5), Berg et al. (2021, 96 human and 53 mouse L2/3 IT 3D-reconstructed cells), and Scala et al. (2021, 1,328 25 C vs 184 34 C M1 cells). Quantifies vibratome cut-depth truncation (+0.701 octaves A_3D and -0.777 octaves R_in per +100 um), sub-isopotential 3D cable scaling (slope -0.846, perisomatic -0.474 vs apical -0.365), a 3.00-fold human-over-mouse effective specific membrane resistance jump in L2/3 IT (16.25 vs 5.41 kOhm*cm^2) paired with conserved primate L5 IT R_m,eff (30.47 vs 28.19 kOhm*cm^2, p = 0.914; A_3D + Z_cut-adjusted +0.006 octaves, p = 0.974), independent HCN sag conductance (R^2 = 0.754), and 34 C vs 25 C thermal compression of UDR (0.66x) and R_in (0.69x) with thermally invariant C_app (p = 0.117).",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Patch-seq",
+      "neocortex",
+      "input resistance",
+      "dendritic cable attenuation",
+      "apparent capacitance",
+      "vibratome slice truncation",
+      "human cortex",
+      "allometry"
+    ],
+    "version": "1.0.0",
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24984722",
+        "relation": "continues",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/alpalbayrak91-boop/alplab-connectome-laws",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Preprint checked by zero-shared-code independent second-implementation verifiers and automated unit tests; not yet peer-reviewed by external human journal referees. Competing interests: none declared. AI disclosure: Alp Albayrak initiated and directed the study, mandated pre-registered control re-analyses, decided which results to release, and takes full responsibility for the content; AI systems (Claude, Gemini, Codex) contributed substantially to analysis, implementation, independent verification, and text."
+  }
+}

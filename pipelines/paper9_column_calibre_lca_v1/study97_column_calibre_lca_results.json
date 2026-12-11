@@ -1,0 +1,417 @@
+{
+  "study": "KONU-16 Study 97: Mammalian Cortical Column Axonal Calibre Delay, LCA Trunk/Myelin Cancellation, Postsynaptic Dendritic Geodesic Spread & Pre+Post Loop Covariance (Resolving Zenodo Paper 2 Limitations #2, #6, #7, #9)",
+  "pre_registration_sha256": "fc680fe2faeb57055bc5c1d5c06a41607b4da0d297692569238f4f8dea3635b3",
+  "seed": 20261211,
+  "elapsed_sec": 469.83,
+  "source_sha256": {
+    "cell_types_csv": "3a583948142580730ace60fabf1a3cc29c8a4736ad07859c41c99e0e93745397",
+    "inhibitory_synapses_onto_column_csv": "c5343982449d91f912252e614d86e7151f06b9156d29d939cdc88edb6e2e1efe",
+    "skeletons_swc_zip": "3067176c01814160fa0b3a290bb61ba016405b182a791efe52329e080728dda8"
+  },
+  "dataset_summary": {
+    "n_column_swc_trees_loaded": 1350,
+    "n_raw_inhibitory_synapses": 80114,
+    "n_dual_snapped_synapses_le_5um": 75909,
+    "max_affine_frame_residual_um": 6.980371836107224e-11,
+    "median_pre_snap_um": 0.4107324758217701,
+    "median_post_snap_um": 0.5163598671526335,
+    "n_multisynapse_connections_k_ge_2": 15207,
+    "n_high_multiplicity_connections_k_ge_4": 6304
+  },
+  "holm_bonferroni_family_m5": [
+    {
+      "id": "H1_calibre_delay_vs_3D_spread_scaling",
+      "stat": 0.7665171297449329,
+      "p_raw": 1.93587120105612e-124,
+      "p_holm5": 9.679356005280599e-124,
+      "significant_0p05": true
+    },
+    {
+      "id": "H2_within_axon_sibling_vs_nonsibling_calibre_delay_TOST_10pct",
+      "geomean_ratio": 0.9722042474560723,
+      "p_raw": 3.282747569923385e-06,
+      "p_holm5": 6.56549513984677e-06,
+      "significant_0p05": true
+    },
+    {
+      "id": "H3_hybrid_myelin_branch_delay_DTC_vs_PTC_TOST_15pct",
+      "adj_DTC_over_PTC_fold": 1.0869423381902845,
+      "p_raw": 0.038541969679106614,
+      "p_holm5": 0.038541969679106614,
+      "significant_0p05": true
+    },
+    {
+      "id": "H4_extracellular_3D_DE_vs_intracellular_dendritic_geodesic_contrast",
+      "beta_diff_DE_minus_DLpost": 0.56690058046483,
+      "p_raw": 2.6019057289131204e-20,
+      "p_holm5": 1.0407622915652481e-19,
+      "significant_0p05": true
+    },
+    {
+      "id": "H5_mammalian_k_ge_4_pre_plus_post_loop_covariance",
+      "mean_rho_cov": 0.14035431690802425,
+      "p_raw": 4.8541159816481e-13,
+      "p_holm5": 1.4562347944944301e-12,
+      "significant_0p05": true
+    }
+  ],
+  "H1_calibre_weighted_delay_and_class_collapse": {
+    "r2_m0_mtype_only": 0.10606845853029723,
+    "r2_no_class_DE_k_Lpre": 0.5483409161596934,
+    "r2_full_with_mtype": 0.5503645316600616,
+    "mtype_unique_r2_collapse_pct": 98.09216092285324,
+    "full_cr1_model": {
+      "n_obs": 15114,
+      "n_clusters": 162,
+      "df_t": 161,
+      "r2": 0.5503645316600616,
+      "terms": {
+        "intercept": {
+          "beta": -2.205652288578708,
+          "se_cr1": 0.29539080980223703,
+          "ci95": [
+            -2.7889924500052787,
+            -1.6223121271521375
+          ],
+          "t_cr1": -7.466895432716352,
+          "p_two_sided": 4.8905526232587625e-12
+        },
+        "log2_DE": {
+          "beta": 0.7665171297449329,
+          "se_cr1": 0.010635525019719231,
+          "ci95": [
+            0.7455140088759628,
+            0.7875202506139031
+          ],
+          "t_cr1": 72.07139547166129,
+          "p_two_sided": 1.93587120105612e-124
+        },
+        "log2_k": {
+          "beta": 0.04613479538628658,
+          "se_cr1": 0.012968679127245272,
+          "ci95": [
+            0.020524142906470113,
+            0.07174544786610304
+          ],
+          "t_cr1": 3.5574012537147452,
+          "p_two_sided": 0.0004922440371745501
+        },
+        "log2_Lpre": {
+          "beta": 0.48911526587996357,
+          "se_cr1": 0.03641359766777428,
+          "ci95": [
+            0.4172053985558489,
+            0.5610251332040782
+          ],
+          "t_cr1": 13.432214810041316,
+          "p_two_sided": 4.500678746258642e-28
+        },
+        "mtype_ITC": {
+          "beta": 0.2843388894319059,
+          "se_cr1": 0.06089734415230904,
+          "ci95": [
+            0.16407832143373263,
+            0.40459945743007913
+          ],
+          "t_cr1": 4.6691509028825955,
+          "p_two_sided": 6.338235384992854e-06
+        },
+        "mtype_PTC": {
+          "beta": -0.09708909912357733,
+          "se_cr1": 0.04149679912634292,
+          "ci95": [
+            -0.17903731382007781,
+            -0.01514088442707684
+          ],
+          "t_cr1": -2.339676822493603,
+          "p_two_sided": 0.020527848567241092
+        },
+        "mtype_STC": {
+          "beta": 0.25355016158069255,
+          "se_cr1": 0.12242113233995076,
+          "ci95": [
+            0.011791918834341414,
+            0.4953084043270437
+          ],
+          "t_cr1": 2.0711306678377235,
+          "p_two_sided": 0.03994227604328019
+        }
+      }
+    },
+    "PTC_vs_DTC_calibre_delay": {
+      "unadjusted_DTC_over_PTC_fold": 2.234633202149825,
+      "unadjusted_p": 3.0515847219541933e-32,
+      "DE_adjusted_DTC_over_PTC_fold": 1.070609483222276,
+      "DE_adjusted_ci95_fold": [
+        1.0111149153331722,
+        1.1336047448056712
+      ],
+      "DE_adjusted_p": 0.019783017897740594
+    },
+    "manual_BC_vs_MC_calibre_delay": {
+      "unadjusted_MC_over_BC_fold": 2.2723272987112075,
+      "unadjusted_p": 3.7865619193639843e-31,
+      "DE_adjusted_MC_over_BC_fold": 1.0589518315461421,
+      "DE_adjusted_ci95_fold": [
+        0.9999226820151205,
+        1.1214656910022687
+      ],
+      "DE_adjusted_p": 0.05030368512673005
+    },
+    "per_mtype_cell_median_table": [
+      {
+        "m_type": "PTC",
+        "n_cells_ge3_conn": 58,
+        "n_connections": 7354,
+        "cell_median_D_E_um": 33.83284906139137,
+        "cell_median_D_L_pre_um": 24.36158590203862,
+        "cell_median_D_tau_sqrt_us": 46.44892673527065,
+        "cell_median_D_tau_hybrid_us": 65.33565667299447,
+        "cell_median_LCA_trunk_share": 0.42941591933948353,
+        "cell_median_terminal_radius_um": 0.21783333333333332
+      },
+      {
+        "m_type": "DTC",
+        "n_cells_ge3_conn": 54,
+        "n_connections": 7106,
+        "cell_median_D_E_um": 72.9527988076897,
+        "cell_median_D_L_pre_um": 43.79572461278444,
+        "cell_median_D_tau_sqrt_us": 90.42916940684599,
+        "cell_median_D_tau_hybrid_us": 131.34982108804044,
+        "cell_median_LCA_trunk_share": 0.4183747324407351,
+        "cell_median_terminal_radius_um": 0.17114999999999997
+      },
+      {
+        "m_type": "ITC",
+        "n_cells_ge3_conn": 29,
+        "n_connections": 390,
+        "cell_median_D_E_um": 55.48950891835331,
+        "cell_median_D_L_pre_um": 33.222987740752274,
+        "cell_median_D_tau_sqrt_us": 79.36735285847233,
+        "cell_median_D_tau_hybrid_us": 99.04012537565441,
+        "cell_median_LCA_trunk_share": 0.5702762394634769,
+        "cell_median_terminal_radius_um": 0.15801923076923077
+      },
+      {
+        "m_type": "STC",
+        "n_cells_ge3_conn": 16,
+        "n_connections": 264,
+        "cell_median_D_E_um": 50.89502513449369,
+        "cell_median_D_L_pre_um": 40.51528055983703,
+        "cell_median_D_tau_sqrt_us": 88.5096352839492,
+        "cell_median_D_tau_hybrid_us": 103.23786377823255,
+        "cell_median_LCA_trunk_share": 0.43345924995992496,
+        "cell_median_terminal_radius_um": 0.17154166666666665
+      }
+    ]
+  },
+  "H2_within_axon_calibre_delay_equivalence_and_branch_radius": {
+    "n_interneurons_evaluated": 144,
+    "geomean_sibling_over_nonsibling_delay_ratio": 0.9722042474560723,
+    "geomean_ci95": [
+      0.9405464519188484,
+      1.0039276234710999
+    ],
+    "median_cell_ratio": 0.9984531072465271,
+    "PTC_geomean_ratio": 0.9896260994337753,
+    "PTC_n_cells": 57,
+    "DTC_geomean_ratio": 0.9799245291161848,
+    "DTC_n_cells": 51,
+    "t_tost_lower_10pct": 4.680903624272773,
+    "t_tost_upper_10pct": 8.10061948087878,
+    "p_tost_10pct": 3.282747569923385e-06,
+    "asymmetric_post_LCA_branch_calibre_audit": {
+      "n_asymmetric_sibling_pairs_dL_ge_10um": 111772,
+      "mean_r_long_minus_r_short_um": 0.005187989957213674,
+      "median_r_long_minus_r_short_um": 0.0038887302074141483,
+      "PTC_mean_dr_um": 0.001327560651434802,
+      "DTC_mean_dr_um": 0.00812917184184047
+    }
+  },
+  "H3_LCA_trunk_myelination_and_branch_point_controls": {
+    "overall_median_LCA_trunk_share": 0.41507499162854034,
+    "overall_median_LCA_trunk_um": 84.92553347975768,
+    "overall_median_post_LCA_delta_branch_points": 1.5,
+    "hybrid_4x_myelin_plus_30us_bp_DTC_vs_PTC_CR1": {
+      "adjusted_DTC_over_PTC_fold": 1.0869423381902845,
+      "adjusted_ci95_fold": [
+        1.0222469206516085,
+        1.1557321647860557
+      ],
+      "p_diff_from_unity": 0.008200758617686287,
+      "p_tost_15pct_0p20oct": 0.038541969679106614
+    },
+    "direct_vortex_manual_myelin_column_cells": [
+      {
+        "col_root_id": 864691135865971164,
+        "m_type": "PTC",
+        "n_myelinated_pts_snapped": 11,
+        "median_myelin_path_from_soma_um": 184.54402113209005,
+        "median_sibling_LCA_trunk_um": 126.0951161195645,
+        "n_connections": 46
+      },
+      {
+        "col_root_id": 864691135919440816,
+        "m_type": "PTC",
+        "n_myelinated_pts_snapped": 24,
+        "median_myelin_path_from_soma_um": 45.31838802196392,
+        "median_sibling_LCA_trunk_um": 109.67667829121177,
+        "n_connections": 118
+      },
+      {
+        "col_root_id": 864691136210378684,
+        "m_type": "PTC",
+        "n_myelinated_pts_snapped": 243,
+        "median_myelin_path_from_soma_um": 106.4297646980275,
+        "median_sibling_LCA_trunk_um": 143.69584044371348,
+        "n_connections": 125
+      }
+    ]
+  },
+  "H4_extracellular_3D_vs_postsynaptic_dendritic_geodesic": {
+    "horse_race_cr1": {
+      "n_obs": 14925,
+      "n_clusters": 162,
+      "df_t": 161,
+      "r2": 0.510245001928753,
+      "terms": {
+        "intercept": {
+          "beta": 0.4776534401229302,
+          "se_cr1": 0.05492220144478066,
+          "ci95": [
+            0.3691926322929557,
+            0.5861142479529047
+          ],
+          "t_cr1": 8.696909948214072,
+          "p_two_sided": 3.766781655136791e-15
+        },
+        "log2_DE": {
+          "beta": 0.6785747584357663,
+          "se_cr1": 0.03093380978602777,
+          "ci95": [
+            0.6174864205616081,
+            0.7396630963099246
+          ],
+          "t_cr1": 21.936346125147054,
+          "p_two_sided": 3.100865206245755e-50
+        },
+        "log2_DL_post_tree": {
+          "beta": 0.11167417797093626,
+          "se_cr1": 0.02335031199333777,
+          "ci95": [
+            0.06556179290156404,
+            0.15778656304030847
+          ],
+          "t_cr1": 4.782556138984299,
+          "p_two_sided": 3.883165679735718e-06
+        },
+        "log2_k": {
+          "beta": 0.027580914363510137,
+          "se_cr1": 0.015769722816385764,
+          "ci95": [
+            -0.0035612618589712514,
+            0.058723090585991525
+          ],
+          "t_cr1": 1.7489790204081317,
+          "p_two_sided": 0.08220036404732063
+        },
+        "mtype_ITC": {
+          "beta": 0.045702307604837955,
+          "se_cr1": 0.0728631938043159,
+          "ci95": [
+            -0.09818851711080376,
+            0.18959313232047967
+          ],
+          "t_cr1": 0.6272344817546397,
+          "p_two_sided": 0.5313940507557577
+        },
+        "mtype_PTC": {
+          "beta": -0.0015775026160653738,
+          "se_cr1": 0.0533202006538266,
+          "ci95": [
+            -0.10687466632107107,
+            0.10371966108894032
+          ],
+          "t_cr1": -0.029585459107835558,
+          "p_two_sided": 0.9764343044517116
+        },
+        "mtype_STC": {
+          "beta": 0.02253511406298614,
+          "se_cr1": 0.09729295799412405,
+          "ci95": [
+            -0.16959980665427674,
+            0.214670034780249
+          ],
+          "t_cr1": 0.23162122447081046,
+          "p_two_sided": 0.8171263415013609
+        }
+      }
+    },
+    "contrast_beta_DE_minus_beta_DL_post_tree": {
+      "diff": 0.56690058046483,
+      "se_cr1": 0.05336302117255694,
+      "t_cr1": 10.623472359851519,
+      "p_two_sided": 2.6019057289131204e-20
+    },
+    "discordant_cross_branch_stratum_DLpost_ge_2x_DE": {
+      "n_connections": 3009,
+      "spearman_DLpre_vs_DE": 0.48895589641269166,
+      "spearman_DLpre_vs_DLpost_tree": 0.4420724475685828
+    }
+  },
+  "H5_mammalian_k_ge_4_pre_plus_post_loop_covariance": {
+    "overall_cr1": {
+      "n_obs": 6304,
+      "n_clusters": 146,
+      "df_t": 145,
+      "r2": 0.0,
+      "terms": {
+        "mean_rho_cov": {
+          "beta": 0.14035431690802425,
+          "se_cr1": 0.017658555766766452,
+          "ci95": [
+            0.10545289550051204,
+            0.17525573831553645
+          ],
+          "t_cr1": 7.948233069669958,
+          "p_two_sided": 4.8541159816481e-13
+        }
+      }
+    },
+    "median_rho_cov": 0.1902830513978028,
+    "mean_delay_rho_cov_tau": 0.13689181483615898,
+    "frac_abs_pearson_r_gt_080": 0.3262422606762978,
+    "excitatory_targets_mean_rho_cov": 0.14730366531954636,
+    "inhibitory_targets_mean_rho_cov": 0.08062376823243014,
+    "by_mtype": {
+      "PTC": {
+        "n_connections": 2998,
+        "n_presyn_cells": 58,
+        "mean_rho_cov": 0.06172606860491551,
+        "median_rho_cov": 0.09084099490035213,
+        "frac_abs_r_gt_080": 0.33277647844971603
+      },
+      "DTC": {
+        "n_connections": 3123,
+        "n_presyn_cells": 52,
+        "mean_rho_cov": 0.21705343725341605,
+        "median_rho_cov": 0.2720512487681262,
+        "frac_abs_r_gt_080": 0.31252001280819725
+      },
+      "ITC": {
+        "n_connections": 154,
+        "n_presyn_cells": 27,
+        "mean_rho_cov": 0.15761540543483624,
+        "median_rho_cov": 0.28000105279665977,
+        "frac_abs_r_gt_080": 0.45454545454545453
+      },
+      "STC": {
+        "n_connections": 29,
+        "n_presyn_cells": 9,
+        "mean_rho_cov": -0.08247575409430409,
+        "median_rho_cov": -0.12141891756187281,
+        "frac_abs_r_gt_080": 0.4482758620689655
+      }
+    }
+  }
+}
