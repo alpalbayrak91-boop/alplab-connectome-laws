@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{placeins}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\parskip}{4pt}
+\hypersetup{pdftitle={Subclass composition and within-subclass differences in layer-5 input resistance across human, macaque and mouse cortex},pdfauthor={Alp Albayrak}}
+\newcommand{\um}{\,\text{\textmu m}}
+\newcommand{\umsqt}{\,\textmu m\textsuperscript{2}}
+\newcommand{\MOhm}{\,\mathrm{M\Omega}}
+\newcommand{\RA}{R_{\mathrm{in}}A_{\mathrm{3D}}}
+\newcommand{\kOcm}{\,\mathrm{k\Omega\,cm^2}}
+\input{numbers.tex}
+\input{numbers_v2_1.tex}
+
+\title{\textbf{Subclass composition and within-subclass differences in layer-5 input resistance across human, macaque and mouse cortex}}
+
+\author{Alp Albayrak\\[2pt]
+\small Independent researcher, Istanbul, T\"urkiye\\
+\small ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
+\date{20 December 2026 (version 2.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Layer-5 (L5) pyramidal neurons differ in somatic input resistance (\(R_{\mathrm{in}}\)) by projection subclass. We re-analysed public cortical Patch-seq data comprising \pThreeHumCells{} human cells from \pThreeHumDonors{} donors, \pThreeMacCells{} macaque cells from \pThreeMacDonors{} donors and \pThreeMseCells{} mouse cells from \pThreeMseDonors{} animals. Intratelencephalic (L5~IT) neurons represented \pThreeHumITPct\% of the human sample and \pThreeMacITPct\% of the macaque sample. Across donors, pooled \(R_{\mathrm{in}}\) was \pThreePoolHumRin{} versus \(\pThreePoolMacRin\MOhm\) in human and macaque; in a cell-level regression clustered by donor, including subclass attenuated the human--macaque coefficient from 80.6 to \(32.3\MOhm\). Human L5~IT donor means exceeded macaque and mouse means (\pThreeITHumRin{} versus \pThreeITMacRin{} and \(\pThreeITMseRin\MOhm\); human--macaque difference \(\pThreeITDiff\MOhm\), 95\% interval 3.3 to 72.7, Mann--Whitney \(p=0.0011\)). This version adds analyses of cells with same-cell dendritic reconstructions. In \hOneN{} human excitatory neurons (\hOneDonors{} donors), cells lying deeper below the slice surface had larger reconstructed surface area (\(A_{\mathrm{3D}}\)) and lower \(R_{\mathrm{in}}\) within subclasses, consistent with dendritic truncation at the cut surface, whereas the product \(\RA\) showed no detectable depth dependence. Reconstructed human L2/3~IT neurons had \bergAreaRatio-fold larger \(A_{\mathrm{3D}}\) and \bergRinRatio-fold higher \(R_{\mathrm{in}}\) than mouse L2/3~IT neurons. In the small reconstructed L5~IT subset (\lFiveHumN{} human, \lFiveMacN{} macaque cells), human cells had smaller \(A_{\mathrm{3D}}\), and the human/macaque ratio of \(\RA\) was \lFiveRmHM{} (95\% interval \lFiveRmHMLo{} to \lFiveRmHMHi), too imprecise to establish similarity. These findings distinguish sampled subclass composition from within-subclass differences, but do not identify their membrane mechanisms.
+\end{abstract}
+
+\section{Introduction}
+
+Somatic input resistance (\(R_{\mathrm{in}}\)) describes how much the somatic voltage changes in response to an injected current. It depends on membrane conductances and on the geometry and electrotonic coupling of the dendrites. Beaulieu-Laroche et al.~\cite{beaulieu2021} targeted thick-tufted, putative extratelencephalic L5 neurons and found that human neurons departed from several mammalian scaling relationships, notably for dendritic conductances and dendritic input resistance. Moradi Chameh et al.~\cite{moradi2021} documented sag and resonance heterogeneity across cortical layers within human tissue. These studies motivate the present analysis of somatic resistance in a separate collection, with transcriptomic subclass labels.
+
+L5 intratelencephalic (IT) and extratelencephalic (ET) neurons have distinct morphoelectric profiles. Human and macaque Patch-seq studies have already described lower input resistance and more pronounced sag or resonance in L5~ET neurons compared with other deep-layer excitatory cells. Macaque recordings also show areal variation within L5~ET~\cite{kalmbach2021,dembrow2024}. We ask how differences in the representation of L5~IT and L5~ET affect a pooled human--macaque comparison and which differences remain within subclass. The cross-species data accompany Dalley et al.~\cite{dalley2026}. We use donor-level comparisons to account for repeated observations per person or animal, and include a secondary comparison of supragranular datasets~\cite{berg2021}.
+
+Somatic \(R_{\mathrm{in}}\) also depends on how much of the neuron is present in the slice. Acute slices sever dendrites near the cut surface, and the membrane that remains depends on the size of the cell and its depth in the slice. Some of the public cells have both electrophysiological recordings and dendritic reconstructions, and Dalley et al.\ provide each cell's depth below the slice surface. In this version we use these cells to ask how reconstructed dendritic area and depth relate to \(R_{\mathrm{in}}\), and whether species differences in \(R_{\mathrm{in}}\) remain after scaling by reconstructed area. Earlier studies have reported species differences in membrane properties, including a low specific membrane capacitance in human L2/3 pyramidal neurons~\cite{eyal2016}, stronger h-channel-related properties in human than in mouse supragranular neurons~\cite{kalmbach2018}, enhanced dendritic compartmentalization in human L5 neurons~\cite{beaulieu2018}, and lower voltage-gated potassium and HCN conductances in human L5 neurons than predicted from other mammals~\cite{beaulieu2021}.
+
+\section{Data and methods}
+
+\paragraph{Datasets and donor identification.} Table~\ref{tab:cohorts} summarizes the starting cohorts. We use the September 2026 cross-species electrophysiology tables accompanying Dalley et al.~\cite{dalley2026}. The \pThreeHumCells{} human entries have source labels MTG (132), TemL (69), STG (23), ITG (10), temporal pole (6), and PLP (1). The parent study describes the macaque data as temporal cortex and the mouse data as temporal association area. The animal electrophysiology tables do not provide complete cell-level area labels. Donors were assigned from the first three dot-delimited fields of the human and macaque specimen names (case-normalized); for mice we used the identifier preceding the first dot. All human assignments map one-to-one to the public donor metadata, and the 18 macaque specimens with an annotated donor in the accompanying morphology metadata agree with the specimen-prefix assignments. The starting samples comprise \pThreeHumDonors{} human donors, \pThreeMacDonors{} macaque donors and \pThreeMseDonors{} mice; the numbers with valid measurements vary by outcome. A second analysis uses the Kalmbach et al.~\cite{kalmbach2021} human MTG table (113 cells, 22 donor identifiers). Normalized names match 20 cells and 18 donors in the Dalley human table, so we treat these records as overlapping. The supragranular comparison uses the human and mouse L2/3~IT measurements distributed by Berg et al.~\cite{berg2021}, linked to the Allen donor metadata (283 human cells, 54 donors; 120 mouse cells, 72 mice). Most human cells are from MTG and most mouse cells from VISp, but both cohorts include cells from other regions (human temporal, frontal and parietal cortex; other mouse visual areas).
+
+\begin{table}[!htbp]
+\centering\small
+\resizebox{\linewidth}{!}{\input{tab_cohorts.tex}}
+\caption{Datasets, donor counts and Layer-5 transcriptomic subclass composition.}
+\label{tab:cohorts}
+\end{table}
+
+\paragraph{Same-cell reconstructions and depth below the slice surface.} For the secondary analyses we used cells with both electrophysiology and dendritic reconstructions. From Dalley et al.~\cite{dalley2026} we linked the all-layer human excitatory electrophysiology, metadata and dendrite-feature tables to the published table of each cell's depth below the cut surface of the slice, in which each value is flagged as measured or estimated. Excluding two cells with negative depth values left \hOneN{} human cells from \hOneDonors{} donors in \hOneSubclasses{} subclasses of the human hierarchical taxonomy (\hOneRinN{} with \(R_{\mathrm{in}}\); median depth \(\zCutMedian\um\), interquartile range \zCutQOne--\(\zCutQThree\um\)). We also used the reconstructed cells in the cross-species L5 tables (L5~IT: \lFiveHumN{} human cells from \lFiveHumD{} donors, \lFiveMacN{} macaque cells from \lFiveMacD{} animals and \lFiveMseN{} mouse cells from \lFiveMseD{} animals; L5~ET: 4, 9 and 3 cells); all macaque depth values in this subset are flagged as estimated. Finally, we used the reconstructed L2/3~IT cells distributed by Berg et al.~\cite{berg2021}: \bergHumN{} human cells from \bergHumD{} donors (\bergHumMTG{} from MTG, the rest from other temporal, frontal and parietal regions) and \bergMseN{} mouse cells from \bergMseD{} animals (mostly VISp), all with apical dendrites annotated as intact. In that study, human and mouse cells were recorded in \(350\um\) slices at 32--34\,\textdegree C~\cite{berg2021}. Reconstructed surface area \(A_{\mathrm{3D}}\) is the sum of the soma, basal-dendrite and apical-dendrite surface areas provided with the data; it excludes dendritic spines and any dendrite that was severed at the slice surface or not traced. We report the product \(\RA\) (\(\mathrm{k\Omega\,cm^2}\)) as a descriptive area-scaled resistance. It equals the specific membrane resistance only for a complete, electrotonically compact reconstruction with uniform membrane, so we do not interpret it as such. We also report \(\tau_m/R_{\mathrm{in}}\) (pF), which approximates total membrane capacitance only in compact cells~\cite{golowasch2009}.
+
+\paragraph{Statistics.} For each outcome and stratum we average valid measurements within donor, then report the mean across donors. Two-sided Mann--Whitney tests assess rank differences between species. For selected mean differences we report 95\% percentile intervals from 20,000 resamples, drawing donors independently within each species. We use cell-level OLS with Liang--Zeger CR1 donor-clustered standard errors and \(t_{G-1}\) inference for species, subclass and interaction terms (\(G\) is the number of included donors). The coefficient change upon adding subclass measures descriptive attenuation rather than causal mediation. Donor-mean Welch two one-sided tests on \(\log_2\) values use a descriptive \(\pm0.25\)-octave margin (ratios 0.84--1.19). Tests are exploratory and reported at nominal significance levels. For sensitivity analyses we restrict the human sample by source region, diagnosis, donor overlap or a second taxonomy, and summarize diagnosis and taxonomy subsets using donor medians. In human L5~IT, Spearman correlations use donor medians of age or normalized pial depth and \(R_{\mathrm{in}}\).
+
+For the reconstructed human cells we regressed \(\log_2 A_{\mathrm{3D}}\), \(\log_2 R_{\mathrm{in}}\) and \(\log_2(\RA)\) on depth below the slice surface (per \(100\um\)) with subclass indicators, using the same donor-clustered inference. Sensitivity analyses used only depths flagged as measured, added donor fixed effects, or followed the data providers' convention (absolute depth, at most \(350\um\)). We summarized the relation between \(\log_2 R_{\mathrm{in}}\) and \(\log_2 A_{\mathrm{3D}}\) by OLS slopes, pooled and within subclass. Because both variables are measured with error, and \(A_{\mathrm{3D}}\) is additionally affected by truncation and tracing, this slope is biased towards zero, whereas the inverse of the slope from the reverse regression is biased away from zero; we report both rather than testing against a fixed theoretical value. Species comparisons in the reconstructed subsets use donor means, two-sided Mann--Whitney tests and 95\% percentile intervals for ratios of means from 20,000 donor-bootstrap resamples. All analyses of reconstructed cells are exploratory, with nominal \(p\)-values.
+
+\section{Results}
+
+\subsection{Layer-5 input resistance across subclasses}
+
+In the cross-species tables, L5~IT comprises 224/241 human (\pThreeHumITPct\%), 39/80 macaque (\pThreeMacITPct\%) and 27/35 mouse cells (77.1\%). For \(R_{\mathrm{in}}\), 175/241 human, 75/80 macaque and 34/35 mouse cells have measurements. Pooling L5 subclasses gives donor means of \(\pThreePoolHumRin\MOhm\) in humans (73 donors), \(\pThreePoolMacRin\MOhm\) in macaques (32, \(p=4.6\times10^{-6}\) versus human) and \(138.8\MOhm\) in mice (26, \(p=0.031\) versus human). The pooled human--macaque mean difference is \(64.4\MOhm\) (95\% bootstrap interval 29.8 to 94.8; Table~\ref{tab:l5donor}, Figure~\ref{fig:simpson}A).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig1_l5_donor_simpson.pdf}
+\caption{Donor-mean Layer-5 biophysics in the temporal-cortex comparison. (A) Steady-state input resistance \(R_{\mathrm{in}}\) across human, macaque and mouse donors before and after transcriptomic stratification. (B) Chirp resonance frequency \(f_{\mathrm{res}}\) across human and macaque donors (mouse omitted because only 6 mouse cells have chirp sweeps). Boxes show quartiles across donors; whiskers \(1.5\times\mathrm{IQR}\); outliers omitted.}
+\label{fig:simpson}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_l5_donor.tex}}
+\caption{Donor-mean Layer-5 observables and two-sided donor-level Mann--Whitney \(p\)-values in the Dalley et al.\ cross-species tables. For mouse chirp \(f_{\mathrm{res}}\), where only 6 cells (4 ET, 2 IT) have recordings, cell medians and cell/donor counts are shown instead of underpowered tests.}
+\label{tab:l5donor}
+\end{table}
+
+Within L5~IT, human donors averaged \(\pThreeITHumRin\MOhm\) (68 donors), versus \(\pThreeITMacRin\MOhm\) in macaque (24 donors, difference \pThreeITDiff, 95\% interval 3.3 to 72.7, \(p=0.0011\)) and \(\pThreeITMseRin\MOhm\) in mouse (22 animals, difference 33.7, interval 12.7 to 54.0, \(p=0.011\)). Within L5~ET, donor means were \(35.7\MOhm\) in human (10 donors) and \(49.0\MOhm\) in macaque (22 donors; human minus macaque \(-13.3\), interval \(-30.8\) to 2.6, \(p=0.070\)). Both were lower than the mouse mean (\(108.3\MOhm\), six animals, \(p=0.0010\) and \(p=0.00034\), respectively). In the cell-level primate regression (250 cells from 105 donors), adding subclass attenuated the human--macaque coefficient by 59.9\%, from 80.6 to \(32.3\MOhm\). The species-by-subclass interaction was \(+0.887\) octaves (\(p=0.0030\); Table~\ref{tab:multi}). This interaction quantifies the difference between the IT and ET species contrasts; the direction of the ET contrast in primates remains uncertain.
+
+The partially overlapping Kalmbach et al.~\cite{kalmbach2021} table has 108 IT and five ET cells. The four donors contributing both subclasses each had lower mean \(R_{\mathrm{in}}\) and higher mean chirp resonance in ET than IT (two-sided exact paired Wilcoxon \(p=0.125\) for each outcome). The paired comparison is descriptive at this sample size.
+
+\subsection{Chirp resonance in primates and limited mouse coverage}
+
+Pooled donor means were lower in human than macaque (1.76 versus \(2.45\,\mathrm{Hz}\), \(p=0.0017\); Figure~\ref{fig:simpson}B). Chirp measurements were available for 80/241 human cells and 78/80 macaque cells. In cell-level regression (158 cells, 77 donors), the human--macaque estimate moved from \(-0.85\) to \(-0.20\,\mathrm{Hz}\) after adding subclass (\(p=0.34\) for the adjusted coefficient). Within L5~ET, human (nine donors) and macaque (22 donors) had means of 3.89 and \(3.26\,\mathrm{Hz}\) (Mann--Whitney \(p=0.37\)). The 95\% interval for the human--macaque mean difference was \(-0.37\) to \(1.70\,\mathrm{Hz}\) and the \(\pm0.25\)-octave equivalence test gave \(p=0.55\). Sag ratios were 0.253 and 0.300 (\(p=0.30\)); both exceeded the mouse L5~ET mean of 0.108 (six animals, \(p\leq0.003\)).
+
+Only six of 35 mouse L5 cells had chirp measurements. The four ET cells from two mice yielded 0.40, 0.40, 1.20 and \(13.26\,\mathrm{Hz}\), with a cell median of \(0.80\,\mathrm{Hz}\). The two IT recordings yielded 1.35 and \(23.18\,\mathrm{Hz}\). Mouse chirp results are reported descriptively because the donor sample is too sparse for cross-species inference.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{\input{tab_multivariable_and_l23.tex}}
+\caption{Multivariable donor-clustered CR1 regression (\(t_{G-1}\) inference) across primate Layer~5 and donor-level supragranular L2/3 comparisons.}
+\label{tab:multi}
+\end{table}
+
+\subsection{Equivalence tests for action-potential features}
+
+Within L5~IT, the human and macaque donor-mean upstroke/downstroke ratios (UDR) were 3.46 (68 donors) and 3.57 (22 donors), respectively. The estimated difference on the log scale was \(-0.033\) octaves (90\% Welch interval \(-0.159\) to \(0.093\); equivalence \(p=0.0033\)). Mouse L5~IT had a higher mean UDR (4.86, 22 animals, both primate contrasts \(p\leq3.4\times10^{-5}\)). In the Berg et al.~\cite{berg2021} supragranular comparison, human and mouse cells yielded donor-mean spike half-widths of 1.017 and \(0.972\,\mathrm{ms}\) (equivalence \(p=3.4\times10^{-6}\)) and membrane time constants of 23.49 and \(11.90\,\mathrm{ms}\) (Mann--Whitney \(p=3.0\times10^{-17}\); Figure~\ref{fig:kinetics}, Table~\ref{tab:multi}). This contrast combines species and cortical areas.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig2_udr_and_l23_tost.pdf}
+\caption{Action-potential features in primate L5 and human--mouse supragranular cohorts. (A) Donor-mean spike upstroke/downstroke ratio (UDR) in L5~IT (Dalley et al.\ 2026) and L2/3~IT (Berg et al.\ 2021). (B) Donor-level \(\log_2\) octave shifts (90\% Welch confidence intervals) between human (54 donors) and mouse (72 donors) L2/3~IT with the \(\pm0.25\)-octave equivalence zone shaded.}
+\label{fig:kinetics}
+\end{figure}
+
+\subsection{Sensitivity of the human L5~IT resistance contrast}
+
+\emph{Region, diagnosis and donor overlap.} Restricting human L5~IT to MTG gives a donor mean of \(173.7\MOhm\) (39 donors) versus \(141.5\MOhm\) for macaque (\(p=0.0062\) on ranks; 95\% interval for the difference \(-6.5\) to \(66.8\MOhm\)). The TemL-labelled subset gives \(216.8\MOhm\) (16 donors; difference interval 31.6 to \(116.6\MOhm\)). Taking each donor's median within diagnosis, the epilepsy and tumour groups give means of \(180.0\MOhm\) (53 donors) and \(173.9\MOhm\) (15 donors); the macaque value under the same summary is \(139.2\MOhm\). The tumour comparison has a wide interval (\(-18.3\) to \(88.8\MOhm\) for the difference). After excluding the 18 human donor identifiers that also appear in the Kalmbach table, the L5~IT resistance mean was \(177.7\MOhm\) (53 donors; \(p=0.0033\) versus macaque). Within humans, donor-level correlations with pial depth (\(\rho=-0.17\), 65 donors) and age (\(\rho=0.01\), 68 donors) have \(p=0.18\) and \(0.92\), respectively.
+
+\emph{Subclass labels (erratum).} Versions~1 and~2 reported that only 36 of the 162 measured human cross-species L5~IT cells carried a human hierarchical L5~IT cluster label, and ran a 26-donor sensitivity subset. That statement resulted from reading a misaligned \texttt{cluster\_label\_Hierarchical} column in the standalone electrophysiology feature export (\texttt{exc2026\_human\_ephys.csv}), which agrees with the authoritative metadata table (\texttt{exc2026\_human\_meta.csv}) on only \vTwoOneCluAgreePct\% of \vTwoOneJoinN{} matched cells when joined by \texttt{specimen\_id} = \texttt{cell\_id} (whereas \texttt{subclass\_label\_Hierarchical} agrees on \vTwoOneSubAgree/\vTwoOneJoinN{} cells, 100\%). Re-joining to the authoritative metadata table shows that all \vTwoOneMeasLFiveIT/\vTwoOneMeasN{} measured human cross-species L5~IT cells (and all \vTwoOneAllLFiveIT/\vTwoOneAllN{} total) map 100\% to human hierarchical L5~IT (\texttt{L5~IT\_1}:~9, \texttt{L5~IT\_2}:~54, \texttt{L5~IT\_3}:~7, \texttt{L5~IT\_5}:~36, \texttt{L5~IT\_6}:~31, \texttt{L5~IT\_7}:~25; \texttt{L5~IT\_4} empty). The previous 26-donor subset is therefore removed.
+
+\emph{Tissue paradigm: acute slice versus organotypic culture.} Stratifying the measured L5~IT cells by \texttt{cross\_paradigm} separates acute brain slices from organotypic cultures. In humans, acute slices comprise \vTwoOneHumAcuteCells{} cells from \vTwoOneHumAcuteDonors{} donors with mean of donor means \(\vTwoOneHumAcuteDM\MOhm\) (mean of donor medians \(\vTwoOneHumAcuteDMed\MOhm\)), whereas organotypic cultures comprise \vTwoOneHumCultCells{} cells from \vTwoOneHumCultDonors{} donors with mean of donor means \(\vTwoOneHumCultDM\MOhm\) (mean of donor medians \(\vTwoOneHumCultDMed\MOhm\); acute versus culture Mann--Whitney \(p=\vTwoOneHAcCuPDM\) on donor means). In macaques, acute slices comprise \vTwoOneMacAcuteCells{} cells from \vTwoOneMacAcuteDonors{} donors with mean of donor means \(\vTwoOneMacAcuteDM\MOhm\) (mean of donor medians \(\vTwoOneMacAcuteDMed\MOhm\)), and cultures comprise 18 cells from 13 donors (mean of donor means \(130.7\MOhm\), mean of donor medians \(130.8\MOhm\)). Restricting strictly to acute slices preserves a higher human L5~IT resistance: difference \(\vTwoOneAcDiffDM\MOhm\) (95\% donor-bootstrap interval 1.3 to \(86.8\MOhm\), Mann--Whitney \(p=\vTwoOneAcPDM\)) on donor means, and \(\vTwoOneAcDiffDMed\MOhm\) (interval \(-2.1\) to \(88.1\MOhm\), \(p=\vTwoOneAcPDMed\)) on donor medians. All 26 measured mouse L5~IT cells are acute slices.
+
+\emph{Pre-sag \(R_{\mathrm{in,peak}}\) sensitivity.} Approximating pre-sag resistance as \(R_{\mathrm{in,peak}}=R_{\mathrm{in}}/(1-\mathrm{sag})\) for cells with valid \(0\le\mathrm{sag}<0.9\) yields donor means of 212.9 versus \(186.9\MOhm\) across all L5~IT (161 human/68 donors versus 37 macaque/24 donors; difference \(+26.0\MOhm\), Mann--Whitney \(p=0.014\), compared with \(+39.9\MOhm\) at steady state) and 224.8 versus \(187.6\MOhm\) within acute slices (134 human/57 donors versus 19 macaque/13 donors; difference \(+37.2\MOhm\), \(p=0.020\)). This is a first-order somatic approximation rather than a voltage-clamp isolation of \(I_h\).
+
+\emph{Membrane time constant.} Donor medians of \(\tau_m\) average 28.3 and \(30.9\,\mathrm{ms}\) in human and macaque L5~IT (mean difference interval \(-6.35\) to \(1.17\,\mathrm{ms}\)). The apparent capacitance \(\tau_m/R_{\mathrm{in}}\) is lower in human (183 versus \(273\,\mathrm{pF}\); \(p=1.4\times10^{-4}\)). This quotient is mathematically coupled to \(R_{\mathrm{in}}\). In electrotonically extended neurons, it cannot identify total membrane area from these somatic features alone~\cite{golowasch2009}.
+
+\subsection{Cells with same-cell dendritic reconstructions}\label{sec:morph}
+
+\emph{Depth below the slice surface.} Within subclasses, human cells located deeper below the slice surface had larger reconstructed surface area (\(\zCutAreaBeta\) octaves per \(100\um\), 95\% CI \(\zCutAreaLo\) to \(\zCutAreaHi\), \(p=\zCutAreaP\)) and lower \(R_{\mathrm{in}}\) (\(\zCutRinBeta\) octaves per \(100\um\), CI \(\zCutRinLo\) to \(\zCutRinHi\), \(p=\zCutRinP\); Figure~\ref{fig:depth}A). The estimates were similar when restricted to depths flagged as measured (\zCutMeasN{} cells; \(\zCutMeasArea\) and \(\zCutMeasRin\)), with donor fixed effects added (\(\zCutFEArea\) and \(\zCutFERin\)), or under the data providers' convention for depth values. Stratifying by \texttt{paradigm} from the human metadata confirms that these cut-depth slopes are driven by acute slices (\vTwoOneZAcN{} cells, \vTwoOneZAcD{} donors: \(\log_2 A_{\mathrm{3D}}\) slope \(\vTwoOneZAcArea\), \(p=\vTwoOneZAcAreaP\); \(\log_2 R_{\mathrm{in}}\) slope \(\vTwoOneZAcRin\), \(p=\vTwoOneZAcRinP\)) and are not detected in organotypic cultures (\vTwoOneZCuN{} cells, \vTwoOneZCuD{} donors: \(\vTwoOneZCuArea\), \(p=\vTwoOneZCuAreaP\); \(\vTwoOneZCuRin\), \(p=\vTwoOneZCuRinP\)). This pattern is consistent with loss of dendrites near the cut surface, which reduces the reconstructed area and raises \(R_{\mathrm{in}}\); depth may also be related to how cells were selected for recording and reconstruction, which we cannot assess. The two associations largely offset in the product: \(\log_2(\RA)\) changed by \(\zCutRABeta\) octaves per \(100\um\) (CI \(\zCutRALo\) to \(\zCutRAHi\), \(p=\zCutRAP\)). In this cohort, depth-related truncation therefore did not detectably bias \(\RA\), although the interval is wide.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig3_depth_and_area.pdf}
+\caption{Same-cell reconstructions of human excitatory neurons~\cite{dalley2026}. (A) Change in \(\log_2 A_{\mathrm{3D}}\) (\hOneN{} cells), \(\log_2 R_{\mathrm{in}}\) and \(\log_2(\RA)\) (\hOneRinN{} cells) per \(100\um\) of depth below the slice surface, estimated within subclasses with donor-clustered 95\% confidence intervals (\hOneDonors{} donors). (B) \(R_{\mathrm{in}}\) versus reconstructed surface area \(A_{\mathrm{3D}}\) on logarithmic axes. Lines show the OLS fit of \(\log_2 R_{\mathrm{in}}\) on \(\log_2 A_{\mathrm{3D}}\), the inverted reverse regression, and a reference slope of \(-1\), all through the means; with measurement error in both variables the two fitted slopes bracket the underlying relation.}
+\label{fig:depth}
+\end{figure}
+
+\emph{Input resistance and reconstructed area.} Across the \cableN{} human cells, \(\log_2 R_{\mathrm{in}}\) decreased with \(\log_2 A_{\mathrm{3D}}\) (pooled slope \(\cableBivBeta\), CI \(\cableBivLo\) to \(\cableBivHi\), \(R^2=\cableBivRsq\); within subclasses \(\cableWithinBeta\), CI \(\cableWithinLo\) to \(\cableWithinHi\); Table~\ref{tab:subclasses}, Figure~\ref{fig:depth}B). The reverse regressions imply slopes of \(\cableRevBeta\) (pooled) and \(\cableRevWithinBeta\) (within subclasses). The data are therefore compatible with \(R_{\mathrm{in}}\) varying roughly inversely with reconstructed area, but because both quantities carry measurement error they do not determine whether the underlying slope is shallower or steeper than the value of \(-1\) expected for an isopotential cell with uniform membrane.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_human_subclasses_morpho.tex}}
+\caption{Cell medians for the \cableN{} reconstructed human excitatory neurons with \(R_{\mathrm{in}}\), by subclass of the human hierarchical taxonomy~\cite{dalley2026}. Depth is the absolute depth below the slice surface. This table uses the human taxonomy and cell medians; Table~\ref{tab:species} uses the cross-species L5 labels and donor means, and its \lFiveHumN{} human L5~IT cells are a subset of the 42 cells labelled L5~IT here.}
+\label{tab:subclasses}
+\end{table}
+
+\emph{Human and mouse L2/3~IT.} In the Berg et al.~\cite{berg2021} reconstructed L2/3~IT cells (Table~\ref{tab:species}, Figure~\ref{fig:species}), human cells had larger reconstructed area than mouse cells (ratio of donor means \bergAreaRatio, 95\% interval \bergAreaLo{} to \bergAreaHi) and also higher \(R_{\mathrm{in}}\) (\bergRinRatio, \bergRinLo{} to \bergRinHi). Consequently, \(\RA\) was \bergRmRatio-fold higher in human (\bergRmHum{} versus \(\bergRmMse\kOcm\), interval \bergRmLo{} to \bergRmHi, \(p=\bergRmP\)); that is, somatic input conductance per unit of reconstructed membrane was about one third of the mouse value. Because \(\tau_m\) was also about twofold longer (ratio \bergTauRatio), \(\tau_m/R_{\mathrm{in}}\) differed little (ratio \bergCappRatio, interval \bergCappLo{} to \bergCappHi, \(p=\bergCappP\)). The direction is in line with earlier reports of distinctive membrane properties of human neurons~\cite{eyal2016,beaulieu2021}, but this comparison also differs in cortical area, spine density, electrotonic structure and h-channel-related properties~\cite{kalmbach2018}, and \(\RA\) cannot separate these contributions.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_cross_species_morpho.tex}}
+\caption{Donor means in the reconstructed subsets of the supragranular (L2/3~IT~\cite{berg2021}) and cross-species Layer-5 (L5~IT and L5~ET~\cite{dalley2026}) cohorts. Cells and donors refer to \(\RA\); \(\tau_m\) is missing for one human L5~ET cell. Depth below the slice surface is not available for the L2/3 cohorts; macaque depths are estimates. L5~ET rows are shown for completeness and are not analysed further.}
+\label{tab:species}
+\end{table}
+
+\emph{Primate and mouse L5~IT.} In the reconstructed L5~IT subset of Dalley et al., \(\RA\) was higher in human (\(\lFiveHumRm\kOcm\), \lFiveHumN{} cells, \lFiveHumD{} donors) and macaque (\(\lFiveMacRm\kOcm\), \lFiveMacN{} cells, \lFiveMacD{} animals) than in mouse (\(\lFiveMseRm\kOcm\), \lFiveMseN{} cells, \lFiveMseD{} animals; human/mouse ratio \lFiveRmHU, interval \lFiveRmHULo{} to \lFiveRmHUHi, \(p=\lFiveRmHUP\); macaque/mouse \lFiveRmMU, \lFiveRmMULo{} to \lFiveRmMUHi, \(p=\lFiveRmMUP\)). As in the full tables, the reconstructed human L5~IT cells had higher \(R_{\mathrm{in}}\) than the macaque cells (\lFiveHumRin{} versus \(\lFiveMacRin\MOhm\)), but they also had smaller reconstructed area (\lFiveHumArea{} versus \lFiveMacArea\umsqt; ratio \lFiveAreaHM, interval \lFiveAreaHMLo{} to \lFiveAreaHMHi, \(p=\lFiveAreaHMP\)) at a similar mean depth below the slice surface (\lFiveHumZ{} versus \(\lFiveMacZ\um\)), and lower \(\tau_m/R_{\mathrm{in}}\) (Table~\ref{tab:species}). The human/macaque ratio of \(\RA\) was \lFiveRmHM{} (interval \lFiveRmHMLo{} to \lFiveRmHMHi, \(p=\lFiveRmHMP\)), and in a regression of \(\log_2 R_{\mathrm{in}}\) on species, subclass, \(\log_2 A_{\mathrm{3D}}\) and depth (\lFiveMvN{} L5 cells, \lFiveMvD{} donors) the human--macaque coefficient was \(\lFiveHumMacAdjOct\) octaves (CI \(\lFiveHumMacAdjLo\) to \(\lFiveHumMacAdjHi\)). In this subset, then, the higher human \(R_{\mathrm{in}}\) is accompanied by smaller reconstructed area, and no human--macaque difference in \(\RA\) was detected. With \lFiveMacN{} macaque cells from \lFiveMacD{} animals the data remain compatible with human values about 12\% lower to 39\% higher than macaque values, so they do not show that the two species are similar. They also cannot tell whether the smaller human reconstructions reflect more truncation of larger arbors, which cells were chosen for reconstruction, or genuine differences in dendritic size. Finally, the reconstructed human L5~IT cells had lower mean \(R_{\mathrm{in}}\) than the full human L5~IT sample (\lFiveHumRin{} versus \(\pThreeITHumRin\MOhm\)), so the subset may not be representative.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig4_species_area_rin.pdf}
+\caption{Donor means of reconstructed surface area (A), input resistance (B) and their product (C) in the reconstructed L2/3~IT cells of Berg et al.~\cite{berg2021} and L5~IT cells of Dalley et al.~\cite{dalley2026}. Colours indicate species (blue, human; orange, macaque; green, mouse); bars show the mean across donors.}
+\label{fig:species}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion and limitations}
+
+Within this collection, the pooled human--macaque L5 contrast reflects both different proportions of IT and ET neurons and a residual IT difference. The subclass distributions are properties of the samples. Targeted patching, surgical indications, recording and cell inclusion protocols, regional composition and cross-species subclass mapping all affect generalizability. The resistance differences cannot resolve the mechanisms underlying dendritic allometric departures reported by Beaulieu-Laroche et al.~\cite{beaulieu2021}. The mouse ET resistance and primate ET resonance estimates have few donors, and the large species differences in chirp availability may bias complete-case comparisons. The diagnosis and depth analyses leave residual confounding possible. Temperature, region and protocol harmonization should be tested with prospectively matched cohorts.
+
+The cells with same-cell reconstructions add three observations. First, within human subclasses, reconstructed area increases and \(R_{\mathrm{in}}\) decreases with depth below the slice surface, as expected if dendrites near the cut surface are lost; because the two changes largely offset, \(\RA\) was not detectably depth dependent. Second, in L2/3~IT the human--mouse difference in \(R_{\mathrm{in}}\) occurs despite larger human reconstructions, so these human neurons have lower somatic input conductance per unit of reconstructed membrane. Third, in the small primate L5~IT subset the higher human \(R_{\mathrm{in}}\) coincides with smaller reconstructed dendritic area. Differences in the recovered geometry could therefore account for part or all of the residual L5~IT difference, but the subset is too small and too selected to decide this, and its human cells have lower \(R_{\mathrm{in}}\) than the full human sample.
+
+\(\RA\) is not the specific membrane resistance. It also depends on electrotonic structure, axial resistance, dendritic spines (which are not reconstructed and whose density differs between species and cell types), dendrites that were severed or not traced, and possible leak at cut ends. Separating these factors requires direct measurements, such as dendritic or nucleated-patch recordings, combined with compartmental models~\cite{eyal2016,beaulieu2018,beaulieu2021}. The macaque depth values are estimates, and the L2/3 comparison combines species with different cortical areas (human mostly temporal, mouse mostly visual cortex).
+
+\paragraph{Scope of verification.} The composition analyses are unchanged from version~1. For this version, the analyses of reconstructed cells were first computed by an analysis pipeline and then re-derived from the source tables by a separately written script using a different regression implementation, which reproduced the reported estimates; a third script recomputes the numbers quoted in the text from the source tables before each build. These checks are automated and were run within the AI-assisted workflow described below. This preprint has not undergone external peer review.
+
+\section*{Ethics and attribution}
+This study is a retrospective secondary analysis of publicly released, de-identified datasets collected by the Allen Institute for Brain Science and collaborators under their original institutional review board and animal-care approvals; no new human or animal experiments were performed. Data attribution: Allen Institute for Brain Science, Allen Cell Types Database and BICAN Patch-seq collections (\url{https://portal.brain-map.org/}).
+
+\section*{Data and code availability}
+The accompanying archive (concept DOI \href{https://doi.org/10.5281/zenodo.24984721}{doi:10.5281/zenodo.24984721}) contains the LaTeX source, analysis code, consolidated upstream URLs, acquisition/verification dates and SHA-256 digests for all 18 source files (\texttt{data\_sources\_v2\_1.json}), aggregate results and a reproduction guide; code is also available at \url{https://github.com/alpalbayrak91-boop/alplab-connectome-laws}. The datasets remain at their source repositories: \url{https://github.com/AllenInstitute/human_patchseq_excitatory} (including the table of cell depths below the slice surface), \url{https://github.com/AllenInstitute/patchseq_human_L23}, and the Allen Institute's multimodal cell characterization collection~\cite{kalmbach2021}. No cell-level source tables are redistributed.
+
+\section*{Use of AI systems}
+The author initiated and directed this project: he set its goals and priorities, built and supervised the workflow of AI systems used here (Claude, Gemini, GPT), decided which results to release, and is responsible for the content. Within that workflow the AI systems contributed substantially to the analyses, to writing and running the programs, and to drafting the text.
+
+\section*{Changes from the previous version}
+Version~1 (8 December 2026, \href{https://doi.org/10.5281/zenodo.24984722}{doi:10.5281/zenodo.24984722}) contained the subclass-composition, chirp, equivalence and sensitivity analyses. Version~2 (11 December 2026, \href{https://doi.org/10.5281/zenodo.25104866}{doi:10.5281/zenodo.25104866}) added the analyses of cells with same-cell dendritic reconstructions and depth below the slice surface (Section~\ref{sec:morph}). Version~2.1 (20 December 2026) issues a critical erratum in Section~3.4: the previous claim that only 36/162 measured human cross-species L5~IT cells carried a hierarchical L5~IT cluster label—and the accompanying 26-donor subset—originated from a misaligned cluster column in \texttt{exc2026\_human\_ephys.csv} (\vTwoOneCluAgreePct\% agreement with metadata). Joining on \texttt{specimen\_id} = \texttt{cell\_id} to \texttt{exc2026\_human\_meta.csv} confirms that 162/162 measured (and 224/224 total) cells map 100\% to human \texttt{L5~IT\_1}--\texttt{L5~IT\_7}. Version~2.1 also adds acute-slice versus organotypic-culture stratification (explicitly reporting both mean of donor means and mean of donor medians), paradigm-stratified cut-depth slopes, a first-order pre-sag \(R_{\mathrm{in,peak}}\) sensitivity check, an ethics and Allen Institute attribution statement, and consolidated 18-file SHA-256 provenance (\texttt{data\_sources\_v2\_1.json}). All composition and reconstruction estimates in Sections~3.1--3.3 and~3.5 are unchanged.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{berg2021} J.~Berg et al., Human neocortical expansion involves glutamatergic neuron diversification, \emph{Nature} 598 (2021), 151--158, \href{https://doi.org/10.1038/s41586-021-03813-8}{doi:10.1038/s41586-021-03813-8}.
+\bibitem{beaulieu2021} L.~Beaulieu-Laroche et al., Allometric rules for mammalian cortical layer~5 neuron biophysics, \emph{Nature} 600 (2021), 274--278, \href{https://doi.org/10.1038/s41586-021-04072-3}{doi:10.1038/s41586-021-04072-3}.
+\bibitem{moradi2021} H.~Moradi~Chameh et al., Diversity amongst human cortical pyramidal neurons revealed via their sag currents and frequency preferences, \emph{Nat.\ Commun.} 12 (2021), 2497, \href{https://doi.org/10.1038/s41467-021-22741-9}{doi:10.1038/s41467-021-22741-9}.
+\bibitem{kalmbach2021} B.~E.~Kalmbach et al., Signature morpho-electric, transcriptomic, and dendritic properties of human layer~5 neocortical pyramidal neurons, \emph{Neuron} 109 (2021), 2914--2927.e5, \href{https://doi.org/10.1016/j.neuron.2021.08.030}{doi:10.1016/j.neuron.2021.08.030}.
+\bibitem{dembrow2024} N.~C.~Dembrow et al., Areal specializations in the morpho-electric and transcriptomic properties of primate layer~5 extratelencephalic projection neurons, \emph{Cell Rep.} 43 (2024), 114718, \href{https://doi.org/10.1016/j.celrep.2024.114718}{doi:10.1016/j.celrep.2024.114718}.
+\bibitem{dalley2026} R.~Dalley et al., Human neocortical glutamatergic neurons revealed through multimodal profiling, \emph{Cell Rep.} 45 (2026), 118269, \href{https://doi.org/10.1016/j.celrep.2026.118269}{doi:10.1016/j.celrep.2026.118269}.
+\bibitem{golowasch2009} J.~Golowasch et al., Membrane capacitance measurements revisited: dependence of capacitance value on measurement method in nonisopotential neurons, \emph{J.\ Neurophysiol.} 102 (2009), 2161--2175, \href{https://doi.org/10.1152/jn.00160.2009}{doi:10.1152/jn.00160.2009}.
+\bibitem{eyal2016} G.~Eyal et al., Unique membrane properties and enhanced signal processing in human neocortical neurons, \emph{eLife} 5 (2016), e16553, \href{https://doi.org/10.7554/eLife.16553}{doi:10.7554/eLife.16553}.
+\bibitem{kalmbach2018} B.~E.~Kalmbach et al., h-Channels contribute to divergent intrinsic membrane properties of supragranular pyramidal neurons in human versus mouse cerebral cortex, \emph{Neuron} 100 (2018), 1194--1208.e5, \href{https://doi.org/10.1016/j.neuron.2018.10.012}{doi:10.1016/j.neuron.2018.10.012}.
+\bibitem{beaulieu2018} L.~Beaulieu-Laroche et al., Enhanced dendritic compartmentalization in human cortical neurons, \emph{Cell} 175 (2018), 643--651.e14, \href{https://doi.org/10.1016/j.cell.2018.08.045}{doi:10.1016/j.cell.2018.08.045}.
+
+\end{thebibliography}
+\end{document}

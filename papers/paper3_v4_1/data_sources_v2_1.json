@@ -1,0 +1,169 @@
+{
+  "note": "Consolidated provenance for all 18 public Allen Institute source files used in Paper 3 (version 2.1). All SHA-256 digests match the pinned upstream snapshots in papers/paper3_v3/data_sources.json and papers/paper3_v4/data_sources_v2.json. No cell-level source tables are redistributed.",
+  "total_files": 18,
+  "all_verified": true,
+  "files": {
+    "exc2026_cross_species_ephys.csv": {
+      "group": "v1",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/human/electrophysiology/features_cross_species/20260908/ephys_features.csv",
+      "sha256": "85aaa945fb2f4476a40f01c8b0f6fd6516acddc4d2e040e166e0f516d5eb278d",
+      "size_bytes": 45502,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "exc2026_human_ephys.csv": {
+      "group": "v1",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/human/electrophysiology/features/20260807/ephys_features.csv",
+      "sha256": "3ee136f465c0567034b7d6e11e6db414c7e056ed7713b2f2e8a9b720d37c4290",
+      "size_bytes": 285958,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "exc2026_human_meta.csv": {
+      "group": "v1",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/human/metadata/20260807/human_metadata.csv",
+      "sha256": "fdfa04b34b33cc405624e95d2e8d9ecf01f48e872008bcb9f9a983b201ccaae8",
+      "size_bytes": 729935,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "exc2026_macaque_ephys.csv": {
+      "group": "v1",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/macaque/electrophysiology/20260908/ephys_features.csv",
+      "sha256": "2bcfb0316e24e23ef0e3f54e9f3e6ed195489f41a662a2609103e678886406fb",
+      "size_bytes": 18769,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "exc2026_macaque_meta.csv": {
+      "group": "v1",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/macaque/metadata/20260722/macaque_metadata.csv",
+      "sha256": "b45c31ec10c63aef45c75af0e377628fbb732cb6c626e2a99ebe2b195db7cbdd",
+      "size_bytes": 17911,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "exc2026_mouse_ephys.csv": {
+      "group": "v1",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/a80766e28a480cd151761df6d50de6663987419d/data/mouse/electrophysiology/20260908/ephys_features.csv",
+      "sha256": "61692648fca5d5cd67d22e5c23700b23fb3d743995ca76560f5e061db9d2f493",
+      "size_bytes": 8562,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "kalmbach2021_human_l5_ephys.xls": {
+      "group": "v1",
+      "url": "https://cdn.prod.website-files.com/689cfbd308fa7373b604d290/68d61df485f42953720171cd_aibs_ephys_from_human_l5-pyr_patch-seq.xls",
+      "sha256": "d9196486bf17775ee9dbcbe5b99a1a61181a3026704f327556e647d55affcb75",
+      "size_bytes": 134144,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "berg2021_human_mouse_ephys.csv": {
+      "group": "v1",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/patchseq_human_L23/3daf9f0803ea0c220a040ea523f23af5f93c56ac/data/human_mouse_ephys_all_0127.csv",
+      "sha256": "67755e52219ddc8918cd6074dac99a515e1e13ca92dc7a74808ee86295dccde5",
+      "size_bytes": 130028,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "patchseq_meta_human_berg2021.csv": {
+      "group": "v1",
+      "url": "https://cdn.prod.website-files.com/689cfbd308fa7373b604d290/68d0a087da52fbe0aa1b9378_20200625_patchseq_metadata_human.csv",
+      "sha256": "bce08c17d9489cc14f2d04a9611b894da95620a632dfc7eb2bd5e227272a7730",
+      "size_bytes": 61631,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "patchseq_meta_mouse_gouwens2020.csv": {
+      "group": "v1",
+      "url": "https://cdn.prod.website-files.com/689cfbd308fa7373b604d290/68d61b068b5cfcfd77c92050_20200711_patchseq_metadata_mouse.csv",
+      "sha256": "2eb2a02ee1dd275b457055d6d4d57f2942d8c6d3cf329e820002010c7943c142",
+      "size_bytes": 1090285,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "exc2026_human_dendrite.csv": {
+      "group": "v2",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/human/morphology/dendrite/20260712/RawFeatureWide.csv",
+      "sha256": "943842b2cdb71e691697d556e0b397d2b18af3adfb51fbd4733dbaffa58614ff",
+      "size_bytes": 267251,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "exc2026_macaque_dendrite.csv": {
+      "group": "v2",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/macaque/morphology/dendrite/20260722/RawFeatureWide.csv",
+      "sha256": "5421bb671eceda15357fb2060df31585ed13014382ea8f8c34d227c540cbc773",
+      "size_bytes": 42740,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "exc2026_mouse_dendrite.csv": {
+      "group": "v2",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/mouse/morphology/dendrite/20260826/RawFeatureWide.csv",
+      "sha256": "65b6c0920e1e9f5ba6cb2575655a48ac616b3b1285ba5b9bd2bff560e9e6dbdb",
+      "size_bytes": 31342,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "cut_depth_human.csv": {
+      "group": "v2",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/human/slice_surface_depth/20260921/cell_depth_from_cut_surface.csv",
+      "sha256": "d2bf86f7150c314be1cc4b4b3c0fb60f8c6c4b814a87419ff5a79704f80a02a2",
+      "size_bytes": 12796,
+      "local_acquired_date": "2026-12-11",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "cut_depth_macaque.csv": {
+      "group": "v2",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/macaque/slice_surface_depth/20260921/cell_depth_from_cut_surface.csv",
+      "sha256": "ca6d07c013fa1cddabc3dd2e3ebb1a4c22fbd3c7ea63c582e202996f496f0dde",
+      "size_bytes": 2422,
+      "local_acquired_date": "2026-12-11",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "cut_depth_mouse.csv": {
+      "group": "v2",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/human_patchseq_excitatory/main/data/mouse/slice_surface_depth/20260921/cell_depth_from_cut_surface.csv",
+      "sha256": "d2ffe06907374280262d6a491d458ba7876f981b9a2cb1507f9543cce3a5f5f0",
+      "size_bytes": 1076,
+      "local_acquired_date": "2026-12-11",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "berg2021_human_L23_raw.csv": {
+      "group": "v2",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/patchseq_human_L23/master/data/All_L23_Lockdown_all_raw_features.csv",
+      "sha256": "d3f69855740236dac78832bdadaa259e29ab32d8a7b3d7dcc1680f9ef66e6ae3",
+      "size_bytes": 106926,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    },
+    "berg2021_mouse_L23_raw.csv": {
+      "group": "v2",
+      "url": "https://raw.githubusercontent.com/AllenInstitute/patchseq_human_L23/master/data/All_Mouse_Cells_Lockdown_All_raw_features.csv",
+      "sha256": "1241b2e679315a9e047011480b5b8a5d4b379a0b87cd2faa8bf2eb477e8f4cb4",
+      "size_bytes": 61417,
+      "local_acquired_date": "2026-12-06",
+      "sha256_reverified_date": "2026-12-19",
+      "verified_match": true
+    }
+  }
+}

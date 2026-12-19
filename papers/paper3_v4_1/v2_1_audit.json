@@ -1,0 +1,202 @@
+{
+  "version": "2.1",
+  "seed": 20261220,
+  "n_boot": 20000,
+  "allen_files_verified": 18,
+  "ephys_meta_join_audit": {
+    "joined_cells": 1044,
+    "subclass_agree_count": 1044,
+    "subclass_agree_frac": 1.0,
+    "cluster_agree_count": 86,
+    "cluster_agree_frac": 0.08237547892720307
+  },
+  "human_l5_it_authoritative_mapping": {
+    "measured_total": 162,
+    "measured_subclass_counts": {
+      "L5 IT": 162
+    },
+    "measured_cluster_counts": {
+      "L5 IT_1": 9,
+      "L5 IT_2": 54,
+      "L5 IT_3": 7,
+      "L5 IT_5": 36,
+      "L5 IT_6": 31,
+      "L5 IT_7": 25
+    },
+    "all_total": 224,
+    "all_subclass_counts": {
+      "L5 IT": 224
+    },
+    "all_cluster_counts": {
+      "L5 IT_1": 12,
+      "L5 IT_2": 69,
+      "L5 IT_3": 13,
+      "L5 IT_5": 46,
+      "L5 IT_6": 47,
+      "L5 IT_7": 37
+    },
+    "misaligned_ephys_export_cluster_l5it_count": 36,
+    "misaligned_ephys_export_cluster_prefixes": {
+      "L2/3 IT": 64,
+      "L5 IT": 36,
+      "L4 IT": 35,
+      "L5/6 NP": 8,
+      "L6 CT": 6,
+      "L6 IT Car3": 5,
+      "L6 IT": 4,
+      "L5 ET": 3,
+      "L6b": 1
+    },
+    "misaligned_ephys_export_subclass_counts": {
+      "L5 IT": 162
+    }
+  },
+  "paradigm_counts_measured_l5it": {
+    "human_cs": {
+      "acute": 135,
+      "culture": 27
+    },
+    "human_meta": {
+      "acute": 135,
+      "culture": 27
+    },
+    "human_source": {
+      "AIBS": 153,
+      "other": 9
+    },
+    "macaque_cs": {
+      "acute": 19,
+      "culture": 18
+    },
+    "mouse_cs": {
+      "acute": 26
+    }
+  },
+  "human_source_by_paradigm_l5it": {
+    "AIBS|acute": {
+      "cells": 126,
+      "donors": 51,
+      "mean_of_donor_means": 197.44164896451912
+    },
+    "AIBS|culture": {
+      "cells": 27,
+      "donors": 13,
+      "mean_of_donor_means": 119.78362172455127
+    },
+    "other|acute": {
+      "cells": 9,
+      "donors": 6,
+      "mean_of_donor_means": 187.07888935472224
+    }
+  },
+  "l5_it_rin_by_paradigm": {
+    "human": {
+      "acute": {
+        "cells": 135,
+        "donors": 57,
+        "mean_of_donor_means": 196.35083216348784,
+        "mean_of_donor_medians": 194.13422303561404,
+        "cell_mean": 195.85650300925928,
+        "cell_median": 184.6393155
+      },
+      "culture": {
+        "cells": 27,
+        "donors": 13,
+        "mean_of_donor_means": 119.78362172455127,
+        "mean_of_donor_medians": 119.24549470961539,
+        "cell_mean": 121.09676125814815,
+        "cell_median": 114.3479697
+      }
+    },
+    "macaque": {
+      "acute": {
+        "cells": 19,
+        "donors": 13,
+        "mean_of_donor_means": 149.97592786902692,
+        "mean_of_donor_medians": 148.44568553691818,
+        "cell_mean": 142.58729674743847,
+        "cell_median": 117.17794799804601
+      },
+      "culture": {
+        "cells": 18,
+        "donors": 13,
+        "mean_of_donor_means": 130.73508330138566,
+        "mean_of_donor_medians": 130.7729270815185,
+        "cell_mean": 131.17304523515736,
+        "cell_median": 115.7092109
+      }
+    }
+  },
+  "acute_human_vs_macaque_l5it": {
+    "diff_donor_means": 46.37490429446092,
+    "ci_95_donor_means": [
+      1.326464770843548,
+      86.79308344434166
+    ],
+    "p_mw_donor_means": 0.009386385785748658,
+    "diff_donor_medians": 45.688537498695865,
+    "ci_95_donor_medians": [
+      -2.0761195045364373,
+      88.10101821924009
+    ],
+    "p_mw_donor_medians": 0.014420089731705957,
+    "human_acute_vs_culture_p_donor_means": 1.5648956342862764e-05,
+    "human_acute_vs_culture_p_donor_medians": 2.5129721011989404e-05
+  },
+  "zcut_by_paradigm_reconstructed_human": {
+    "acute": {
+      "cells": 232,
+      "donors": 70,
+      "area_beta": 0.8184527060430277,
+      "area_se": 0.25201222841547277,
+      "area_p": 0.0017981491192685484,
+      "rin_beta": -0.9368403417347011,
+      "rin_se": 0.30467979295129904,
+      "rin_p": 0.0030168217366337282,
+      "ra_beta": -0.1183876356916778,
+      "ra_se": 0.24032570013572255,
+      "ra_p": 0.6238497816428381
+    },
+    "culture": {
+      "cells": 48,
+      "donors": 23,
+      "area_beta": 0.16271684951525886,
+      "area_se": 0.4048440306154923,
+      "area_p": 0.6916174128974305,
+      "rin_beta": -0.07570256798348259,
+      "rin_se": 0.5159559143999808,
+      "rin_p": 0.8846869450282188,
+      "ra_beta": 0.08701428153177793,
+      "ra_se": 0.3773904246102516,
+      "ra_p": 0.8197807693900879
+    }
+  },
+  "sag_peak_sensitivity_l5it": {
+    "all_L5IT": {
+      "human_cells": 161,
+      "human_donors": 68,
+      "macaque_cells": 37,
+      "macaque_donors": 24,
+      "human_rin_ss_dm": 181.38817136325454,
+      "macaque_rin_ss_dm": 141.518301091494,
+      "human_rin_peak_dm": 212.9447420179564,
+      "macaque_rin_peak_dm": 186.9306346000676,
+      "diff_ss": 39.86987027176053,
+      "diff_peak": 26.014107417888795,
+      "p_peak_mw": 0.013948799690784736
+    },
+    "acute_L5IT": {
+      "human_cells": 134,
+      "human_donors": 57,
+      "macaque_cells": 19,
+      "macaque_donors": 13,
+      "human_rin_ss_dm": 196.3073998295405,
+      "macaque_rin_ss_dm": 149.97592786902692,
+      "human_rin_peak_dm": 224.79751737701383,
+      "macaque_rin_peak_dm": 187.59063834845398,
+      "diff_ss": 46.33147196051357,
+      "diff_peak": 37.206879028559854,
+      "p_peak_mw": 0.020029022764797184
+    }
+  }
+}

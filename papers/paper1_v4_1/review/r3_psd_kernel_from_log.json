@@ -1,0 +1,55 @@
+{
+ "ER5": {
+  "sigma4": {
+   "exp_EL": 6525.49,
+   "exp_EPG": 3953.559,
+   "R_spatial": 3.437,
+   "residual": 1.653,
+   "geometric_fraction_of_log_R_obs": 0.711
+  },
+  "sigma4_exclude_within_1um": {
+   "exp_EL": 6493.263,
+   "exp_EPG": 3953.807,
+   "R_spatial": 3.42,
+   "residual": 1.661,
+   "geometric_fraction_of_log_R_obs": 0.708
+  },
+  "sigma2": {
+   "exp_EL": 8586.199,
+   "exp_EPG": 3466.179,
+   "R_spatial": 5.158,
+   "residual": 1.101,
+   "geometric_fraction_of_log_R_obs": 0.945
+  },
+  "sigma2_exclude_within_1um": {
+   "exp_EL": 8501.792,
+   "exp_EPG": 3444.701,
+   "R_spatial": 5.139,
+   "residual": 1.105,
+   "geometric_fraction_of_log_R_obs": 0.942
+  },
+  "sigma1": {
+   "exp_EL": 9786.168,
+   "exp_EPG": 3696.13,
+   "R_spatial": 5.513,
+   "residual": 1.03,
+   "geometric_fraction_of_log_R_obs": 0.983
+  },
+  "sigma1_exclude_within_1um": {
+   "exp_EL": 9612.079,
+   "exp_EPG": 3630.809,
+   "R_spatial": 5.513,
+   "residual": 1.03,
+   "geometric_fraction_of_log_R_obs": 0.983
+  }
+ },
+ "ER3m": {
+  "sigma4": {
+   "exp_EL": 1792.936,
+   "exp_EPG": 3157.091,
+   "R_spatial": 1.183,
+   "residual": 0.131,
+   "geometric_fraction_of_log_R_obs": -0.09
+  }
+ }
+}

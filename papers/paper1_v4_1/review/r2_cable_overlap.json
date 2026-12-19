@@ -1,0 +1,673 @@
+{
+ "box_lo": [
+  427.97214,
+  154.89876,
+  53.5538
+ ],
+ "box_hi": [
+  611.8598599999999,
+  210.618,
+  114.04
+ ],
+ "n_links_total": 309282,
+ "bounding_box": {
+  "ER5_cable_um": 19886.960499044617,
+  "mean_EL_cable_um": 3806.613176272897,
+  "mean_EPG_cable_um": 1893.6654021265276,
+  "ER5": {
+   "syn_EL": 5493,
+   "syn_EPG": 841,
+   "R_obs_pooled_share": 9.199283934739176,
+   "1um": {
+    "R_geom_overlap_predicted": 7.835982868282425,
+    "residual_pooled": 1.1739795874203556,
+    "exposure_ratio_cellmean": 8.350261220241618,
+    "syn_per_overlap_cellmean_ratio": 1.3264048680491083,
+    "geometric_fraction_of_log_R_obs": 0.9277195799144328,
+    "residual_range_over_grid_offsets": [
+     1.1739795874203556,
+     1.1988970653943454
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.9182551821001536,
+     0.9277195799144328
+    ]
+   },
+   "2um": {
+    "R_geom_overlap_predicted": 7.712679732276967,
+    "residual_pooled": 1.1927480790160243,
+    "exposure_ratio_cellmean": 8.11108186311021,
+    "syn_per_overlap_cellmean_ratio": 1.3485130880314098,
+    "geometric_fraction_of_log_R_obs": 0.920572341168002,
+    "residual_range_over_grid_offsets": [
+     1.1927480790160243,
+     1.2238196720867867
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.9089835914851794,
+     0.920572341168002
+    ]
+   },
+   "4um": {
+    "R_geom_overlap_predicted": 6.514736627843184,
+    "residual_pooled": 1.4120730369087473,
+    "exposure_ratio_cellmean": 6.583772077663977,
+    "syn_per_overlap_cellmean_ratio": 1.6227383764905596,
+    "geometric_fraction_of_log_R_obs": 0.8445068381213983,
+    "residual_range_over_grid_offsets": [
+     1.4113874335561252,
+     1.435164745512051
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.8371972996627587,
+     0.8447256844837212
+    ]
+   },
+   "8um": {
+    "R_geom_overlap_predicted": 4.274273307609832,
+    "residual_pooled": 2.1522451356493635,
+    "exposure_ratio_cellmean": 4.2622724074027225,
+    "syn_per_overlap_cellmean_ratio": 2.4860935616845294,
+    "geometric_fraction_of_log_R_obs": 0.6545884875089409,
+    "residual_range_over_grid_offsets": [
+     2.081054038179211,
+     2.3214261843937765
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.6204893885677499,
+     0.6697462736301282
+    ]
+   }
+  },
+  "ER3a": {
+   "syn_EL": 1718,
+   "syn_EPG": 192,
+   "R_obs_pooled_share": 12.602663808578987,
+   "1um": {
+    "R_geom_overlap_predicted": 11.363044069945623,
+    "residual_pooled": 1.109092223087655,
+    "exposure_ratio_cellmean": 11.36008892495549,
+    "syn_per_overlap_cellmean_ratio": 1.2694532884428253,
+    "geometric_fraction_of_log_R_obs": 0.9591374843463885,
+    "residual_range_over_grid_offsets": [
+     1.099278229824756,
+     1.133281875269892
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.9506226241727754,
+     0.9626451307315045
+    ]
+   },
+   "2um": {
+    "R_geom_overlap_predicted": 9.221488764474712,
+    "residual_pooled": 1.366662599766978,
+    "exposure_ratio_cellmean": 9.219421780704902,
+    "syn_per_overlap_cellmean_ratio": 1.6174219861094294,
+    "geometric_fraction_of_log_R_obs": 0.8767233522342834,
+    "residual_range_over_grid_offsets": [
+     1.366662599766978,
+     1.4246240623586628
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.8603311823493889,
+     0.8767233522342834
+    ]
+   },
+   "4um": {
+    "R_geom_overlap_predicted": 6.906802303078887,
+    "residual_pooled": 1.824674177073379,
+    "exposure_ratio_cellmean": 6.935309718350366,
+    "syn_per_overlap_cellmean_ratio": 2.0790713364011943,
+    "geometric_fraction_of_log_R_obs": 0.7626585537707236,
+    "residual_range_over_grid_offsets": [
+     1.8138522981829328,
+     1.892466475725217
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.7482619967700731,
+     0.7650061182437973
+    ]
+   },
+   "8um": {
+    "R_geom_overlap_predicted": 4.3794154226579165,
+    "residual_pooled": 2.87770457750507,
+    "exposure_ratio_cellmean": 4.308183522534799,
+    "syn_per_overlap_cellmean_ratio": 3.334981067163345,
+    "geometric_fraction_of_log_R_obs": 0.5828605974852685,
+    "residual_range_over_grid_offsets": [
+     2.814459156266862,
+     2.9106301142345368
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.5783708384780102,
+     0.5916307813040003
+    ]
+   }
+  },
+  "ER3m": {
+   "syn_EL": 92,
+   "syn_EPG": 1206,
+   "R_obs_pooled_share": 0.10744369610751985,
+   "1um": {
+    "R_geom_overlap_predicted": 1.317007800556792,
+    "residual_pooled": 0.0815816702544175,
+    "exposure_ratio_cellmean": 1.3722451183325344,
+    "syn_per_overlap_cellmean_ratio": 0.0961940982089765,
+    "geometric_fraction_of_log_R_obs": -0.1234372363068173,
+    "residual_range_over_grid_offsets": [
+     0.07846520407118314,
+     0.0815816702544175
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.1234372363068173,
+     -0.1408971363665626
+    ]
+   },
+   "2um": {
+    "R_geom_overlap_predicted": 1.595732068312478,
+    "residual_pooled": 0.06733191507590866,
+    "exposure_ratio_cellmean": 1.641512630654981,
+    "syn_per_overlap_cellmean_ratio": 0.07918522068479901,
+    "geometric_fraction_of_log_R_obs": -0.20949213448020662,
+    "residual_range_over_grid_offsets": [
+     0.06620878125601758,
+     0.06789478611667592
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.20576031530212477,
+     -0.21703262748439564
+    ]
+   },
+   "4um": {
+    "R_geom_overlap_predicted": 1.9006639608261082,
+    "residual_pooled": 0.056529559312957306,
+    "exposure_ratio_cellmean": 1.9138506857553834,
+    "syn_per_overlap_cellmean_ratio": 0.06799398700739391,
+    "geometric_fraction_of_log_R_obs": -0.2878817639386605,
+    "residual_range_over_grid_offsets": [
+     0.0558598504989952,
+     0.05742270577657908
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.28085459738860463,
+     -0.2932241761819091
+    ]
+   },
+   "8um": {
+    "R_geom_overlap_predicted": 1.8362542433187932,
+    "residual_pooled": 0.058512429037783566,
+    "exposure_ratio_cellmean": 1.855166231511758,
+    "syn_per_overlap_cellmean_ratio": 0.06924189482152526,
+    "geometric_fraction_of_log_R_obs": -0.2724273533019861,
+    "residual_range_over_grid_offsets": [
+     0.05303493649900935,
+     0.058512429037783566
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.2724273533019861,
+     -0.31648725674717
+    ]
+   }
+  },
+  "ER2": {
+   "syn_EL": 3617,
+   "syn_EPG": 8566,
+   "R_obs_pooled_share": 0.5947176928986241,
+   "1um": {
+    "R_geom_overlap_predicted": 0.9633897304142525,
+    "residual_pooled": 0.6173178664079164,
+    "exposure_ratio_cellmean": 0.9670446259114027,
+    "syn_per_overlap_cellmean_ratio": 0.6672163664993913,
+    "geometric_fraction_of_log_R_obs": 0.07177123115583106,
+    "residual_range_over_grid_offsets": [
+     0.6108062968952995,
+     0.6173178664079164
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.07177123115583106,
+     0.05136554898773387
+    ]
+   },
+   "2um": {
+    "R_geom_overlap_predicted": 0.9766877235750031,
+    "residual_pooled": 0.6089128372800252,
+    "exposure_ratio_cellmean": 0.9810046829890029,
+    "syn_per_overlap_cellmean_ratio": 0.6555801039403645,
+    "geometric_fraction_of_log_R_obs": 0.045391067742935394,
+    "residual_range_over_grid_offsets": [
+     0.6079455582584862,
+     0.6159259411490313
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.0674274213607877,
+     0.042331814275930864
+    ]
+   },
+   "4um": {
+    "R_geom_overlap_predicted": 0.9697040539195559,
+    "residual_pooled": 0.6132981402880268,
+    "exposure_ratio_cellmean": 0.9764425048172958,
+    "syn_per_overlap_cellmean_ratio": 0.6608144101532125,
+    "geometric_fraction_of_log_R_obs": 0.059199962948377496,
+    "residual_range_over_grid_offsets": [
+     0.6072311777638848,
+     0.6160562244979365
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.06783441548327974,
+     0.040069286940749085
+    ]
+   },
+   "8um": {
+    "R_geom_overlap_predicted": 0.983195813724594,
+    "residual_pooled": 0.604882246849367,
+    "exposure_ratio_cellmean": 0.9834599483005144,
+    "syn_per_overlap_cellmean_ratio": 0.6503520169188665,
+    "geometric_fraction_of_log_R_obs": 0.03261113598284075,
+    "residual_range_over_grid_offsets": [
+     0.604882246849367,
+     0.6130766690782553
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.058504942303834816,
+     0.03261113598284075
+    ]
+   }
+  },
+  "ER4d": {
+   "syn_EL": 2359,
+   "syn_EPG": 3992,
+   "R_obs_pooled_share": 0.8322960404936857,
+   "1um": {
+    "R_geom_overlap_predicted": 1.0777793266962115,
+    "residual_pooled": 0.772232329826717,
+    "exposure_ratio_cellmean": 1.0908785913059316,
+    "syn_per_overlap_cellmean_ratio": 0.8075752337150806,
+    "geometric_fraction_of_log_R_obs": -0.4080401772755579,
+    "residual_range_over_grid_offsets": [
+     0.7719015359589174,
+     0.7771019055714744
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.37379632414654196,
+     -0.41037421406061186
+    ]
+   },
+   "2um": {
+    "R_geom_overlap_predicted": 1.0573433260823943,
+    "residual_pooled": 0.7871577944105057,
+    "exposure_ratio_cellmean": 1.0676762053450555,
+    "syn_per_overlap_cellmean_ratio": 0.8328789016853351,
+    "geometric_fraction_of_log_R_obs": -0.303755253282315,
+    "residual_range_over_grid_offsets": [
+     0.7816567522604012,
+     0.8027219100508202
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.1970933705998523,
+     -0.34195938489826927
+    ]
+   },
+   "4um": {
+    "R_geom_overlap_predicted": 1.0088543571311743,
+    "residual_pooled": 0.8249912731312791,
+    "exposure_ratio_cellmean": 1.0083372457430964,
+    "syn_per_overlap_cellmean_ratio": 0.8858412221262053,
+    "geometric_fraction_of_log_R_obs": -0.04802270106202123,
+    "residual_range_over_grid_offsets": [
+     0.8249912731312791,
+     0.8532141719518093
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.1352225077435891,
+     -0.04802270106202123
+    ]
+   },
+   "8um": {
+    "R_geom_overlap_predicted": 0.9291654593387783,
+    "residual_pooled": 0.8957457814735948,
+    "exposure_ratio_cellmean": 0.9353590704009098,
+    "syn_per_overlap_cellmean_ratio": 0.9568868458572478,
+    "geometric_fraction_of_log_R_obs": 0.40022671727977155,
+    "residual_range_over_grid_offsets": [
+     0.8611789390054307,
+     0.907984378266986
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.4741535180768992,
+     0.1858400411062663
+    ]
+   }
+  }
+ },
+ "occupancy_mask": {
+  "ER5_cable_um": 15876.003558468761,
+  "mean_EL_cable_um": 3663.419697287168,
+  "mean_EPG_cable_um": 1809.8757034891228,
+  "ER5": {
+   "syn_EL": 5493,
+   "syn_EPG": 841,
+   "R_obs_pooled_share": 9.216552453892438,
+   "1um": {
+    "R_geom_overlap_predicted": 7.871727536372891,
+    "residual_pooled": 1.170842411821994,
+    "exposure_ratio_cellmean": 8.334575275132153,
+    "syn_per_overlap_cellmean_ratio": 1.3245019090361776,
+    "geometric_fraction_of_log_R_obs": 0.9289854005125475,
+    "residual_range_over_grid_offsets": [
+     1.170842411821994,
+     1.19539736503628
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.9196404461967334,
+     0.9289854005125475
+    ]
+   },
+   "2um": {
+    "R_geom_overlap_predicted": 7.772050698454179,
+    "residual_pooled": 1.1858585090966485,
+    "exposure_ratio_cellmean": 8.098007172135162,
+    "syn_per_overlap_cellmean_ratio": 1.3437981907520082,
+    "geometric_fraction_of_log_R_obs": 0.9232476757541019,
+    "residual_range_over_grid_offsets": [
+     1.1858585090966485,
+     1.21316333433229
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.9129981166206038,
+     0.9232476757541019
+    ]
+   },
+   "4um": {
+    "R_geom_overlap_predicted": 6.666437243618444,
+    "residual_pooled": 1.382530445736234,
+    "exposure_ratio_cellmean": 6.644598724851481,
+    "syn_per_overlap_cellmean_ratio": 1.5916759133305802,
+    "geometric_fraction_of_log_R_obs": 0.8541578911875597,
+    "residual_range_over_grid_offsets": [
+     1.3824093324262847,
+     1.4118503811241314
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.8447091362210498,
+     0.8541973357760243
+    ]
+   },
+   "8um": {
+    "R_geom_overlap_predicted": 4.481948942883669,
+    "residual_pooled": 2.0563715855188978,
+    "exposure_ratio_cellmean": 4.449563899067971,
+    "syn_per_overlap_cellmean_ratio": 2.3815469482749885,
+    "geometric_fraction_of_log_R_obs": 0.6753972428717417,
+    "residual_range_over_grid_offsets": [
+     1.993178707579372,
+     2.2008100616002237
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.6448333496330584,
+     0.6894505269621422
+    ]
+   }
+  },
+  "ER3a": {
+   "syn_EL": 1718,
+   "syn_EPG": 192,
+   "R_obs_pooled_share": 12.626321013085823,
+   "1um": {
+    "R_geom_overlap_predicted": 12.692677848997175,
+    "residual_pooled": 0.9947720381230195,
+    "exposure_ratio_cellmean": 13.015008404039923,
+    "syn_per_overlap_cellmean_ratio": 1.1902611251732427,
+    "geometric_fraction_of_log_R_obs": 1.0020670831208305,
+    "residual_range_over_grid_offsets": [
+     0.9852594132538868,
+     1.0152131948790524
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.994045771639487,
+     1.005856299705132
+    ]
+   },
+   "2um": {
+    "R_geom_overlap_predicted": 10.370143838338473,
+    "residual_pooled": 1.217564694368679,
+    "exposure_ratio_cellmean": 10.465083997189815,
+    "syn_per_overlap_cellmean_ratio": 1.4427137138391526,
+    "geometric_fraction_of_log_R_obs": 0.9223700668776511,
+    "residual_range_over_grid_offsets": [
+     1.2114809092909045,
+     1.2501785762485322
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.9119457978500056,
+     0.9243454753365306
+    ]
+   },
+   "4um": {
+    "R_geom_overlap_predicted": 7.861697947494008,
+    "residual_pooled": 1.6060552182764265,
+    "exposure_ratio_cellmean": 7.92962527977351,
+    "syn_per_overlap_cellmean_ratio": 1.7850414087114486,
+    "geometric_fraction_of_log_R_obs": 0.8131618973313829,
+    "residual_range_over_grid_offsets": [
+     1.567093869015958,
+     1.63728096862666
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.8055682199733898,
+     0.822846529786617
+    ]
+   },
+   "8um": {
+    "R_geom_overlap_predicted": 5.198816193102852,
+    "residual_pooled": 2.428691560558896,
+    "exposure_ratio_cellmean": 5.249602550549135,
+    "syn_per_overlap_cellmean_ratio": 2.815191045917537,
+    "geometric_fraction_of_log_R_obs": 0.650067672038471,
+    "residual_range_over_grid_offsets": [
+     2.428691560558896,
+     2.555809486483689
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.6299491027904474,
+     0.650067672038471
+    ]
+   }
+  },
+  "ER3m": {
+   "syn_EL": 92,
+   "syn_EPG": 1206,
+   "R_obs_pooled_share": 0.10764538501475354,
+   "1um": {
+    "R_geom_overlap_predicted": 1.3213209296836972,
+    "residual_pooled": 0.08146800871497745,
+    "exposure_ratio_cellmean": 1.3572061444548218,
+    "syn_per_overlap_cellmean_ratio": 0.09653238954436792,
+    "geometric_fraction_of_log_R_obs": -0.12500799705419297,
+    "residual_range_over_grid_offsets": [
+     0.07842539307833021,
+     0.08148993710117901
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.12488725236851231,
+     -0.14208477264795988
+    ]
+   },
+   "2um": {
+    "R_geom_overlap_predicted": 1.5979075128515643,
+    "residual_pooled": 0.06736646780179019,
+    "exposure_ratio_cellmean": 1.6189169795356013,
+    "syn_per_overlap_cellmean_ratio": 0.07964786719928214,
+    "geometric_fraction_of_log_R_obs": -0.21027962255093646,
+    "residual_range_over_grid_offsets": [
+     0.06608554973770187,
+     0.06780479207298526
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.20736991344800118,
+     -0.21889246368606857
+    ]
+   },
+   "4um": {
+    "R_geom_overlap_predicted": 1.9049743033045485,
+    "residual_pooled": 0.05650752602175351,
+    "exposure_ratio_cellmean": 1.8843302110880784,
+    "syn_per_overlap_cellmean_ratio": 0.06815258018953038,
+    "geometric_fraction_of_log_R_obs": -0.28914028528657765,
+    "residual_range_over_grid_offsets": [
+     0.05574864660095705,
+     0.05718058742330051
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.28382799752284077,
+     -0.29520633623764814
+    ]
+   },
+   "8um": {
+    "R_geom_overlap_predicted": 1.8588851919330869,
+    "residual_pooled": 0.05790857094450854,
+    "exposure_ratio_cellmean": 1.8523190553655486,
+    "syn_per_overlap_cellmean_ratio": 0.06883405098079684,
+    "geometric_fraction_of_log_R_obs": -0.27815216176809165,
+    "residual_range_over_grid_offsets": [
+     0.05264888061252888,
+     0.05790857094450854
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.27815216176809165,
+     -0.32087272980531656
+    ]
+   }
+  },
+  "ER2": {
+   "syn_EL": 3617,
+   "syn_EPG": 8566,
+   "R_obs_pooled_share": 0.5958340726020294,
+   "1um": {
+    "R_geom_overlap_predicted": 0.9653344101350891,
+    "residual_pooled": 0.6172307402971869,
+    "exposure_ratio_cellmean": 0.9562363325371234,
+    "syn_per_overlap_cellmean_ratio": 0.6671295431214831,
+    "geometric_fraction_of_log_R_obs": 0.06813667837673831,
+    "residual_range_over_grid_offsets": [
+     0.6109411046039945,
+     0.6172307402971869
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.06813667837673831,
+     0.048355874942212
+    ]
+   },
+   "2um": {
+    "R_geom_overlap_predicted": 0.9781190520025194,
+    "residual_pooled": 0.6091631395811874,
+    "exposure_ratio_cellmean": 0.9694717041849948,
+    "syn_per_overlap_cellmean_ratio": 0.6560324350639416,
+    "geometric_fraction_of_log_R_obs": 0.04272727529153775,
+    "residual_range_over_grid_offsets": [
+     0.6083570919616097,
+     0.6161868013212056
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.06486749808323146,
+     0.04017011263622383
+    ]
+   },
+   "4um": {
+    "R_geom_overlap_predicted": 0.9704176084432767,
+    "residual_pooled": 0.6139975897158891,
+    "exposure_ratio_cellmean": 0.9646422254232053,
+    "syn_per_overlap_cellmean_ratio": 0.6619032467651265,
+    "geometric_fraction_of_log_R_obs": 0.05799377923073603,
+    "residual_range_over_grid_offsets": [
+     0.6079120942453263,
+     0.6158781499427081
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.0638998701353771,
+     0.03875691834553656
+    ]
+   },
+   "8um": {
+    "R_geom_overlap_predicted": 0.9855575335911695,
+    "residual_pooled": 0.6045654893742552,
+    "exposure_ratio_cellmean": 0.9743146922924247,
+    "syn_per_overlap_cellmean_ratio": 0.6503298251482241,
+    "geometric_fraction_of_log_R_obs": 0.028095730378516905,
+    "residual_range_over_grid_offsets": [
+     0.6045654893742552,
+     0.6121123467411753
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.05205479683231903,
+     0.028095730378516905
+    ]
+   }
+  },
+  "ER4d": {
+   "syn_EL": 2359,
+   "syn_EPG": 3992,
+   "R_obs_pooled_share": 0.8338583925439552,
+   "1um": {
+    "R_geom_overlap_predicted": 1.0795915308908794,
+    "residual_pooled": 0.7723832289197886,
+    "exposure_ratio_cellmean": 1.0805868938037513,
+    "syn_per_overlap_cellmean_ratio": 0.807905857988914,
+    "geometric_fraction_of_log_R_obs": -0.4214984181305087,
+    "residual_range_over_grid_offsets": [
+     0.772121289348111,
+     0.7773900794649771
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.38593586708007543,
+     -0.4233652571910029
+    ]
+   },
+   "2um": {
+    "R_geom_overlap_predicted": 1.059203838180982,
+    "residual_pooled": 0.7872501613815688,
+    "exposure_ratio_cellmean": 1.05732429567111,
+    "syn_per_overlap_cellmean_ratio": 0.833316592859564,
+    "geometric_fraction_of_log_R_obs": -0.3165666613889409,
+    "residual_range_over_grid_offsets": [
+     0.7816912386583617,
+     0.8029524044211248
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     -0.20786947415001308,
+     -0.35556810444449394
+    ]
+   },
+   "4um": {
+    "R_geom_overlap_predicted": 1.0099950937695692,
+    "residual_pooled": 0.8256063793654431,
+    "exposure_ratio_cellmean": 0.9965359744513654,
+    "syn_per_overlap_cellmean_ratio": 0.8865999676736805,
+    "geometric_fraction_of_log_R_obs": -0.05473818592117141,
+    "residual_range_over_grid_offsets": [
+     0.8256063793654431,
+     0.8541180165854034
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.132123725123943,
+     -0.05473818592117141
+    ]
+   },
+   "8um": {
+    "R_geom_overlap_predicted": 0.9348582916685854,
+    "residual_pooled": 0.8919623433575584,
+    "exposure_ratio_cellmean": 0.9345109217618254,
+    "syn_per_overlap_cellmean_ratio": 0.9528022301692838,
+    "geometric_fraction_of_log_R_obs": 0.3707397022966582,
+    "residual_range_over_grid_offsets": [
+     0.8583164772077133,
+     0.9062868500242909
+    ],
+    "geomfrac_range_over_grid_offsets": [
+     0.4584264436588079,
+     0.15911180160838784
+    ]
+   }
+  }
+ }
+}

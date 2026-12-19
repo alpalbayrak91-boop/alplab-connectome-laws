@@ -1,0 +1,35 @@
+Human cut-depth, pipeline convention: n=281 donors=88 sub=9  Z>350: 0 (max 151)
+  log2A ~ Z/100: +0.701 [+0.305,+1.097] p=0.000692  log2Rin ~ Z/100: -0.777 [-1.254,-0.299] p=0.00173  n_Rin 280
+  log2(Rin*A) ~ Z/100: -0.072 [-0.468,+0.323] p=0.717
+Provider convention |Z|<=350: n=283 donors=90 n_Rin=280  Zmed=62.2
+  area: +0.704 [+0.309,+1.099] p=0.000638  Rin: -0.777 [-1.254,-0.299] p=0.00173  RA: -0.072 [-0.468,+0.323] p=0.717
+  lims only n=269 area: +0.768 [+0.321,+1.214] p=0.000964  Rin: -0.714 [-1.142,-0.287] p=0.00131
+  + donor FE: area {'b': 0.9212118240028895, 'p': 0.023289239124127132, 'ci': [0.12829882235184464, 1.7141248256539343]}  Rin {'b': -0.857414429567868, 'p': 0.014289123343679709, 'ci': [-1.5390520707389543, -0.17577678839678157]}
+  spearman centred [0.29903529614527063, 2.958701906266727e-07]  KW Z by subclass p 2.20888622187204e-09
+Scaling n=280 donors=88 pooled: -0.846 [-0.955,-0.737] p=1.46e-26 R2=0.524  vs -1 p=0.00634
+  within-subclass: -0.681 [-0.795,-0.566] p=9.97e-20  reverse-regression implied slope pooled -1.616 within -1.584
+Sag n=280 SS within-sub: -2.440 [-3.284,-1.597] p=1.31e-07 R2=0.754 (w/o sag 0.689)
+  SS no-subclass: -1.186 [-2.017,-0.356] p=0.00564  implied-peak within-sub: -0.520 [-1.408,+0.368] p=0.248
+Berg Rin: H 152.12 (96 c/30 d) M 74.06 (53 c/39 d) ratio 2.05 CI [1.6  2.66] p=1.76e-07
+Berg A: H 12812.40 (96 c/30 d) M 7619.58 (53 c/39 d) ratio 1.68 CI [1.46 1.92] p=3.58e-07
+Berg RA: H 16.25 (96 c/30 d) M 5.41 (53 c/39 d) ratio 3.00 CI [2.51 3.6 ] p=1.92e-11
+Berg tau: H 24.31 (96 c/30 d) M 11.85 (53 c/39 d) ratio 2.05 CI [1.73 2.42] p=2.54e-10
+Berg Capp: H 200.78 (96 c/30 d) M 175.15 (53 c/39 d) ratio 1.15 CI [0.92 1.43] p=0.202
+  Berg structures {'MTG': 75, 'TemL': 8, 'STG': 5, 'MFG': 4, 'SPL': 1, 'SFG': 1, 'IFGtr': 1} {'VISp2/3': 41, 'VISp1': 3, 'VISl2/3': 3, 'VISpm2/3': 3, 'VISam2/3': 2, 'VISl1': 1}
+  apical status {'intact': 96} {'intact': 53}
+  RA intact-only {'human': {'cells': 96, 'donors': 30, 'donor_mean': 16.24537622280645, 'cell_median': 13.581626399780351}, 'mouse': {'cells': 53, 'donors': 39, 'donor_mean': 5.409053455214783, 'cell_median': 4.758113249321303}, 'ratio': 3.003367660777051, 'mw_p': 1.920097860266435e-11}
+Dalley counts [{'cross_subclass': 'L5 ET', 'sp': 'human', 'cells': 4, 'donors': 4}, {'cross_subclass': 'L5 ET', 'sp': 'macaque', 'cells': 9, 'donors': 5}, {'cross_subclass': 'L5 ET', 'sp': 'mouse', 'cells': 3, 'donors': 3}, {'cross_subclass': 'L5 IT', 'sp': 'human', 'cells': 34, 'donors': 26}, {'cross_subclass': 'L5 IT', 'sp': 'macaque', 'cells': 9, 'donors': 7}, {'cross_subclass': 'L5 IT', 'sp': 'mouse', 'cells': 11, 'donors': 10}]  macaque depth methods {'estimated': 18}
+  L5 IT human {'Rin': (163.38, 34, 26), 'A': (20323.35, 34, 26), 'RA': (30.47, 34, 26), 'Capp': (198.33, 34, 26), 'tau': (28.35, 34, 26), 'Z': (62.55, 34, 26)}
+  L5 IT macaque {'Rin': (108.09, 9, 7), 'A': (29032.81, 9, 7), 'RA': (28.19, 9, 7), 'Capp': (307.2, 9, 7), 'tau': (28.9, 9, 7), 'Z': (68.0, 9, 7)}
+  L5 IT mouse {'Rin': (138.63, 11, 10), 'A': (15033.16, 11, 10), 'RA': (19.93, 11, 10), 'Capp': (199.06, 11, 10), 'tau': (26.15, 11, 10), 'Z': (49.2, 11, 10)}
+  L5 ET human {'Rin': (24.77, 4, 4), 'A': (64000.27, 4, 4), 'RA': (16.05, 4, 4), 'Capp': (615.25, 3, 3), 'tau': (14.5, 3, 3), 'Z': (98.76, 4, 4)}
+  L5 ET macaque {'Rin': (45.44, 9, 5), 'A': (47223.61, 9, 5), 'RA': (21.71, 9, 5), 'Capp': (424.74, 9, 5), 'tau': (18.89, 9, 5), 'Z': (79.54, 9, 5)}
+  L5 ET mouse {'Rin': (108.95, 3, 3), 'A': (20801.56, 3, 3), 'RA': (22.5, 3, 3), 'Capp': (207.06, 3, 3), 'tau': (21.14, 3, 3), 'Z': (47.77, 3, 3)}
+  IT RA hum/mac {'ratio': 1.0807773438591706, 'ratio_ci95': [0.8807678284660482, 1.3858390308822992], 'mw_p': 0.9143366366670036} 
+  IT RA hum/mou {'ratio': 1.5287583612079285, 'ratio_ci95': [1.3053502247939381, 1.7837851478296942], 'mw_p': 0.0007437468183099642} 
+  IT RA mac/mou {'ratio': 1.4144988973854096, 'ratio_ci95': [1.1088312423871045, 1.7124229546362901], 'mw_p': 0.01851090086384204} 
+  IT A hum/mac {'ratio': 0.7000132454560587, 'ratio_ci95': [0.5676023330954633, 0.8802564573373151], 'mw_p': 0.012018123391872}
+  MV model n=70 G=49 R2=0.757 hum: +0.006 [-0.373,+0.386] p=0.974 mou: -0.331 [-0.763,+0.100] p=0.129 Z: -0.687 [-1.506,+0.133] p=0.0985 A: -0.662 [-0.937,-0.386] p=1.47e-05
+  MV model provider conv n=70 G=49 hum: +0.006 [-0.373,+0.386] p=0.974 Z: -0.687 [-1.506,+0.133] p=0.0985
+Scala {"room_temp": {"cells": 1329, "mice": 266, "dates": ["2017-12-04", "2020-03-16"], "age_median_days": 75.0, "layers": {"5": 576, "2/3": 427, "6": 260, "1": 66}}, "phys_temp": {"cells": 185, "mice": 8, "dates": ["2020-04-03", "2020-04-14"], "age_median_days": 68.0, "layers": {"5": 185}, "recording_temperature_field": {"33-34": 185}, "cre": {"SST+": 125, "SST-": 37, "PV-": 23}}}
+figures written

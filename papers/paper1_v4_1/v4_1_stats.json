@@ -1,0 +1,128 @@
+{
+  "version": "4.1",
+  "seed": 20261220,
+  "n_boot": 20000,
+  "source_extracts": "pipelines/paper1_controls_v3/extracts",
+  "per_connectome": {
+    "hemibrain": {
+      "abbrev": "hb",
+      "n_ER5": 20,
+      "n_EL": 18,
+      "n_EPG": 46,
+      "syn_EL": 10997,
+      "syn_EPG": 4033,
+      "share_EL_pct": 14.245065856032351,
+      "share_EPG_pct": 2.3668747206853524,
+      "share_ratio": 6.01851282264215,
+      "ci_oneway_95": [
+        5.404568084241689,
+        6.724916980344986
+      ],
+      "ci_twoway_95": [
+        5.345385561661088,
+        6.8067076790289835
+      ],
+      "twoway_zero_den_draws": 0,
+      "auc": 1.0,
+      "p_mw_onesided": 3.3209008087892907e-10,
+      "epg_zero_er5_count": 0,
+      "el_zero_er5_count": 0,
+      "er5_preferring_el": 20
+    },
+    "flywire": {
+      "abbrev": "fw",
+      "n_ER5": 21,
+      "n_EL": 17,
+      "n_EPG": 47,
+      "syn_EL": 5493,
+      "syn_EPG": 841,
+      "share_EL_pct": 12.564590932074902,
+      "share_EPG_pct": 1.1419339527728627,
+      "share_ratio": 11.002905116854924,
+      "ci_oneway_95": [
+        8.782463760543148,
+        14.173932575182198
+      ],
+      "ci_twoway_95": [
+        8.514158877267981,
+        14.791329064368469
+      ],
+      "twoway_zero_den_draws": 0,
+      "auc": 1.0,
+      "p_mw_onesided": 6.43832138406701e-10,
+      "epg_zero_er5_count": 7,
+      "el_zero_er5_count": 0,
+      "er5_preferring_el": 21
+    },
+    "malecns": {
+      "abbrev": "mc",
+      "n_ER5": 21,
+      "n_EL": 18,
+      "n_EPG": 46,
+      "syn_EL": 10073,
+      "syn_EPG": 3222,
+      "share_EL_pct": 13.35865679414029,
+      "share_EPG_pct": 1.516124858580626,
+      "share_ratio": 8.811053204843873,
+      "ci_oneway_95": [
+        7.525999550834461,
+        10.455920528793966
+      ],
+      "ci_twoway_95": [
+        7.353237258679274,
+        10.766746309408408
+      ],
+      "twoway_zero_den_draws": 0,
+      "auc": 1.0,
+      "p_mw_onesided": 3.319415655253453e-10,
+      "epg_zero_er5_count": 2,
+      "el_zero_er5_count": 0,
+      "er5_preferring_el": 21
+    },
+    "banc": {
+      "abbrev": "ba",
+      "n_ER5": 21,
+      "n_EL": 18,
+      "n_EPG": 45,
+      "syn_EL": 841,
+      "syn_EPG": 194,
+      "share_EL_pct": 5.8838219517087165,
+      "share_EPG_pct": 0.44728946098337946,
+      "share_ratio": 13.154394335097804,
+      "ci_oneway_95": [
+        8.572371837045052,
+        21.046052869830014
+      ],
+      "ci_twoway_95": [
+        7.686913499176903,
+        24.59721780144389
+      ],
+      "twoway_zero_den_draws": 0,
+      "auc": 0.9901234567901235,
+      "p_mw_onesided": 7.30795779408775e-10,
+      "epg_zero_er5_count": 11,
+      "el_zero_er5_count": 0,
+      "er5_preferring_el": 20
+    }
+  },
+  "totals": {
+    "er5_preferring_el": 82,
+    "er5_total": 83
+  },
+  "brain_level_descriptive": {
+    "n_brains": 4,
+    "gm_ratio": 9.35995605249608,
+    "sd_log": 0.33696220398736665,
+    "t_ci_95_gm": [
+      5.475362779933223,
+      16.000542945891613
+    ],
+    "t3_vs_1": 13.274133233745,
+    "p_t3_vs_1_twosided": 0.0009239523857029905,
+    "t3_vs_2": 9.160038701137225,
+    "p_t3_vs_2_onesided": 0.0013753790622862314,
+    "t3_vs_5": 3.721501553460518,
+    "p_t3_vs_5_onesided": 0.016886065440199095,
+    "exact_sign_flip_onesided_p": 0.0625
+  }
+}

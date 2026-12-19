@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-20",
+    "title": "Subclass composition and within-subclass differences in layer-5 input resistance across human, macaque and mouse cortex",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent researcher, Istanbul, Türkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "description": "Version 2.1 of this preprint (version 2.0: doi:10.5281/zenodo.25104866; version 1.0: doi:10.5281/zenodo.24984722). We re-analysed public cortical Patch-seq data (Allen Institute; Dalley et al. 2026, Kalmbach et al. 2021, Berg et al. 2021). Intratelencephalic (IT) neurons made up 92.9% of sampled human layer-5 cells (241 cells, 97 donors) and 48.8% of macaque cells (80 cells, 34 donors). Including subclass in a donor-clustered regression attenuated the human-macaque input-resistance coefficient from 80.6 to 32.3 MOhm; within L5 IT the human donor mean remained 39.9 MOhm higher. Version 2.1 issues a critical erratum in Section 3.4: the earlier claim that only 36/162 measured human L5 IT cells carried a hierarchical L5 IT cluster label (and the accompanying 26-donor subset) came from a misaligned cluster column in exc2026_human_ephys.csv (8.24% agreement with metadata). Joining on specimen_id = cell_id to exc2026_human_meta.csv confirms that 162/162 measured (and 224/224 total) cells map 100% to human L5 IT_1..7 (L5 IT_1: 9, L5 IT_2: 54, L5 IT_3: 7, L5 IT_5: 36, L5 IT_6: 31, L5 IT_7: 25). Version 2.1 also adds acute-slice versus organotypic-culture stratification (human acute 196.4 MOhm donor-mean / 194.1 donor-median vs macaque acute 150.0 / 148.4 MOhm; human culture 119.8 / 119.2 MOhm), paradigm-stratified cut-depth slopes, pre-sag Rin,peak sensitivity, ethics/Allen attribution, and consolidated 18-file SHA-256 provenance (data_sources_v2_1.json). No source data are redistributed. Not peer reviewed.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Patch-seq",
+      "Cortical layer 5",
+      "Input resistance",
+      "Comparative neurophysiology",
+      "Donor-level statistics",
+      "Dendritic morphology",
+      "Acute brain slices",
+      "Organotypic culture",
+      "Erratum"
+    ],
+    "version": "2.1",
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25104866",
+        "relation": "isNewVersionOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/alpalbayrak91-boop/alplab-connectome-laws",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      },
+      {
+        "identifier": "10.1016/j.celrep.2026.118269",
+        "relation": "references",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1038/s41586-021-03813-8",
+        "relation": "references",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1016/j.neuron.2021.08.030",
+        "relation": "references",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      }
+    ],
+    "notes": "The author initiated and directed this project: he set its goals and priorities, built and supervised the workflow of AI systems used here (Claude, Gemini, GPT), decided which results to release, and is responsible for the content. Within that workflow the AI systems contributed substantially to the analyses, to writing and running the programs, and to drafting the text. Verification: all 18 Allen Institute source CSV SHA-256 digests and all deterministic/erratum/paradigm-stratified macros are recomputed by verify_paper3_v4_1.py; no external peer review. The text is CC BY 4.0 and the code MIT; the Allen Institute source data are not redistributed and remain under their providers' terms of use."
+  }
+}

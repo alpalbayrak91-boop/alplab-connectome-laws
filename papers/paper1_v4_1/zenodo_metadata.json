@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-20",
+    "title": "ER5 ring neurons contact EL neurons far more strongly than EPG compass neurons: a controlled comparison across four Drosophila connectomes",
+    "creators": [
+      {
+        "name": "Albayrak, Alp",
+        "affiliation": "Independent researcher, Istanbul, Türkiye",
+        "orcid": "0009-0008-9737-4477"
+      }
+    ],
+    "description": "<p>Version 4.1 (version 4.0: doi:10.5281/zenodo.25104924; version 3: doi:10.5281/zenodo.25047107). In four public adult Drosophila connectomes (hemibrain v1.2, FlyWire v783, MaleCNS v0.9, BANC v888), without a synapse threshold, ER5 ring neurons supply 6–14% of the synaptic input of EL neurons and 0.4–2.4% of that of EPG compass neurons (ratio 6.0–13.2; 82 of 83 ER5 cells prefer EL). Among other ring types only ER3a shows a similar preference. Finer-scale opportunity controls (hemibrain membrane contact, synapse-position model, FlyWire skeleton overlap) explain a growing fraction of the preference as spatial scale shrinks.</p><p>Version 4.1 adds: (i) Ho et al. (2022, Curr. Biol. doi:10.1016/j.cub.2022.09.048) reconciling EM/transcriptomic GABA labels with cholinergic physiological R5-to-EPG evidence; (ii) two-way dyadic bootstrap 95% confidence intervals resampling ER5 and target cells simultaneously, descriptive n=4 brain-level summary with the exact sign-flip floor (p=1/16=0.0625), and zero-ER5-input EPG counts (0/46, 7/47, 2/46, 11/45); (iii) peer-reviewed journal references for MaleCNS (Cell 2026, doi:10.1016/j.cell.2026.08.015; v0.9 tables analysed) and BANC (Nature 2026, doi:10.1038/s41586-026-10735-w; v888 tables analysed); and (iv) PCI Neuroscience-compliant Ethics, Conflict of interest, line numbering, and portable verify_paper1_v4_1.py (--skip-3d-cache / PAPER1_3D_CACHE_DIR). All version-4.0 synapse counts and Table 5 values are unchanged. Anatomical only; not peer reviewed.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "connectomics",
+      "Drosophila",
+      "central complex",
+      "ellipsoid body",
+      "ring neurons",
+      "ER5",
+      "EL neurons",
+      "EPG neurons",
+      "Peters' rule",
+      "hemibrain",
+      "FlyWire",
+      "MaleCNS",
+      "BANC"
+    ],
+    "version": "4.1",
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25104924",
+        "relation": "isNewVersionOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/alpalbayrak91-boop/alplab-connectome-laws",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      },
+      {
+        "identifier": "10.7554/eLife.66039",
+        "relation": "references",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1016/j.cub.2022.09.048",
+        "relation": "references",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1016/j.cell.2026.08.015",
+        "relation": "references",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1038/s41586-026-10735-w",
+        "relation": "references",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      }
+    ],
+    "notes": "Data sources: hemibrain v1.2 (Scheffer et al. 2020), FlyWire v783 (Dorkenwald et al. 2024; Schlegel et al. 2024; skeletons and synaptic links from the public FlyWire CATMAID server), MaleCNS v0.9 (Berg et al. 2026, Cell), BANC v888 (Bates et al. 2026, Nature); raw tables are not redistributed. Code: MIT licence. The author initiated and directed this project: he set its goals and priorities, built and supervised the workflow of AI systems used here (Claude, Gemini), decided which results to release, and is responsible for the content. Within that workflow the AI systems contributed substantially to the analyses, to writing and running the programs, and to drafting the text. All figures were produced deterministically from the connectome tables by Python/matplotlib scripts; no generative image models were used. Checks were made by an AI-assisted workflow and automated tests; no human peer review. Competing interests: none."
+  }
+}
