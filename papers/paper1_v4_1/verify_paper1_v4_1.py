@@ -58,6 +58,7 @@ def main():
     ap.add_argument("--cache-dir", type=Path, default=default_cache_dir())
     ap.add_argument("--extracts-dir", type=Path, default=REPO / "pipelines" / "paper1_controls_v3" / "extracts")
     ap.add_argument("--skip-3d-cache", action="store_true", help="Skip sections 2-3 if 3D cache files are not present locally")
+    ap.add_argument("--out", type=Path, default=None, help="Optional output path for verification report (defaults to verification.txt on full run; preserved under --skip-3d-cache unless --out is set)")
     args = ap.parse_args()
     M = macros(HERE / "numbers.tex")
     if (HERE / "numbers_v4_1.tex").is_file():
@@ -239,7 +240,12 @@ def main():
     for key, got, want, ok in results:
         print(("PASS " if ok else "FAIL ") + f"{key}: recomputed={got} manuscript={want}")
     summary = "\n".join(("PASS " if ok else "FAIL ") + f"{key}: recomputed={got} manuscript={want}" for key, got, want, ok in results) + f"\n{len(results) - len(bad)}/{len(results)} checks passed\n"
-    (HERE / "verification.txt").write_text(summary, encoding="utf-8")
+    if args.out is not None:
+        args.out.write_text(summary, encoding="utf-8")
+    elif args.skip_3d_cache:
+        print("INFO: preserving committed verification.txt (--skip-3d-cache partial run; pass --out PATH to write partial log)")
+    else:
+        (HERE / "verification.txt").write_text(summary, encoding="utf-8")
     print(f"{len(results) - len(bad)}/{len(results)} checks passed")
     sys.exit(1 if bad else 0)
 
