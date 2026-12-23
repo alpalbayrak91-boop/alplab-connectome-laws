@@ -4,7 +4,7 @@ Analysis code, manuscripts and verification scripts for four neuroscience prepri
 (independent researcher, Istanbul, Türkiye; ORCID [0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)).
 All analyses use public datasets. The preprints have not been peer reviewed.
 
-## Preprints (the DOIs below always resolve to the latest version)
+## Preprints (concept DOIs in the right-hand column always resolve to the latest version)
 
 | Preprint | Latest version in this repository | Zenodo (all versions) |
 |---|---|---|
@@ -19,6 +19,23 @@ Each paper directory contains the PDF and LaTeX source, `make_tables_figs.py` (b
 number in the text from the stored analysis outputs), a verification script (`verify_*.py`) that recomputes the
 quoted numbers, `SHA256SUMS.txt`, and `review/` with the editorial review of 11 December 2026: a referee-style
 report and separately written re-implementations of the central new analyses.
+
+## Running the checks
+
+Core registry, provenance, and manifest checks run with the Python 3.10+ standard library; full subsample tests and per-paper verifiers use `numpy`, `scipy`, `pandas`, `pyarrow`, and `statsmodels` against the derived extracts stored in this repository:
+
+```text
+PYTHONPATH=src python3 -m unittest tests/test_alplab_connectome_laws.py tests/test_provenance_audit.py tests/test_zenodo_published_suite.py -v
+python3 -m pip install "numpy>=1.24" "scipy>=1.10" "pandas>=2.0" "pyarrow>=14.0" "statsmodels>=0.14"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src python3 -m unittest discover -s tests -v
+python3 papers/paper1_v4_1/verify_paper1_v4_1.py
+python3 papers/paper2_v4/verify_paper2_v4.py
+python3 papers/paper3_v4_1/verify_paper3_v4_1.py
+python3 papers/paper4_v3/verify_paper4_v3.py
+make verify-lean
+```
+
+Re-extracting from the full raw connectome and Patch-seq archives is optional (`python3 pipelines/download_all_full_data.py --paper all --download`).
 
 ## What the papers do and do not show (short)
 
@@ -50,7 +67,10 @@ of AI systems used here (Claude, Gemini, GPT), decided which results to release,
 Within that workflow the AI systems contributed substantially to the analyses, to writing and running the programs,
 and to drafting the text.
 
-## Licences
+## Upstream datasets and licences
 
-Manuscripts and figures: CC BY 4.0. Code: MIT (see `LICENSE`). Upstream data remain under their providers' terms;
-derived extracts carry attribution files.
+- **Papers 1 and 4 (*Drosophila* connectomes):** Janelia FlyEM Hemibrain v1.2 (Scheffer et al., 2020), FlyWire v783 / FAFB (Dorkenwald et al., 2024; Schlegel et al., 2024), Janelia MaleCNS v0.9 (Berg et al., 2025), and BANC v888 (Bates et al., 2025) under CC BY 4.0; derived-subset attribution is in [`pipelines/paper1_controls_v3/extracts/LICENSE_AND_ATTRIBUTION.md`](pipelines/paper1_controls_v3/extracts/LICENSE_AND_ATTRIBUTION.md).
+- **Paper 2 (mouse visual cortex EM):** MICrONS Consortium `mm3` cortical volume and inhibitory column census (The MICrONS Consortium, 2025; Schneider-Mizell et al., 2025; Reimann, 2025).
+- **Paper 3 (human, macaque, and mouse Patch-seq):** Public Allen Institute for Brain Science and DANDI cortical Patch-seq cohorts (Berg et al., 2021; Kalmbach et al., 2021; Dembrow et al., 2024; Dalley et al., 2026); full claim-to-dataset provenance is in [`docs/PROVENANCE_AND_NOVELTY_AUDIT.md`](docs/PROVENANCE_AND_NOVELTY_AUDIT.md).
+
+Manuscripts and figures: CC BY 4.0. Code: MIT (see [`LICENSE`](LICENSE)). Upstream data remain under their providers' terms.

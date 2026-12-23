@@ -98,7 +98,7 @@ def validate_all(repo_root: Path = REPO, stage_dir: Path | None = None) -> dict:
         if not pdir.is_dir():
             raise FileNotFoundError(f"Missing bundle directory {pdir}")
 
-        actual_files = sorted(f.name for f in pdir.iterdir() if f.is_file() and f.name != "SHA256SUMS.txt")
+        actual_files = sorted(f.name for f in pdir.iterdir() if f.is_file() and f.name not in ("SHA256SUMS.txt", "SUPERSEDED.md"))
         for fn in actual_files:
             ext = Path(fn).suffix.lower()
             if ext in FORBIDDEN_DATA_EXTS:
