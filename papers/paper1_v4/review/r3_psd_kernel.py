@@ -16,7 +16,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 C = "/var/tmp/paper1_3d_overlap_cache"
-EXT = "/home/alp/workspace/alplab-connectome-laws/pipelines/paper1_controls_v3/extracts"
+EXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../pipelines/paper1_controls_v3/extracts")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "r3_psd_kernel.json")
 SRC = sys.argv[1:] or ["ER5", "ER3m", "ER3a"]
 

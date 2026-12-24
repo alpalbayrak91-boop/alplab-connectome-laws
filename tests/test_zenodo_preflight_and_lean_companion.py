@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-LEAN_BIN = Path("/home/alp/.elan/bin/lean")
+LEAN_BIN = Path(shutil.which("lean") or Path.home() / ".elan/bin/lean")
 
 
 def load_validator_module():

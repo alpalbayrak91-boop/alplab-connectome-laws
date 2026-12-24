@@ -9,7 +9,7 @@ import xlrd
 from scipy.stats import mannwhitneyu, spearmanr, pearsonr, kruskal, t as student_t
 
 DATA_DIR = '/var/tmp/frontier_pilot_wave10_data'
-OUT_DIR = '/home/alp/workspace/work/frontier_pilot_wave10'
+OUT_DIR = 'work/frontier_pilot_wave10'
 os.makedirs(OUT_DIR, exist_ok=True)
 
 def cohens_d(x, y):

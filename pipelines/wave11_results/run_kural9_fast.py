@@ -11,7 +11,7 @@ import math
 from scipy.special import stdtr as _stdtr
 
 DATA_DIR = '/var/tmp/frontier_pilot_wave10_data'
-OUT_DIR = '/home/alp/workspace/alplab-connectome-laws/pipelines/wave11_results'
+OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def ols_cr1_cluster(y_arr, X_mat, cluster_arr):
     y = np.asarray(y_arr, dtype=np.float64)

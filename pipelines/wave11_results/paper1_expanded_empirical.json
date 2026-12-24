@@ -2,7 +2,7 @@
   "metadata": {
     "project": "AlpLab Connectome Laws \u2014 Paper 1 Wave 11 Live Biological Revision",
     "date": "2026-12-06",
-    "execution_host": "alp-bulut (/home/alp/dunyalab/.venv/bin/python)",
+    "execution_host": "Linux cloud VM (python3)",
     "kural3_currency_symbol_count": 0,
     "sources": {
       "celegans_wormneuroatlas": "https://github.com/francescorandi/wormneuroatlas (Randi et al. Nature 2023; CeNGEN thresholds 1..4; Witvliet 2020/2021; Bentley 2016; Beets et al. PNAS/Cell Rep 2023)",

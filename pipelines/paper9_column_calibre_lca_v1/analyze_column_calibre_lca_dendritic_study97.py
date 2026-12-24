@@ -757,7 +757,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--zen-dir", type=Path, default=Path("/var/tmp/paper2_v3_ext/zen"))
     ap.add_argument("--microns-dir", type=Path, default=Path("/var/tmp/microns_2p_lab/data"))
-    ap.add_argument("--out-json", type=Path, default=Path("/home/alp/workspace/agent-hub/projects/noroloji/microns_column_calibre_lca_myelin_dendritic_geodesic_study97/study97_column_calibre_lca_results.json"))
+    ap.add_argument("--out-json", type=Path, default=Path("study97_column_calibre_lca_results.json"))
     ap.add_argument("--n-boot", type=int, default=10000)
     args = ap.parse_args()
     run_study97(args.zen_dir, args.microns_dir, args.out_json, args.n_boot)

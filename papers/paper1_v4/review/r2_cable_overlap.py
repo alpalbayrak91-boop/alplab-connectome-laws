@@ -53,7 +53,7 @@ def in_mask(p):
     q = np.floor((p - box_lo) / G).astype(int)
     return np.array([tuple(r) in dil for r in q])
 
-nodes = pd.read_parquet("/home/alp/workspace/alplab-connectome-laws/pipelines/paper1_controls_v3/extracts/nodes_flywire.parquet")
+nodes = pd.read_parquet(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../pipelines/paper1_controls_v3/extracts/nodes_flywire.parquet"))
 EL = sorted(nodes[nodes.type == "EL"].id.astype(np.int64))
 EPG = sorted(nodes[nodes.type == "EPG"].id.astype(np.int64))
 
