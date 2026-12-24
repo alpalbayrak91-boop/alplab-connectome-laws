@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 PIPE_DIR = os.path.join(REPO, "pipelines", "paper5_l1em_controls_v1")
-S66_CONN_PARQUET = "/home/alp/workspace/agent-hub/projects/noroloji/l1em_winding2023_wholebrain_sibling_synapse_cable_dispersion_study66/results/multisynapse_connections_winding2023.parquet"
+S66_CONN_PARQUET = os.environ.get("S66_CONN_PARQUET", "multisynapse_connections_winding2023.parquet")
 S66_NEU_PARQUET = "/var/tmp/l1em_winding2023_cache/neurons_winding2023.parquet"
 FIX_DIR = os.path.join(REPO, "tests", "fixtures", "paper5_v1_l1em_subsample")
 

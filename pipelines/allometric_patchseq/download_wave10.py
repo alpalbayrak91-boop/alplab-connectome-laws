@@ -8,7 +8,8 @@ UA = 'alplab-connectome-laws research script (python-requests)'
 DATA_DIR = '/var/tmp/frontier_pilot_wave10_data'
 os.makedirs(DATA_DIR, exist_ok=True)
 
-LOCAL_SYMLINK = '/home/alp/workspace/work/frontier_pilot_wave10/data'
+LOCAL_SYMLINK = 'work/frontier_pilot_wave10/data'
+os.makedirs(os.path.dirname(LOCAL_SYMLINK), exist_ok=True)
 if not os.path.exists(LOCAL_SYMLINK):
     os.symlink(DATA_DIR, LOCAL_SYMLINK)
 

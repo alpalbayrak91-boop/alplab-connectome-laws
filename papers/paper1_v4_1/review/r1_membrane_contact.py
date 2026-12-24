@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 RAW = "/var/tmp/paper1_3d_overlap_cache/traced-uncropped-contact-sizes.csv.gz"
-EXT = "/home/alp/workspace/alplab-connectome-laws/pipelines/paper1_controls_v3/extracts"
+EXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../pipelines/paper1_controls_v3/extracts")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "r1_membrane_contact.json")
 rng = np.random.default_rng(7)
 

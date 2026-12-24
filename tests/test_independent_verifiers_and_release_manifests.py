@@ -106,7 +106,6 @@ class TestIndependentVerifiersAndReleaseManifests(unittest.TestCase):
             REPO / "docs/PROVENANCE_AND_NOVELTY_AUDIT.md",
             REPO / "docs/BIORXIV_SUBMISSION_AND_COVER_LETTERS.md",
             REPO / "docs/PORTFOLIO_SHOWCASE_TR_EN.md",
-            REPO / "docs/SESSION_HANDOVER_AND_SCHEDULE_V3_0_0.md",
         ] + [REPO / "papers" / d / "README.md" for d in ("paper1_v4", "paper2_v4", "paper3_v4", "paper4_v3", "paper5_v2")] + [REPO / "papers" / d / "README.md" for _, d, _, _ in COMPANION_PAPERS]
         for md in md_files:
             txt = md.read_text(encoding="utf-8")

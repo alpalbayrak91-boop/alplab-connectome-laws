@@ -1,6 +1,6 @@
 # Reproducible build, test, formal algebraic check, and full-data recomputation targets
 PYTHON ?= python3
-LEAN ?= /home/alp/.elan/bin/lean
+LEAN ?= lean
 THREAD_ENV = OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 
 ALPLAB_PAPER1_DATA_DIR ?= /var/tmp/paper1_wave11
@@ -117,7 +117,7 @@ papers-companion: paper5-v1 paper6-v1 paper7-v1 paper8-v1 paper9-v1
 verify-zenodo-dryrun:
 	$(THREAD_ENV) PYTHONPATH=src $(PYTHON) -W error::DeprecationWarning pipelines/validate_zenodo_companion_deposits.py --dry-run
 
-VENV_PYTHON ?= /home/alp/dunyalab/.venv/bin/python
+VENV_PYTHON ?= $(PYTHON)
 
 papers-consolidated-v3:
 	mkdir -p /tmp/mpl_cfg && for d in paper1_v4 paper2_v4 paper3_v4 paper4_v3 paper5_v2; do (cd papers/$$d && MPLCONFIGDIR=/tmp/mpl_cfg $(THREAD_ENV) $(VENV_PYTHON) -s make_tables_figs.py && pdflatex -interaction=nonstopmode -halt-on-error $$d.tex > /dev/null && pdflatex -interaction=nonstopmode -halt-on-error $$d.tex > /dev/null && rm -f $$d.aux $$d.log $$d.out); done

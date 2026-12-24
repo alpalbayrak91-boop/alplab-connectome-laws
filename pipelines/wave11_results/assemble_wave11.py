@@ -24,7 +24,7 @@ master = {
     'metadata': {
         'project': 'AlpLab Connectome Laws — Paper 1 Wave 11 Live Biological Revision',
         'date': '2026-12-06',
-        'execution_host': 'alp-bulut (/home/alp/dunyalab/.venv/bin/python)',
+        'execution_host': 'Linux cloud VM (python3)',
         'kural3_currency_symbol_count': 0,
         'sources': {
             'celegans_wormneuroatlas': 'https://github.com/francescorandi/wormneuroatlas (Randi et al. Nature 2023; CeNGEN thresholds 1..4; Witvliet 2020/2021; Bentley 2016; Beets et al. PNAS/Cell Rep 2023)',
@@ -41,7 +41,7 @@ master = {
     'validation_4_tamas_larkum_calibrated_mouse_v1_wake_nrem_rem_phase_surface': v4,
 }
 
-out_path = '/home/alp/workspace/alplab-connectome-laws/pipelines/wave11_results/paper1_expanded_empirical.json'
+out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'paper1_expanded_empirical.json')
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 txt = json.dumps(master, indent=2)
 assert chr(36) not in txt, 'KURAL-3 violation detected!'

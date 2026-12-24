@@ -8,7 +8,7 @@ pa.set_cpu_count(1)
 pa.set_io_thread_count(1)
 
 CACHE_DIR = "/var/tmp/paper1_3d_overlap_cache"
-NODES_FW = "/home/alp/workspace/alplab-connectome-laws/pipelines/paper1_controls_v3/extracts/nodes_flywire.parquet"
+NODES_FW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../paper1_controls_v3/extracts/nodes_flywire.parquet")
 BASE = "https://fafb-flywire.catmaid.org"
 UA = "alplab-connectome-laws research script (python-requests)"
 COL = ["EL", "EPG", "EPGt", "PEG", "PEN_a", "PEN_b"]

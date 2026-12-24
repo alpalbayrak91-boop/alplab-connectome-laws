@@ -11,7 +11,7 @@ from scipy import sparse
 from scipy.stats import fisher_exact, mannwhitneyu
 
 DATA_DIR = '/var/tmp/frontier_pilot_wave10_data'
-OUT_DIR = '/home/alp/workspace/work/frontier_pilot_wave10'
+OUT_DIR = 'work/frontier_pilot_wave10'
 os.makedirs(OUT_DIR, exist_ok=True)
 
 def fast_pr(A):

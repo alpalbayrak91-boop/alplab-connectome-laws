@@ -604,7 +604,7 @@ def run_study76(data_dir: Path, out_json: Path, n_boot: int = 10000):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", type=Path, default=Path("/var/tmp/paper7_neck_compartment_cache/extracted"))
-    ap.add_argument("--out-json", type=Path, default=Path("/home/alp/workspace/agent-hub/projects/noroloji/neck_compartment_hemilineage_3hop_homolog_controls_study76/study76_neck_controls_results.json"))
+    ap.add_argument("--out-json", type=Path, default=Path("study76_neck_controls_results.json"))
     ap.add_argument("--n-boot", type=int, default=10000)
     args = ap.parse_args()
     run_study76(args.data_dir, args.out_json, args.n_boot)
